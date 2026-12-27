@@ -1,0 +1,11 @@
+{
+  "id": "trial-star-tap",
+  "title": "시험용 별 누르기",
+  "description": "PR 과정을 확인하는 시험용 게임입니다.",
+  "creator": { "name": "시험", "github": "jungcollinee" },
+  "genre": "시험",
+  "controls": "별을 누르세요",
+  "clearCondition": "별 5개를 누르면 성공",
+  "failCondition": "15초가 지나면 실패",
+  "supportsPortrait": true
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시험용 별 누르기</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; height: 100vh; overflow: hidden; background: radial-gradient(circle at 50% 110%, #5b3f8f, #17142e 70%); color: #fff; font: 700 20px system-ui; user-select: none; touch-action: manipulation }
+  p { margin: 0; padding: 20px; text-align: center }
+  button { position: absolute; width: 88px; height: 88px; margin: -44px; border: 0; background: #ffd34d; clip-path: polygon(50% 0, 62% 36%, 100% 36%, 69% 58%, 81% 95%, 50% 72%, 19% 95%, 31% 58%, 0 36%, 38% 36%); cursor: pointer }
+</style>
+<p id="text">별을 눌러 시작하세요</p>
+<button id="star" aria-label="별" style="left:50%;top:50%"></button>
+<script src="../relay-runtime.js"></script>
+<script>
+  const id = "trial-star-tap", star = document.getElementById("star"), text = document.getElementById("text");
+  let count = 0, started = 0, done = false;
+  function finish(ok) {
+    if (done) return;
+    done = true;
+    const result = { stageId: id, durationSec: (performance.now() - started) / 1000 };
+    ok ? RelayStageHost.onStageCleared(result) : RelayStageHost.onStageFailed(result);
+  }
+  star.onclick = () => {
+    if (done) return;
+    if (!started) { started = performance.now(); setTimeout(() => finish(false), 15000); }
+    count += 1;
+    text.textContent = count + " / 5";
+    star.style.left = 15 + Math.random() * 70 + "%";
+    star.style.top = 25 + Math.random() * 60 + "%";
+    if (count === 5) finish(true);
+  };
+  RelayStageHost.onStageReady({ id });
+</script>
+</html>
