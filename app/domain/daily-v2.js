@@ -5,13 +5,15 @@
 })(
   typeof window === "undefined" ? null : window,
   function createRelayDailyV2() {
+    var kstDate = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Seoul",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    });
+
     function getKstDateKey(now) {
-      return new Intl.DateTimeFormat("en-CA", {
-        timeZone: "Asia/Seoul",
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-      }).format(now || new Date());
+      return kstDate.format(now || new Date());
     }
 
     function addKstDays(dateKey, days) {
@@ -242,20 +244,19 @@
       return challenges;
     }
 
+    // 실제로 나온 코스를 알아야 7일 쉬기가 지켜지므로 cycleStart부터 하루씩 이어서 계산한다.
     function historyBefore(catalog, dateKey, rules) {
       var config = Object.assign(defaultRules(), rules || {});
-      var start = addKstDays(dateKey, -config.cooldownDays);
-      var simulated = simulateRange(
-        catalog,
-        start,
-        config.cooldownDays,
-        config,
-      );
+      var day = addKstDays(dateKey, -config.cooldownDays);
+      if (config.cycleStart && config.cycleStart < day) day = config.cycleStart;
       var recentByDay = {};
-      for (var i = 0; i < simulated.length; i += 1) {
-        recentByDay[simulated[i].dateKey] = simulated[i].stages.map(
-          (stage) => stage.id,
-        );
+      for (; day < dateKey; day = addKstDays(day, 1)) {
+        recentByDay[day] = buildChallenge(
+          catalog,
+          day,
+          config,
+          recentByDay,
+        ).stages.map((stage) => stage.id);
       }
       return recentByDay;
     }

@@ -414,3 +414,19 @@ test("eligibleFrom keeps today's course fixed and debuts the game first", () => 
   );
   assert.equal(ids([...house, veteran, debut], "2027-01-05")[0], "guest-new");
 });
+
+test("a game rests for the whole cooldown on the published course", () => {
+  const { entries } = buildCatalog(repoRoot);
+  const rules = JSON.parse(
+    fs.readFileSync(path.join(repoRoot, "content", "daily-rules.json"), "utf8"),
+  );
+  const days = [];
+  for (let index = 0; index < 60; index += 1) {
+    const key = DailyV2.addKstDays("2026-12-28", index);
+    const history = DailyV2.historyBefore(entries, key, rules);
+    const ids = DailyV2.buildChallenge(entries, key, rules, history).stages.map((stage) => stage.id);
+    const recent = days.slice(-rules.cooldownDays).flat();
+    assert.deepEqual(ids.filter((id) => recent.includes(id)), [], key);
+    days.push(ids);
+  }
+});

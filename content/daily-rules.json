@@ -4,6 +4,7 @@
   "revision": 1,
   "minMechanicsPerDay": 4,
   "cooldownDays": 7,
+  "cycleStart": "2026-12-20",
   "eligibleStatuses": [
     "preliminary-eligible"
   ],
