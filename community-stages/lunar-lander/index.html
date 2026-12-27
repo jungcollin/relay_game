@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>달 착륙선</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/space/suit.css">
+  <style>:root{--accent:#f5c84c;--title:7.60vw;--ink:#090f1d;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="달 착륙선">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 터치 유지로 추력, 좌우 드래그로 기울기. Space로 분사 · 좌우 방향키로 기울기. 착륙 3회를 성공하면 클리어. 충돌 시 즉시 실패.</p>
+    <canvas id="game" tabindex="0" aria-label="달 착륙선" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"착륙대 쪽인 화면 오른쪽을 짧게 눌러요"],[8,"손을 떼면 내려가고 누르면 떠올라요"],[20,"너무 빠르게 떨어지면 다시 짧게 눌러요"],[46,"왼쪽을 눌러 옆으로 밀리는 걸 막아요"],[78,"하강 속도를 초속 2.4m 아래로 줄여요"],[97,"착륙대 위에서 가운데를 짧게 눌러요"],[110,"착륙 성공! 기체가 똑바로 섰어요"]],"end":126,"moves":[[0,0.828,0.625],[2],[20,0.828,0.625],[22],[26,0.828,0.625],[29],[33,0.828,0.625],[35],[39,0.70782,0.625],[41,0.61976,0.625],[42],[46,0.46528,0.625],[49],[53,0.30315,0.625],[56],[59,0.24247,0.625],[62],[65,0.23376,0.625],[68],[72,0.24859,0.625],[75],[78,0.29583,0.625],[81],[85,0.35172,0.625],[88],[91,0.406,0.625],[94],[98,0.45708,0.625],[101],[106,0.49867,0.625],[108]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/space/outer.js"></script>
+  <script src="../sdk/v2/scenes/vacuum.js"></script>
+  <script src="../sdk/v2/scenes/regolith.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "lunar-lander",
+      "title": "달 착륙선",
+      "description": "달의 낮은 중력에서 남은 연료와 관성을 계산해 세 착륙대를 찾아가세요.",
+      "creator": "Anonymous Creator",
+      "genre": "Thrust control",
+      "clearCondition": "착륙 3회를 성공하면 클리어",
+      "failCondition": "충돌 시 즉시 실패",
+      "controls": "터치 유지로 추력, 좌우 드래그로 기울기",
+      "estimatedSeconds": 38,
+      "caption": "Lunar descent　/　03",
+      "keys": "Space로 분사 · 좌우 방향키로 기울기",
+      "win": "세 번째 달 착륙",
+      "tip": "착륙대 근처에서는 반대 방향으로 짧게 분사해 옆으로 흐르는 속도도 줄여야 해요.",
+      "brief": "세 곳의 착륙대에 수평으로 내려앉으세요.",
+      "instruction": "누르면 분사하고 좌우로 끌면 기울어집니다. 중앙을 눌러 하강 속도를 초당 2.4m 이내로 줄이세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

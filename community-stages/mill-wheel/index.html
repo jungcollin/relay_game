@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>물레방아</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffd342;--title:9.50vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="물레방아">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 투입구 아래 빈 통이 올 때 탭 또는 Space. Space 곡식 투입. 여덟 통에 한 번씩 밀 투입. 빗맞힘·중복 합계 3회 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="물레방아" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"빈 통이 투입구 아래로 오는 걸 봐요"],[6,"통이 바로 아래에 오면 탭해요"],[13,"이미 찬 통은 건너뛰어요"],[23,"다음 빈 통에도 밀을 넣어요"]],"end":34,"moves":[[10,0.48,0.55],[10],[27,0.48,0.55],[27]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/scenes/meadow.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "mill-wheel",
+      "title": "물레방아",
+      "description": "계곡의 물레방아로 밀을 실어 나르세요. 흐름에 따라 달라지는 속도를 읽고, 여덟 통에 중복 없이 밀을 넣으세요.",
+      "creator": "collin",
+      "genre": "3D mill timing",
+      "clearCondition": "여덟 통에 한 번씩 밀 투입",
+      "failCondition": "빗맞힘·중복 합계 3회 또는 시간 초과",
+      "controls": "투입구 아래 빈 통이 올 때 탭 또는 Space",
+      "estimatedSeconds": 36,
+      "caption": "WATERMILL　/　HARVEST",
+      "keys": "Space 곡식 투입",
+      "win": "여덟 통 모두 채움",
+      "tip": "가운데 눈금을 보면서 빈 통만 노리세요. 한 번 놓친 통은 다시 돌아옵니다.",
+      "brief": "여덟 곡물통에 한 번씩 밀을 채우세요.",
+      "instruction": "빈 통이 투입구 아래로 올 때 초록 신호에 맞춰 탭하세요. 채운 통에는 깃발이 올라갑니다. 물살이 바뀌면 속도도 변합니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

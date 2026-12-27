@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>종이학 상승</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <style>:root{--accent:#ffa7b4;--title:6.33vw;--ink:#101c29;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="종이학 상승">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 좌우로 끌어 이동, 한 번 탭해 날개 접고 펴기. ← → 선회 · Space 날개 접기와 펴기. 상승기류 7개를 타면 클리어. 날개 파손, 등불 충돌, 추락 또는 기류 3개 누락 시 실패.</p>
+    <canvas id="game" tabindex="0" aria-label="종이학 상승" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"왼쪽으로 끌어 꽃바람에 올라타요"],[17,"날개를 편 채 바람을 타고 올라가요"],[34,"꽃바람을 타면 하나 획득!"],[44,"다음 꽃바람은 오른쪽으로 가요"]],"end":54,"moves":[[0,0.5,0.5],[0,0.32078,0.437],[36,0.6974,0.437]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/air/nature.js"></script>
+  <script src="../sdk/v2/scenes/oldtown.js"></script>
+  <script src="../sdk/v2/scenes/terracotta.js"></script>
+  <script src="../sdk/v2/scenes/blossom.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "crane-lift",
+      "title": "종이학 상승",
+      "description": "기와지붕 사이로 종이학을 날려 등불을 피하고 꽃바람을 타세요.",
+      "creator": "collin",
+      "genre": "3D origami climb",
+      "clearCondition": "상승기류 7개를 타면 클리어",
+      "failCondition": "날개 파손, 등불 충돌, 추락 또는 기류 3개 누락 시 실패",
+      "controls": "좌우로 끌어 이동, 한 번 탭해 날개 접고 펴기",
+      "estimatedSeconds": 36,
+      "caption": "Paper　/　Spring breeze",
+      "keys": "← → 선회 · Space 날개 접기와 펴기",
+      "win": "봄바람을 타고",
+      "tip": "등불 줄 앞에서 접고 통과하자마자 펴세요. 자주 접으면 종이가 찢어집니다.",
+      "brief": "꽃잎이 솟는 바람줄기 일곱 개를 타세요.",
+      "instruction": "좌우로 끌어 이동하고 탭으로 날개를 접거나 펴세요. 등불을 지날 때만 날개를 접으세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "id": "draw-bridge",
+  "title": "도개교",
+  "description": "배의 기적과 마차의 접근을 살피며 도개교를 조작하세요. 무게추가 따라올 틈을 두고 들어 올린 뒤 다리를 내려 마차 길을 고정하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D bascule bridge",
+  "clearCondition": "배 4척과 마차 4대 통과",
+  "failCondition": "통행 중 충돌, 무게추 폭주 또는 시간 초과",
+  "controls": "길게 눌러 상승 · 놓아 하강 · 탭으로 잠금",
+  "estimatedSeconds": 52,
+  "supportsPortrait": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "tandoor-wall",
+  "title": "탄두르",
+  "description": "뜨거운 공기가 도는 화덕에서 난을 한 장씩 굽습니다. 벽이 달아오를 때까지 불을 키우고, 빵이 부풀면 알맞게 떼어 내세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D tandoor baking",
+  "clearCondition": "탄두르에서 난 6장 굽기",
+  "failCondition": "난을 태우거나 떨어뜨리거나 48초 초과",
+  "controls": "꾹 눌러 불 키우기, 짧게 탭해 붙이고 떼기",
+  "estimatedSeconds": 48,
+  "supportsPortrait": true
+}

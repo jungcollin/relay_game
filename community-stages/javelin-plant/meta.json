@@ -1,0 +1,16 @@
+{
+  "id": "javelin-plant",
+  "title": "창던지기",
+  "description": "도움닫기 속도를 블록 다리에 싣고 바람에 맞춰 창의 투척각을 조절하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D javelin",
+  "clearCondition": "목표 거리를 넘기는 유효 투척 3회",
+  "failCondition": "발 구름선 침범, 납작한 투척 또는 시간 초과",
+  "controls": "꾹 눌러 달리고 놓아서 발 고정, 위로 끌어 던지기",
+  "estimatedSeconds": 37,
+  "supportsPortrait": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "orrery-sync",
+  "title": "궤도 모형",
+  "description": "황동 천체 모형의 기어를 맞물려 세 날짜의 일식을 재현하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D orrery",
+  "clearCondition": "세 날짜에 달을 태양과 지구 사이에 정렬",
+  "failCondition": "과속으로 기어가 헛돌거나 관측 시간 초과",
+  "controls": "좌우 드래그로 회전, 탭으로 날짜 고정·해제",
+  "estimatedSeconds": 39,
+  "supportsPortrait": true
+}

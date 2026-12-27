@@ -1,0 +1,16 @@
+{
+  "id": "star-trail",
+  "title": "별자리 잇기",
+  "description": "큰곰자리와 카시오페아자리, 오리온자리의 별을 따라 밤하늘을 수놓으세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "Constellation puzzle",
+  "clearCondition": "별자리 3개를 모두 완성하면 클리어",
+  "failCondition": "잘못된 연결과 유성 충돌 합계 5회 시 실패",
+  "controls": "터치 드래그로 별을 순서대로 연결",
+  "estimatedSeconds": 32,
+  "supportsPortrait": true
+}

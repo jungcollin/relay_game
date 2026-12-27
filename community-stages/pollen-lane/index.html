@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>꽃가루 길</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffe047;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="꽃가루 길">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 화면 중앙 기준 드래그로 앞뒤와 좌우 이동. 방향키 또는 WASD로 이동. 꽃가루 여덟 뭉치 채집. 벌에 3번 쏘이거나 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="꽃가루 길" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"위쪽 꽃을 향해 끌어요"],[13,"꽃에 닿을 때까지 손을 대고 있어요"],[19,"이번에는 오른쪽 꽃으로 날아가요"],[36,"두 번째 꽃가루를 모아 다음 꽃으로 가요"]],"end":48,"moves":[[0,0.5,0.5],[0,0.34263,0.28842],[9,0.39159,0.26913],[16,0.33893,0.29025],[18,0.72218,0.33078],[27,0.75872,0.36919],[35,0.78563,0.41338],[40,0.29809,0.31487]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/rigid.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/farm/pasture.js"></script>
+  <script src="../sdk/v2/farm/bee.js"></script>
+  <script src="../sdk/v2/farm/bloom.js"></script>
+  <script src="../sdk/v2/scenes/tulips.js"></script>
+  <script src="../sdk/v2/scenes/pasture.js"></script>
+  <script src="../sdk/v2/scenes/oak.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "pollen-lane",
+      "title": "꽃가루 길",
+      "description": "거대한 꽃길을 달려 금빛 꽃가루를 바구니에 담으세요. 꽃마다 순찰하던 벌이 낌새를 알아채면 뒤를 쫓습니다.",
+      "creator": "collin",
+      "genre": "3D pollen gather",
+      "clearCondition": "꽃가루 여덟 뭉치 채집",
+      "failCondition": "벌에 3번 쏘이거나 시간 초과",
+      "controls": "화면 중앙 기준 드래그로 앞뒤와 좌우 이동",
+      "estimatedSeconds": 36,
+      "caption": "POLLEN LANE　/　FIELD TRIP",
+      "keys": "방향키 또는 WASD로 이동",
+      "win": "꽃가루 바구니 가득",
+      "tip": "순찰하던 벌은 가까이 가면 따라옵니다. 멈추지 말고 옆으로 비켜 달려 거리를 벌리세요.",
+      "brief": "꽃보다 작아진 채집가가 되어 꽃가루 여덟 뭉치를 모으세요.",
+      "instruction": "화면 가운데를 기준으로 가려는 방향으로 끌어 달리세요. 꿀벌이 쫓아오면 방향을 바꿔 따돌리세요. 돌아가서 빠뜨린 꽃가루도 모을 수 있어요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

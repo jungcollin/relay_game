@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>다시마 채취</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffdb55;--title:6.33vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="다시마 채취">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 좌우로 끌어 이동, 꾹 눌러 낫을 내리고 떼어 수확. ← → 배 이동　스페이스를 눌러 내리고 떼어 베기. 다시마 8줄기 수확. 프로펠러 얽힘, 낫 분실 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="다시마 채취" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"왼쪽으로 끌어 해초 위에 맞춰요"],[5,"길게 눌러 낫을 내려요"],[21,"해초에 닿을 때 놓으면 잘려요"],[27,"첫 수확을 끌어올리는 중이에요"]],"end":34,"moves":[[0,0.5,0.5],[0,0.329,0.717],[2,0.43463,0.717],[4],[5,0.43463,0.717],[25]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/reef/blue.js"></script>
+  <script src="../sdk/v2/reef/kelp.js"></script>
+  <script src="../sdk/v2/sea/deep.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/sea/boat.js"></script>
+  <script src="../sdk/v2/sea/ship.js"></script>
+  <script src="../sdk/v2/scenes/kelp.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "kelp-cut",
+      "title": "다시마 채취",
+      "description": "바위에 뿌리를 내린 다시마를 배 위에서 수확하세요. 줄기와 배의 움직임을 맞추고 낫이 바위에 닿기 전에 당겨야 합니다.",
+      "creator": "collin",
+      "genre": "3D kelp harvest",
+      "clearCondition": "다시마 8줄기 수확",
+      "failCondition": "프로펠러 얽힘, 낫 분실 또는 시간 초과",
+      "controls": "좌우로 끌어 이동, 꾹 눌러 낫을 내리고 떼어 수확",
+      "estimatedSeconds": 48,
+      "caption": "Coast　/　Harvest",
+      "keys": "← → 배 이동　스페이스를 눌러 내리고 떼어 베기",
+      "win": "여덟 묶음 수확",
+      "tip": "낫이 다 올라온 뒤에 배를 움직이세요. 뿌리까지 내리면 바위에 걸립니다.",
+      "brief": "물살에 흔들리는 다시마 여덟 줄기를 베어 올리세요.",
+      "instruction": "좌우로 끌어 배를 옮기세요. 손을 떼고 다시 꾹 눌러 낫을 내리다가 노란 띠에 맞춰 놓으세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

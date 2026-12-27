@@ -1,0 +1,16 @@
+{
+  "id": "harp-gale",
+  "title": "바람 하프",
+  "description": "구름 협곡을 건너는 바람이 다섯 현을 밝혀요. 깃털이 닿는 순간 현을 뜯어 긴 여운을 남기세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D wind harp",
+  "clearCondition": "알맞은 현을 8번 뜯기",
+  "failCondition": "현을 3번 잘못 뜯거나 36초 초과",
+  "controls": "바람이 빛낸 금빛 현 탭",
+  "estimatedSeconds": 36,
+  "supportsPortrait": true
+}

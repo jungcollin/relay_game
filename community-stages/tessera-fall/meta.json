@@ -1,0 +1,16 @@
+{
+  "id": "tessera-fall",
+  "title": "테세라 낙하",
+  "description": "금빛 공작새가 지키는 모자이크를 복원하세요. 색마다 다른 기둥, 모양마다 다른 높이에 받침을 옮겨 유리 조각을 끼워 넣으세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D mosaic catch",
+  "clearCondition": "모자이크 12칸 완성",
+  "failCondition": "잘못 받거나 놓친 조각 5개 또는 38초 초과",
+  "controls": "드래그로 받침을 같은 색과 모양의 칸에 이동",
+  "estimatedSeconds": 38,
+  "supportsPortrait": true
+}

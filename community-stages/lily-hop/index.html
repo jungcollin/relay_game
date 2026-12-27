@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>연잎 도약</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#fddb62;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="연잎 도약">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 앞줄의 연잎을 직접 탭해 도약. 1 왼쪽　2 가운데　3 오른쪽. 연잎 길을 건너 사당에 도착. 잠긴 잎에 착지하거나 발판 침수, 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="연잎 도약" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"반딧불이가 앉은 왼쪽 연잎을 눌러요"],[8,"착지하면 다음 불빛을 찾아요"],[14,"이번에는 가운데 연잎을 눌러요"],[24,"발밑이 가라앉기 전에 다시 왼쪽으로 뛰어요"]],"end":41,"moves":[[0,0.211,0.49],[0],[14,0.5,0.49],[14],[28,0.211,0.49],[28]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/rigid.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/reef/pond.js"></script>
+  <script src="../sdk/v2/river/court.js"></script>
+  <script src="../sdk/v2/river/frog.js"></script>
+  <script src="../sdk/v2/scenes/garden.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="../sdk/v2/scenes/blossom.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "lily-hop",
+      "title": "연잎 도약",
+      "description": "청개구리로 연잎을 건너 사당에 가세요. 빛나는 반딧불을 쫓되, 발밑의 잎이 잠기기 전에 다음 잎으로 뛰어야 합니다.",
+      "creator": "collin",
+      "genre": "3D sinking pads",
+      "clearCondition": "연잎 길을 건너 사당에 도착",
+      "failCondition": "잠긴 잎에 착지하거나 발판 침수, 시간 초과",
+      "controls": "앞줄의 연잎을 직접 탭해 도약",
+      "estimatedSeconds": 36,
+      "caption": "LOTUS　/　SPRING",
+      "keys": "1 왼쪽　2 가운데　3 오른쪽",
+      "win": "사당에 도착",
+      "tip": "누렇게 변한 잎은 금세 가라앉아요. 물이 차기 전에 앞줄의 반딧불을 따라가세요.",
+      "brief": "물에 잠기는 연잎을 타고 연못 건너 사당까지 가세요.",
+      "instruction": "바로 앞줄에서 금빛 반딧불이 내려앉은 연잎을 탭하세요. 잎이 가라앉기 전 다음 발판을 찾아 뛰세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

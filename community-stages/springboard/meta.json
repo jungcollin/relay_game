@@ -1,0 +1,16 @@
+{
+  "id": "springboard",
+  "title": "스프링보드",
+  "description": "3m 스프링보드에서 반발력을 끌어내고 공중에서 몸을 펴며 수직 입수를 노리세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D springboard dive",
+  "clearCondition": "수직 입수 세 번",
+  "failCondition": "발판 이탈, 입수각 초과 또는 시간 초과",
+  "controls": "탭해 뛰고 꾹 눌렀다 놓기, 위아래로 자세 조절",
+  "estimatedSeconds": 32,
+  "supportsPortrait": true
+}

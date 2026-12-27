@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>포환던지기</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/arena/track.css">
+  <style>:root{--accent:#ffd233;--title:7.60vw;--ink:#081327;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="포환던지기">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 왼쪽 충전, 오른쪽 이동, 탭 투척 후 왼쪽 감속. ← 힘 모으기·멈추기　→ 글라이드　스페이스 투척. 원 안에 멈추며 목표 거리 세 번 돌파. 발이 턱을 침범하거나 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="포환던지기" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"왼쪽으로 끌어 힘을 모아요"],[9,"오른쪽으로 밀어 몸을 움직여요"],[17,"놓은 뒤 신호가 오면 한 번 눌러 던져요"],[24,"바로 왼쪽으로 끌어 선을 넘지 않게 멈춰요"],[40,"선 안에서 공이 떨어지길 기다려요"],[59,"선을 지켜 거리로 인정됐어요"]],"end":64,"moves":[[0,0.5,0.5],[0,0.25,0.54],[13,0.761,0.501],[23],[23,0.48,0.55],[23],[24,0.5,0.5],[24,0.251,0.5],[28]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/arena/field.js"></script>
+  <script src="../sdk/v2/scenes/stadium.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "shot-put",
+      "title": "포환던지기",
+      "description": "뒷발에서 끌어온 힘으로 포환을 밀고 앞발을 바꿔 원 안에 멈추세요.",
+      "creator": "collin",
+      "genre": "3D shot put",
+      "clearCondition": "원 안에 멈추며 목표 거리 세 번 돌파",
+      "failCondition": "발이 턱을 침범하거나 시간 초과",
+      "controls": "왼쪽 충전, 오른쪽 이동, 탭 투척 후 왼쪽 감속",
+      "estimatedSeconds": 31,
+      "caption": "Throw　/　Shot Put",
+      "keys": "← 힘 모으기·멈추기　→ 글라이드　스페이스 투척",
+      "win": "원 안에 멈춘 발",
+      "tip": "발끝이 흰 턱에 닿기 전에 탭하세요. 던지는 즉시 왼쪽으로 끌어 관성을 줄이세요.",
+      "brief": "포환을 밀어 던지고 원 안에서 균형을 잡으세요.",
+      "instruction": "왼쪽으로 끌어 힘을 모으고 오른쪽으로 밀고 놓으세요. 초록 구간에 탭해 던진 뒤 다시 왼쪽으로 끌어 멈추세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "id": "grain-silo",
+  "title": "곡식 사일로",
+  "description": "손을 놓아도 관성으로 돌아가는 양곡 엘리베이터입니다. 세 통 사이의 편차와 남은 곡식을 보며 슈트를 옮기세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D grain elevator",
+  "clearCondition": "모두 80% 이상이고 최대 편차 15% 이내",
+  "failCondition": "곡식 넘침, 벨트 정지 또는 시간 초과",
+  "controls": "길게 눌러 벨트 가동 · 탭으로 다음 사일로 선택",
+  "estimatedSeconds": 48,
+  "supportsPortrait": true
+}

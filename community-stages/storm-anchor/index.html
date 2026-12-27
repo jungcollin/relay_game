@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>폭풍 닻</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffd562;--title:9.50vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="폭풍 닻">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 던질 곳을 향해 끌고 손을 놓아 닻 내리기. 방향키로 조준　스페이스로 투하. 암초 고리 네 곳에 닻 고정. 계속 표류하거나 암초 충돌, 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="폭풍 닻" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"위로 밀수록 닻이 더 멀리 나가요"],[6,"옆으로 조준한 뒤 초록에 맞춰 놓아요"],[16,"닻이 가라앉을 때까지 기다려요"],[29,"닻이 목표에 걸렸어요"]],"end":40,"moves":[[0,0.5,0.5],[0,0.48328,0.49109],[1,0.4645,0.48305],[2,0.44251,0.47469],[3,0.41812,0.4658],[4,0.39235,0.45618],[5,0.36638,0.44567],[6,0.34142,0.43415],[7,0.31851,0.42155],[8,0.29847,0.40785],[9,0.28175,0.39309],[10,0.28597,0.38664],[11]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/sea/boat.js"></script>
+  <script src="../sdk/v2/sea/ship.js"></script>
+  <script src="../sdk/v2/sea/storm.js"></script>
+  <script src="../sdk/v2/sea/spray.js"></script>
+  <script src="../sdk/v2/scenes/squall.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "storm-anchor",
+      "title": "폭풍 닻",
+      "description": "파도에 요동치는 뱃머리에서 바람을 읽고 황동 닻을 던져 표류를 막으세요.",
+      "creator": "collin",
+      "genre": "3D ship anchoring",
+      "clearCondition": "암초 고리 네 곳에 닻 고정",
+      "failCondition": "계속 표류하거나 암초 충돌, 시간 초과",
+      "controls": "던질 곳을 향해 끌고 손을 놓아 닻 내리기",
+      "estimatedSeconds": 37,
+      "caption": "Squall　/　Holdfast",
+      "keys": "방향키로 조준　스페이스로 투하",
+      "win": "폭풍을 견딘 닻",
+      "tip": "바람과 갑판의 기울기 때문에 조준점이 움직입니다. 고리가 겹치는 순간에 놓으세요.",
+      "brief": "배가 떠밀리기 전에 암초 네 곳에 닻을 거세요.",
+      "instruction": "위로 끌어 거리를 늘리고 좌우로 조준하세요. 점선 끝이 금빛 고리에 들어오면 놓으세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

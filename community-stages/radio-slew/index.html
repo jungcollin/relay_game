@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>전파 접시</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/space/suit.css">
+  <style>:root{--accent:#ffbd76;--title:7.60vw;--ink:#090f1d;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="전파 접시">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 끌어 조준, ‘접기’를 꾹 눌러 돌풍 피하기. 방향키 조준　스페이스 홀드로 접기. 위성 신호를 21.5초간 수신. 돌풍으로 접시 파손 또는 수신 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="전파 접시" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"안테나를 끌어 조준선을 위성에 맞춰요"],[17,"신호가 끊기지 않게 위성을 따라가요"],[49,"돌풍 경고가 뜨면 접기 버튼을 길게 눌러요"],[73,"바람이 멎을 때까지 누르고 있어요"]],"end":86,"moves":[[0,0.26515,0.39313],[3,0.29671,0.39216],[6,0.32971,0.38726],[9,0.36296,0.37839],[12,0.39551,0.36585],[15,0.42658,0.35021],[18,0.45574,0.33238],[21,0.48279,0.31349],[24,0.50782,0.29481],[27,0.53114,0.27769],[30,0.55324,0.26342],[34,0.58177,0.2507],[38,0.61041,0.24687],[42,0.64013,0.25264],[45,0.66336,0.26297],[48,0.68726,0.27771],[51,0.71141,0.29581],[54,0.73514,0.31597],[57,0.75756,0.33676],[60,0.77762,0.3567],[63,0.7942,0.37442],[68,0.8111,0.39599],[70],[70,0.83,0.911,0]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/rigid.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/space/outer.js"></script>
+  <script src="../sdk/v2/space/optics.js"></script>
+  <script src="../sdk/v2/scenes/altiplano.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "radio-slew",
+      "title": "전파 접시",
+      "description": "고산 사막의 전파망원경으로 위성 신호를 추적하며 돌풍에서 안테나를 지키세요.",
+      "creator": "collin",
+      "genre": "3D radio telescope",
+      "clearCondition": "위성 신호를 21.5초간 수신",
+      "failCondition": "돌풍으로 접시 파손 또는 수신 시간 초과",
+      "controls": "끌어 조준, ‘접기’를 꾹 눌러 돌풍 피하기",
+      "estimatedSeconds": 39,
+      "caption": "Atacama　/　Band S",
+      "keys": "방향키 조준　스페이스 홀드로 접기",
+      "win": "신호 수신 완료",
+      "tip": "경고가 뜨면 바람이 잠잠해질 때까지 접기를 누르세요. 화면 아래쪽을 끌어도 조준할 수 있어요.",
+      "brief": "위성을 추적해 신호를 21.5초간 모으세요.",
+      "instruction": "위성을 따라 끌고 돌풍 경고가 뜨면 접기를 길게 누르세요. 바람이 멎으면 다시 펼치세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

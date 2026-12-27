@@ -1,0 +1,16 @@
+{
+  "id": "crab-pot",
+  "title": "게 통발",
+  "description": "조류에 밀리는 어선을 조타하며 게 통발을 수거하세요. 줄이 기울면 프로펠러에 얽힙니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D crabbing",
+  "clearCondition": "게가 든 통발 6개 수거",
+  "failCondition": "프로펠러에 줄이 감기거나 시간 초과",
+  "controls": "탭해 통발 내리기, 꾹 눌러 올리기, 좌우로 배 이동",
+  "estimatedSeconds": 49,
+  "supportsPortrait": true
+}

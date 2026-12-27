@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>바람 길잡이</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <link rel="stylesheet" href="../sdk/v2/space/lock.css">
+  <style>:root{--accent:#ffdf6c;--title:6.33vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="바람 길잡이">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 타일을 눌러 회전 · 출발 후 눌러 감속. 방향키 선택 · 스페이스 회전 · Enter 출발 · 1 감속. 종이비행기를 금빛 고리에 3번 배달. 바위나 경계에 3회 충돌 · 105초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="바람 길잡이" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"바람이 갈 방향을 보며 타일을 눌러 돌려요"],[14,"길이 이어지도록 다음 타일도 맞춰요"],[25,"출발을 눌러 바람을 타요"],[38,"별을 거쳐 목적지로 날아가요"]],"end":55,"moves":[[6,0.43663,0.38286],[6],[10,0.43663,0.38286],[10],[14,0.43663,0.38286],[14],[18,0.81686,0.38286],[18],[22,0.81686,0.44143],[22],[26,0],[26]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/grove/glint.js"></script>
+  <script src="../sdk/v2/air/clouds.js"></script>
+  <script src="../sdk/v2/scenes/sunrise.js"></script>
+  <script src="../sdk/v2/scenes/cumulus.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "tailwind-guide",
+      "title": "바람 길잡이",
+      "description": "하늘 위 풍향판을 돌려 종이비행기의 길을 냅니다. 바위산을 피하고 별을 모으며 비행 중에도 새 길을 열 수 있어요.",
+      "creator": "jungcollin",
+      "genre": "Path rotation puzzle",
+      "clearCondition": "종이비행기를 금빛 고리에 3번 배달",
+      "failCondition": "바위나 경계에 3회 충돌 · 105초 초과",
+      "controls": "타일을 눌러 회전 · 출발 후 눌러 감속",
+      "estimatedSeconds": 105,
+      "caption": "PAPER POST　/　CLOUD EXPRESS",
+      "keys": "방향키 선택 · 스페이스 회전 · Enter 출발 · 1 감속",
+      "win": "구름 위로 세 통을 보냈어요",
+      "tip": "바위와 구름 밖은 피하세요. 감속을 누르면 비행 중에도 다음 타일을 고칠 여유가 생겨요. 길을 바꿔 같은 곳을 도는 비행기를 구하세요.",
+      "brief": "바람길을 이어 종이비행기를 세 번 배달하세요.",
+      "instruction": "화살표를 눌러 돌린 뒤 출발하세요. 비행 중에도 타일을 돌릴 수 있어요. 금별을 지나는 길은 추가 점수를 줍니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

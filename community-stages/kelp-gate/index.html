@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>다시마 문</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#cef957;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="다시마 문">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 꾹 눌러 전진, 끌어 방향 바꾸기, 손 떼어 감속. 방향키로 이동　스페이스로 직진　모두 놓아 감속. 다시마 문 7개 통과. 문에 얽히거나 제한 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="다시마 문" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"오른쪽으로 끌어 입구를 향해요"],[8,"꾹 누른 채로 앞으로 헤엄쳐요"],[25,"입구가 열리면 곧장 전진해요"],[39,"첫 문 통과! 다음 길을 찾아요"]],"end":49,"moves":[[0,0.5,0.5],[0,0.685,0.39512],[1,0.66716,0.41908],[2,0.62452,0.43629],[3,0.59285,0.44908],[5,0.54417,0.46888],[8,0.50419,0.48592],[14,0.47755,0.50282],[23,0.50703,0.50826],[41,0.315,0.38332],[43,0.315,0.43853],[46,0.315,0.47566],[47,0.35624,0.47855],[48,0.38725,0.4809]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/rigid.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/reef/blue.js"></script>
+  <script src="../sdk/v2/reef/kelp.js"></script>
+  <script src="../sdk/v2/sea/diver.js"></script>
+  <script src="../sdk/v2/sea/deep.js"></script>
+  <script src="../sdk/v2/scenes/kelp.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "kelp-gate",
+      "title": "다시마 문",
+      "description": "물살에 맞춰 좁아졌다 넓어지는 다시마 사이로 잠수하세요. 멈춰 기다릴 순간과 힘껏 헤엄칠 순간을 고르세요.",
+      "creator": "collin",
+      "genre": "3D kelp swim",
+      "clearCondition": "다시마 문 7개 통과",
+      "failCondition": "문에 얽히거나 제한 시간 초과",
+      "controls": "꾹 눌러 전진, 끌어 방향 바꾸기, 손 떼어 감속",
+      "estimatedSeconds": 38,
+      "caption": "Kelp　/　Canopy",
+      "keys": "방향키로 이동　스페이스로 직진　모두 놓아 감속",
+      "win": "다시마 숲 탈출",
+      "tip": "문 바로 앞에서 멈추면 관성에 밀릴 수 있어요. 3m쯤 앞에서 빨간 신호가 보이면 기다리세요.",
+      "brief": "물살을 타고 닫히는 다시마 문 일곱 곳을 통과하세요.",
+      "instruction": "누르면 앞으로 헤엄치고 끌어 방향을 바꿉니다. 빨간 신호에선 손을 떼고 열리길 기다리세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

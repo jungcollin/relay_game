@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>빗물 수조</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#82edff;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="빗물 수조">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 지붕별로 좌우 드래그 · 숫자키 선택 후 방향키 조절. 1 · 2 · 3 지붕 선택　← → 기울기. 마을 수조에 빗물 600L 모으기. 홈통이 넘치거나 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="빗물 수조" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"왼쪽 지붕을 오른쪽으로 기울여요"],[9,"빗물이 통으로 들어가게 조금씩 고쳐요"],[18,"가운데 지붕은 왼쪽으로 끌어요"],[34,"오른쪽 지붕도 물통을 향하게 해요"]],"end":47,"moves":[[0,0.207,0.5],[1,0.290695,0.5],[2,0.37439,0.5],[3],[5,0.207,0.5],[6,0.18091000000000002,0.5],[7,0.15482,0.5],[8],[12,0.207,0.5],[13,0.182715,0.5],[14,0.15843,0.5],[15],[19,0.5,0.5],[20,0.36845,0.5],[21,0.2369,0.5],[22],[30,0.5,0.5],[31,0.5245949999999999,0.5],[32,0.54919,0.5],[33],[38,0.793,0.5],[39,0.851065,0.5],[40,0.90913,0.5],[41]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/air/town.js"></script>
+  <script src="../sdk/v2/river/hydro.js"></script>
+  <script src="../sdk/v2/scenes/thundermap.js"></script>
+  <script src="../sdk/v2/scenes/terracotta.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "rain-cistern",
+      "title": "빗물 수조",
+      "description": "비구름 아래 지붕을 하나씩 기울여 물줄기를 깔때기로 보내세요. 모인 물을 흘려보내는 홈통의 속도에는 한계가 있습니다.",
+      "creator": "collin",
+      "genre": "3D rain catching",
+      "clearCondition": "마을 수조에 빗물 600L 모으기",
+      "failCondition": "홈통이 넘치거나 시간 초과",
+      "controls": "지붕별로 좌우 드래그 · 숫자키 선택 후 방향키 조절",
+      "estimatedSeconds": 36,
+      "caption": "MONSOON　/　RAIN HARVEST",
+      "keys": "1 · 2 · 3 지붕 선택　← → 기울기",
+      "win": "빗물 수확 성공",
+      "tip": "비구름은 지붕 사이를 이동합니다. 가장 센 물줄기부터 맞추고 홈통이 가득 차기 전에 한 지붕을 바깥쪽으로 기울이세요.",
+      "brief": "세 지붕의 빗물로 마을 수조 600L를 채우세요.",
+      "instruction": "비가 쏟아지는 집을 골라 좌우로 끌어 빗줄기를 깔때기에 맞추세요. 홈통이 차면 잠시 옆으로 흘려보내세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# One Life Relay
+
+게임을 만들거나 올리는 요청이면 `make.md`만 읽고 따른다. 거기 없는 것은 제한이 아니다. 아래는 사이트를 고칠 때만 적용한다.
+
+- 화면을 고치기 전에 `docs/DESIGN.md`를, 편성을 고치기 전에 `docs/PRODUCT.md`를, 워크플로나 iframe을 고치기 전에 `docs/SECURITY.md`를 읽는다.
+- 화면을 바꾸면 `npm start`를 켜고 `npm run check:site`를 실행한다. 나머지는 `npm test`로 확인한다.
+- `community-stages/registry.js`와 `content/catalog.json`은 직접 고치지 않는다. `npm run sync`로 만든다.
+- 실행 허용, 승인, 병합을 자동으로 하는 코드를 만들지 않는다.

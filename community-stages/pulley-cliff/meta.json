@@ -1,0 +1,16 @@
+{
+  "id": "pulley-cliff",
+  "title": "도르래 절벽",
+  "description": "바위 절벽을 세 줄로 오르세요. 이동하는 동안에도 낙석이 떨어지고 돌풍에 느슨해진 줄은 다시 당겨야 합니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D pulley haul",
+  "clearCondition": "32m 위 정상 도착",
+  "failCondition": "줄이 끊어지거나 풀림, 낙석 또는 시간 초과",
+  "controls": "꾹 눌러 오르기 · 탭으로 다음 도르래에 연결",
+  "estimatedSeconds": 38,
+  "supportsPortrait": true
+}

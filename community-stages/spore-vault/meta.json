@@ -1,0 +1,16 @@
+{
+  "id": "spore-vault",
+  "title": "포자 금고",
+  "description": "격리 온실에서 퍼져 나가는 포자를 뚫고 난초 여섯 송이를 구하세요. 포자가 번지는 곳을 읽고 안전한 길과 돌진을 조합하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D greenhouse dodge",
+  "clearCondition": "온실에서 난초 6송이 수집",
+  "failCondition": "포자에 3번 닿음 · 38초 초과",
+  "controls": "드래그로 이동 · 탭으로 짧게 돌진",
+  "estimatedSeconds": 38,
+  "supportsPortrait": true
+}

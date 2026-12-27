@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>진공종</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#7ff0dd;--title:10.00vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="진공종">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 길게 눌러 펌프 · 짧게 탭해 압력 해제. 스페이스 길게 펌프 · 짧게 압력 해제. 목표 구간에서 30초 유지. 유리 균열 · 펌프 역류 · 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="진공종" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"꾹 누르면 바늘이 올라가요"],[48,"초록 칸에 닿으면 손을 떼요"],[86,"바늘이 내려오면 다시 길게 눌러요"]],"end":105,"moves":[[5,0.5,0.5],[55],[93,0.5,0.5],[104]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/clockwork/dial.js"></script>
+  <script src="../sdk/v2/lab/readout.js"></script>
+  <script src="../sdk/v2/scenes/bench.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "vacuum-jar",
+      "title": "진공종",
+      "description": "유리종 속의 푸른 결정을 말리세요. 새어드는 공기와 회전 펌프의 관성을 고려해 압력을 유지하고 유리의 균열을 막으세요.",
+      "creator": "collin",
+      "genre": "3D vacuum pump",
+      "clearCondition": "목표 구간에서 30초 유지",
+      "failCondition": "유리 균열 · 펌프 역류 · 시간 초과",
+      "controls": "길게 눌러 펌프 · 짧게 탭해 압력 해제",
+      "estimatedSeconds": 48,
+      "caption": "MUSEUM LAB　/　BELL JAR",
+      "keys": "스페이스 길게 펌프 · 짧게 압력 해제",
+      "win": "유리종 안의 결정이 말랐어요",
+      "tip": "바늘이 관성으로 더 움직입니다. 초록 띠 끝에 닿기 전에 손을 놓으세요. 구간을 오래 벗어나면 건조 시간이 줄어듭니다.",
+      "brief": "진공도 바늘을 초록 구간에 30초간 유지하세요.",
+      "instruction": "길게 눌러 펌프를 돌리고 손을 떼어 쉬세요. 짧게 탭하면 압력이 풀립니다. 펌프가 도는 중에 연달아 탭하면 역류합니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

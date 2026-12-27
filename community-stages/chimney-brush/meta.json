@@ -1,0 +1,16 @@
+{
+  "id": "chimney-brush",
+  "title": "굴뚝 청소",
+  "description": "벽돌 굴뚝의 흔들리는 발판을 딛고, 움직이는 그을음을 솔로 흩어 길을 내세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D chimney climb",
+  "clearCondition": "발판 15곳을 따라 굴뚝 끝까지 도달",
+  "failCondition": "추락, 그을음 세 번 흡입 또는 시간 초과",
+  "controls": "좌우 점프를 눌러 거리 조절 · 솔질을 길게 눌러 준비",
+  "estimatedSeconds": 46,
+  "supportsPortrait": true
+}

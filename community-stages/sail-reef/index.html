@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>돛 줄여 묶기</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffd455;--title:5.43vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="돛 줄여 묶기">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 좌우 드래그로 붐, 빛나는 매듭 탭. ← → 붐 조절　1 2 3 매듭 묶기. 돛 세 단 접고 매듭 9개 묶기. 돛 파손, 갑판 이탈 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="돛 줄여 묶기" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"옆으로 끌어 돛을 바람에 맞춰요"],[22,"초록 칸에 두면 돛이 모여요"],[46,"다 모이면 손을 떼고 매듭을 찾아요"],[53,"빛나는 매듭을 순서대로 눌러 묶어요"]],"end":72,"moves":[[0,0.5,0.5],[0,0.59623,0.6],[7,0.62057,0.6],[16,0.59597,0.6],[22,0.56812,0.6],[30,0.54213,0.6],[42,0.51632,0.6],[48,0.4871,0.6],[52,0.45828,0.6],[53],[56,0.5,0.58],[56],[61,0.245,0.58],[61],[66,0.755,0.58],[66]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/sea/storm.js"></script>
+  <script src="../sdk/v2/sea/ship.js"></script>
+  <script src="../sdk/v2/scenes/squall.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "sail-reef",
+      "title": "돛 줄여 묶기",
+      "description": "거친 파도에 기우는 갑판 위에서 붐을 조절하고 세 줄의 리프 포인트를 차례로 묶으세요.",
+      "creator": "collin",
+      "genre": "3D reefing sail",
+      "clearCondition": "돛 세 단 접고 매듭 9개 묶기",
+      "failCondition": "돛 파손, 갑판 이탈 또는 시간 초과",
+      "controls": "좌우 드래그로 붐, 빛나는 매듭 탭",
+      "estimatedSeconds": 44,
+      "caption": "Gale　/　Reef",
+      "keys": "← → 붐 조절　1 2 3 매듭 묶기",
+      "win": "세 줄의 리프",
+      "tip": "표시가 초록 구간에 있을 때만 천을 모을 수 있습니다. 매듭을 잘못 고르면 돛이 풀립니다.",
+      "brief": "배가 크게 기울기 전에 돛을 세 번 줄이세요.",
+      "instruction": "좌우로 끌어 붐을 초록 구간에 맞추세요. 천이 모이면 손을 떼고 빛나는 매듭부터 탭하세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

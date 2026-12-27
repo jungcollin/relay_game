@@ -1,0 +1,16 @@
+{
+  "id": "capstan-warp",
+  "title": "캡스턴 워프",
+  "description": "강풍에 밀리는 범선의 갑판에서 선원들과 함께 닻줄을 감으세요. 파도와 장력을 살피고 멈춤쇠를 제때 걸어 배를 빼내세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D capstan warping",
+  "clearCondition": "6번 감아 깊은 바다 진입",
+  "failCondition": "밧줄 이탈, 선원 넘어짐 또는 시간 초과",
+  "controls": "시계 방향으로 끌어 회전 · 탭으로 멈춤쇠 고정",
+  "estimatedSeconds": 50,
+  "supportsPortrait": true
+}

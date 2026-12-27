@@ -1,0 +1,16 @@
+{
+  "id": "tilt-marble",
+  "title": "틸트 마블",
+  "description": "나무와 석재로 만든 세 개의 미로를 직접 기울이세요. 벽에서 튕기는 구슬의 관성을 읽고 빨간 구멍 옆을 돌아 골인하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D tilt physics",
+  "clearCondition": "55초 안에 구슬 미로 3개 탈출",
+  "failCondition": "구멍 낙하 또는 시간 초과",
+  "controls": "드래그 또는 방향키로 판 기울이기",
+  "estimatedSeconds": 55,
+  "supportsPortrait": true
+}

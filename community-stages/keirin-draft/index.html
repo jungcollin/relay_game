@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>케이린</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/arena/track.css">
+  <style>:root{--accent:#ffed2e;--title:10.00vw;--ink:#081327;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="케이린">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 좌우로 끌어 자리 잡기, 꾹 눌러 가속. ← → 주행선 이동　스페이스 스프린트. 두 바퀴를 달려 1위로 완주. 휠 접촉, 페이서 추월 또는 1위 실패.</p>
+    <canvas id="game" tabindex="0" aria-label="케이린" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"왼쪽으로 끌어 앞 선수 뒤에 붙어요"],[12,"뒤에 바짝 붙어 체력을 회복해요"],[27,"검은 옷을 입은 선수가 빠지기 전엔 추월하지 마세요"]],"end":46,"moves":[[0,0.5,0.5],[0,0.28,0.611],[4,0.34032,0.611],[5],[7,0.5,0.5],[7,0.58123,0.611],[11],[14,0.5,0.5],[14,0.55966,0.611],[16],[31,0.5,0.5],[31,0.43992,0.611],[35],[37,0.5,0.5],[37,0.43816,0.611],[42],[44,0.5,0.5],[44,0.44169,0.611]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/arena/field.js"></script>
+  <script src="../sdk/v2/scenes/coliseum.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "keirin-draft",
+      "title": "케이린",
+      "description": "경사진 벨로드롬 두 바퀴. 앞선 선수 뒤에서 힘을 비축하고 추월할 길을 찾으세요.",
+      "creator": "collin",
+      "genre": "3D keirin",
+      "clearCondition": "두 바퀴를 달려 1위로 완주",
+      "failCondition": "휠 접촉, 페이서 추월 또는 1위 실패",
+      "controls": "좌우로 끌어 자리 잡기, 꾹 눌러 가속",
+      "estimatedSeconds": 34,
+      "caption": "Track　/　Keirin",
+      "keys": "← → 주행선 이동　스페이스 스프린트",
+      "win": "결승선의 주인공",
+      "tip": "상대와 휠 간격을 유지하세요. 바깥으로 빠져나간 뒤 가속하면 선두를 노릴 수 있습니다.",
+      "brief": "앞선 자전거 뒤로 붙어 힘을 모으고 마지막 바퀴에 추월하세요.",
+      "instruction": "좌우로 끌어 자리를 잡고, 손을 뗐다가 길게 눌러 가속하세요. 검은 페이서가 빠질 때까지 뒤에 머무세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

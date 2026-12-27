@@ -1,0 +1,16 @@
+{
+  "id": "ice-core-drill",
+  "title": "빙핵 시추",
+  "description": "회전하는 시추 날을 움직이는 얼음층에 맞추세요. 깊이마다 달라지는 저항과 날의 열을 살피며 빙핵을 꺼냅니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D ice drilling",
+  "clearCondition": "깊이 100% 시추 후 빙핵 인출",
+  "failCondition": "균열, 시추 날 과열 또는 시간 초과",
+  "controls": "눌러 얼음 뚫기, 좌우로 중심 맞추기, 손 떼어 식히기",
+  "estimatedSeconds": 36,
+  "supportsPortrait": true
+}

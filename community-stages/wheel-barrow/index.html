@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>외바퀴 수레</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffb237;--title:6.33vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="외바퀴 수레">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 가운데를 눌러 전진, 좌우로 끌어 균형 잡기. Space 전진 · ← → 균형. 벽돌을 싣고 24m 앞 비계에 도착. 수레 전복, 벽돌 유실 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="외바퀴 수레" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"화면 중앙을 꾹 눌러 수레를 밀어요"],[11,"수레가 기우는 반대쪽으로 조금 끌어요"],[29,"왼쪽 턱에서 흔들릴 준비를 해요"],[44,"흰 점을 중앙에 맞춰 균형을 잡아요"]],"end":56,"moves":[[0,0.5,0.5],[0,0.5,0.549],[4,0.46917,0.549],[7,0.42814,0.549],[14,0.47262,0.549],[16,0.52372,0.549],[18,0.56839,0.549],[21,0.60204,0.549],[25,0.56802,0.549],[27,0.52928,0.549],[29,0.49472,0.549],[33,0.46057,0.549],[38,0.5051,0.549],[41,0.53686,0.549],[46,0.49187,0.549],[48,0.45271,0.549],[49,0.295,0.549],[54,0.33343,0.549],[55,0.37841,0.549]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/prepare.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/river/cart.js"></script>
+  <script src="../sdk/v2/river/towpath.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/scenes/locktown.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "wheel-barrow",
+      "title": "외바퀴 수레",
+      "description": "수레를 밀며 네 군데 솟은 널빤지를 건너세요. 벽돌이 쏠릴 때 반대로 기울이거나 잠시 멈춰 균형을 되찾으세요.",
+      "creator": "collin",
+      "genre": "3D wheelbarrow",
+      "clearCondition": "벽돌을 싣고 24m 앞 비계에 도착",
+      "failCondition": "수레 전복, 벽돌 유실 또는 시간 초과",
+      "controls": "가운데를 눌러 전진, 좌우로 끌어 균형 잡기",
+      "estimatedSeconds": 36,
+      "caption": "BRICKWORK　/　RIVER PIER",
+      "keys": "Space 전진 · ← → 균형",
+      "win": "벽돌 인도",
+      "tip": "노란 표시가 있는 쪽으로 손잡이가 솟습니다. 벽돌이 밀리기 전에 손을 놓고 다시 출발하세요.",
+      "brief": "운하 위 외나무다리를 건너 벽돌을 비계까지 나르세요.",
+      "instruction": "화면 가운데를 누르면 전진합니다. 기우는 쪽 반대로 살짝 끌어 균형을 맞추세요. 손을 놓으면 멈춰서 수레를 바로잡습니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

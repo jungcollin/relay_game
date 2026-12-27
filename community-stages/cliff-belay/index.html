@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>확보 강하</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffcb42;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="확보 강하">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 꾹 눌러 속도 줄이기, 짧게 탭해 낙석 피하기. 스페이스 길게 제동 · 짧게 낙석 회피. 들것을 천천히 착지시키기. 낙석, 로프 손상, 착지 충격 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="확보 강하" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"꾹 누르면 줄이 천천히 풀려요"],[6,"손을 떼면 하강 속도가 빨라져요"],[13,"빨라지면 다시 짧게 잡아 감속해요"],[22,"눌렀다 떼며 줄을 조금씩 풀어요"],[30,"낙석 신호에는 짧게 한 번 탭해요"],[36,"피한 뒤에는 다시 눌러 감속해요"],[50,"낙석 통과! 다음 신호까지 줄을 풀어요"]],"end":58,"moves":[[0,0.5,0.5],[6],[13,0.5,0.5],[18],[24,0.5,0.5],[29],[34,0.48,0.55],[34],[35,0.48,0.55],[40],[46,0.48,0.55],[51]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/frost/alpine.js"></script>
+  <script src="../sdk/v2/frost/ice.js"></script>
+  <script src="../sdk/v2/frost/camp.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/scenes/alpine.js"></script>
+  <script src="../sdk/v2/scenes/drift.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="../sdk/v2/scenes/pine.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "cliff-belay",
+      "title": "확보 강하",
+      "description": "바위 절벽 위 확보자가 되어 들것을 하강시키세요. 빠른 낙석 회피, 뜨거워지는 제동 장치와 마지막 착지까지 손으로 조절합니다.",
+      "creator": "collin",
+      "genre": "3D casualty lower",
+      "clearCondition": "들것을 천천히 착지시키기",
+      "failCondition": "낙석, 로프 손상, 착지 충격 또는 시간 초과",
+      "controls": "꾹 눌러 속도 줄이기, 짧게 탭해 낙석 피하기",
+      "estimatedSeconds": 48,
+      "caption": "RESCUE　/　BELAY",
+      "keys": "스페이스 길게 제동 · 짧게 낙석 회피",
+      "win": "구조대 인계",
+      "tip": "속도와 제동열을 번갈아 보세요. 낙석 회피 후에도 들것이 흔들리는 동안 다시 제동할 수 있습니다.",
+      "brief": "낙석을 피해 부상자를 28m 아래 구조 지점까지 내리세요.",
+      "instruction": "누르면 제동하고 놓으면 줄을 풉니다. 낙석 경고가 뜨면 빠르게 탭해 들것을 벽에서 떼세요. 착지 전엔 속도를 줄이세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

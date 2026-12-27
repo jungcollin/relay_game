@@ -1,0 +1,16 @@
+{
+  "id": "ice-rescue",
+  "title": "빙판 구조",
+  "description": "오로라 아래 갈라지는 호수를 건너 슬링을 던지고 얼음이 버티는 만큼만 힘을 주어 두 사람을 구조하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D ice rescue",
+  "clearCondition": "얼음 구멍의 두 사람 구조",
+  "failCondition": "얼음 붕괴, 구조 지연 또는 시간 초과",
+  "controls": "끌어 접근, 탭해 투척, 누르고 떼어 견인",
+  "estimatedSeconds": 48,
+  "supportsPortrait": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "pinball-flipper",
+  "title": "핀볼",
+  "description": "보랏빛 토성의 궤도를 따라 강철 구슬을 쏘아 올리세요. 별 다섯 개를 모두 밝히면 보너스가 터집니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "Pinball",
+  "clearCondition": "목표 점수 5,000점 달성",
+  "failCondition": "공 3개를 놓치거나 95초 초과",
+  "controls": "화면 왼쪽과 오른쪽을 따로 눌러 튕기기",
+  "estimatedSeconds": 95,
+  "supportsPortrait": true
+}

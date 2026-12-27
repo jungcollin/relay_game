@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>쇄빙선</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffb635;--title:10.00vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="쇄빙선">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 끌어 방향 바꾸기, 꾹 눌러 가속, 탭해 후진. ← → 조타　스페이스 길게 가속 · 짧게 후진. 빙맥을 깨고 끝 부표에 도달. 충돌, 빙맥에 갇힘 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="쇄빙선" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"길게 누르면 배가 빨라져요"],[14,"노란 표시에 뱃머리를 맞춰요"],[33,"누른 채로 충분한 속도를 내서 얼음을 깨요"],[48,"왼쪽으로 끌어 다음 얼음으로 가요"]],"end":62,"moves":[[0,0.5,0.5],[0,0.5,0.611],[49,0.40675,0.611]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/sea/boat.js"></script>
+  <script src="../sdk/v2/sea/pack.js"></script>
+  <script src="../sdk/v2/sea/spray.js"></script>
+  <script src="../sdk/v2/sea/ship.js"></script>
+  <script src="../sdk/v2/scenes/polar.js"></script>
+  <script src="../sdk/v2/scenes/glacier.js"></script>
+  <script src="../sdk/v2/scenes/floe.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "icebreaker-bow",
+      "title": "쇄빙선",
+      "description": "가속한 무게로 푸른 빙맥을 깨고, 두꺼운 얼음에서는 배를 후진시켜 다시 충돌하세요.",
+      "creator": "collin",
+      "genre": "3D icebreaking",
+      "clearCondition": "빙맥을 깨고 끝 부표에 도달",
+      "failCondition": "충돌, 빙맥에 갇힘 또는 시간 초과",
+      "controls": "끌어 방향 바꾸기, 꾹 눌러 가속, 탭해 후진",
+      "estimatedSeconds": 46,
+      "caption": "Pacific　/　Icebreaker",
+      "keys": "← → 조타　스페이스 길게 가속 · 짧게 후진",
+      "win": "결빙 항로 개방",
+      "tip": "두꺼운 얼음은 한 번에 깨지지 않습니다. 후진을 끝까지 한 뒤 정면으로 가속하세요.",
+      "brief": "선수로 얼음 턱 네 개를 깨고 주황 부표에 닿으세요.",
+      "instruction": "누른 채 좌우로 끌어 노란 표식에 맞추세요. 얼음에 걸리면 손을 뗀 뒤 탭해 후진하고 다시 돌진하세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

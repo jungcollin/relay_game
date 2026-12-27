@@ -1,0 +1,16 @@
+{
+  "id": "orchard-shake",
+  "title": "과수원 흔들기",
+  "description": "나무를 흔들어 사과를 따고 바구니로 받으세요. 길게 흔들수록 풋사과도 섞이고 열매가 멀리 튑니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D tree shaking",
+  "clearCondition": "익은 사과 10개 수확",
+  "failCondition": "풋사과 5개를 받거나 시간 초과",
+  "controls": "눌러 나무 흔들기 · 좌우로 바구니 끌기",
+  "estimatedSeconds": 36,
+  "supportsPortrait": true
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>나선 벽돌</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffca51;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="나선 벽돌">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 상하좌우 드래그 조정 · 탭으로 줄눈 채우기. 방향키 이동 · 스페이스 줄눈 채우기. 벽돌 12장으로 나선 한 바퀴 완성. 줄눈 균열 누적, 벽 기울어짐 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="나선 벽돌" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"왼쪽으로 끌어 벽돌을 맞춰요"],[6,"흔들림이 멎으면 탭해 굳혀요"],[15,"다음 벽돌도 틈에 맞춰 옮겨요"],[25,"손을 떼고 짧게 눌러 고정해요"]],"end":36,"moves":[[0,0.5,0.5],[0,0.16164,0.70506],[0],[10,0.48,0.55],[10],[18,0.5,0.5],[18,0.75414,0.70506],[18],[28,0.48,0.55],[28]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/builder/masonry.js"></script>
+  <script src="../sdk/v2/scenes/nave.js"></script>
+  <script src="../sdk/v2/scenes/limestone.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "brick-helix",
+      "title": "나선 벽돌",
+      "description": "둥근 지붕 안에서 흔들리는 벽돌을 옮기고 줄눈이 굳기 전에 정렬해 나선형 벽을 닫으세요.",
+      "creator": "collin",
+      "genre": "3D helical vault",
+      "clearCondition": "벽돌 12장으로 나선 한 바퀴 완성",
+      "failCondition": "줄눈 균열 누적, 벽 기울어짐 또는 시간 초과",
+      "controls": "상하좌우 드래그 조정 · 탭으로 줄눈 채우기",
+      "estimatedSeconds": 50,
+      "caption": "ROTUNDA　/　THE SPIRAL",
+      "keys": "방향키 이동 · 스페이스 줄눈 채우기",
+      "win": "나선 완성",
+      "tip": "가로로 긴 벽돌과 깊이 들어가는 벽돌은 오차 범위가 다릅니다. 자리를 잡은 뒤 줄눈이 마르기 전에 탭하세요.",
+      "brief": "벽돌 열두 장을 맞물려 나선 한 바퀴를 쌓으세요.",
+      "instruction": "상하좌우로 끌어 벽돌을 빛나는 틀에 맞추세요. 흔들림이 멎고 틀이 초록색으로 바뀌면 탭해 줄눈을 채우세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

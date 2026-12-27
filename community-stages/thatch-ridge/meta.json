@@ -1,0 +1,16 @@
+{
+  "id": "thatch-ridge",
+  "title": "이엉 지붕",
+  "description": "처마에서 용마루까지 이엉을 번갈아 펼치고, 돌풍에 맞서 짚단이 벗겨지지 않도록 눌러 묶으세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D thatching",
+  "clearCondition": "이엉 6줄을 용마루까지 묶기",
+  "failCondition": "돌풍에 이엉이 벗겨지거나 시간 초과",
+  "controls": "좌우 드래그로 펼치기 · 길게 눌러 고정 · 탭해 묶기",
+  "estimatedSeconds": 48,
+  "supportsPortrait": true
+}

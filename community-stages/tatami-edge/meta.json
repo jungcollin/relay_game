@@ -1,0 +1,16 @@
+{
+  "id": "tatami-edge",
+  "title": "다다미 선",
+  "description": "골풀을 나무망치로 다진 뒤 두 장의 다다미에 서로 다른 띠를 둘러 보세요. 천천히 되살아나는 두께를 조절하며 모서리마다 방향을 바꿉니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D tatami binding",
+  "clearCondition": "다다미 2장 네 변 마감",
+  "failCondition": "모서리 들뜸 · 과다 압축 · 시간 초과",
+  "controls": "길게 눌러 다지기 · 방향에 맞춰 드래그",
+  "estimatedSeconds": 48,
+  "supportsPortrait": true
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>꼬치 구이</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffb958;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="꼬치 구이">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 꼬치 탭으로 뒤집기·서빙, 좌우 드래그로 불 조절. 1 · 2 · 3으로 뒤집기와 서빙, ← →로 화력 조절. 양면을 골고루 익힌 꼬치 6개 서빙. 꼬치 3개를 태우거나 60초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="꼬치 구이" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"좌우로 밀어 불의 세기를 맞춰요"],[14,"꼬치가 익는 색을 살펴봐요"],[22,"신호가 뜬 꼬치부터 탭해 뒤집어요"],[36,"반대쪽이 익을 때까지 기다려요"],[52,"다 익은 꼬치를 눌러 내보내요"]],"end":64,"moves":[[0,0.5,0.5],[0,0.677,0.544],[1],[27,0.5,0.488],[27],[31,0.767,0.488],[31],[35,0.233,0.488],[35],[57,0.5,0.488],[57]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/lab/readout.js"></script>
+  <script src="../sdk/v2/city/blaze.js"></script>
+  <script src="../sdk/v2/grove/glint.js"></script>
+  <script src="../sdk/v2/scenes/izakaya.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "grill-master",
+      "title": "꼬치 구이",
+      "description": "항구 숯불집에서 세 꼬치를 동시에 구우세요. 굵기마다 익는 시간이 다릅니다. 불을 조절하며 양쪽이 노릇해질 때 꺼내세요.",
+      "creator": "Anonymous Creator",
+      "genre": "Cooking timing",
+      "clearCondition": "양면을 골고루 익힌 꼬치 6개 서빙",
+      "failCondition": "꼬치 3개를 태우거나 60초 초과",
+      "controls": "꼬치 탭으로 뒤집기·서빙, 좌우 드래그로 불 조절",
+      "estimatedSeconds": 60,
+      "caption": "CHARCOAL　/　HARBOR AT NIGHT",
+      "keys": "1 · 2 · 3으로 뒤집기와 서빙, ← →로 화력 조절",
+      "win": "여섯 꼬치를 노릇하게 구웠어요",
+      "tip": "한 면을 너무 오래 두면 탑니다. 뒤집을 꼬치가 한꺼번에 생기면 왼쪽으로 밀어 불을 줄이세요.",
+      "brief": "양쪽을 노릇하게 익힌 꼬치 여섯 개를 내세요.",
+      "instruction": "꼬치 위의 ‘뒤집기’가 뜨면 탭하고 ‘완성’이 되면 다시 탭하세요. 좌우로 밀어 불을 조절합니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

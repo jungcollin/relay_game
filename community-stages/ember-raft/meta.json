@@ -1,0 +1,16 @@
+{
+  "id": "ember-raft",
+  "title": "불뗏목",
+  "description": "용암 강에서 뗏목의 키를 돌려 돌문을 통과하세요. 불기둥을 아슬아슬하게 비껴 파란 광석을 모으세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D lava rafting",
+  "clearCondition": "돌문 6개 통과",
+  "failCondition": "강변, 불기둥 충돌 또는 돌문 이탈",
+  "controls": "좌우로 끌거나 방향키로 뗏목 움직이기",
+  "estimatedSeconds": 38,
+  "supportsPortrait": true
+}

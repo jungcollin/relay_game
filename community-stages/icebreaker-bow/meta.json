@@ -1,0 +1,16 @@
+{
+  "id": "icebreaker-bow",
+  "title": "쇄빙선",
+  "description": "가속한 무게로 푸른 빙맥을 깨고, 두꺼운 얼음에서는 배를 후진시켜 다시 충돌하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D icebreaking",
+  "clearCondition": "빙맥을 깨고 끝 부표에 도달",
+  "failCondition": "충돌, 빙맥에 갇힘 또는 시간 초과",
+  "controls": "끌어 방향 바꾸기, 꾹 눌러 가속, 탭해 후진",
+  "estimatedSeconds": 46,
+  "supportsPortrait": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "ski-jump",
+  "title": "스키점프",
+  "description": "웅크려 가속하고 도약한 뒤 한쪽 발을 앞으로 내밀어 착지하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D ski jump",
+  "clearCondition": "착지 3회가 텔레마크면 클리어",
+  "failCondition": "도약을 놓치거나 넘어지면 실패",
+  "controls": "길게 눌렀다 떼면 도약, 드래그로 착지",
+  "estimatedSeconds": 40,
+  "supportsPortrait": true
+}

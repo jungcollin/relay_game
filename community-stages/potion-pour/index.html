@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>포션 장인</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffce78;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="포션 장인">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 누르는 동안 붓기 · 손 떼서 층 완성. 스페이스 길게 붓기 · 떼면 멈춤. 눈금에 맞춘 물약 5병 완성. 주문 실패 3회 또는 48초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="포션 장인" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"길게 눌러 물약을 부어요"],[21,"흰 바늘이 초록 띠에 닿는 순간 놓아요"],[35,"마지막 방울이 떨어질 때까지 기다려요"]],"end":44,"moves":[[5,0.5,0.5],[34]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/lab/readout.js"></script>
+  <script src="../sdk/v2/scenes/apothecary.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "potion-pour",
+      "title": "포션 장인",
+      "description": "달밤의 약방에서 별가루와 물약을 층층이 부으세요. 물약마다 흐르는 속도가 다르고, 관에 남은 마지막 한 방울까지 주문량에 포함됩니다.",
+      "creator": "Anonymous Creator",
+      "genre": "Precision pour",
+      "clearCondition": "눈금에 맞춘 물약 5병 완성",
+      "failCondition": "주문 실패 3회 또는 48초 초과",
+      "controls": "누르는 동안 붓기 · 손 떼서 층 완성",
+      "estimatedSeconds": 48,
+      "caption": "THE NIGHT SHIFT　/　POTION BAR",
+      "keys": "스페이스 길게 붓기 · 떼면 멈춤",
+      "win": "마지막 주문까지 완성했어요",
+      "tip": "놓는 순간 그 층의 양이 정해집니다. 점도가 낮은 물약은 금세 불어나니 바늘을 잘 보세요.",
+      "brief": "서로 다른 약재를 층층이 부어 주문 다섯 개를 채우세요.",
+      "instruction": "길게 눌러 붓고 초록 띠에 바늘이 닿으면 놓으세요. 바늘은 떨어지는 물약까지 합친 양입니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

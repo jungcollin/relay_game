@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>관람차 탑승</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffdb73;--title:6.33vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="관람차 탑승">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 꾹 눌러 멈추기, 탑승을 마치면 손 떼어 출발. 스페이스 길게 눌러 제동 · 떼어 출발. 손님 8명이 객실에 탑승. 객실 3회 놓침 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="관람차 탑승" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"다음 객실이 다가올 때까지 기다려요"],[17,"탑승장 바로 앞에서 멈출 준비를 해요"],[27,"길게 눌러 관람차를 세워요"],[33,"손님이 탈 때까지 누른 채로 기다려요"],[41,"다 타면 손을 떼고 출발해요"]],"end":48,"moves":[[30,0.5,0.5],[42]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/scenes/pier.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "ferris-wheel",
+      "title": "관람차 탑승",
+      "description": "노을 진 부두의 대관람차를 운전하세요. 움직이는 객실을 승강장에 맞춰 세우고 바뀌는 회전 방향에 대응하세요.",
+      "creator": "Anonymous Creator",
+      "genre": "Rotation timing",
+      "clearCondition": "손님 8명이 객실에 탑승",
+      "failCondition": "객실 3회 놓침 또는 시간 초과",
+      "controls": "꾹 눌러 멈추기, 탑승을 마치면 손 떼어 출발",
+      "estimatedSeconds": 49,
+      "caption": "GOLDEN PIER　/　SKY WHEEL",
+      "keys": "스페이스 길게 눌러 제동 · 떼어 출발",
+      "win": "전원 탑승",
+      "tip": "불이 켜진 발판에 객실 문을 맞추세요. 일찍 멈췄다면 잠깐 놓고 다시 잡으세요.",
+      "brief": "회전하는 관람차를 세워 손님 여덟 명을 태우세요.",
+      "instruction": "객실이 가운데 오기 직전에 꾹 눌러 멈추세요. 탑승이 끝나면 놓아 출발하세요. 네 명과 여섯 명을 태우면 회전 방향이 바뀝니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

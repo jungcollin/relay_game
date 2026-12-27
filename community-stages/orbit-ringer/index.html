@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>오르빗 링</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/space/suit.css">
+  <style>:root{--accent:#8fffea;--title:7.60vw;--ink:#090f1d;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="오르빗 링">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 드래그 또는 방향키로 기수 조준. 방향키로 상하좌우 이동. 55초 안에 링 게이트 12개 통과. 게이트 3회 미스 또는 충돌 시 실패.</p>
+    <canvas id="game" tabindex="0" aria-label="오르빗 링" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"화살표가 가리키는 왼쪽 위를 눌러요"],[8,"고리가 중앙에 오면 손을 떼요"],[25,"벗어나면 조금씩 눌러 보정해요"],[36,"중앙 통과! 다음 고리는 오른쪽이에요"]],"end":45,"moves":[[0,0.245,0.245],[3,0.30147,0.36526],[4,0.38286,0.43356],[5],[28,0.52658,0.58835],[29],[35,0.49009,0.59441],[36],[37,0.755,0.245],[40,0.755,0.36962],[42,0.755,0.51654],[44,0.64338,0.58728]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/space/outer.js"></script>
+  <script src="../sdk/v2/space/jet.js"></script>
+  <script src="../sdk/v2/scenes/umbra.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "orbit-ringer",
+      "title": "오르빗 링",
+      "description": "고리 행성의 운석대를 헤치고 열두 개의 링 정중앙을 노리세요.",
+      "creator": "jungcollin",
+      "genre": "3D rail flight",
+      "clearCondition": "55초 안에 링 게이트 12개 통과",
+      "failCondition": "게이트 3회 미스 또는 충돌 시 실패",
+      "controls": "드래그 또는 방향키로 기수 조준",
+      "estimatedSeconds": 42,
+      "caption": "Orbital race　/　Eos",
+      "keys": "방향키로 상하좌우 이동",
+      "win": "궤도 완주",
+      "tip": "손을 떼면 잠시 미끄러져요. 화살표가 정렬 완료로 바뀔 때 손을 떼세요.",
+      "brief": "55초 안에 열두 개의 링을 돌파하세요.",
+      "instruction": "갈 방향을 누르면 이동하고, 손을 떼면 감속합니다. 운석을 피하며 링 정중앙에서 가속하세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

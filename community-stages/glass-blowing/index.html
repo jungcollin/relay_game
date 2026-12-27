@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>유리공예</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <style>:root{--accent:#b8f4e4;--title:9.50vw}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="유리공예">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 터치 유지로 불기, 떼면 정지. SPACE 길게 누르거나 떼기. 작품 3개를 균일하게 완성하면 클리어. 3개를 망치면 실패.</p>
+    <canvas id="game" tabindex="0" aria-label="유리공예" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"길게 눌러 유리에 바람을 넣어요"],[10,"바늘이 초록 안쪽에 오면 손을 떼요"],[19,"짧게 눌렀다 떼며 같은 압력을 유지해요"],[52,"흰 바늘이 내려갈 때만 조금씩 더 불어요"],[83,"달항아리 완성!"]],"end":89,"moves":[[0,0.5,0.5],[14],[19,0.5,0.5],[25],[31,0.5,0.5],[35],[41,0.5,0.5],[45],[53,0.5,0.5],[57],[69,0.5,0.5],[72],[82,0.5,0.5],[83]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/atelier/studio.js"></script>
+  <script src="../sdk/v2/scenes/studio.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "glass-blowing",
+      "title": "유리공예",
+      "description": "숨을 조절하며 둥근 병, 긴 꽃병, 목이 좁은 물병을 만드세요.",
+      "creator": "Anonymous Creator",
+      "genre": "Pressure control",
+      "clearCondition": "작품 3개를 균일하게 완성하면 클리어",
+      "failCondition": "3개를 망치면 실패",
+      "controls": "터치 유지로 불기, 떼면 정지",
+      "estimatedSeconds": 43,
+      "caption": "Glass  ·  03",
+      "keys": "SPACE 길게 누르거나 떼기",
+      "win": "세 점의 유리",
+      "tip": "목 부분에서는 손을 떼고, 몸통을 만들 때 길게 불어 주세요.",
+      "brief": "숨을 나누어 불어 세 가지 유리병을 빚으세요.",
+      "instruction": "누르면 압력이 오르고 떼면 내려갑니다. 세 번 깨지면 실패합니다."
+    };
+    const onPress = mountStage(game,meta,makeStudio);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

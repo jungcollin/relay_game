@@ -1,0 +1,16 @@
+{
+  "id": "tide-bell",
+  "title": "만조 종",
+  "description": "안개가 감도는 목조 부두에 높이가 다른 세 종이 걸려 있습니다. 거품의 움직임과 물마루를 읽고 종을 울리세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D wave timing",
+  "clearCondition": "파도에 맞춰 8번 타종",
+  "failCondition": "빗맞음 3회 또는 시간 초과",
+  "controls": "파도가 도착할 때 해당 종이나 아래 버튼 누르기",
+  "estimatedSeconds": 38,
+  "supportsPortrait": true
+}

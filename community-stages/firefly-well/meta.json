@@ -1,0 +1,16 @@
+{
+  "id": "firefly-well",
+  "title": "반딧불 우물",
+  "description": "숲의 돌우물에 반딧불을 모으세요. 빠르게 끌면 반딧불이 흩어지고 돌풍이 올 때마다 등불이 약해집니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D firefly herding",
+  "clearCondition": "반딧불 12마리를 우물에 모으기",
+  "failCondition": "등불 꺼짐 · 38초 초과",
+  "controls": "드래그로 손전등 이동",
+  "estimatedSeconds": 38,
+  "supportsPortrait": true
+}

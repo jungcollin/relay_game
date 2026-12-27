@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>아틀라스 구</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffe071;--title:6.33vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="아틀라스 구">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 상하좌우 드래그 · WASD 또는 방향키로 기울이기. 방향키 또는 WASD 이동. 84m 앞 제단의 중앙에 구슬 놓기. 추락 · 기둥 충돌 · 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="아틀라스 구" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"위로 밀어 구슬을 굴려요"],[18,"돌이 무너지기 전에 다음 돌로 가요"],[27,"기둥이 넘어지면 오른쪽 틈으로 피해요"],[45,"다시 위로 밀어 앞으로 가요"]],"end":55,"moves":[[7,0.5,0.5],[7,0.5,0.373],[8,0.5,0.373],[9,0.5,0.373],[10,0.5,0.373],[11,0.5,0.373],[12,0.5,0.373],[13,0.5,0.373],[14,0.5,0.373],[15,0.5,0.373],[16,0.51058,0.373],[17,0.53304,0.373],[18,0.54277,0.373],[19,0.54219,0.373],[20,0.53862,0.373],[21,0.53679,0.373],[22,0.53745,0.373],[23,0.53914,0.373],[24,0.54048,0.373],[25,0.54106,0.373],[26,0.54115,0.373],[27,0.54115,0.373],[28,0.54123,0.373],[29,0.54139,0.373],[30,0.54156,0.373],[31,0.54168,0.373],[32,0.54175,0.373],[33,0.56211,0.373],[34,0.57367,0.373],[35,0.57647,0.373],[36,0.5753,0.373],[37,0.57361,0.373],[38,0.57286,0.373],[39,0.57306,0.373],[40,0.57333,0.373],[41,0.47258,0.373],[42,0.41944,0.373],[43,0.41319,0.373],[44,0.42192,0.373],[45,0.43162,0.373],[46,0.43562,0.373],[47,0.43418,0.373],[48,0.43149,0.373],[49,0.44791,0.373],[50,0.45984,0.373],[51,0.46249,0.373],[52,0.45974,0.373],[53,0.4568,0.373],[54,0.45585,0.373]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/builder/masonry.js"></script>
+  <script src="../sdk/v2/scenes/elysium.js"></script>
+  <script src="../sdk/v2/scenes/limestone.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "atlas-sphere",
+      "title": "아틀라스 구",
+      "description": "하늘 유적의 기울기를 바꿔 아틀라스 구를 굴리세요. 돌다리가 무너지고 대리석 기둥이 앞길을 덮칩니다.",
+      "creator": "collin",
+      "genre": "3D marble ruins",
+      "clearCondition": "84m 앞 제단의 중앙에 구슬 놓기",
+      "failCondition": "추락 · 기둥 충돌 · 시간 초과",
+      "controls": "상하좌우 드래그 · WASD 또는 방향키로 기울이기",
+      "estimatedSeconds": 40,
+      "caption": "ELYSIUM　/　ATLAS",
+      "keys": "방향키 또는 WASD 이동",
+      "win": "하늘 제단에 도착했어요",
+      "tip": "좁은 길에서는 조금씩 기울이세요. 기둥 반대편의 청록색 띠로 지나가고 제단 중앙에서 속도를 줄이세요.",
+      "brief": "무너지는 유적을 건너 하늘 제단으로 가세요.",
+      "instruction": "위로 끌어 구슬을 굴리고 좌우로 길을 따라가세요. 기둥이 넘어지면 청록색 틈으로 피하세요. 밟은 돌은 곧 무너집니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

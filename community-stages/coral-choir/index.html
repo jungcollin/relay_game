@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>산호 합창</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#64ffe5;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="산호 합창">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 끌어서 빛나는 산호로 수영. 방향키 수영　불협화 3번이면 실패. 고리가 겹칠 때 화음 6마디 완성. 불협화 3회 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="산호 합창" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"오른쪽 위에서 빛나는 산호로 끌어요"],[9,"도착하면 자리를 지켜요"],[27,"빛을 모을 때까지 기다려요"],[41,"다음에 빛나는 산호로 이동해요"]],"end":55,"moves":[[0,0.5,0.5],[0,0.61734,0.35957],[8],[43,0.5,0.5],[43,0.51463,0.68241]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/rigid.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/reef/blue.js"></script>
+  <script src="../sdk/v2/reef/garden.js"></script>
+  <script src="../sdk/v2/sea/deep.js"></script>
+  <script src="../sdk/v2/scenes/shoal.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "coral-choir",
+      "title": "산호 합창",
+      "description": "깊은 밤 산호들이 번갈아 빛납니다. 고리가 닫히는 순간에 맞춰 가오리를 올바른 산호로 데려가세요.",
+      "creator": "collin",
+      "genre": "3D harmonic swim",
+      "clearCondition": "고리가 겹칠 때 화음 6마디 완성",
+      "failCondition": "불협화 3회 또는 시간 초과",
+      "controls": "끌어서 빛나는 산호로 수영",
+      "estimatedSeconds": 40,
+      "caption": "MIDNIGHT　/　REEF CHOIR",
+      "keys": "방향키 수영　불협화 3번이면 실패",
+      "win": "여섯 마디의 화음",
+      "tip": "흰 고리가 안쪽 띠에 닿을 때 가오리도 안에 있어야 해요. 소리 없이도 고리와 방향으로 맞출 수 있어요.",
+      "brief": "아기 가오리를 이끌어 빛나는 산호와 여섯 번 화음을 맞추세요.",
+      "instruction": "고리가 작아지는 동안 빛나는 산호로 끌어 수영하세요. 고리가 겹칠 때까지 자리를 지키세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "id": "radio-slew",
+  "title": "전파 접시",
+  "description": "고산 사막의 전파망원경으로 위성 신호를 추적하며 돌풍에서 안테나를 지키세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D radio telescope",
+  "clearCondition": "위성 신호를 21.5초간 수신",
+  "failCondition": "돌풍으로 접시 파손 또는 수신 시간 초과",
+  "controls": "끌어 조준, ‘접기’를 꾹 눌러 돌풍 피하기",
+  "estimatedSeconds": 39,
+  "supportsPortrait": true
+}

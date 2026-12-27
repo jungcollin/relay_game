@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>카누 슬라롬</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ecff67;--title:6.33vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="카누 슬라롬">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 양쪽을 번갈아 탭해 젓기, 꾹 눌러 물살 버티기. ← → 한 번씩 젓기　스페이스를 길게 눌러 버티기. 역류 3곳 포함 게이트 10개 통과. 기둥 접촉, 코스 이탈 또는 전복.</p>
+    <canvas id="game" tabindex="0" aria-label="카누 슬라롬" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"화면 왼쪽을 눌러 왼쪽으로 노를 저어요"],[8,"기둥 사이가 정면에 오면 손을 멈춰요"],[25,"급류를 타고 그대로 지나가요"],[32,"다음 기둥을 향해 오른쪽을 눌러요"]],"end":46,"moves":[[0,0.23,0.55],[0],[8,0.23,0.55],[8],[33,0.77,0.55],[33],[36,0.77,0.55],[36],[41,0.77,0.55],[41]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/sea/boat.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/air/nature.js"></script>
+  <script src="../sdk/v2/sea/shore.js"></script>
+  <script src="../sdk/v2/sea/spray.js"></script>
+  <script src="../sdk/v2/arena/field.js"></script>
+  <script src="../sdk/v2/scenes/alpriver.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="../sdk/v2/scenes/pasture.js"></script>
+  <script src="../sdk/v2/scenes/pine.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "slalom-canoe",
+      "title": "카누 슬라롬",
+      "description": "거센 급류를 타고 내려가며 패들을 번갈아 젓고, 빨간 문에서는 소용돌이를 타고 거슬러 오르세요.",
+      "creator": "collin",
+      "genre": "3D canoe slalom",
+      "clearCondition": "역류 3곳 포함 게이트 10개 통과",
+      "failCondition": "기둥 접촉, 코스 이탈 또는 전복",
+      "controls": "양쪽을 번갈아 탭해 젓기, 꾹 눌러 물살 버티기",
+      "estimatedSeconds": 42,
+      "caption": "Whitewater　/　K1",
+      "keys": "← → 한 번씩 젓기　스페이스를 길게 눌러 버티기",
+      "win": "협곡을 가르다",
+      "tip": "한쪽만 계속 저으면 뒤집힙니다. 길게 누르면 패들이 물을 짚으며 배가 안정됩니다.",
+      "brief": "급류 위 열 개의 게이트를 통과하세요.",
+      "instruction": "가고 싶은 쪽을 탭해 노를 저으세요. 빨간 문에서는 지시가 뜰 때 길게 눌러 물살을 거슬러 오세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

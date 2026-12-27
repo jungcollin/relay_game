@@ -1,0 +1,16 @@
+{
+  "id": "net-mend",
+  "title": "그물 수선",
+  "description": "출렁이는 갑판에서 수선용 북을 잇달아 꿰고 마지막 코에 매듭을 지으세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D net mending",
+  "clearCondition": "찢어진 그물코 10곳 수선",
+  "failCondition": "그물 3회 손상 또는 시간 초과",
+  "controls": "고리에서 고리로 드래그, 탭으로 매듭",
+  "estimatedSeconds": 43,
+  "supportsPortrait": true
+}

@@ -1,0 +1,13 @@
+@media(min-aspect-ratio:6/5) {
+  #panel,#statement{left:var(--gap);width:22vw;transform:none}
+  #statement{top:29vh;align-items:flex-start;text-align:left}
+  #cue{max-width:100%;padding:.55em .88em}
+  #scale{min-width:0;width:22vw}
+  #panel{grid-template-columns:1fr}
+  #data{gap:.56em}
+}
+@media(min-aspect-ratio:6/5) and (max-width:795px) {
+  #scale{padding:6px 8px 10px}
+  #data{font-size:11px;flex-wrap:wrap}
+  #cue{font-size:11px}
+}

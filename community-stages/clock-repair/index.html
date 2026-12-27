@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>시계 수리공</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffd762;--title:6.33vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="시계 수리공">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 끌어 톱니 배치 · 길게 눌러 태엽 감기. ← → 부품　↑ ↓ 축　스페이스로 끼우기 · 감기. 회중시계 3대 가동. 90초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="시계 수리공" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"톱니와 빈 축의 숫자를 비교해요"],[13,"16번 톱니를 16번 축에 끌어 놓아요"],[30,"다른 숫자도 맞춰요. 하나는 남아요"],[57,"화면을 꾹 눌러 태엽을 감아요"],[70,"흰 눈금이 초록 안에 오면 놓아요"],[76,"태엽이 돌아가면 수리 성공!"]],"end":95,"moves":[[16,0.85715,0.69484],[16,0.85715,0.69484],[17,0.81747,0.65659],[18,0.77779,0.61834],[19,0.7381,0.58008],[20,0.69842,0.54183],[21,0.65873,0.50358],[22,0.61905,0.46532],[23,0.57937,0.42707],[24,0.53968,0.38882],[25,0.5,0.35056],[27],[32,0.14285,0.75798],[32,0.14285,0.75798],[33,0.19802,0.72688],[34,0.25319,0.69578],[35,0.30836,0.66467],[36,0.36354,0.63357],[37,0.41871,0.60247],[38,0.47388,0.57137],[39,0.52905,0.54027],[40,0.58423,0.50917],[41,0.6394,0.47807],[43],[48,0.38095,0.69484],[48,0.38095,0.69484],[49,0.37648,0.67135],[50,0.372,0.64785],[51,0.36753,0.62436],[52,0.36306,0.60086],[53,0.35858,0.57736],[54,0.35411,0.55387],[55,0.34964,0.53037],[56,0.34516,0.50688],[57,0.34069,0.48338],[59],[60,0.34069,0.48338],[76]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/atelier/gears.js"></script>
+  <script src="../sdk/v2/clockwork/dial.js"></script>
+  <script src="../sdk/v2/scenes/studio.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "clock-repair",
+      "title": "시계 수리공",
+      "description": "회중시계 세 대를 정밀 수리하세요. 림에 각인된 숫자로 알맞은 톱니를 골라 넣고 손끝으로 태엽의 장력을 맞춥니다.",
+      "creator": "Anonymous Creator",
+      "genre": "Gear puzzle",
+      "clearCondition": "회중시계 3대 가동",
+      "failCondition": "90초 초과",
+      "controls": "끌어 톱니 배치 · 길게 눌러 태엽 감기",
+      "estimatedSeconds": 90,
+      "caption": "HOROLOGY　/　01 • 03",
+      "keys": "← → 부품　↑ ↓ 축　스페이스로 끼우기 · 감기",
+      "win": "세 시계가 다시 뛰어요",
+      "tip": "축과 부품에 새긴 숫자가 톱니 수예요. 태엽을 너무 감았다면 손을 떼고 초록 구간에 다시 맞추세요.",
+      "brief": "90초 안에 회중시계 세 대를 다시 움직이세요.",
+      "instruction": "톱니 수가 같은 축으로 부품을 끌어 놓으세요. 하나는 남습니다. 완성하면 화면을 길게 눌러 태엽을 감고 초록 구간에서 놓으세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

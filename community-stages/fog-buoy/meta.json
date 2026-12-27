@@ -1,0 +1,16 @@
+{
+  "id": "fog-buoy",
+  "title": "안개 부표",
+  "description": "새벽 항만의 조타수가 되어 메아리가 비추는 길을 따라 암초와 등부표 사이를 항해하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D fog horn",
+  "clearCondition": "부표 5쌍 사이 통과",
+  "failCondition": "암초 충돌, 부표 놓침 또는 항로 이탈",
+  "controls": "탭해 경적 울리기, 좌우로 끌어 방향 바꾸기",
+  "estimatedSeconds": 41,
+  "supportsPortrait": true
+}

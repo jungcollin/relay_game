@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>별자리 잇기</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/space/suit.css">
+  <style>:root{--accent:#ffd675;--title:6.33vw;--ink:#090f1d;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="별자리 잇기">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 터치 드래그로 별을 순서대로 연결. 방향키로 이동 · Space를 누른 채 연결. 별자리 3개를 모두 완성하면 클리어. 잘못된 연결과 유성 충돌 합계 5회 시 실패.</p>
+    <canvas id="game" tabindex="0" aria-label="별자리 잇기" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"금빛 별에서 누르기 시작해요"],[11,"손을 떼지 않고 다음 별로 이어요"],[32,"금빛 별을 차례로 계속 지나가요"],[48,"별자리 완성! 붉은 유성은 피하세요"]],"end":54,"moves":[[0,0.16,0.3875],[1,0.17715,0.38089],[2,0.1943,0.37426],[3,0.21144,0.36761],[4,0.22858,0.36094],[5,0.24572,0.35425],[6,0.26351,0.35723],[7,0.28131,0.36013],[8,0.29912,0.36294],[9,0.31694,0.36564],[10,0.33477,0.36823],[11,0.35261,0.37068],[12,0.36922,0.37919],[13,0.38586,0.38761],[14,0.40253,0.39593],[15,0.41923,0.40415],[16,0.43597,0.41225],[17,0.45274,0.42024],[18,0.46955,0.42811],[19,0.4864,0.43583],[20,0.50429,0.43393],[21,0.52217,0.43197],[22,0.54005,0.42996],[23,0.55792,0.4279],[24,0.57579,0.4258],[25,0.59366,0.42366],[26,0.61153,0.42148],[27,0.62939,0.41927],[28,0.64725,0.41704],[29,0.66511,0.4148],[30,0.68297,0.41257],[31,0.70083,0.41036],[32,0.7114,0.4285],[33,0.72197,0.44664],[34,0.73253,0.46479],[35,0.74307,0.48294],[36,0.75359,0.50113],[37,0.76406,0.51935],[38,0.77448,0.53762],[39,0.78479,0.55598],[40,0.76842,0.56516],[41,0.75206,0.5744],[42,0.73572,0.5837],[43,0.71941,0.59307],[44,0.70313,0.60252],[45,0.68688,0.61205],[46,0.67067,0.62168],[47,0.6545,0.63143],[48,0.63839,0.64132],[49,0.62234,0.65137],[50]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/space/outer.js"></script>
+  <script src="../sdk/v2/space/celestial.js"></script>
+  <script src="../sdk/v2/scenes/milky.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "star-trail",
+      "title": "별자리 잇기",
+      "description": "큰곰자리와 카시오페아자리, 오리온자리의 별을 따라 밤하늘을 수놓으세요.",
+      "creator": "Anonymous Creator",
+      "genre": "Constellation puzzle",
+      "clearCondition": "별자리 3개를 모두 완성하면 클리어",
+      "failCondition": "잘못된 연결과 유성 충돌 합계 5회 시 실패",
+      "controls": "터치 드래그로 별을 순서대로 연결",
+      "estimatedSeconds": 32,
+      "caption": "Urania　/　Star charts",
+      "keys": "방향키로 이동 · Space를 누른 채 연결",
+      "win": "천구 완성",
+      "tip": "손을 떼어도 진행은 남아 있어요. 노란 원이 움직이는 방향을 보고 다음 별을 이으세요.",
+      "brief": "회전하는 밤하늘에서 세 별자리를 완성하세요.",
+      "instruction": "금빛 별을 따라 길게 그릴수록 보너스가 커집니다. 붉은 유성이 다가오면 잠시 손을 떼세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

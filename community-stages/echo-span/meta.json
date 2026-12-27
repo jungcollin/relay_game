@@ -1,0 +1,16 @@
+{
+  "id": "echo-span",
+  "title": "메아리 다리",
+  "description": "노을이 비친 바위 능선을 달리고 메아리가 만든 얼음길로 틈을 건너세요. 뒤로 갈수록 얼려야 하는 거리가 길어집니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D echo bridging",
+  "clearCondition": "여섯 틈을 넘어 건너편 돌문에 도달",
+  "failCondition": "길에서 벗어나거나 얼음이 녹아 추락",
+  "controls": "좌우로 끌어 이동, 탭해 1.4초간 길 얼리기",
+  "estimatedSeconds": 38,
+  "supportsPortrait": true
+}

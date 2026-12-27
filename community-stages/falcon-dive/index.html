@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>매 급강하</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <style>:root{--accent:#ffdf4e;--title:7.60vw;--ink:#101c29;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="매 급강하">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 꾹 눌러 내려가기, 좌우로 이동, 손 떼면 상승. Space 급강하 · ← → 조향 · 떼면 상승. 토끼 5마리를 잡으면 클리어. 지면 충돌 또는 토끼 4마리 누락 시 실패.</p>
+    <canvas id="game" tabindex="0" aria-label="매 급강하" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"빨간 신호가 뜰 때까지 토끼를 지켜봐요"],[26,"표적이 붉어지면 토끼 쪽을 길게 눌러요"],[37,"끌어서 토끼의 방향을 따라가요"],[48,"잡은 순간 손을 떼요"]],"end":56,"moves":[[35,0.37005,0.57],[41,0.33811,0.57],[48,0.31008,0.57],[49]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/air/nature.js"></script>
+  <script src="../sdk/v2/air/birds.js"></script>
+  <script src="../sdk/v2/scenes/highland.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="../sdk/v2/scenes/pasture.js"></script>
+  <script src="../sdk/v2/scenes/pine.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "falcon-dive",
+      "title": "매 급강하",
+      "description": "구릉을 날며 토끼를 추적하세요. 급강하로 낚아채고 땅에 닿기 전에 날개를 펴세요.",
+      "creator": "collin",
+      "genre": "3D stoop hunting",
+      "clearCondition": "토끼 5마리를 잡으면 클리어",
+      "failCondition": "지면 충돌 또는 토끼 4마리 누락 시 실패",
+      "controls": "꾹 눌러 내려가기, 좌우로 이동, 손 떼면 상승",
+      "estimatedSeconds": 34,
+      "caption": "Peregrine　/　Stoop",
+      "keys": "Space 급강하 · ← → 조향 · 떼면 상승",
+      "win": "들판의 사냥꾼",
+      "tip": "고도보다 먼저 거리를 보세요. 너무 일찍 내리꽂으면 토끼를 지나기 전에 땅에 닿습니다.",
+      "brief": "토끼를 다섯 번 낚아채고 안전하게 날아오르세요.",
+      "instruction": "표적이 붉게 변하면 토끼 쪽을 길게 누르세요. 끌어 방향을 잡고, 낚아채면 바로 손을 떼세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

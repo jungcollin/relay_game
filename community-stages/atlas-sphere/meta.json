@@ -1,0 +1,16 @@
+{
+  "id": "atlas-sphere",
+  "title": "아틀라스 구",
+  "description": "하늘 유적의 기울기를 바꿔 아틀라스 구를 굴리세요. 돌다리가 무너지고 대리석 기둥이 앞길을 덮칩니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D marble ruins",
+  "clearCondition": "84m 앞 제단의 중앙에 구슬 놓기",
+  "failCondition": "추락 · 기둥 충돌 · 시간 초과",
+  "controls": "상하좌우 드래그 · WASD 또는 방향키로 기울이기",
+  "estimatedSeconds": 40,
+  "supportsPortrait": true
+}

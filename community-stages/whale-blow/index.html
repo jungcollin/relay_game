@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>고래 숨결</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffc947;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="고래 숨결">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 좌우로 끌어 이동, 탭해 올라가기. ← → 선회　스페이스로 망토 펼치기. 용연향 5개 모으기. 추락, 고래와 충돌 또는 용연향 놓침.</p>
+    <canvas id="game" tabindex="0" aria-label="고래 숨결" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"왼쪽으로 끌어 물기둥 앞에 서요"],[13,"물기둥이 가까워질 때까지 기다려요"],[27,"신호가 뜰 때 탭하면 위로 솟아요"],[35,"금빛 조각 쪽으로 날아가요"],[54,"첫 조각 획득!"]],"end":59,"moves":[[0,0.5,0.5],[0,0.328,0.711],[5,0.4129,0.711],[6,0.46101,0.711],[7],[9,0.5,0.5],[9,0.47322,0.711],[10],[32,0.48,0.55],[32],[33,0.5,0.5],[33,0.672,0.711],[41,0.57373,0.711],[42,0.53456,0.711],[43],[46,0.5,0.5],[46,0.52667,0.711],[47],[56,0.5,0.5],[56,0.672,0.711]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/sea/spray.js"></script>
+  <script src="../sdk/v2/scenes/sunrise.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "whale-blow",
+      "title": "고래 숨결",
+      "description": "파도를 스치며 활강하다 고래의 숨결 위에서 망토를 펼치세요. 하늘에 흩어진 용연향을 모아 바다를 건너세요.",
+      "creator": "collin",
+      "genre": "3D whale updraft",
+      "clearCondition": "용연향 5개 모으기",
+      "failCondition": "추락, 고래와 충돌 또는 용연향 놓침",
+      "controls": "좌우로 끌어 이동, 탭해 올라가기",
+      "estimatedSeconds": 42,
+      "caption": "Offshore　/　Drift",
+      "keys": "← → 선회　스페이스로 망토 펼치기",
+      "win": "구름길을 연 고래들",
+      "tip": "물기둥과 나란해지면 탭하세요. 솟아오른 뒤 금빛 용연향을 향해 선회하세요.",
+      "brief": "고래의 숨기둥을 타고 용연향 다섯 조각을 모으세요.",
+      "instruction": "좌우로 끌어 물기둥에 접근하세요. 원이 초록색으로 바뀌면 손을 떼고 탭해 망토를 펼치세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

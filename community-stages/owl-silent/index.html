@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>올빼미 비행</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <style>:root{--accent:#9cf5ea;--title:6.33vw;--ink:#101c29;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="올빼미 비행">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 드래그로 활강, 탭으로 급강하. 방향키로 비행 · Space 급강하. 쥐 6마리를 잡으면 클리어. 소음 한도 초과, 지붕 충돌 또는 쥐 3마리 누락 시 실패.</p>
+    <canvas id="game" tabindex="0" aria-label="올빼미 비행" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"왼쪽 달빛 안으로 끌어가요"],[13,"밝은 길을 따라가며 소음을 줄여요"],[34,"쥐에게 다가가면 한 번 눌러 잡아요"],[48,"소리 없이 사냥했어요"]],"end":55,"moves":[[0,0.5,0.5],[0,0.32005,0.45],[41],[41,0],[41],[42,0.5,0.5],[42,0.35625,0.45],[49,0.61247,0.45]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/air/nature.js"></script>
+  <script src="../sdk/v2/air/town.js"></script>
+  <script src="../sdk/v2/air/birds.js"></script>
+  <script src="../sdk/v2/scenes/moonwood.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="../sdk/v2/scenes/pasture.js"></script>
+  <script src="../sdk/v2/scenes/pine.js"></script>
+  <script src="../sdk/v2/scenes/terracotta.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "owl-silent",
+      "title": "올빼미 비행",
+      "description": "달빛만 밟으며 쥐를 잡고 마을을 깨우지 마세요.",
+      "creator": "collin",
+      "genre": "3D silent flight",
+      "clearCondition": "쥐 6마리를 잡으면 클리어",
+      "failCondition": "소음 한도 초과, 지붕 충돌 또는 쥐 3마리 누락 시 실패",
+      "controls": "드래그로 활강, 탭으로 급강하",
+      "estimatedSeconds": 38,
+      "caption": "Midnight　/　Silent hunt",
+      "keys": "방향키로 비행 · Space 급강하",
+      "win": "고요한 사냥",
+      "tip": "그림자 속에서 급히 선회하면 시끄러워요. 먼저 달빛에 들어간 뒤 급강하하세요.",
+      "brief": "마을을 깨우지 않고 들쥐 여섯 마리를 잡으세요.",
+      "instruction": "끌어서 달빛을 따라가면 소음이 줄어듭니다. 쥐가 가까워지면 탭으로 낚아채세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

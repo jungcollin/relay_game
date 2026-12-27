@@ -1,0 +1,16 @@
+{
+  "id": "wind-lantern",
+  "title": "바람 등롱",
+  "description": "달빛 아래 출렁이는 다리를 건너 등불을 바치세요. 돌풍을 맞을 쪽으로 몸을 옮기고 등롱을 품어 불씨를 지켜야 합니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D lantern escort",
+  "clearCondition": "등롱을 지켜 52m 앞 사당 도착",
+  "failCondition": "소등 · 다리에서 추락 · 38초 초과",
+  "controls": "좌우 드래그로 위치 조절 · 누른 채 바람 막기",
+  "estimatedSeconds": 38,
+  "supportsPortrait": true
+}

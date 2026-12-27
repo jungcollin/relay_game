@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>용암 동굴</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffb45a;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="용암 동굴">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 좌우로 끌어 이동, 위로 가속, 아래로 열 식히기. ← → 방향 · ↑ 가속 · Space 방열. 로버로 92m 용암 동굴 탈출. 전복, 과열 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="용암 동굴" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"위로 밀어 가속하고 푸른 통풍구를 찾아요"],[16,"좌우로 움직여 통풍구 위를 지나가요"],[33,"푸른 바람을 맞으면 온도가 내려가요"],[46,"왼쪽으로 틀어 용암을 피해요"]],"end":57,"moves":[[0,0.5,0.5],[0,0.5858,0.382],[6,0.54357,0.382],[10,0.49342,0.382],[22,0.44869,0.382],[33,0.40409,0.382],[42,0.24586,0.382],[45,0.31831,0.382],[46,0.36231,0.382],[47,0.40759,0.382],[49,0.48411,0.382],[50,0.18,0.382],[53,0.27057,0.382],[54,0.33844,0.382],[55,0.4094,0.382],[56,0.47564,0.382]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/magma/tyre.js"></script>
+  <script src="../sdk/v2/magma/lava.js"></script>
+  <script src="../sdk/v2/scenes/caldera.js"></script>
+  <script src="../sdk/v2/scenes/melt.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "lava-tube",
+      "title": "용암 동굴",
+      "description": "여섯 바퀴로 뜨거운 굴곡을 넘어 지상으로 나가세요. 기울기가 심할 땐 방향을 천천히 바꾸고 열이 오르면 방열판을 펼치세요.",
+      "creator": "collin",
+      "genre": "3D lava-tube rover",
+      "clearCondition": "로버로 92m 용암 동굴 탈출",
+      "failCondition": "전복, 과열 또는 시간 초과",
+      "controls": "좌우로 끌어 이동, 위로 가속, 아래로 열 식히기",
+      "estimatedSeconds": 50,
+      "caption": "LAVA TUBE　/　ROVER 06",
+      "keys": "← → 방향 · ↑ 가속 · Space 방열",
+      "win": "지상 복귀",
+      "tip": "방열판을 계속 펼치면 속도가 부족합니다. 용암 옆 빈틈과 천장의 푸른 통풍구를 이어 달리세요.",
+      "brief": "로버가 뒤집히거나 과열되지 않게 92m 길이의 용암 동굴을 통과하세요.",
+      "instruction": "좌우로 끌어 용암을 피하세요. 위로 밀면 가속하고 아래로 당긴 채 누르면 방열판이 펼쳐집니다. 천장에서 푸른빛이 드는 곳도 시원해요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

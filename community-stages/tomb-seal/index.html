@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>봉인 돌</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <link rel="stylesheet" href="../sdk/v2/festival/cabinet.css">
+  <style>:root{--accent:#ffca64;--title:9.50vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="봉인 돌">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 각 고리를 드래그해 같은 문양을 12시에 맞추기. 1 안쪽 · 2 중간 · 3 바깥쪽 고리, ← →로 회전. 세 고리 정렬을 3번 완성. 과부하 100% 또는 36초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="봉인 돌" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"안쪽 고리를 돌려 목표 문양을 맨 위에 둬요"],[6,"바깥 고리도 같은 문양을 위로 돌려요"],[14,"세 문양이 일직선이 되면 멈춰요"],[20,"첫 봉인이 풀렸어요"]],"end":27,"moves":[[0,0.61612,0.45492],[1,0.64304,0.47671],[2,0.65163,0.50149],[3,0.64296,0.5234],[4],[5,0.70293,0.42121],[6,0.74999,0.45929],[7,0.76499,0.5026],[8,0.74603,0.54557],[9,0.69552,0.58269],[10,0.6397,0.60408],[11],[12,0.7892,0.38772],[13,0.68506,0.34784],[14,0.57969,0.32939],[15]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/builder/masonry.js"></script>
+  <script src="../sdk/v2/clockwork/dial.js"></script>
+  <script src="../sdk/v2/grove/glint.js"></script>
+  <script src="../sdk/v2/city/blaze.js"></script>
+  <script src="../sdk/v2/scenes/catacomb.js"></script>
+  <script src="../sdk/v2/scenes/limestone.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "tomb-seal",
+      "title": "봉인 돌",
+      "description": "횃불로 밝힌 묘실의 비밀. 세 겹의 회전 석판에서 같은 상형문자를 찾아 과부하 전에 무덤을 봉인하세요.",
+      "creator": "collin",
+      "genre": "3D seal alignment",
+      "clearCondition": "세 고리 정렬을 3번 완성",
+      "failCondition": "과부하 100% 또는 36초 초과",
+      "controls": "각 고리를 드래그해 같은 문양을 12시에 맞추기",
+      "estimatedSeconds": 36,
+      "caption": "THE NECROPOLIS　/　THREE SEALS",
+      "keys": "1 안쪽 · 2 중간 · 3 바깥쪽 고리, ← →로 회전",
+      "win": "세 겹의 문이 잠겼어요",
+      "tip": "가운데 문양이 세 고리마다 한 번씩 있어요. 위쪽 화살표를 향해 돌리세요. 한 겹씩 맞으면 과부하가 더 천천히 쌓입니다.",
+      "brief": "세 석판의 같은 문양을 위쪽 화살표에 모으세요.",
+      "instruction": "각 고리를 끌어 중앙에 보이는 문양을 12시로 맞추세요. 세 겹을 잠시 유지하면 다음 봉인이 나타납니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

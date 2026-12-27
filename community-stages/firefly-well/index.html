@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>반딧불 우물</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#cbf768;--title:6.33vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="반딧불 우물">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 드래그로 손전등 이동. 방향키로 손전등 이동. 반딧불 12마리를 우물에 모으기. 등불 꺼짐 · 38초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="반딧불 우물" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"손전등을 반딧불 쪽으로 끌어요"],[9,"빛 안에 모이면 우물 쪽으로 옮겨요"],[18,"흩어지지 않도록 천천히 데려가요"],[25,"우물에 빛을 채우면 다음 무리를 찾아요"]],"end":37,"moves":[[3,0.5,0.5],[3,0.2395,0.40597],[4,0.2395,0.40597],[5,0.2395,0.40597],[6,0.2395,0.40597],[7,0.2395,0.40597],[8,0.2395,0.40597],[9,0.2395,0.40597],[10,0.2395,0.40597],[11,0.29136,0.42469],[12,0.3044,0.4294],[13,0.31744,0.43411],[14,0.33049,0.43882],[15,0.34353,0.44352],[16,0.35657,0.44823],[17,0.36962,0.45294],[18,0.38266,0.45765],[19,0.39571,0.46236],[20,0.40875,0.46706],[21,0.42179,0.47177],[22,0.43484,0.47648],[23,0.44788,0.48119],[24,0.46092,0.4859],[25,0.47397,0.4906],[26,0.48701,0.49531],[27,0.76554,0.40337],[28,0.76554,0.40337],[29,0.76554,0.40337],[30,0.76554,0.40337],[31,0.76554,0.40337],[32,0.76554,0.40337],[33,0.76554,0.40337],[34,0.7189,0.42034],[35,0.7059,0.42508],[36,0.69289,0.42981]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/grove/glint.js"></script>
+  <script src="../sdk/v2/scenes/gloaming.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "firefly-well",
+      "title": "반딧불 우물",
+      "description": "숲의 돌우물에 반딧불을 모으세요. 빠르게 끌면 반딧불이 흩어지고 돌풍이 올 때마다 등불이 약해집니다.",
+      "creator": "collin",
+      "genre": "3D firefly herding",
+      "clearCondition": "반딧불 12마리를 우물에 모으기",
+      "failCondition": "등불 꺼짐 · 38초 초과",
+      "controls": "드래그로 손전등 이동",
+      "estimatedSeconds": 38,
+      "caption": "FIREFLY WELL　/　LIVING LIGHTS",
+      "keys": "방향키로 손전등 이동",
+      "win": "우물에 별빛 열두 점이 켜졌어요",
+      "tip": "먼 곳까지 한 번에 끌면 반딧불이 흩어집니다. 움직임을 짧게 끊어 모으고, 돌풍이 잦아든 뒤 데려오세요.",
+      "brief": "반딧불 열두 마리로 우물에 불을 밝히세요.",
+      "instruction": "작은 불빛 곁으로 손전등을 끌어가세요. 반딧불이 따라오면 천천히 가운데 물 위로 돌아오세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

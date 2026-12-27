@@ -1,0 +1,16 @@
+{
+  "id": "stained-came",
+  "title": "스테인드 캠",
+  "description": "성당의 장미창에 보석빛 유리를 맞추고 납을 녹여 고정하세요. 남은 열을 살피며 여섯 이음새를 완성하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D stained glass",
+  "clearCondition": "색유리 여섯 장 납땜",
+  "failCondition": "유리 균열 · 납테 들뜸 · 48초 초과",
+  "controls": "드래그로 유리 끼우기 · 길게 눌렀다 떼어 납땜",
+  "estimatedSeconds": 48,
+  "supportsPortrait": true
+}

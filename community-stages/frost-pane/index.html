@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>성에 창</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffcf6c;--title:9.50vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="성에 창">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 문양을 따라 천천히 드래그. 방향키 이동　스페이스를 누른 채 닦기. 눈꽃 문양 80% 이상 드러내기. 유리 균열 3회 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="성에 창" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"첫 점 위에 손가락을 올려요"],[10,"손을 떼지 말고 점선을 따라 닦아요"],[25,"무늬 밖으로 나가지 않도록 천천히 움직여요"]],"end":43,"moves":[[0,0.5,0.33994],[1,0.50285,0.34547],[2,0.50712,0.35376],[3,0.51282,0.36481],[4,0.5171,0.3731],[5,0.52137,0.38139],[6,0.52565,0.38968],[7,0.52992,0.39797],[8,0.53277,0.40349],[9,0.54097,0.40772],[10,0.55701,0.40383],[11,0.57304,0.39994],[12,0.58908,0.39605],[13,0.59798,0.40007],[14,0.60331,0.40805],[15,0.60864,0.41603],[16,0.61397,0.42401],[17,0.62968,0.41955],[18,0.6454,0.41508],[19,0.66112,0.41062],[20,0.67683,0.40616],[21,0.69255,0.40169],[22,0.70827,0.39723],[23,0.72398,0.39277],[24,0.7397,0.38831],[25,0.7385,0.39166],[26,0.72883,0.39892],[27,0.71917,0.40618],[28,0.70951,0.41343],[29,0.69984,0.42069],[30,0.69018,0.42795],[31,0.68052,0.43521],[32,0.67085,0.44247],[33,0.67018,0.44814],[34,0.68747,0.45063],[35,0.70477,0.45311],[36,0.72206,0.4556],[37,0.7222,0.46135],[38,0.71376,0.46874],[39,0.70532,0.47612],[40,0.69687,0.4835],[41,0.71482,0.48548],[42,0.73276,0.48746]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/rigid.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/frost/ice.js"></script>
+  <script src="../sdk/v2/scenes/wintervillage.js"></script>
+  <script src="../sdk/v2/scenes/floe.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "frost-pane",
+      "title": "성에 창",
+      "description": "나무 창틀에 서린 얼음을 걷어 내고 산골 마을의 불빛을 찾으세요. 손이 빠르면 섬세한 유리에 금이 갑니다.",
+      "creator": "collin",
+      "genre": "3D frost drawing",
+      "clearCondition": "눈꽃 문양 80% 이상 드러내기",
+      "failCondition": "유리 균열 3회 또는 시간 초과",
+      "controls": "문양을 따라 천천히 드래그",
+      "estimatedSeconds": 38,
+      "caption": "SOLSTICE　/　SNOW CRYSTAL",
+      "keys": "방향키 이동　스페이스를 누른 채 닦기",
+      "win": "겨울 마을의 불빛",
+      "tip": "문양이 금빛으로 변할 때까지 천천히 닦으세요. 손을 떼고 다른 부분부터 시작해도 됩니다.",
+      "brief": "성에에 비친 눈꽃을 따라 창밖의 불빛을 찾으세요.",
+      "instruction": "점선을 천천히 문질러 눈꽃의 80%를 드러내세요. 너무 빨리 훑으면 유리가 갈라집니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

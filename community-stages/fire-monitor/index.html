@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>소방정</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffb245;--title:10.00vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="소방정">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 불길을 눌러 물 뿌리기, 손을 떼어 압력 낮추기. 방향키로 조준　스페이스를 눌러 방수. 네 구역 모두 화재 진압. 호스 파열, 화재 확산 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="소방정" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"불길 위를 꾹 눌러 물을 뿌려요"],[18,"물줄기를 불에 맞춘 채 압력을 봐요"],[33,"너무 높으면 손을 잠깐 떼요"],[46,"압력이 내려가면 같은 불을 다시 눌러요"],[68,"불이 꺼지면 다음 불길로 가요"]],"end":78,"moves":[[0,0.29118,0.56194],[36],[48,0.29118,0.56194],[64],[76,0.70882,0.43806]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/sea/boat.js"></script>
+  <script src="../sdk/v2/sea/ship.js"></script>
+  <script src="../sdk/v2/sea/port.js"></script>
+  <script src="../sdk/v2/sea/spray.js"></script>
+  <script src="../sdk/v2/scenes/breakwater.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "fire-monitor",
+      "title": "소방정",
+      "description": "소방정의 두 물대포로 항만 창고를 지키세요. 압력을 조절하며 확산이 임박한 불길부터 진압하세요.",
+      "creator": "collin",
+      "genre": "3D fireboat monitors",
+      "clearCondition": "네 구역 모두 화재 진압",
+      "failCondition": "호스 파열, 화재 확산 또는 시간 초과",
+      "controls": "불길을 눌러 물 뿌리기, 손을 떼어 압력 낮추기",
+      "estimatedSeconds": 42,
+      "caption": "Harbor　/　Rescue",
+      "keys": "방향키로 조준　스페이스를 눌러 방수",
+      "win": "4개 구역 진화 완료",
+      "tip": "수압이 85%를 넘으면 잠깐 손을 떼세요. 남은 압력으로 물줄기가 이어집니다.",
+      "brief": "번지기 전에 창고 네 곳의 불을 끄세요.",
+      "instruction": "표시된 불을 눌러 물을 뿌리세요. 수압이 끝에 닿기 전에 손을 잠깐 떼세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "id": "sushi-conveyor",
+  "title": "스시 컨베이어",
+  "description": "저녁 항구의 작은 회전초밥집에서 연어, 참치, 문어 등 여섯 가지 초밥을 손님이 주문한 수량만큼 골라 내세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "Arcade selection",
+  "clearCondition": "주문 8개를 정확히 완성",
+  "failCondition": "오선택 3회 또는 주문당 15초 초과",
+  "controls": "이동하는 접시에서 주문과 같은 초밥 탭",
+  "estimatedSeconds": 120,
+  "supportsPortrait": true
+}

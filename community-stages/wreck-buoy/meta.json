@@ -1,0 +1,16 @@
+{
+  "id": "wreck-buoy",
+  "title": "침선 부표",
+  "description": "너울에 밀리는 조사선을 조타해 침선의 고리에 줄을 연결하고 세 개의 부표를 띄우세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D wreck marking",
+  "clearCondition": "고리 3개에 표지 부표 고정",
+  "failCondition": "줄 파손, 선체 침수 또는 시간 초과",
+  "controls": "고리로 끌어 이동, 손을 뗐다 꾹 눌러 줄 내리기",
+  "estimatedSeconds": 47,
+  "supportsPortrait": true
+}

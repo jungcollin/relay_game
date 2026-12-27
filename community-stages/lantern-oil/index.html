@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>등잔 기름</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffcf71;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="등잔 기름">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 좌우 드래그로 조준 · 아래로 당겨 붓기. ← → 옮기기 · ↓ 또는 스페이스 붓기. 등잔 3개 모두 채우기. 기름 흘림 5회 · 36초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="등잔 기름" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"불을 켤 등잔 위로 주둥이를 맞춰요"],[8,"아래로 당겨 기름을 부어요"],[18,"좌우로 조금씩 끌어 흘리지 않게 해요"],[27,"목표에 닿으면 손을 떼요"],[32,"첫 등잔이 켜졌어요"]],"end":37,"moves":[[0,0.5,0.5],[0,0.47665,0.752],[1,0.47342,0.752],[2,0.47158,0.752],[3,0.47124,0.752],[4,0.47241,0.752],[5,0.47503,0.752],[6,0.47896,0.752],[7,0.484,0.752],[8,0.48988,0.752],[9,0.4963,0.752],[10,0.5029,0.752],[11,0.50936,0.752],[12,0.51532,0.752],[13,0.52048,0.752],[14,0.52456,0.752],[15,0.52734,0.752],[16,0.5287,0.752],[17,0.52854,0.752],[18,0.52688,0.752],[19,0.52381,0.752],[20,0.51949,0.752],[21,0.51414,0.752],[22,0.50805,0.752],[23,0.50154,0.752],[24,0.49494,0.752],[25,0.48861,0.752],[26,0.48288,0.752],[27,0.47805,0.752],[28,0.47438,0.752],[29,0.47205,0.752],[30],[32,0.5,0.5],[32,0.23816,0.365],[33,0.24166,0.365],[34,0.24635,0.752],[35,0.25198,0.752],[36,0.25824,0.752]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/air/lantern.js"></script>
+  <script src="../sdk/v2/lab/readout.js"></script>
+  <script src="../sdk/v2/scenes/saloon.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "lantern-oil",
+      "title": "등잔 기름",
+      "description": "폭풍 속 범선의 선실에서 황동 주전자를 기울이세요. 파도를 따라 움직이는 세 등잔에 기름을 채워 불을 켭니다.",
+      "creator": "collin",
+      "genre": "3D pouring on a swell",
+      "clearCondition": "등잔 3개 모두 채우기",
+      "failCondition": "기름 흘림 5회 · 36초 초과",
+      "controls": "좌우 드래그로 조준 · 아래로 당겨 붓기",
+      "estimatedSeconds": 36,
+      "caption": "WATCH LIGHTS　/　THE GALE",
+      "keys": "← → 옮기기 · ↓ 또는 스페이스 붓기",
+      "win": "세 등잔이 선실을 밝혔어요",
+      "tip": "기름이 떨어지는 동안에도 배는 움직입니다. 입구가 다가오는 쪽을 조준하고 등잔이 차기 직전에 손을 떼세요.",
+      "brief": "흔들리는 선실에서 등잔 세 개를 채우세요.",
+      "instruction": "좌우로 끌어 주둥이를 입구 위에 두고 아래로 내려 기름을 부으세요. 손을 떼면 멈춥니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

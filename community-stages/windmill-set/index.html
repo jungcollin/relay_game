@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>풍차 날개</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#f6c140;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="풍차 날개">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 좌우로 끌어 풍차 날개 각도 조절. ← → 또는 ↓ ↑ 날개 각도. 밀가루 100% 생산. 날개 파손, 회전 정지 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="풍차 날개" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"왼쪽으로 끌어 풍차를 바람에 맞춰요"],[12,"초록 칸에서 각도를 유지해요"],[39,"다음 바람의 방향을 미리 봐요"],[50,"바람이 바뀌면 오른쪽으로 돌려요"]],"end":67,"moves":[[0,0.5,0.5],[0,0.32534,0.491],[53,0.49705,0.491],[54,0.58352,0.491],[55,0.63653,0.491],[57,0.68556,0.491]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/scenes/tulips.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "windmill-set",
+      "title": "풍차 날개",
+      "description": "운하를 따라 부는 돌풍에 맞춰 네 장의 날개를 기울이세요. 회전 속도와 날개에 걸리는 힘이 제분량을 바꿉니다.",
+      "creator": "collin",
+      "genre": "3D sail angle",
+      "clearCondition": "밀가루 100% 생산",
+      "failCondition": "날개 파손, 회전 정지 또는 시간 초과",
+      "controls": "좌우로 끌어 풍차 날개 각도 조절",
+      "estimatedSeconds": 36,
+      "caption": "POLDER　/　WIND POWER",
+      "keys": "← → 또는 ↓ ↑ 날개 각도",
+      "win": "제분 완료",
+      "tip": "바람이 급하게 약해지면 각도를 줄이세요. 깃발이 펄럭일 때 다음 각도가 먼저 표시됩니다.",
+      "brief": "바람을 읽고 풍차 날개를 조절해 밀가루를 만드세요.",
+      "instruction": "좌우로 끌어 아래 각도 표시를 초록 구간에 맞추세요. 꼭대기 깃발이 흔들리면 풍향이 바뀝니다. 각도가 너무 크면 날개가 부러집니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

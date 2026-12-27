@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>횃불 계주</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffcb58;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="횃불 계주">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 좌우 드래그로 이동 · 제자리에서 눌러 보호. ← → 이동 · 스페이스로 불 가리기. 봉화 네 곳에 불붙이기. 횃불 소멸 또는 38초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="횃불 계주" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"오른쪽으로 끌어 첫 봉화에 접근해요"],[12,"정면에 맞으면 그대로 달려요"],[24,"돌풍이 오면 멈추고 꾹 눌러 불을 감싸요"],[40,"바람이 멎으면 봉화에 불을 붙여요"]],"end":54,"moves":[[0,0.5,0.5],[0,0.703,0.5],[5],[27,0.5,0.5],[27,0.5,0.5],[48]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/city/blaze.js"></script>
+  <script src="../sdk/v2/grove/beacon.js"></script>
+  <script src="../sdk/v2/grove/gust.js"></script>
+  <script src="../sdk/v2/scenes/pinecrest.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="../sdk/v2/scenes/pine.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "torch-relay",
+      "title": "횃불 계주",
+      "description": "어두워지는 능선 위로 불을 나르는 횃불 계주입니다. 돌풍을 견디고 봉화에 가까이 다가가 불을 이어 붙이세요.",
+      "creator": "collin",
+      "genre": "3D torch run",
+      "clearCondition": "봉화 네 곳에 불붙이기",
+      "failCondition": "횃불 소멸 또는 38초 초과",
+      "controls": "좌우 드래그로 이동 · 제자리에서 눌러 보호",
+      "estimatedSeconds": 38,
+      "caption": "THE WATCH　/　FIRE RUN",
+      "keys": "← → 이동 · 스페이스로 불 가리기",
+      "win": "네 봉화가 산길을 밝혔어요",
+      "tip": "누른 채 미는 동안은 불씨를 가릴 수 없어요. 돌풍이 오기 전에 자리를 잡고, 새로 눌러 불을 가리세요.",
+      "brief": "능선을 달려 봉화 네 곳에 불을 옮기세요.",
+      "instruction": "좌우로 밀어 봉화 옆으로 가세요. 돌풍이 오면 제자리에서 꾹 눌러 불씨를 감싸세요. 옮기면 불길이 살아납니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

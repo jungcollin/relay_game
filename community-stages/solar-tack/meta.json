@@ -1,0 +1,16 @@
+{
+  "id": "solar-tack",
+  "title": "태양돛",
+  "description": "빛의 압력으로 가속하고 태양풍 속에서는 돛을 세워 위성 잔해를 지나세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D solar sail",
+  "clearCondition": "도킹 링에 도착하면 클리어",
+  "failCondition": "잔해 충돌, 돛 파손 또는 시간 초과 시 실패",
+  "controls": "드래그로 돛 각, 탭으로 롤",
+  "estimatedSeconds": 46,
+  "supportsPortrait": true
+}

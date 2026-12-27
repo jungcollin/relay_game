@@ -1,0 +1,16 @@
+{
+  "id": "celadon-crack",
+  "title": "청자 빙렬",
+  "description": "가마의 열기와 바람을 맞춰 매병과 주병에 잔잔한 얼음무늬를 빚으세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D celadon kiln",
+  "clearCondition": "빙렬을 낸 청자 두 점을 꺼내면 클리어",
+  "failCondition": "유약이 뜨거나 청자가 깨지거나 시간 초과 시 실패",
+  "controls": "상하 드래그로 통풍, 길게 눌러 꺼내기",
+  "estimatedSeconds": 48,
+  "supportsPortrait": true
+}

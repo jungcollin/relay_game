@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>구리 나선</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffd07b;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <style>
+    #stage #hud #panel{display:flex;width:min(91vw,640px);gap:12px;align-items:stretch;justify-content:center}
+    #stage #hud #panel #scale{width:auto;min-width:0;flex:1;padding:10px 18px 16px;background:#031422ec}
+    #stage #bar{height:18px;transform:none;background:#344456;border-color:#9eb4c7}
+    #stage #band{background:#1adba5;border:2px solid #bfffe9;border-radius:9px;opacity:1}
+    #stage #band:after{content:"";position:absolute;left:50%;top:50%;width:4px;height:9px;background:#022130;transform:translate(-50%,-50%)}
+    #stage #fill{display:none}
+    #stage #pin{border-radius:12px;width:11px;border:2px solid #132135;background:white;box-shadow:0 0 0 2px white}
+    #speed-dial{position:absolute;left:-8px;top:50%;transform:translateY(-50%);margin:0;width:calc(100% + 16px);height:48px;opacity:0;touch-action:none;cursor:pointer;pointer-events:auto;z-index:3}
+    #bar:has(:focus-visible){outline:3px solid white;outline-offset:8px}
+    #stage #actions button{border-radius:12px;padding:.74em;min-width:9em;font-size:1.05em;background:#091827ed}
+    #stage #actions .selected{color:#041d24;background:var(--safe);border:2px solid white;box-shadow:0 0 25px #55f3c568}
+    @media(orientation:portrait){
+      #stage #panel{flex-direction:column;max-width:450px}
+      #stage #actions button{width:100%;min-height:50px}
+      #stage #data{font-size:clamp(13px,3.5vw,16px)}
+    }
+    @media(max-height:530px){
+      #stage #hud #panel{gap:6px;bottom:max(12px,env(safe-area-inset-bottom))}
+      #stage #data{margin-bottom:6px;font-size:12px;gap:3px}
+      #stage #hud #panel #scale{padding:5px 13px 10px}
+      #stage #bar{height:13px}
+      #stage #actions button{font-size:12px;min-height:44px}
+    }
+  </style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="구리 나선">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 아래 눈금의 초록 칸을 누른 뒤 ‘지금 고정’ 누르기. ← → 속도 조절　스페이스로 고정. 구리선 8바퀴 감기. 고정 실수 3회 또는 36초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="구리 나선" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"아래 눈금의 초록 칸을 눌러요"],[11,"손을 떼도 자동으로 감겨요"],[31,"버튼이 켜지면 ‘지금 고정’을 눌러요"],[41,"한 바퀴 완성! 다음 초록 칸으로 가요"]],"end":52,"moves":[[11,"speed",0.45],[41,0],[41]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/clockwork/dial.js"></script>
+  <script src="../sdk/v2/lab/readout.js"></script>
+  <script src="../sdk/v2/scenes/foundry.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "copper-helix",
+      "title": "구리 나선",
+      "description": "눈금에서 목표 속도를 고르면 구리선이 감깁니다. 한 바퀴마다 신호에 맞춰 고정하세요.",
+      "creator": "collin",
+      "genre": "3D coil winding",
+      "clearCondition": "구리선 8바퀴 감기",
+      "failCondition": "고정 실수 3회 또는 36초 초과",
+      "controls": "아래 눈금의 초록 칸을 누른 뒤 ‘지금 고정’ 누르기",
+      "estimatedSeconds": 36,
+      "caption": "COPPER WORKS　/　THE WINDING",
+      "keys": "← → 속도 조절　스페이스로 고정",
+      "win": "빈틈없는 구리 코일 완성",
+      "tip": "초록 칸은 한 바퀴마다 옮겨 갑니다. 속도를 맞춘 뒤 ‘지금 고정’이 뜨면 바로 누르세요.",
+      "brief": "36초 안에 구리선을 8바퀴 감으세요.",
+      "instruction": "① 아래 눈금의 초록 칸을 누르면 자동으로 감깁니다. ② ‘지금 고정’이 뜰 때 버튼을 누르세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

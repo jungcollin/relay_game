@@ -1,0 +1,16 @@
+{
+  "id": "moth-lamp",
+  "title": "불나방 등",
+  "description": "휘날리는 달빛나방을 밝은 등불로 모으고 불꽃을 가려 구름문으로 데려가세요. 바람이 불 때는 불을 보호하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D moth lure",
+  "clearCondition": "달의 문으로 나방 9마리 이끌기",
+  "failCondition": "나방 화상 · 등불 꺼짐 · 38초 초과",
+  "controls": "드래그로 등불 이동 · 탭으로 밝기 전환",
+  "estimatedSeconds": 38,
+  "supportsPortrait": true
+}

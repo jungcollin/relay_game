@@ -1,0 +1,16 @@
+{
+  "id": "hot-stick",
+  "title": "활선 작업",
+  "description": "작업대에서 흔들리는 절연 스틱을 조종하세요. 접지부와 주변 단자를 피해 점퍼 양 끝을 연결합니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D live-line work",
+  "clearCondition": "점퍼 세 가닥의 양쪽 단자 여섯 곳 체결",
+  "failCondition": "접지부 접촉, 아크 발생 또는 시간 초과",
+  "controls": "끌어 스틱 이동 · 목표 위에서 꾹 눌러 고정",
+  "estimatedSeconds": 48,
+  "supportsPortrait": true
+}

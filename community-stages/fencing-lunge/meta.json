@@ -1,0 +1,16 @@
+{
+  "id": "fencing-lunge",
+  "title": "펜싱 렁지",
+  "description": "피스트에서 상대의 스텝을 읽고 칼을 쳐낸 뒤 빈 곳으로 파고드세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D fencing",
+  "clearCondition": "상대의 유효면을 다섯 번 터치",
+  "failCondition": "세 번 연속 빗맞히거나 시간 초과",
+  "controls": "좌우로 이동, 탭해 칼 쳐내기, 꾹 눌러 찌르기",
+  "estimatedSeconds": 33,
+  "supportsPortrait": true
+}

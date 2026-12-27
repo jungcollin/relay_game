@@ -1,0 +1,16 @@
+{
+  "id": "rain-cistern",
+  "title": "빗물 수조",
+  "description": "비구름 아래 지붕을 하나씩 기울여 물줄기를 깔때기로 보내세요. 모인 물을 흘려보내는 홈통의 속도에는 한계가 있습니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D rain catching",
+  "clearCondition": "마을 수조에 빗물 600L 모으기",
+  "failCondition": "홈통이 넘치거나 시간 초과",
+  "controls": "지붕별로 좌우 드래그 · 숫자키 선택 후 방향키 조절",
+  "estimatedSeconds": 36,
+  "supportsPortrait": true
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>비단 다리</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffcb73;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="비단 다리">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 누르면 전진 · 상하좌우 드래그로 비행. 방향키로 비행 · 스페이스로 직진. 구름 위 고리 6곳에 비단 고정. 비단이 끊어지거나 처짐 · 38초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="비단 다리" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"누른 채 왼쪽 위로 끌어 날아요"],[14,"고리의 한가운데를 향해 눌러요"],[25,"고리를 지나면 비단이 묶여요"],[30,"다음 고리는 오른쪽 아래로 가요"]],"end":48,"moves":[[0,0.5,0.547],[0,0.45833,0.50651],[1,0.41729,0.46993],[2,0.37801,0.44358],[3,0.34311,0.43113],[4,0.3167,0.42688],[5,0.30083,0.42554],[6,0.29285,0.42512],[7,0.28912,0.42499],[28,0.33112,0.4666],[29,0.37311,0.50709],[30,0.41508,0.54367],[31,0.45701,0.57004],[32,0.49878,0.5825],[33,0.54012,0.58676],[34,0.58021,0.5881],[35,0.61704,0.58852],[36,0.64683,0.58865],[37,0.66625,0.58869],[38,0.67649,0.5887],[39,0.68136,0.58871]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/air/birds.js"></script>
+  <script src="../sdk/v2/loom/fabric.js"></script>
+  <script src="../sdk/v2/scenes/echopeaks.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="../sdk/v2/scenes/pine.js"></script>
+  <script src="../sdk/v2/scenes/drift.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "silk-span",
+      "title": "비단 다리",
+      "description": "매의 발에 묶인 붉은 비단을 협곡 너머까지 이으세요. 돌풍을 읽고 몸을 기울여 구름 위 여섯 봉우리에 비단을 고정합니다.",
+      "creator": "collin",
+      "genre": "3D wind weaving",
+      "clearCondition": "구름 위 고리 6곳에 비단 고정",
+      "failCondition": "비단이 끊어지거나 처짐 · 38초 초과",
+      "controls": "누르면 전진 · 상하좌우 드래그로 비행",
+      "estimatedSeconds": 38,
+      "caption": "CRIMSON THREAD　/　BIRD OF THE MIST",
+      "keys": "방향키로 비행 · 스페이스로 직진",
+      "win": "비단 다리가 이어졌어요",
+      "tip": "큰 움직임과 돌풍이 겹치면 비단이 끊어집니다. 긴장을 풀되 너무 오래 쉬면 비단이 처져요.",
+      "brief": "매와 함께 여섯 고리를 지나 비단 다리를 놓으세요.",
+      "instruction": "누르면 날아갑니다. 상하좌우로 끌어 매를 금빛 고리로 이끄세요. 돌풍에 비단이 팽팽하면 잠시 손을 놓으세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "id": "silkworm-reel",
+  "title": "실켜기",
+  "description": "김이 오르는 탕에서 고치를 풀고 물레에 감으세요. 온도와 감는 속도를 함께 조절하고 실 끝이 보일 때마다 새 고치를 잇습니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D silk reeling",
+  "clearCondition": "고치를 이어 명주실 4타래 완성",
+  "failCondition": "실 끊김 · 과열 엉킴 · 48초 초과",
+  "controls": "길게 눌러 가열 · 좌우로 끌어 속도 조절",
+  "estimatedSeconds": 48,
+  "supportsPortrait": true
+}

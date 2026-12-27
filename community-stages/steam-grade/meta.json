@@ -1,0 +1,16 @@
+{
+  "id": "steam-grade",
+  "title": "증기 언덕",
+  "description": "산악 증기기관차의 화실과 급수 밸브를 조작하며 연속 터널과 가파른 오르막을 돌파하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D steam locomotive",
+  "clearCondition": "기관차를 멈추지 않고 터널 너머 세 고개 통과",
+  "failCondition": "압력 과다, 오르막 정차 또는 시간 초과",
+  "controls": "상하로 끌어 가속 조절 · 석탄 탭 · 급수 길게 누르기",
+  "estimatedSeconds": 50,
+  "supportsPortrait": true
+}

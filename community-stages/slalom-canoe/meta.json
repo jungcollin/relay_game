@@ -1,0 +1,16 @@
+{
+  "id": "slalom-canoe",
+  "title": "카누 슬라롬",
+  "description": "거센 급류를 타고 내려가며 패들을 번갈아 젓고, 빨간 문에서는 소용돌이를 타고 거슬러 오르세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D canoe slalom",
+  "clearCondition": "역류 3곳 포함 게이트 10개 통과",
+  "failCondition": "기둥 접촉, 코스 이탈 또는 전복",
+  "controls": "양쪽을 번갈아 탭해 젓기, 꾹 눌러 물살 버티기",
+  "estimatedSeconds": 42,
+  "supportsPortrait": true
+}

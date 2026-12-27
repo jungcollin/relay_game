@@ -1,0 +1,16 @@
+{
+  "id": "rammed-earth",
+  "title": "판축",
+  "description": "두 흙을 배합하고 공이로 내리쳐 판축 성벽을 올리세요. 높은 곳일수록 햇살에 수분이 빨리 마릅니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D rammed earth",
+  "clearCondition": "수분과 다짐을 맞춰 성벽 4켜 완성",
+  "failCondition": "과습으로 무너짐, 건조 균열 또는 시간 초과",
+  "controls": "흙을 골라 넣고 꾹 눌러 다지기, 위로 밀어 틀 빼기",
+  "estimatedSeconds": 50,
+  "supportsPortrait": true
+}

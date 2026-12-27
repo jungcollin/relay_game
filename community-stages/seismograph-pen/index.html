@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>지진계</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffd889;--title:10.00vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="지진계">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 상하로 끌어 펜 압력 조절 · 탭으로 태엽 감기. ↑ ↓ 펜 압력 · Space 태엽 감기. 지진파 3개 기록. 펜 이탈, 잉크 끊김 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="지진계" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"위아래로 끌어 펜을 초록 칸에 맞춰요"],[21,"진동이 오기 전까지 압력을 유지해요"],[36,"진동 중에는 움직이는 칸을 따라가요"],[60,"태엽 신호가 뜨면 손을 떼고 한 번 탭해요"],[69,"다시 끌어 기록을 이어가요"],[89,"첫 진동을 끝까지 기록했어요"]],"end":94,"moves":[[1,0.5,0.5],[1,0.598,0.46493],[33,0.402,0.51338],[37,0.402,0.55632],[41,0.402,0.60438],[46,0.402,0.64777],[55,0.402,0.59712],[58,0.402,0.54193],[60,0.598,0.49977],[62,0.598,0.45688],[65,0.598,0.39819],[66],[66,0.362,0.722],[66],[70,0.5,0.5],[70,0.598,0.3544],[79,0.598,0.40843],[82,0.598,0.45753],[85,0.402,0.50787],[88,0.402,0.55113],[93,0.402,0.59416]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/atelier/gears.js"></script>
+  <script src="../sdk/v2/scenes/observatory.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "seismograph-pen",
+      "title": "지진계",
+      "description": "야간 관측소에서 지진파가 밀려옵니다. 기록지 회전 속도와 펜 압력을 맞춰 끊기지 않은 세 파형을 남기세요.",
+      "creator": "collin",
+      "genre": "3D seismograph",
+      "clearCondition": "지진파 3개 기록",
+      "failCondition": "펜 이탈, 잉크 끊김 또는 시간 초과",
+      "controls": "상하로 끌어 펜 압력 조절 · 탭으로 태엽 감기",
+      "estimatedSeconds": 48,
+      "caption": "SEISMOGRAPH　/　NIGHT OBSERVATORY",
+      "keys": "↑ ↓ 펜 압력 · Space 태엽 감기",
+      "win": "세 파형 기록",
+      "tip": "압력 바늘이 초록 구간 밖에 오래 머무르지 않게 조절하세요. 태엽이 30% 아래로 떨어지기 전에 한두 번만 감아 주세요.",
+      "brief": "지진파를 세 번 기록하세요. 한 번에 68% 이상 기록하면 성공입니다.",
+      "instruction": "위아래로 끌어 펜 압력을 초록 범위에 맞추세요. 태엽이 느려지면 짧게 탭해 감으세요. 세게 누르거나 너무 빨리 감으면 잉크가 끊깁니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

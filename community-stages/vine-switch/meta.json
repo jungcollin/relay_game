@@ -1,0 +1,16 @@
+{
+  "id": "vine-switch",
+  "title": "덩굴 전환",
+  "description": "활강 도르래로 열대우림의 덩굴 사이를 달리세요. 갈림길마다 끊기기 전에 새 덩굴을 잡고 반대편까지 건넙니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D zipline switch",
+  "clearCondition": "여섯 번 전환해 118 m 망루 도착",
+  "failCondition": "갈림길 추락 · 36초 초과",
+  "controls": "갈림길에서 탭으로 덩굴 전환",
+  "estimatedSeconds": 36,
+  "supportsPortrait": true
+}

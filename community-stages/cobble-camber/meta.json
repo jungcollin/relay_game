@@ -1,0 +1,16 @@
+{
+  "id": "cobble-camber",
+  "title": "마차길 포석",
+  "description": "골목의 포석을 하나씩 받쳐 빗물이 빠지는 경사를 만드세요. 물을 부어 고인 자리를 찾고 마차가 지날 길을 내세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D cobblestone",
+  "clearCondition": "포석 3구간의 배수 시험 통과",
+  "failCondition": "돌이 뜨거나 물이 계속 고이거나 시간 초과",
+  "controls": "돌을 위아래로 끌어 조절 · 꾹 눌러 물 붓기",
+  "estimatedSeconds": 48,
+  "supportsPortrait": true
+}

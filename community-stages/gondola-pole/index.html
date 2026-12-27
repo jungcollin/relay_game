@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>삿대 곤돌라</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffd49a;--title:6.33vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="삿대 곤돌라">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 좌우 드래그로 삿대 방향, 누르고 밀다 놓기. ← → 방향　스페이스로 밀고 놓기. 다리 5개 통과. 벽·배와 충돌, 균형 상실 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="삿대 곤돌라" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"오른쪽으로 밀어 삿대를 물에 넣어요"],[7,"초록 칸에 닿으면 손을 떼요"],[15,"삿대가 돌아오면 다시 밀어요"],[27,"다리 중앙을 향해 조금씩 방향을 바꿔요"],[52,"다리가 가까워지면 가운데로 밀어요"],[84,"첫 다리를 통과했어요"]],"end":88,"moves":[[0,0.5,0.5],[0,0.65002,0.655],[9],[16,0.5,0.5],[16,0.52746,0.655],[25],[32,0.5,0.5],[32,0.53406,0.655],[41],[48,0.5,0.5],[48,0.50193,0.655],[57],[64,0.5,0.5],[64,0.50655,0.655],[73],[80,0.5,0.5],[80,0.49909,0.655]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/sea/boat.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/sea/boatman.js"></script>
+  <script src="../sdk/v2/scenes/lagoon.js"></script>
+  <script src="../sdk/v2/scenes/portico.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "gondola-pole",
+      "title": "삿대 곤돌라",
+      "description": "해 질 녘 돌다리 사이를 비집고 지나는 곤돌라. 삿대의 힘과 무게 중심을 조절하세요.",
+      "creator": "collin",
+      "genre": "3D Venetian poling",
+      "clearCondition": "다리 5개 통과",
+      "failCondition": "벽·배와 충돌, 균형 상실 또는 시간 초과",
+      "controls": "좌우 드래그로 삿대 방향, 누르고 밀다 놓기",
+      "estimatedSeconds": 43,
+      "caption": "Laguna　/　Venezia",
+      "keys": "← → 방향　스페이스로 밀고 놓기",
+      "win": "운하 끝의 저녁",
+      "tip": "삿대를 짚고 오래 버티면 균형을 잃습니다. 다리 가운데를 향해 짧게 여러 번 미세요.",
+      "brief": "다섯 개의 돌다리를 지나 석호까지 가세요.",
+      "instruction": "가려는 쪽으로 끌고 누른 채로 밀어요. 균형이 기울기 전에 놓고 다시 삿대를 짚으세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

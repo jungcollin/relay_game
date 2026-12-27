@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>인형뽑기</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffbde0;--title:9.50vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="인형뽑기">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 탭으로 레일 정지 · 다시 탭해 하강. 스페이스로 멈추기 · 한 번 더 눌러 하강. 봉제 인형 4마리를 배출구로 옮기기. 5번 놓치거나 54초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="인형뽑기" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"집게가 상품 위에 오면 탭해 멈춰요"],[6,"다시 한 번 누르면 집게가 내려가요"],[16,"집게가 물건을 잡을 때까지 기다려요"],[25,"잡은 물건은 자동으로 옮겨져요"],[38,"하나 획득!"]],"end":42,"moves":[[5,0.48,0.55],[5],[7,0.48,0.55],[7]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/grove/glint.js"></script>
+  <script src="../sdk/v2/scenes/neonvault.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "claw-machine",
+      "title": "인형뽑기",
+      "description": "네온 오락실의 구슬 속에 일곱 친구가 기다려요. 레일을 세우고 남은 흔들림을 이용해 인형 중심을 잡으세요.",
+      "creator": "Anonymous Creator",
+      "genre": "Claw timing",
+      "clearCondition": "봉제 인형 4마리를 배출구로 옮기기",
+      "failCondition": "5번 놓치거나 54초 초과",
+      "controls": "탭으로 레일 정지 · 다시 탭해 하강",
+      "estimatedSeconds": 54,
+      "caption": "PLUSH PLANET　/　LUCKY GRAB",
+      "keys": "스페이스로 멈추기 · 한 번 더 눌러 하강",
+      "win": "인형 네 마리를 모두 데려왔어요",
+      "tip": "양쪽 발톱이 인형의 몸통을 감싸야 끝까지 올라갑니다. 점선이 인형의 양 눈 사이를 지날 때 내려 보세요.",
+      "brief": "집게를 멈추고 인형 네 마리를 뽑으세요.",
+      "instruction": "한 번 눌러 레일을 멈추고, 흔들리는 집게가 인형 중심에 올 때 다시 눌러 내려요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

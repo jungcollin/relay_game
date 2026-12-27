@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>광산 카트</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#83f4e4;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="광산 카트">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 탭해 위아래 선로 전환 · 길게 눌러 감속. Space 탭으로 전환 · 길게 눌러 감속. 보석 10개 수집. 3회 추락 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="광산 카트" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"화면을 탭해 아래 선로로 바꿔요"],[13,"갈림길 전에 보석 쪽으로 맞춰야 해요"],[21,"선로가 고정되면 기다려요"],[34,"보석 획득! 다음 갈림길을 확인해요"]],"end":46,"moves":[[0,0.314,0.653],[0]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/magma/tram.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/scenes/deepmine.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "mine-cart",
+      "title": "광산 카트",
+      "description": "보석을 실어 나르는 광차입니다. 위아래로 갈라지는 선로를 전환하고 필요할 때만 제동해 끊어진 레일을 피하세요.",
+      "creator": "Anonymous Creator",
+      "genre": "Switch timing",
+      "clearCondition": "보석 10개 수집",
+      "failCondition": "3회 추락 또는 시간 초과",
+      "controls": "탭해 위아래 선로 전환 · 길게 눌러 감속",
+      "estimatedSeconds": 46,
+      "caption": "ORE RUN　/　DIAMOND MINE",
+      "keys": "Space 탭으로 전환 · 길게 눌러 감속",
+      "win": "보석 열 개 회수",
+      "tip": "분기기를 지나면 수집할 때까지 경로가 잠깁니다. 끊어진 선로에서 떨어지면 직전 분기기로 돌아옵니다.",
+      "brief": "광차를 위아래 선로로 바꿔 보석 열 개를 모으세요.",
+      "instruction": "노란 분기기를 지나기 전에 짧게 탭해 선로를 바꾸세요. 화살표가 보석과 같은 방향이면 그대로 가세요. 길게 꾹 누르면 감속합니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

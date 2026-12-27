@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>빙판 점프</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffbe2e;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="빙판 점프">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 길게 눌러 거리 조절, 손을 떼어 점프. 스페이스 누르기·떼기　갈라지는 얼음 주의. 유빙 15개를 건너 반대편 해안에 도착. 바다에 빠지거나 시간이 다 되면 실패.</p>
+    <canvas id="game" tabindex="0" aria-label="빙판 점프" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"첫 얼음이 가까우니 짧게 눌러요"],[12,"다음 얼음까지의 거리를 봐요"],[17,"조금 길게 누르면 멀리 뛰어요"],[24,"초록 안에서 놓아 두 번째 빙판에 착지해요"]],"end":37,"moves":[[4,0.5,0.5],[6],[17,0.5,0.5],[22],[34,0.5,0.5]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/frost/ice.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/sea/pack.js"></script>
+  <script src="../sdk/v2/sea/spray.js"></script>
+  <script src="../sdk/v2/scenes/polar.js"></script>
+  <script src="../sdk/v2/scenes/glacier.js"></script>
+  <script src="../sdk/v2/scenes/floe.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "ice-floe-hop",
+      "title": "빙판 점프",
+      "description": "파도에 흔들리며 가라앉는 유빙 사이를 펭귄과 함께 점프하세요. 착지할 곳을 내다보고 발을 굴러야 합니다.",
+      "creator": "Anonymous Creator",
+      "genre": "Timing jump",
+      "clearCondition": "유빙 15개를 건너 반대편 해안에 도착",
+      "failCondition": "바다에 빠지거나 시간이 다 되면 실패",
+      "controls": "길게 눌러 거리 조절, 손을 떼어 점프",
+      "estimatedSeconds": 48,
+      "caption": "ICE CHANNEL　/　FLOE HOP",
+      "keys": "스페이스 누르기·떼기　갈라지는 얼음 주의",
+      "win": "건너편 해안 도착",
+      "tip": "다음 빙판은 물살을 타고 움직입니다. 목표 구간에 바늘이 들면 바로 손을 떼세요.",
+      "brief": "펭귄을 열다섯 개의 유빙 너머 가족에게 데려다주세요.",
+      "instruction": "길게 눌러 거리를 정하고 손을 떼어 뛰세요. 발자국이 초록색이 되고 ‘착지 가능’이 뜨는 순간을 노리세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

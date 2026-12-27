@@ -1,0 +1,20 @@
+#panel,#panel:has(#actions:not(:empty)){
+ display:flex;justify-content:center;bottom:max(env(safe-area-inset-bottom),3vh);width:100%
+}
+#actions{width:73vw;gap:clamp(4px,1vw,14px)}
+#actions button{min-width:0;min-height:clamp(44px,9.94vh,92px);padding:0;flex:1;
+ color:var(--note);border:2px solid var(--note);border-radius:.54em;
+ background:#110d27df;box-shadow:inset 0 -.15em var(--note);font:800 clamp(18px,4vmin,38px)/1 var(--font)}
+#actions button:nth-child(1){--note:#40e5ff}
+#actions button:nth-child(2){--note:#ff70c1}
+#actions button:nth-child(3){--note:#ffca53}
+#actions button:nth-child(4){--note:#61ffb4}
+#actions .held,#actions .selected{background:var(--note);color:#180b25;box-shadow:0 0 1.2em var(--note)}
+#statement{top:10.5%}
+#message{font-family:var(--font);font-size:1.47em;letter-spacing:.052em;text-shadow:0 0 .39em #451bbf}
+@media(orientation:portrait){
+ #actions{width:91vw}
+ #panel,#panel:has(#actions:not(:empty)){bottom:max(env(safe-area-inset-bottom),5.4vh)}
+ #statement{top:16%}
+}
+.caption{letter-spacing:.155em;white-space:nowrap;font-size:min(4.4vw,1.04em)}

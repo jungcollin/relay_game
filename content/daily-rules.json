@@ -1,0 +1,14 @@
+{
+  "timezone": "Asia/Seoul",
+  "slotCount": 5,
+  "revision": 1,
+  "minMechanicsPerDay": 4,
+  "cooldownDays": 7,
+  "eligibleStatuses": [
+    "preliminary-eligible"
+  ],
+  "houseCreators": [
+    "jungcollin"
+  ],
+  "notes": "검수에 합격한 게임으로 매일 다섯 개를 고른다. houseCreators에 없는 만든이의 합격 게임을 먼저 편성한다."
+}

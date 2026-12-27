@@ -1,0 +1,16 @@
+{
+  "id": "constellation-herd",
+  "title": "별 목동",
+  "description": "별 일곱 개가 하늘을 벗어나기 전에 관성을 이용해 고리 안에 고정하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D star herding",
+  "clearCondition": "별 7개를 자리에 넣으면 클리어",
+  "failCondition": "별이 3개 달아나면 실패",
+  "controls": "드래그로 별을 밀기",
+  "estimatedSeconds": 30,
+  "supportsPortrait": true
+}

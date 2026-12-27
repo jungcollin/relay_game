@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>주차의 달인</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <link rel="stylesheet" href="../sdk/v2/space/lock.css">
+  <style>:root{--accent:#ffb83a;--title:6.33vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="주차의 달인">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 위아래로 끌어 전진·후진, 좌우로 방향 바꾸기. ↑ ↓ 주행 · ← → 조향 · 손 떼면 정지. 민트색 세 칸 안에 차를 반듯하게 정차. 차나 벽에 세 번 접촉 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="주차의 달인" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"전진을 꾹 눌러 출발한 뒤 잠깐 멈춰요"],[8,"왼쪽 화살표를 한 번 눌러 바퀴를 꺾어요"],[15,"전진을 길게 눌러 왼쪽으로 돌아요"],[32,"멈추고 왼쪽을 다시 눌러 바퀴를 펴요"],[39,"전진으로 주차 칸에 들어가요"],[54,"칸 안에서 손을 떼고 멈춰요"],[65,"첫 번째 주차 성공!"]],"end":70,"moves":[[0,1],[8],[11,0],[12],[15,1],[32],[35,0],[36],[39,1],[56]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/magma/tyre.js"></script>
+  <script src="../sdk/v2/city/sedan.js"></script>
+  <script src="../sdk/v2/city/street.js"></script>
+  <script src="../sdk/v2/scenes/harbour.js"></script>
+  <script src="../sdk/v2/scenes/asphalt.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "parking-master",
+      "title": "주차의 달인",
+      "description": "항구 옥상 주차장에서 바퀴 각도와 브레이크를 조절해 전진·후진·평행주차를 마치세요.",
+      "creator": "Anonymous Creator",
+      "genre": "Precision driving",
+      "clearCondition": "민트색 세 칸 안에 차를 반듯하게 정차",
+      "failCondition": "차나 벽에 세 번 접촉 또는 시간 초과",
+      "controls": "위아래로 끌어 전진·후진, 좌우로 방향 바꾸기",
+      "estimatedSeconds": 84,
+      "caption": "BAYVIEW　/　ROOFTOP GARAGE",
+      "keys": "↑ ↓ 주행 · ← → 조향 · 손 떼면 정지",
+      "win": "세 자리 모두 주차",
+      "tip": "흰 점선을 보며 천천히 움직이세요. 후진할 때는 차의 뒤가 핸들을 꺾은 쪽으로 들어갑니다.",
+      "brief": "주황색 차로 전진·후진·평행주차를 완성하세요.",
+      "instruction": "위아래로 끌어 전진·후진하고 좌우로 꺾으세요. 손을 떼면 멈춥니다. 버튼으로도 핸들을 고정하고 주행할 수 있어요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

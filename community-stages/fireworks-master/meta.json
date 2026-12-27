@@ -1,0 +1,16 @@
+{
+  "id": "fireworks-master",
+  "title": "불꽃 장인",
+  "description": "한강 여름 축제에서 발사 높이와 점화 시점을 맞춰 버드나무, 금빛 고리, 국화 모양 불꽃을 펼치세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "Timing ignition",
+  "clearCondition": "지정 높이에서 불꽃 8발 점화",
+  "failCondition": "점화 실패 3회 또는 시간 초과",
+  "controls": "길게 눌렀다 떼어 발사 · 최고점에서 다시 탭",
+  "estimatedSeconds": 52,
+  "supportsPortrait": true
+}

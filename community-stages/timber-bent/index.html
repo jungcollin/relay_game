@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>목구조 기립</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffd956;--title:6.33vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="목구조 기립">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 위로 당겨 세우기, 좌우로 균형 잡고 탭해 핀 고정. ↑ ↓ 세우기 · ← → 균형 · 스페이스 핀. 골조 3개를 수직에 맞춰 핀으로 고정. 뒤틀림, 수직 초과로 전도 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="목구조 기립" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"위로 끌어 양쪽 밧줄을 당겨요"],[20,"한쪽이 처지면 그쪽 줄을 더 당겨요"],[41,"기둥이 서는 동안 좌우 균형을 잡아요"],[66,"똑바로 서면 고정할 준비를 해요"],[76,"놓은 뒤 한 번 눌러 핀을 꽂아요"]],"end":86,"moves":[[0,0.5,0.5],[0,0.5,0.33597],[1,0.49632,0.33597],[2,0.49168,0.33597],[3,0.48687,0.33597],[4,0.4824,0.33597],[5,0.4786,0.33597],[6,0.47562,0.33597],[7,0.47351,0.33597],[8,0.47232,0.33597],[9,0.47206,0.33597],[10,0.47273,0.33597],[11,0.4743,0.33597],[12,0.47671,0.33597],[13,0.47987,0.33597],[14,0.48363,0.33597],[15,0.48777,0.33597],[16,0.49209,0.33597],[17,0.49631,0.33597],[18,0.50017,0.33597],[19,0.50339,0.33597],[20,0.50571,0.33597],[21,0.50688,0.33597],[22,0.50671,0.33597],[23,0.50504,0.33597],[24,0.50176,0.33597],[25,0.49698,0.33597],[26,0.49105,0.33597],[27,0.48424,0.33597],[28,0.47686,0.33597],[29,0.46918,0.33597],[30,0.46145,0.33597],[31,0.45392,0.33597],[32,0.44683,0.33597],[33,0.44041,0.33597],[34,0.43487,0.33597],[35,0.43039,0.33597],[36,0.42711,0.33597],[37,0.42492,0.33597],[38,0.42379,0.33597],[39,0.42389,0.33597],[40,0.42546,0.33597],[41,0.42865,0.33597],[42,0.43355,0.33597],[43,0.43996,0.33597],[44,0.44735,0.33597],[45,0.45522,0.33597],[46,0.46324,0.33597],[47,0.47116,0.33597],[48,0.47881,0.33597],[49,0.48601,0.33597],[50,0.49257,0.33597],[51,0.4983,0.33597],[52,0.50303,0.33597],[53,0.5066,0.33597],[54,0.50886,0.33597],[55,0.50976,0.33597],[56,0.50923,0.33597],[57,0.50732,0.33597],[58,0.50406,0.33597],[59,0.49958,0.33597],[60,0.49403,0.33597],[61,0.48758,0.33597],[62,0.48046,0.33597],[63,0.4729,0.33597],[64,0.46516,0.33597],[65,0.45748,0.33597],[66,0.45012,0.33597],[67,0.44334,0.33597],[68,0.43734,0.33597],[69,0.43234,0.33597],[70,0.42849,0.33597],[71,0.42579,0.33597],[72,0.42416,0.33597],[73,0.42369,0.34373],[74,0.42504,0.39281],[75,0.42828,0.43476],[76,0.43297,0.46428],[77,0.43873,0.48166],[78,0.44529,0.48991],[79,0.45243,0.49262],[80,0.45995,0.49277],[81],[81,0.48,0.55],[81]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/farm/pasture.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/scenes/meadow.js"></script>
+  <script src="../sdk/v2/scenes/pasture.js"></script>
+  <script src="../sdk/v2/scenes/oak.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "timber-bent",
+      "title": "목구조 기립",
+      "description": "건초밭에서 헛간의 나무 골조를 일으키세요. 두 줄의 장력과 돌풍을 읽고 수직이 되는 순간 핀을 꽂으세요.",
+      "creator": "collin",
+      "genre": "3D timber raising",
+      "clearCondition": "골조 3개를 수직에 맞춰 핀으로 고정",
+      "failCondition": "뒤틀림, 수직 초과로 전도 또는 시간 초과",
+      "controls": "위로 당겨 세우기, 좌우로 균형 잡고 탭해 핀 고정",
+      "estimatedSeconds": 50,
+      "caption": "BARN RAISING　/　FIELD NO. 3",
+      "keys": "↑ ↓ 세우기 · ← → 균형 · 스페이스 핀",
+      "win": "헛간 뼈대 완성",
+      "tip": "수평계 바늘이 움직이면 반대쪽 줄을 당기세요. 90도 직전에 힘을 빼고 수평계가 가운데 오면 고정하세요.",
+      "brief": "좌우 밧줄로 나무 골조 세 개를 수직으로 세우세요.",
+      "instruction": "위로 끌면 올라가고 아래로 끌면 돌아옵니다. 왼쪽과 오른쪽으로 당겨 수평을 맞추고 90도 근처에서 탭해 핀을 꽂으세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

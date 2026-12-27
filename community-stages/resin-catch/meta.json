@@ -1,0 +1,16 @@
+{
+  "id": "resin-catch",
+  "title": "송진 받기",
+  "description": "솔 향 가득한 공방에서 금빛 송진을 받아 초를 만드세요. 무거워지는 촛대 틀을 움직여 방울을 정확히 담으세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D drip catch",
+  "clearCondition": "송진 9방울 받기",
+  "failCondition": "5방울을 흘리거나 36초 초과",
+  "controls": "드래그로 촛대 틀 이동",
+  "estimatedSeconds": 36,
+  "supportsPortrait": true
+}

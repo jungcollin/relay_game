@@ -1,0 +1,16 @@
+{
+  "id": "airship-ballast",
+  "title": "비행선 밸러스트",
+  "description": "구름 위의 첨탑 사이에서 비행선의 무게와 부력을 조절해 금빛 고리를 지나세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D rigid airship",
+  "clearCondition": "고리 6개를 통과하면 클리어",
+  "failCondition": "실속하거나 구조에 충돌하면 실패",
+  "controls": "위로 밀면 상승, 아래로 밀면 하강, 좌우로 이동",
+  "estimatedSeconds": 44,
+  "supportsPortrait": true
+}

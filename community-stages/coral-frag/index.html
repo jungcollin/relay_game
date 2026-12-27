@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>산호 이식</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffdb57;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="산호 이식">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 끌다 놓아 고정, 길게 눌러 차광. 방향키 이동　스페이스 고정·차광. 산호 6조각 활착. 조각 유실, 백화 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="산호 이식" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"물살을 거슬러 산호 조각을 홈에 맞춰요"],[12,"홈 안에서 손을 떼어 고정해요"],[19,"다시 길게 눌러 햇빛을 가려요"],[36,"햇빛이 약해지면 손을 떼요"]],"end":49,"moves":[[0,0.5,0.5],[0,0.39888,0.64037],[7,0.38014,0.62475],[12,0.36908,0.60304],[13,0.41449,0.56629],[14,0.44348,0.5443],[15,0.46166,0.53119],[16],[20,0.5,0.5],[39]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/rigid.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/reef/blue.js"></script>
+  <script src="../sdk/v2/reef/garden.js"></script>
+  <script src="../sdk/v2/sea/deep.js"></script>
+  <script src="../sdk/v2/scenes/coralsea.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "coral-frag",
+      "title": "산호 이식",
+      "description": "조류에 밀려나는 산호를 옮겨 심고 그늘을 펼쳐 햇살을 조절하세요. 밝을 때는 백화를 막고 옅은 빛에서 뿌리를 키웁니다.",
+      "creator": "collin",
+      "genre": "3D coral planting",
+      "clearCondition": "산호 6조각 활착",
+      "failCondition": "조각 유실, 백화 또는 시간 초과",
+      "controls": "끌다 놓아 고정, 길게 눌러 차광",
+      "estimatedSeconds": 50,
+      "caption": "NURSERY　/　FRAGMENTS",
+      "keys": "방향키 이동　스페이스 고정·차광",
+      "win": "산호 여섯 조각 활착",
+      "tip": "흐르는 방향을 보고 반대쪽에서 접근하세요. 빛이 약할 때는 덮개를 열어야 뿌리가 자랍니다.",
+      "brief": "여섯 조각을 이식하고 뜨거운 햇빛에서 지켜 주세요.",
+      "instruction": "조각을 끌어 노란 홈 위에서 손을 떼세요. 햇빛이 강해지면 꾹 눌러 가리고 약해지면 놓으세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

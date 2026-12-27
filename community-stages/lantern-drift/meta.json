@@ -1,0 +1,16 @@
+{
+  "id": "lantern-drift",
+  "title": "등불 물길",
+  "description": "달빛 아래 물길 두 곳을 번갈아 바꾸세요. 돌기둥을 피해 나온 소원등 다섯 개가 사당 안에 들어가야 합니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D lantern current",
+  "clearCondition": "사당에 소원등 5개 도착",
+  "failCondition": "세 등불이 꺼지거나 시간 초과",
+  "controls": "네 수문을 탭해 가운데와 옆길 바꾸기",
+  "estimatedSeconds": 43,
+  "supportsPortrait": true
+}

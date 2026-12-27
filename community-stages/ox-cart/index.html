@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>달구지</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffc541;--title:10.00vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="달구지">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 좌우로 끌어 방향 바꾸기, 아래로 당겨 감속. ← → 방향 · Space 감속. 밀 자루를 싣고 62m 앞 장터 도착. 짐 유실, 도랑 이탈 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="달구지" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"길 오른쪽으로 살짝 끌어 수레를 몰아요"],[11,"굽이를 따라 조금씩 더 꺾어요"],[24,"아래로 당겨 속도를 줄여요"],[37,"서두르지 않고 천천히 지나가요"]],"end":49,"moves":[[0,0.5,0.5],[0,0.5,0.46],[9,0.54533,0.46],[11,0.58685,0.46],[13,0.62575,0.46],[16,0.66416,0.46],[25,0.61418,0.46],[28,0.56099,0.46],[31,0.50316,0.714],[33,0.45461,0.714],[35,0.40391,0.714],[40,0.37705,0.46],[44,0.4143,0.46]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/river/cart.js"></script>
+  <script src="../sdk/v2/farm/cattle.js"></script>
+  <script src="../sdk/v2/farm/pasture.js"></script>
+  <script src="../sdk/v2/scenes/meadow.js"></script>
+  <script src="../sdk/v2/scenes/pasture.js"></script>
+  <script src="../sdk/v2/scenes/oak.js"></script>
+  <script src="../sdk/v2/scenes/sand.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "ox-cart",
+      "title": "달구지",
+      "description": "고갯길을 따라 수확한 밀을 장터에 실어 나르세요. 급커브에서 짐이 밀리고, 요철을 빨리 넘으면 바퀴가 들립니다.",
+      "creator": "collin",
+      "genre": "3D load balance",
+      "clearCondition": "밀 자루를 싣고 62m 앞 장터 도착",
+      "failCondition": "짐 유실, 도랑 이탈 또는 시간 초과",
+      "controls": "좌우로 끌어 방향 바꾸기, 아래로 당겨 감속",
+      "estimatedSeconds": 38,
+      "caption": "HARVEST　/　MARKET ROAD",
+      "keys": "← → 방향 · Space 감속",
+      "win": "장터 도착",
+      "tip": "밀 자루가 미끄러지면 길 중앙을 따라 천천히 달려 균형을 찾으세요. 높은 턱은 바깥쪽 빈틈으로 돌아가도 됩니다.",
+      "brief": "밀 자루를 쏟지 않고 소달구지를 장터까지 모세요.",
+      "instruction": "길을 따라 좌우로 끌어 방향을 트세요. 줄무늬 턱 앞에서는 누른 채 아래로 당겨 속도를 줄이세요. 짐이 기울면 급하게 꺾지 마세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

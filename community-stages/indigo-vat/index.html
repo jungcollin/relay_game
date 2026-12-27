@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>쪽물</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#b4ebff;--title:10.00vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="쪽물">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 꾹 눌러 천 담그기, 손을 떼어 말리기. 스페이스로 담그기 · 놓아 산화. 목표 농도에 맞춘 천 4폭. 과침지 · 산화 중 재침지 2회 · 48초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="쪽물" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"꾹 눌러 천을 물감 속에 담가요"],[13,"흰 바늘이 초록 띠에 닿는 걸 봐요"],[20,"손을 떼어 공기 중에 꺼내요"],[32,"색이 바뀌는 동안 누르지 않고 기다려요"],[43,"한 폭 완성!"]],"end":49,"moves":[[5,0.5,0.5],[24]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/loom/fabric.js"></script>
+  <script src="../sdk/v2/lab/readout.js"></script>
+  <script src="../sdk/v2/scenes/indigoyard.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "indigo-vat",
+      "title": "쪽물",
+      "description": "물에서 꺼낸 초록색 천이 바람에 닿아 쪽빛으로 변합니다. 색상 견본을 따라 담그는 깊이와 산화 시점을 맞춰 네 폭을 염색하세요.",
+      "creator": "collin",
+      "genre": "3D indigo dyeing",
+      "clearCondition": "목표 농도에 맞춘 천 4폭",
+      "failCondition": "과침지 · 산화 중 재침지 2회 · 48초 초과",
+      "controls": "꾹 눌러 천 담그기, 손을 떼어 말리기",
+      "estimatedSeconds": 48,
+      "caption": "SUMMER SKY　/　THE INDIGO YARD",
+      "keys": "스페이스로 담그기 · 놓아 산화",
+      "win": "네 가지 쪽빛이 마당에 걸렸어요",
+      "tip": "초록 띠를 넘기면 색이 탁해집니다. 천을 건지고 산화가 끝난 뒤 다음 색을 입히세요.",
+      "brief": "네 폭을 하늘빛부터 짙은 쪽빛까지 물들이세요.",
+      "instruction": "누르면 천이 물에 잠깁니다. 초록 띠에서 손을 놓고 푸른빛이 돌 때까지 기다리세요. 깊은 색은 여러 번 담가야 합니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

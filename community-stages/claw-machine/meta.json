@@ -1,0 +1,16 @@
+{
+  "id": "claw-machine",
+  "title": "인형뽑기",
+  "description": "네온 오락실의 구슬 속에 일곱 친구가 기다려요. 레일을 세우고 남은 흔들림을 이용해 인형 중심을 잡으세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "Claw timing",
+  "clearCondition": "봉제 인형 4마리를 배출구로 옮기기",
+  "failCondition": "5번 놓치거나 54초 초과",
+  "controls": "탭으로 레일 정지 · 다시 탭해 하강",
+  "estimatedSeconds": 54,
+  "supportsPortrait": true
+}

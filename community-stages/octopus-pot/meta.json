@@ -1,0 +1,16 @@
+{
+  "id": "octopus-pot",
+  "title": "문어 항아리",
+  "description": "물살에 흔들리는 항아리를 조종해 바위 선반까지 내리고 문어가 미끼를 훔치기 직전에 회수하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D octopus pots",
+  "clearCondition": "항아리로 문어 5마리 잡기",
+  "failCondition": "미끼 4개 소진, 전복 또는 시간 초과",
+  "controls": "좌우로 끌어 단지를 내릴 곳 고르기, 탭해 건지기",
+  "estimatedSeconds": 44,
+  "supportsPortrait": true
+}

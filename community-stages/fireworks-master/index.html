@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>불꽃 장인</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffcd64;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="불꽃 장인">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 길게 눌렀다 떼어 발사 · 최고점에서 다시 탭. 스페이스 누르다 떼어 발사 · 다시 눌러 점화. 지정 높이에서 불꽃 8발 점화. 점화 실패 3회 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="불꽃 장인" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"길게 눌러 발사 눈금을 채워요"],[5,"초록 칸에서 손을 떼어 쏘아 올려요"],[14,"불씨가 꼭대기에 닿을 때까지 기다려요"],[23,"멈추는 순간 한 번 더 눌러 터뜨려요"]],"end":34,"moves":[[0,0.5,0.5],[7],[26,0.48,0.55],[26]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/scenes/twilight.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "fireworks-master",
+      "title": "불꽃 장인",
+      "description": "한강 여름 축제에서 발사 높이와 점화 시점을 맞춰 버드나무, 금빛 고리, 국화 모양 불꽃을 펼치세요.",
+      "creator": "Anonymous Creator",
+      "genre": "Timing ignition",
+      "clearCondition": "지정 높이에서 불꽃 8발 점화",
+      "failCondition": "점화 실패 3회 또는 시간 초과",
+      "controls": "길게 눌렀다 떼어 발사 · 최고점에서 다시 탭",
+      "estimatedSeconds": 52,
+      "caption": "RIVER LIGHTS　/　SUMMER FESTIVAL",
+      "keys": "스페이스 누르다 떼어 발사 · 다시 눌러 점화",
+      "win": "피날레 성공",
+      "tip": "발사할 때 게이지 중앙에 맞출수록 점화 여유가 생깁니다. 공중에서는 아래 눈금이 가운데를 지날 때 누르세요.",
+      "brief": "한강 밤하늘에 불꽃 여덟 송이를 피우세요.",
+      "instruction": "꾹 눌러 눈금을 채우고 초록 구간에서 놓아 발사하세요. 불씨가 원 안의 최고점에서 잠깐 멈출 때 한 번 더 눌러 터뜨리세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

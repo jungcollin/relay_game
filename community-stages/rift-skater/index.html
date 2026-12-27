@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>균열 스케이트</title>
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="race.css">
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip-link" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="race" data-mode="menu" aria-label="균열 스케이트">
+    <p class="sr-only" id="help">화면 터치 또는 Enter로 출발합니다. 드래그로 이동, 탭으로 점프, 공중 탭으로 회전. 키보드는 방향키 또는 A와 D로 이동하고 스페이스로 점프합니다. 공중에서 한 번 더 누르면 회전합니다. 노란 깃발 사이를 지나면 점수와 속도가 오릅니다. 반대편 빙하에 도착하면 클리어. 균열에 빠지면 실패.</p>
+    <canvas id="game" tabindex="0" aria-label="빙하 횡단" aria-describedby="help"></canvas>
+    <section id="start" aria-labelledby="title">
+      <p class="tag"><i aria-hidden="true"></i> 균열 스케이트 <span>560 M</span></p>
+      <h1 id="title" lang="en">RIFT<br><em>SKATER</em></h1>
+      <div class="guide">
+        <p>균열을 피해 반대편 빙하까지 달리세요.</p>
+        <p class="controls">드래그로 이동 · 탭으로 점프<br>공중에서 한 번 더 탭하면 회전</p>
+        <p class="keys"><kbd>←</kbd> <kbd>→</kbd> 이동　<kbd>SPACE</kbd> 점프 · 공중 회전</p>
+        <button type="button" id="go">출발하기 <span aria-hidden="true">➜</span></button>
+      </div>
+    </section>
+    <section id="hud" aria-label="주행 정보" hidden>
+      <div class="route">
+        <b id="meters">560</b> <span>m 남음</span>
+        <div class="meter"><i id="progress"></i></div>
+      </div>
+      <div class="pace"><b id="speed">0</b> km/h</div>
+      <div id="cue" role="status" hidden></div>
+      <div class="score"><span id="streak"></span> <b id="points">0</b><small> PT</small><p id="bonus"></p></div>
+      <button id="jump" type="button" aria-label="점프 또는 공중 회전"><span aria-hidden="true">↑</span><span id="move">점프</span></button>
+    </section>
+    <section id="result" aria-labelledby="finish" hidden>
+      <p class="tag"><i aria-hidden="true"></i> <span id="place"></span></p>
+      <h2 id="finish"></h2>
+      <p id="tip"></p>
+      <p id="stats"></p>
+      <button type="button" id="retry">다시 타기 <span aria-hidden="true">➜</span></button>
+    </section>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"왼쪽으로 끌어 노란 깃발 사이로 가요"],[22,"조금 더 왼쪽으로 밀어요"],[36,"긴 균열은 옆으로 돌아가요"],[61,"균열 끝을 지나면 가운데로 돌아와요"],[73,"길이 전부 끊긴 곳은 점프가 필요해요"],[83,"주황 화살표 위에서 점프를 눌러요"],[96,"건넌 뒤 다음 깃발을 찾아요"]],"end":99,"moves":[[5,-1.6],[23,-3.2],[64,0.4],[75,null],[87,"jump"]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="run.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/sport/skater.js"></script>
+  <script src="ice-maps.js"></script>
+  <script src="glacier.js"></script>
+  <script src="flat.js"></script>
+  <script>
+  (() => {
+    "use strict";
+    const byId = id => document.getElementById(id);
+    const race = byId("race"), canvas = byId("game");
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const { goal, clamp, tick, step, newRun, jump, cue } = RiftRun;
+    const meta = {
+      id:"rift-skater", title:"균열 스케이트", creator:"collin",
+      genre:"3D ice rift skate", clearCondition:"반대편 빙하에 도착하면 클리어",
+    };
+    const context = RelayRuntime.readContext(meta.id);
+    const lesson = stageLesson(race,start);
+    let view;
+    try {
+      if (canvas.getContext("webgl2", { antialias:true }) || canvas.getContext("webgl", { antialias:true })) {
+        view = makeGlacier(canvas,reducedMotion);
+      }
+    } catch (error) {
+      console.warn("3D 초기화 실패", error);
+    }
+    let webgl = !!view;
+    if (!view) view = flatGlacier(canvas);
+    let state = newRun();
+    let last = 0, remainder = 0, ending = 0, clock = 0;
+    let drag = null, left = false, right = false;
+    let lastCue = "";
+    const score = new Intl.NumberFormat("ko-KR");
+    const hundredths = new Intl.NumberFormat("ko-KR",{minimumFractionDigits:2,maximumFractionDigits:2});
+
+    function difficultyAt(t) {
+      const difficulty = clamp(t / 45,0,1);
+      return { difficulty, phase: Math.min(3, 1 + Math.floor(3 * difficulty)) };
+    }
+
+    function resetInput() {
+      left = right = false;
+      drag = null;
+    }
+
+    function start(event,kind=lesson.mode) {
+      if (state.mode === "running" && lesson.mode==="play") return;
+      lesson.open(kind);
+      resetInput();
+      state = newRun();
+      state.mode = "running";
+      ending = remainder = last = 0;
+      lastCue = "";
+      byId("cue").hidden = true;
+      byId("jump").classList.remove("now");
+      race.dataset.mode = "running";
+      byId("result").hidden = byId("start").hidden = true;
+      byId("hud").hidden = false;
+      race.classList.toggle("pointer",!!(event?.detail || event?.pointerType));
+      if(lesson.demo){draw();return;}
+      canvas.focus({preventScroll:true});
+      resumeAudio();
+      draw();
+    }
+
+    function finish() {
+      const win = state.mode === "cleared";
+      resetInput();
+      race.dataset.mode = state.mode;
+      byId("hud").hidden = true;
+      byId("result").hidden = false;
+      byId("place").textContent = Math.floor(state.z) + " / " + goal + " M";
+      byId("finish").textContent = win ? "빙하 횡단 성공" : "균열에 빠졌어요";
+      byId("tip").textContent = win ?
+        "깃발 " + state.passed + "개 통과 · 최고 " + state.best + "연속" :
+        (RiftRun.rifts[state.next]?.gap ? "주황색 화살표 위에서 점프하세요." : "긴 균열은 옆으로 피하세요.");
+      byId("stats").textContent = hundredths.format(state.elapsed) + "초　" + score.format(state.points) + "점";
+      byId("retry").focus({preventScroll:true});
+      if(lesson.mode!=="play")return;
+      const result = {stageId:meta.id, stageTitle:meta.title, durationSec:+state.elapsed.toFixed(2), hasResultScreen:true};
+      if (win) RelayStageHost.onStageCleared({...result,clearCountAfter:context.clearCount+1});
+      else RelayStageHost.onStageFailed({...result,reason:"균열에 빠졌어요",tip:byId("tip").textContent});
+    }
+
+    function demonstrate([,target]) {
+      if(target==="jump"){
+        jump(state);
+        lesson.mark(byId("jump"));lesson.release();
+      }else if(target==null){
+        drag=null;lesson.release();
+      }else{
+        drag={moving:true,target};
+        lesson.steer(target,13,state.x,490);
+      }
+    }
+
+    function simulate(seconds) {
+      if(lesson.demo){
+        if(lesson.stopped)return;
+        seconds*=.8;
+      }
+      clock += seconds;
+      if (state.mode !== "running") { ending += seconds; return; }
+      remainder += seconds;
+      while (remainder >= step && state.mode === "running"&&!lesson.stopped) {
+        remainder -= step;
+        if(lesson.demo&&!lesson.advance(demonstrate))continue;
+        const steer = drag?.moving ? (drag.target-state.x)*1.42 : Number(right)-Number(left);
+        tick(state,steer);
+        if (state.hit) {
+          playSfx(state.hit);
+          state.hit = "";
+        }
+      }
+      if (state.mode !== "running") finish();
+    }
+
+    function label(id,value) {
+      const el=byId(id);
+      if (el.textContent!==String(value)) el.textContent=value;
+    }
+
+    function draw() {
+      view.render(state,clock,ending);
+      if (state.mode !== "running") return;
+      lesson.draw();
+      label("meters",Math.ceil(goal-state.z));
+      byId("progress").style.transform = "scaleX(" + state.z/goal + ")";
+      label("speed",Math.round(state.speed*3.6));
+      label("points",score.format(state.points));
+      label("streak",state.combo>1 ? "×"+Math.min(5,state.combo) : "");
+      label("bonus",state.noticeTime>0 ? state.notice : "");
+      label("move",!state.air ? "점프" : state.spin ? "360°" : state.air<0.42 ? "회전" : "착지");
+      const prompt = cue(state);
+      if (lastCue !== prompt) {
+        byId("cue").textContent = prompt;
+        byId("cue").hidden = !prompt;
+        byId("cue").classList.toggle("now",prompt==="지금 점프");
+        byId("jump").classList.toggle("now",prompt==="지금 점프");
+        lastCue = prompt;
+        if (prompt && state.gate > 0) playSfx("crack");
+      }
+    }
+
+    function frame(now) {
+      const dt = last ? Math.min((now-last)/1000,0.09) : 0;
+      last = now;
+      if (!document.hidden && !lesson.stopped && (state.mode==="running" || ending<.65 || (state.mode==="menu" && !reducedMotion))) {
+        simulate(dt);
+        draw();
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function snapshot() {
+      const s = state;
+      const { difficulty, phase } = difficultyAt(s.elapsed);
+      return JSON.stringify({
+        mode:s.mode, result:s.mode, webgl, goal, lesson:lesson.mode, phase, difficulty:+difficulty.toFixed(3),
+        elapsed:+s.elapsed.toFixed(3), speed:+s.speed.toFixed(2), score:s.points, combo:s.combo,
+        coordinate_system:"x right, y up, z distance along track (m)",
+        player:{x:+s.x.toFixed(3),y:+s.y.toFixed(3),z:+s.z.toFixed(3),grounded:!s.air,spinning:!!s.spin},
+        nextRift:RiftRun.rifts[s.next]||null, nextGate:RiftRun.gates[s.gate]||null, cue:cue(s),
+      });
+    }
+
+    function force(mode) {
+      if(state.mode!=="running") start();
+      if(mode==="cleared") state.z=goal;
+      else {
+        const r=RiftRun.rifts[state.next] || RiftRun.rifts.at(-1);
+        state.z=r.start+.8;
+        state.x=(r.left+r.right)/2;
+        state.y=state.air=state.rotation=0;
+      }
+      state.mode=mode;
+      finish();
+      draw();
+    }
+
+    byId("go").addEventListener("click",start);
+    let retryPressed=false;
+    window.addEventListener("pointerdown",e=>{retryPressed=byId("retry").contains(e.target);},true);
+    byId("retry").addEventListener("click",e=>{if(!e.detail||retryPressed)start(e);retryPressed=false;});
+    byId("jump").addEventListener("pointerdown",event=>{
+      event.preventDefault();
+      jump(state);
+    });
+    byId("jump").addEventListener("click",event=>{ if(!event.detail) jump(state); });
+    canvas.addEventListener("pointerdown",event=>{
+      if(lesson.demo)return;
+      event.preventDefault();
+      if (state.mode !== "running") { start(event); return; }
+      if (drag) { jump(state); return; }
+      if (canvas.hasPointerCapture && event.isTrusted) canvas.setPointerCapture(event.pointerId);
+      drag = { id:event.pointerId, start:event.clientX, x:state.x, time:performance.now(), moving:false };
+    });
+    canvas.addEventListener("pointermove",event=>{
+      if (!drag || drag.id !== event.pointerId) return;
+      const dx = event.clientX-drag.start;
+      if(Math.abs(dx)>5) drag.moving = true;
+      drag.target = clamp(drag.x + dx*13/Math.min(490,canvas.clientWidth),-RiftRun.edge,RiftRun.edge);
+    });
+    canvas.addEventListener("pointerup",event=>{
+      if (!drag || drag.id !== event.pointerId) return;
+      if (!drag.moving && performance.now()-drag.time < 350) jump(state);
+      drag = null;
+    });
+    canvas.addEventListener("lostpointercapture",event=>{if (drag?.id===event.pointerId) drag=null;});
+    canvas.addEventListener("pointercancel",event=>{if (drag?.id===event.pointerId) drag=null;});
+    window.addEventListener("keydown",event=>{
+      race.classList.remove("pointer");
+      if (event.ctrlKey || event.altKey || event.metaKey || lesson.demo || event.target.closest?.("#lesson,.watch")) return;
+      const code = event.code;
+      if(code==="Enter" || code==="Space" || code==="ArrowUp") {
+        if (event.target.closest?.("a,button") && code!=="ArrowUp") return;
+        event.preventDefault();
+        if(event.repeat) return;
+        if(state.mode!=="running") start();
+        else jump(state);
+      }
+      if(code==="KeyA"||code==="ArrowLeft") { left=true; event.preventDefault(); }
+      if(code==="KeyD"||code==="ArrowRight") { right=true; event.preventDefault(); }
+    });
+    window.addEventListener("keyup",event=>{
+      if(event.code==="KeyA"||event.code==="ArrowLeft") left=false;
+      if(event.code==="KeyD"||event.code==="ArrowRight") right=false;
+    });
+    window.addEventListener("blur",()=>{if(!lesson.demo)resetInput();});
+    document.addEventListener("visibilitychange",()=>{ last=0;if(!lesson.demo)resetInput(); });
+    window.addEventListener("resize",()=>{view.resize();draw();});
+    function ready() {
+      view.resize();
+      draw();
+      window.relayStageMeta = meta;
+      window.relayStageResult = { get status(){return state.mode;} };
+      window.render_game_to_text = snapshot;
+      window.advanceTime = ms => {
+        simulate(Math.max(0,Number(ms)||0)/1000);
+        draw();
+        return snapshot();
+      };
+      window.relayStageDebug = {forceClear:()=>force("cleared"), forceFail:()=>force("failed"), difficultyAt};
+      RelayStageHost.onStageReady(meta);
+      requestAnimationFrame(frame);
+    }
+
+    let audio;
+    function resumeAudio() {
+      if(reducedMotion) return;
+      try {
+        const AudioCtor=window.AudioContext || window.webkitAudioContext;
+        if(!AudioCtor) return;
+        audio ||= new AudioCtor();
+        if(audio.state==="suspended") audio.resume().catch(()=>{});
+      } catch { /* Audio is optional. */ }
+    }
+    function playSfx(kind) {
+      if(lesson.demo || !audio || audio.state!=="running") return;
+      const [from,to,length,level] = {
+        crack:[220,66,.17,.04], jump:[315,740,.13,.047], land:[180,56,.12,.08],
+        fall:[119,29,.41,.09], finish:[480,1120,.31,.06], bonus:[550,960,.16,.037], spin:[680,1240,.12,.028],
+      }[kind];
+      const tone=audio.createOscillator(), gain=audio.createGain(), now=audio.currentTime;
+      tone.type=kind==="crack"?"sawtooth":"triangle";
+      tone.frequency.setValueAtTime(from,now);
+      tone.frequency.exponentialRampToValueAtTime(to,now+length);
+      gain.gain.setValueAtTime(level,now);
+      gain.gain.exponentialRampToValueAtTime(.0001,now+length);
+      tone.connect(gain).connect(audio.destination);
+      tone.start(now); tone.stop(now+length+.01);
+    }
+    view.loaded.catch(error=>{
+      console.warn("빙하 재질을 불러오지 못했습니다.",error);
+      if(webgl) {
+        view=flatGlacier(canvas);
+        webgl=false;
+        return view.loaded.catch(()=>{});
+      }
+    }).then(ready);
+  })();
+  </script>
+</body>
+</html>

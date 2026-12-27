@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>보물 잠수</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffdd66;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="보물 잠수">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 끌어서 잠수 방향 조절, 떼면 감속. 방향키 수영　손을 떼면 감속. 보물 5개를 싣고 수면 귀환. 산소 고갈 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="보물 잠수" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"아래로 끌어 바닷속으로 내려가요"],[9,"장애물이 보이면 옆으로 돌아가요"],[22,"보물 쪽으로 계속 잠수해요"],[37,"보물에 닿으면 산소도 채워져요"]],"end":45,"moves":[[0,0.5,0.5],[0,0.39206,0.67192],[15,0.34936,0.6343],[16,0.42141,0.56432],[18,0.4813,0.49534],[34,0.45359,0.54125],[36,0.4927,0.49464],[39,0.68569,0.58203]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/rigid.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/reef/blue.js"></script>
+  <script src="../sdk/v2/reef/salvage.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/sea/deep.js"></script>
+  <script src="../sdk/v2/sea/diver.js"></script>
+  <script src="../sdk/v2/scenes/coralsea.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "treasure-dive",
+      "title": "보물 잠수",
+      "description": "수몰된 도시에서 기둥 사이를 누비며 보물을 회수하세요. 해파리를 피하고 남은 산소로 수면까지 올라와야 합니다.",
+      "creator": "Anonymous Creator",
+      "genre": "Oxygen management",
+      "clearCondition": "보물 5개를 싣고 수면 귀환",
+      "failCondition": "산소 고갈 또는 시간 초과",
+      "controls": "끌어서 잠수 방향 조절, 떼면 감속",
+      "estimatedSeconds": 55,
+      "caption": "DIVE　/　THE SUNKEN CITY",
+      "keys": "방향키 수영　손을 떼면 감속",
+      "win": "바다의 보물 회수",
+      "tip": "분홍 해파리를 크게 돌아가세요. 마지막 상자를 찾으면 위로 끌어 수면으로 올라오세요.",
+      "brief": "해파리 사이를 헤엄쳐 상자 다섯 개를 열고 수면으로 돌아오세요.",
+      "instruction": "끌어서 좌우와 깊이를 조절하세요. 물살이 앞으로 밀어 줍니다. 상자를 열면 산소가 차고 짐이 무거워집니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

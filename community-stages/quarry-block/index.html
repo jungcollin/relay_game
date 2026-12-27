@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>채석 블록</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffbf45;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="채석 블록">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 끌어 조준 · 손을 떼고 꾹 눌러 하강 · 떼어 감속. 방향키 이동 · Space 하강 · 떼면 제동. 빈 받침에 석재 4개 안착. 석재 파손, 일꾼 충돌 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="채석 블록" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"돌을 끌어 빈 받침 위에 맞춰요"],[6,"흔들림이 멎으면 길게 눌러 내려요"],[20,"닿기 전 손을 떼어 속도를 줄여요"],[32,"흔들림 없이 내려놓으면 성공!"]],"end":46,"moves":[[0,0.5,0.5],[0,0.27967,0.43234],[0],[8,0.5,0.62],[24],[29,0.5,0.62],[34],[42,0.5,0.5],[42,0.71768,0.43347],[42]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/scenes/badlands.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "quarry-block",
+      "title": "채석 블록",
+      "description": "채석장 위에서 움직이는 크레인입니다. 작업자가 지나갈 때는 멈추고 출렁임이 가라앉으면 부드럽게 내려놓으세요.",
+      "creator": "collin",
+      "genre": "3D block lowering",
+      "clearCondition": "빈 받침에 석재 4개 안착",
+      "failCondition": "석재 파손, 일꾼 충돌 또는 시간 초과",
+      "controls": "끌어 조준 · 손을 떼고 꾹 눌러 하강 · 떼어 감속",
+      "estimatedSeconds": 38,
+      "caption": "GANTRY CRANE　/　STONE QUARRY",
+      "keys": "방향키 이동 · Space 하강 · 떼면 제동",
+      "win": "석재 네 개 안착",
+      "tip": "돌 아래 고리가 실제 착지 위치입니다. 흔들림이 잦아들면 내려가고, 제동 표시가 뜰 때 손을 떼세요. 마지막은 짧게 눌러 조정하세요.",
+      "brief": "일꾼을 피해 빈 받침 네 곳에 석재를 한 개씩 놓으세요.",
+      "instruction": "끌어서 바닥의 조준점을 옮기세요. 손을 뗀 뒤 다시 꾹 누르면 내려갑니다. 착지 직전에 떼어 속도를 줄이고 가볍게 다시 누르세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

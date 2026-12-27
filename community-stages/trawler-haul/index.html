@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>저인망</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffd347;--title:10.00vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="저인망">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 위아래로 그물 이동, 만선 후 길게 눌러 감기. ↑ ↓ 그물 깊이　스페이스를 눌러 감기. 어군 7무리 포획 후 양망. 바닥 걸림, 그물 파손, 어획 부족 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="저인망" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"위아래로 끌어 그물을 물고기 높이에 맞춰요"],[12,"물고기 떼를 지날 때까지 깊이를 유지해요"],[29,"한 무리 포획! 다음 떼를 따라가요"],[43,"바닥에 닿지 않게 그물을 내려요"]],"end":53,"moves":[[0,0.5,0.5],[0,0.6,0.48103],[9,0.6,0.50144],[12,0.6,0.52008],[16,0.6,0.53998],[19,0.6,0.51722],[30,0.6,0.43059],[32,0.6,0.39837],[34,0.6,0.36776],[36,0.6,0.34091],[38,0.6,0.31953],[41,0.6,0.30009],[49,0.6,0.32153],[52,0.6,0.39527]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/prepare.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/sea/boat.js"></script>
+  <script src="../sdk/v2/sea/ship.js"></script>
+  <script src="../sdk/v2/sea/deep.js"></script>
+  <script src="../sdk/v2/scenes/estuary.js"></script>
+  <script src="../sdk/v2/scenes/seabed.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "trawler-haul",
+      "title": "저인망",
+      "description": "해저 지형을 따라 그물의 입구를 조정하고 조류에 실려 오는 물고기를 잡으세요. 만선 후에는 줄의 장력을 보며 감아야 합니다.",
+      "creator": "collin",
+      "genre": "3D bottom trawl",
+      "clearCondition": "어군 7무리 포획 후 양망",
+      "failCondition": "바닥 걸림, 그물 파손, 어획 부족 또는 시간 초과",
+      "controls": "위아래로 그물 이동, 만선 후 길게 눌러 감기",
+      "estimatedSeconds": 49,
+      "caption": "Fishing　/　Trawl",
+      "keys": "↑ ↓ 그물 깊이　스페이스를 눌러 감기",
+      "win": "어획물 인양 완료",
+      "tip": "바닥을 따라 움직이세요. 빨간 아랫줄이 바위에 걸리지 않게 턱 앞에서 미리 올리세요.",
+      "brief": "어군 일곱 무리를 그물에 담아 배로 끌어올리세요.",
+      "instruction": "위아래로 끌어 그물 입구를 물고기에 맞추세요. 만선이 되면 줄이 끊어지기 전에 손을 떼며 감으세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

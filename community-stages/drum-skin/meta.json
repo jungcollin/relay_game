@@ -1,0 +1,16 @@
+{
+  "id": "drum-skin",
+  "title": "북가죽",
+  "description": "네 개의 고리를 각각 당긴 뒤 채로 두드려 북을 조율합니다. 옆 고리와 이어진 가죽이 풀리기 전에 음을 맞추세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D drum tuning",
+  "clearCondition": "네 고리 모두 기준 음에 맞춰 시험타",
+  "failCondition": "북가죽 찢김 · 34초 초과",
+  "controls": "고리를 안팎으로 끌기, 탭해 소리 확인",
+  "estimatedSeconds": 34,
+  "supportsPortrait": true
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>수정 바늘골</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <style>:root{--accent:#90f6fa;--title:6.33vw;--ink:#101c29;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="수정 바늘골">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 좌우 드래그로 이동, 길게 눌러 우산 전개. ← → 이동 · Space 길게 눌러 우산. 협곡 바닥에 도착하면 클리어. 피격 3회 또는 제한 시간 초과 시 실패.</p>
+    <canvas id="game" tabindex="0" aria-label="수정 바늘골" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"왼쪽으로 끌어 바늘을 피해요"],[18,"빈틈을 따라 오른쪽으로 움직여요"],[27,"바늘비가 오면 꾹 눌러 우산을 펴요"],[42,"비가 그치면 손을 떼요"]],"end":50,"moves":[[0,0.5,0.5],[0,0.23842,0.53],[1],[26,0.5,0.5],[26,0.68325,0.53],[27],[32,0.68325,0.56],[42]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/scenes/cavern.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "needle-canyon",
+      "title": "수정 바늘골",
+      "description": "우산으로 수정 바늘비를 막고 협곡의 가시 사이를 빠져나가 호수까지 내려가세요.",
+      "creator": "collin",
+      "genre": "3D umbrella descent",
+      "clearCondition": "협곡 바닥에 도착하면 클리어",
+      "failCondition": "피격 3회 또는 제한 시간 초과 시 실패",
+      "controls": "좌우 드래그로 이동, 길게 눌러 우산 전개",
+      "estimatedSeconds": 40,
+      "caption": "Crystal rain　/　Descent",
+      "keys": "← → 이동 · Space 길게 눌러 우산",
+      "win": "수정 호수 도착",
+      "tip": "우산은 위에서 떨어지는 바늘을 막습니다. 분홍 수정의 좁은 틈에서는 접고 내려가세요.",
+      "brief": "수정 사이를 지나 협곡 바닥에 무사히 내려가세요.",
+      "instruction": "좌우로 끌어 분홍 바늘을 피하세요. 바늘비가 오면 길게 눌러 우산을 펼치고, 그치면 손을 떼세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

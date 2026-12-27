@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>스프링보드</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/arena/track.css">
+  <style>:root{--accent:#5cfaff;--title:7.60vw;--ink:#081327;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="스프링보드">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 탭해 뛰고 꾹 눌렀다 놓기, 위아래로 자세 조절. 스페이스로 점프·홀드 후 놓기　↑ ↓ 회전 조절. 수직 입수 세 번. 발판 이탈, 입수각 초과 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="스프링보드" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"발판 끝 쪽으로 걸어갈 때까지 기다려요"],[26,"초록 칸에서 한 번 탭해 뛰어요"],[40,"곧바로 다시 길게 눌러 판을 휘어요"],[55,"아래 눈금이 초록에 들면 손을 떼요"],[66,"공중에서 위아래로 끌어 입수 각도를 맞춰요"],[84,"손을 떼고 물속으로 곧게 들어가요"],[108,"몸이 곧을수록 높은 점수를 받아요"]],"end":113,"moves":[[40,0.48,0.55],[41],[45,0.48,0.55],[62],[67,0.5,0.5],[68,0.54,0.359],[74,0.54,0.39303],[77,0.54,0.42783],[81,0.54,0.45947],[85]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/scenes/aquatic.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "springboard",
+      "title": "스프링보드",
+      "description": "3m 스프링보드에서 반발력을 끌어내고 공중에서 몸을 펴며 수직 입수를 노리세요.",
+      "creator": "collin",
+      "genre": "3D springboard dive",
+      "clearCondition": "수직 입수 세 번",
+      "failCondition": "발판 이탈, 입수각 초과 또는 시간 초과",
+      "controls": "탭해 뛰고 꾹 눌렀다 놓기, 위아래로 자세 조절",
+      "estimatedSeconds": 32,
+      "caption": "Diving　/　3 metre",
+      "keys": "스페이스로 점프·홀드 후 놓기　↑ ↓ 회전 조절",
+      "win": "완벽한 입수",
+      "tip": "회전이 부족하면 위로, 넘치면 아래로 끌어 보세요. 입수각이 초록 구간에 오면 손을 떼세요.",
+      "brief": "스프링보드를 밟고 세 번 수직으로 입수하세요.",
+      "instruction": "초록 구간에서 탭해 뛰고 길게 눌러 판을 누르세요. 놓아 도약한 뒤 위아래로 끌어 입수각을 조절하세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

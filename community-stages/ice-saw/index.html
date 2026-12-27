@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>빙판 톱</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffb127;--title:9.50vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="빙판 톱">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 화살표대로 끌어 톱질, 길게 눌러 견인. 방향키 톱질　스페이스 길게 견인. 썰매에 얼음 4덩이 싣기. 빙판 붕괴, 얼음 침몰 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="빙판 톱" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"오른쪽으로 끌어 첫 변을 잘라요"],[8,"다음 화살표를 따라 위로 끌어요"],[17,"왼쪽과 아래쪽도 같은 방식으로 잘라요"],[35,"얼음이 떨어지면 놓고 다시 길게 눌러요"],[56,"썰매까지 끌어 올려요"]],"end":68,"moves":[[0,0.5,0.5],[0,0.681,0.5],[9,0.5,0.319],[18,0.319,0.5],[27,0.5,0.681],[36],[37,0.5,0.5],[61]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/frost/ice.js"></script>
+  <script src="../sdk/v2/sea/pack.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/sea/ship.js"></script>
+  <script src="../sdk/v2/frost/camp.js"></script>
+  <script src="../sdk/v2/scenes/dusk.js"></script>
+  <script src="../sdk/v2/scenes/glacier.js"></script>
+  <script src="../sdk/v2/scenes/floe.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "ice-saw",
+      "title": "빙판 톱",
+      "description": "얼음톱으로 빙판의 네 변을 켜고 떠오른 얼음을 갈고리로 건지세요. 톱이 선을 벗어나면 발밑으로 균열이 번집니다.",
+      "creator": "collin",
+      "genre": "3D ice harvesting",
+      "clearCondition": "썰매에 얼음 4덩이 싣기",
+      "failCondition": "빙판 붕괴, 얼음 침몰 또는 시간 초과",
+      "controls": "화살표대로 끌어 톱질, 길게 눌러 견인",
+      "estimatedSeconds": 48,
+      "caption": "ICE HARVEST　/　HAND SAW",
+      "keys": "방향키 톱질　스페이스 길게 견인",
+      "win": "썰매에 네 덩이 적재",
+      "tip": "모서리를 지나 계속 밀면 발밑이 갈라집니다. 마지막 변을 자른 뒤 곧바로 훅을 당기세요.",
+      "brief": "얼음 네 덩이를 잘라 띄우고 썰매에 실으세요.",
+      "instruction": "화살표 방향으로 끌고 있으면 톱이 나갑니다. 모서리에서 방향을 바꾸세요. 얼음이 뜨면 손을 뗐다가 꾹 눌러 낚아채세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

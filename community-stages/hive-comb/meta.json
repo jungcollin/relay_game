@@ -1,0 +1,16 @@
+{
+  "id": "hive-comb",
+  "title": "벌집 채밀",
+  "description": "나무틀 위의 봉한 꿀방을 골라 밀랍을 잘라 내세요. 경비벌이 돌아보는 순간 손을 멈춰야 합니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D hive harvest",
+  "clearCondition": "밀랍을 벗겨 꿀방 6칸 채밀",
+  "failCondition": "벌에 세 번 쏘이거나 시간 초과",
+  "controls": "꿀방 안을 좌우로 문질러 자르기 · 바라볼 때 멈추기",
+  "estimatedSeconds": 38,
+  "supportsPortrait": true
+}

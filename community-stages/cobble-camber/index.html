@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>마차길 포석</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#77edff;--title:6.33vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="마차길 포석">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 돌을 위아래로 끌어 조절 · 꾹 눌러 물 붓기. ← → 선택　↑ ↓ 높이　스페이스 물 붓기. 포석 3구간의 배수 시험 통과. 돌이 뜨거나 물이 계속 고이거나 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="마차길 포석" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"첫 돌을 위로 끌어 높이를 맞춰요"],[8,"다음 돌은 아래로 내려요"],[17,"흰 선을 따라 돌마다 높이를 바꿔요"],[35,"자리를 맞추면 길게 눌러 물을 부어요"],[62,"물이 빠지면 길이 완성돼요"]],"end":67,"moves":[[0,0.182,0.52],[2,0.182,0.504],[3,0.182,0.488],[4,0.182,0.472],[5,0.182,0.456],[6,0.182,0.44],[7,0.182,0.424],[8],[9,0.341,0.52],[11,0.341,0.536],[12,0.341,0.552],[13,0.341,0.568],[14,0.341,0.584],[15],[16,0.5,0.52],[18,0.5,0.504],[19,0.5,0.488],[20,0.5,0.472],[21,0.5,0.456],[22,0.5,0.44],[23,0.5,0.42462],[24],[25,0.659,0.52],[27,0.659,0.536],[28,0.659,0.552],[29,0.659,0.568],[30],[31,0.818,0.52],[33,0.818,0.504],[34,0.818,0.488],[35,0.818,0.472],[36,0.818,0.456],[37],[37,0.818,0.456],[43]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/builder/masonry.js"></script>
+  <script src="../sdk/v2/air/town.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/river/horse.js"></script>
+  <script src="../sdk/v2/river/cart.js"></script>
+  <script src="../sdk/v2/farm/pail.js"></script>
+  <script src="../sdk/v2/scenes/hamlet.js"></script>
+  <script src="../sdk/v2/scenes/limestone.js"></script>
+  <script src="../sdk/v2/scenes/terracotta.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "cobble-camber",
+      "title": "마차길 포석",
+      "description": "골목의 포석을 하나씩 받쳐 빗물이 빠지는 경사를 만드세요. 물을 부어 고인 자리를 찾고 마차가 지날 길을 내세요.",
+      "creator": "collin",
+      "genre": "3D cobblestone",
+      "clearCondition": "포석 3구간의 배수 시험 통과",
+      "failCondition": "돌이 뜨거나 물이 계속 고이거나 시간 초과",
+      "controls": "돌을 위아래로 끌어 조절 · 꾹 눌러 물 붓기",
+      "estimatedSeconds": 48,
+      "caption": "COBBLESTONE　/　CAMBER",
+      "keys": "← → 선택　↑ ↓ 높이　스페이스 물 붓기",
+      "win": "마차길 개통",
+      "tip": "양옆 돌도 조금씩 움직입니다. 물이 고인 곳은 돌을 다시 끌어 맞춘 뒤 물을 부으세요.",
+      "brief": "마차길의 가운데를 높여 양옆으로 물을 흘려보내세요.",
+      "instruction": "돌을 위아래로 끌어 윗면을 금색 선에 맞추세요. 다섯 돌의 눈금이 맞으면 화면을 꾹 눌러 물을 부으세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

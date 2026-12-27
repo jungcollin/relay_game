@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>시계 바늘</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#6efec6;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="시계 바늘">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 길게 눌러 매달리기 · 짧게 탭해 점프. 스페이스 길게 잡기 · 짧게 점프. 시침을 거쳐 12시 종 울리기. 추락 · 중앙 톱니 접촉 · 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="시계 바늘" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"화면을 꾹 눌러 바늘 끝으로 올라가요"],[21,"손을 잠깐 떼면 악력이 돌아와요"],[36,"다시 길게 눌러 끝에서 버텨요"],[54,"고리가 초록일 때 놓고 짧게 탭해요"],[68,"다음 바늘을 잡았어요"]],"end":75,"moves":[[0,0.5,0.5],[24],[37,0.5,0.5],[58],[59,0.48,0.55],[59],[69,0.48,0.55]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/atelier/gears.js"></script>
+  <script src="../sdk/v2/clockwork/dial.js"></script>
+  <script src="../sdk/v2/scenes/chronos.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "clock-ride",
+      "title": "시계 바늘",
+      "description": "한밤의 시계탑에서 돌아가는 바늘에 매달리세요. 악력을 아껴 가며 올라 시침으로 건너가고, 마지막 도약으로 12시 종을 울립니다.",
+      "creator": "collin",
+      "genre": "3D clock riding",
+      "clearCondition": "시침을 거쳐 12시 종 울리기",
+      "failCondition": "추락 · 중앙 톱니 접촉 · 시간 초과",
+      "controls": "길게 눌러 매달리기 · 짧게 탭해 점프",
+      "estimatedSeconds": 36,
+      "caption": "CLOCK TOWER　/　MIDNIGHT",
+      "keys": "스페이스 길게 잡기 · 짧게 점프",
+      "win": "자정의 종이 울렸어요",
+      "tip": "누르지 않으면 톱니 쪽으로 미끄러집니다. 짧게 탭할 때만 점프하니 초록 신호가 오기 전에는 길게 잡으세요.",
+      "brief": "분침에서 시침으로 건너가 12시 종을 울리세요.",
+      "instruction": "길게 누르면 바늘 끝으로 기어오릅니다. 악력이 줄면 잠깐 놓으세요. 고리가 초록으로 변하면 손을 떼고 짧게 탭해 점프하세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

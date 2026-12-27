@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>이온 슬링</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/space/suit.css">
+  <style>:root{--accent:#7dfdff;--title:7.60vw;--ink:#090f1d;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="이온 슬링">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 드래그로 조준 발사, 탭으로 궤도 수정. 좌우로 방향 · 상하로 속도 · Space 발사 · 비행 중 방향키와 Space로 보정. 중계 부표 4개를 통과하면 클리어. 행성에 충돌하거나 계 밖으로 나가면 실패.</p>
+    <canvas id="game" tabindex="0" aria-label="이온 슬링" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"위로 밀며 점선이 닿을 곳을 봐요"],[6,"점선이 하늘색이면 손을 떼요"],[17,"빗나갈 때만 원하는 방향을 탭해요"],[43,"그대로 두어도 명중할 수 있어요"],[68,"첫 번째 중계기에 닿았어요"]],"end":72,"moves":[[0,0.5,0.65],[1,0.48112,0.49343],[10]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/space/outer.js"></script>
+  <script src="../sdk/v2/scenes/umbra.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "ion-sling",
+      "title": "이온 슬링",
+      "description": "행성 중력으로 궤도를 꺾어 중계 부표를 꿰뚫는 이온 탐사선.",
+      "creator": "collin",
+      "genre": "3D gravity slingshot",
+      "clearCondition": "중계 부표 4개를 통과하면 클리어",
+      "failCondition": "행성에 충돌하거나 계 밖으로 나가면 실패",
+      "controls": "드래그로 조준 발사, 탭으로 궤도 수정",
+      "estimatedSeconds": 37,
+      "caption": "Gravity assist　/　04",
+      "keys": "좌우로 방향 · 상하로 속도 · Space 발사 · 비행 중 방향키와 Space로 보정",
+      "win": "중계망 연결",
+      "tip": "행성 바로 옆에서 더 크게 휘어집니다. 위로 짧게 끌어 본 뒤 각도를 조금씩 조절하세요.",
+      "brief": "행성의 중력으로 궤도를 휘어 부표 네 곳을 이으세요.",
+      "instruction": "위로 끌어 방향과 속도를 정하세요. 점선이 하늘색일 때 놓아 발사하고, 비행 중에는 원하는 방향을 탭해 보정합니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

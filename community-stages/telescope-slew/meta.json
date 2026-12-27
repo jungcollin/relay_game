@@ -1,0 +1,16 @@
+{
+  "id": "telescope-slew",
+  "title": "망원 추적",
+  "description": "천문대의 적도의식 망원경으로 구름과 오차를 피해 혜성의 움직임을 담으세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D equatorial mount",
+  "clearCondition": "혜성 사진 다섯 장 촬영",
+  "failCondition": "시야 이탈, 구름 촬영 또는 관측 시간 초과",
+  "controls": "드래그로 추적, 탭으로 노출",
+  "estimatedSeconds": 36,
+  "supportsPortrait": true
+}

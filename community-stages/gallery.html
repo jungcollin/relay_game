@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>스테이지 — One Life Relay</title>
+    <meta name="description" content="One Life Relay의 모든 게임을 골라서 해 보세요. 분류와 이름, 만든이로 찾을 수 있습니다." />
+    <link rel="canonical" href="https://relay.collinworks.dev/community-stages/gallery.html" />
+    <meta name="theme-color" content="#0c0c0d" />
+    <link rel="icon" href="../favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png?v=20260908" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=20260908" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+    <link rel="stylesheet" href="../styles.css?v=20261228b" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
+    <header class="site-header">
+      <a class="site-mark" href="../index.html" aria-label="One Life Relay 홈">One Life Relay</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="../community-stages/gallery.html" aria-current="page">스테이지</a>
+        <a href="../rank.html">랭킹</a>
+        <a href="../make.html">게임 만들기</a>
+      </nav>
+    </header>
+    <main id="main-content" tabindex="-1">
+      <div class="list-head">
+        <h1>스테이지 <b id="gallery-count"></b></h1>
+        <label class="search">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.4" fill="none"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <span class="sr-only">검색</span>
+          <input id="gallery-search" type="search" placeholder="이름, 조건, 만든이…" autocomplete="off" />
+        </label>
+        <label class="sort">
+          <span class="sr-only">정렬</span>
+          <select id="gallery-sort">
+            <option value="pick">추천순</option>
+            <option value="popular">인기순</option>
+            <option value="newest">최신순</option>
+            <option value="name">이름순</option>
+          </select>
+        </label>
+      </div>
+      <div id="gallery-groups" class="chips" role="group" aria-label="분류"></div>
+      <p id="gallery-feedback" class="list-feedback" aria-live="polite"></p>
+      <ul id="gallery-grid" class="card-grid"></ul>
+      <p id="gallery-empty" class="list-empty" hidden>조건에 맞는 게임이 없습니다. 검색어를 지우거나 다른 분류를 골라 보세요.</p>
+      <button id="gallery-more" class="more-button" type="button" hidden>더 보기</button>
+    </main>
+    <footer class="site-footer">
+      <span>© 2026 One Life Relay</span>
+      <nav aria-label="사이트">
+        <a href="../about.html">서비스 소개</a>
+        <a href="../community-stages/creators.html">만든이</a>
+        <a href="https://jungcollin.github.io/collin-portfolio" target="_blank" rel="noopener noreferrer">포트폴리오</a>
+        <a href="https://buymeacoffee.com/collinworks" target="_blank" rel="noopener noreferrer">후원</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+        <a href="../terms.html">이용약관</a>
+      </nav>
+    </footer>
+
+    <script src="./relay-runtime.js?v=20261228"></script>
+    <script src="./registry.js?v=20261228"></script>
+    <script src="../assets/media/index.js?v=20261228"></script>
+    <script src="../app/ui/site.js?v=20261228"></script>
+    <script src="../app/domain/gallery-filter.js?v=20261228"></script>
+    <script src="../app/domain/events.js?v=20261228"></script>
+    <script src="../app/infrastructure/local-storage.js?v=20261228"></script>
+    <script src="../app/infrastructure/api-client.js?v=20261228"></script>
+    <script src="./relay-api.js?v=20261228"></script>
+    <script src="./likes-client.js?v=20261228"></script>
+    <script src="./gallery.js?v=20261228"></script>
+  </body>
+</html>

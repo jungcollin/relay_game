@@ -1,0 +1,16 @@
+{
+  "id": "cave-survey",
+  "title": "동굴 측량",
+  "description": "헤드램프를 끄고 켜며 지하 동굴을 측량하세요. 사방의 좁은 틈을 지나 입구로 돌아오면 측선이 이어집니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D cave survey",
+  "clearCondition": "네 측점을 잇고 입구에서 마지막 측량",
+  "failCondition": "배터리 방전, 틈에 끼거나 시간 초과",
+  "controls": "방향으로 끌어 이동 · 탭으로 램프 · 꾹 눌러 측량",
+  "estimatedSeconds": 52,
+  "supportsPortrait": true
+}

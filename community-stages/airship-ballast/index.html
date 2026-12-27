@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>비행선 밸러스트</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <style>:root{--accent:#ffca4f;--title:4.75vw;--ink:#101c29;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="비행선 밸러스트">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 위로 밀면 상승, 아래로 밀면 하강, 좌우로 이동. 방향키 또는 WASD로 조종. 고리 6개를 통과하면 클리어. 실속하거나 구조에 충돌하면 실패.</p>
+    <canvas id="game" tabindex="0" aria-label="비행선 밸러스트" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"위로 조금 밀어 모래를 버리면 떠올라요"],[18,"너무 높으면 아래로 살짝 당겨요"],[35,"좌우로 조정하며 고리 중앙을 겨냥해요"],[61,"첫 고리를 통과해요"]],"end":70,"moves":[[0,0.5,0.5],[0,0.30465,0.2151],[2,0.40125,0.21564],[4,0.4372,0.32193],[6,0.45051,0.43051],[8,0.45493,0.50703],[22,0.48906,0.55589],[29,0.50637,0.48594],[40,0.57837,0.47543],[46,0.51247,0.50026],[61,0.47558,0.55426],[66,0.7907,0.2151]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/air/clouds.js"></script>
+  <script src="../sdk/v2/air/envelope.js"></script>
+  <script src="../sdk/v2/scenes/sunrise.js"></script>
+  <script src="../sdk/v2/scenes/cumulus.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "airship-ballast",
+      "title": "비행선 밸러스트",
+      "description": "구름 위의 첨탑 사이에서 비행선의 무게와 부력을 조절해 금빛 고리를 지나세요.",
+      "creator": "collin",
+      "genre": "3D rigid airship",
+      "clearCondition": "고리 6개를 통과하면 클리어",
+      "failCondition": "실속하거나 구조에 충돌하면 실패",
+      "controls": "위로 밀면 상승, 아래로 밀면 하강, 좌우로 이동",
+      "estimatedSeconds": 44,
+      "caption": "Aerostat　/　Sky towers",
+      "keys": "방향키 또는 WASD로 조종",
+      "win": "비행선 접안",
+      "tip": "조종을 멈춰도 기체가 밀립니다. 고리 중앙에 닿기 전에 손을 떼세요.",
+      "brief": "모래와 가스를 아껴 탑 사이의 고리 여섯 개를 통과하세요.",
+      "instruction": "위로 끌면 모래를 버려 상승하고, 아래로 끌면 가스를 빼 하강합니다. 좌우로 방향을 잡으세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

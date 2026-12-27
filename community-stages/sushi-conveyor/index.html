@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>스시 컨베이어</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffbf59;--title:5.43vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="스시 컨베이어">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 이동하는 접시에서 주문과 같은 초밥 탭. 스페이스로 가운데 금색 표시 위 접시 선택. 주문 8개를 정확히 완성. 오선택 3회 또는 주문당 15초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="스시 컨베이어" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"주문한 초밥과 같은 접시를 찾아요"],[8,"지나가는 접시를 한 번 눌러요"],[15,"다음 주문에 적힌 개수도 확인해요"],[35,"두 접시라면 같은 초밥을 두 번 골라요"]],"end":49,"moves":[[10,0.5,0.531],[10],[44,0.5,0.531],[44]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/lab/readout.js"></script>
+  <script src="../sdk/v2/scenes/izakaya.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "sushi-conveyor",
+      "title": "스시 컨베이어",
+      "description": "저녁 항구의 작은 회전초밥집에서 연어, 참치, 문어 등 여섯 가지 초밥을 손님이 주문한 수량만큼 골라 내세요.",
+      "creator": "Anonymous Creator",
+      "genre": "Arcade selection",
+      "clearCondition": "주문 8개를 정확히 완성",
+      "failCondition": "오선택 3회 또는 주문당 15초 초과",
+      "controls": "이동하는 접시에서 주문과 같은 초밥 탭",
+      "estimatedSeconds": 120,
+      "caption": "HARBOR　/　EIGHT ORDERS",
+      "keys": "스페이스로 가운데 금색 표시 위 접시 선택",
+      "win": "여덟 손님 모두 대접했어요",
+      "tip": "주문판에서 초밥 모양과 남은 수량을 확인하세요. 같은 메뉴가 계속 돌아오니 서둘러 다른 접시를 고르지 마세요.",
+      "brief": "회전 벨트에서 주문대로 여덟 상을 차리세요.",
+      "instruction": "주문판과 같은 초밥을 수량만큼 탭하세요. 한 주문에 15초, 손님이 늘수록 벨트가 빨라집니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

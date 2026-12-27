@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>달빛 온실</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#9af3ff;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="달빛 온실">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 거울 탭으로 회전 · 거울에서 드래그해 광선 조준. 1~6 거울 선택 · ← → 각도 조절 · 스페이스 회전. 달빛으로 꽃 5송이 피우기. 90초 안에 모두 피우지 못하면 실패.</p>
+    <canvas id="game" tabindex="0" aria-label="달빛 온실" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"거울에서 꽃봉오리를 향해 끌어요"],[6,"빛이 꽃에 닿게 잠깐 두세요"],[11,"첫 꽃이 피면 다음 꽃에 빛을 보내요"],[25,"다른 거울도 이용해 빛을 꺾어요"]],"end":45,"moves":[[0,0.32754,0.39763],[2,0.13279,0.49974],[3,0.13279,0.49974],[4,0.13279,0.49974],[5],[15,0.32754,0.39763],[17,0.32754,0.54476],[18,0.32754,0.54476],[19,0.32754,0.54476],[20],[30,0.32754,0.54476],[32,0.16444,0.63572],[33,0.16444,0.63572],[34,0.16444,0.63572],[35]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/farm/bloom.js"></script>
+  <script src="../sdk/v2/grove/glint.js"></script>
+  <script src="../sdk/v2/lab/ray.js"></script>
+  <script src="../sdk/v2/clockwork/dial.js"></script>
+  <script src="../sdk/v2/scenes/winterglass.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "moonlight-greenhouse",
+      "title": "달빛 온실",
+      "description": "유리 온실의 황동 거울 여섯 개를 돌려 달빛의 길을 이으세요. 꽃봉오리마다 빛을 머물게 해 다섯 송이를 피웁니다.",
+      "creator": "jungcollin",
+      "genre": "Mirror reflection puzzle",
+      "clearCondition": "달빛으로 꽃 5송이 피우기",
+      "failCondition": "90초 안에 모두 피우지 못하면 실패",
+      "controls": "거울 탭으로 회전 · 거울에서 드래그해 광선 조준",
+      "estimatedSeconds": 90,
+      "caption": "THE LUNARIUM　/　PHOTOTROPISM",
+      "keys": "1~6 거울 선택 · ← → 각도 조절 · 스페이스 회전",
+      "win": "달빛에 다섯 송이가 피어났어요",
+      "tip": "달빛은 거울에 닿을 때마다 방향이 바뀝니다. 꽃으로 바로 보내기 어렵다면 다른 거울을 먼저 비추세요.",
+      "brief": "여섯 거울을 돌려 잠든 꽃 다섯 송이를 깨우세요.",
+      "instruction": "빛이 닿은 거울에서 원하는 방향으로 끌면 달빛이 반사됩니다. 탭하면 조금씩 돌아가요. 꽃이 필 때까지 비추세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

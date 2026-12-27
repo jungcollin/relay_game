@@ -1,0 +1,16 @@
+{
+  "id": "ice-saw",
+  "title": "빙판 톱",
+  "description": "얼음톱으로 빙판의 네 변을 켜고 떠오른 얼음을 갈고리로 건지세요. 톱이 선을 벗어나면 발밑으로 균열이 번집니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D ice harvesting",
+  "clearCondition": "썰매에 얼음 4덩이 싣기",
+  "failCondition": "빙판 붕괴, 얼음 침몰 또는 시간 초과",
+  "controls": "화살표대로 끌어 톱질, 길게 눌러 견인",
+  "estimatedSeconds": 48,
+  "supportsPortrait": true
+}

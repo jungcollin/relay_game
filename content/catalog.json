@@ -1,0 +1,5378 @@
+{
+  "version": 1,
+  "generatedFrom": "meta.json + content/reviews.json",
+  "entries": [
+    {
+      "id": "aerial-ladder",
+      "title": "고가사다리",
+      "description": "불타는 아파트 창틀에 사다리차의 바구니를 대세요. 사다리를 길게 뻗을수록 바람에 더 많이 밀립니다.",
+      "genre": "3D aerial ladder",
+      "clearCondition": "창가의 세 사람을 태워 지상까지 구조",
+      "failCondition": "외벽 충돌, 강풍 속 과도한 연장 또는 시간 초과",
+      "controls": "드래그로 조준 · 계속 눌러 사다리 연장",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 50,
+      "thumbnail": "./aerial-ladder/thumbnail.png",
+      "path": "./aerial-ladder/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "airlock-cycle",
+      "title": "에어록",
+      "description": "기압계를 읽고 두 해치를 번갈아 열어 승무원을 귀환시키세요.",
+      "genre": "3D airlock",
+      "clearCondition": "승무원 3명을 안으로 들이면 클리어",
+      "failCondition": "해치가 동시에 열리거나 폭발 감압되면 실패",
+      "controls": "버튼으로 문 열기, 펌프 꾹 누르기, 잔해 끌어내기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 40,
+      "thumbnail": "./airlock-cycle/thumbnail.png",
+      "path": "./airlock-cycle/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "airship-ballast",
+      "title": "비행선 밸러스트",
+      "description": "구름 위의 첨탑 사이에서 비행선의 무게와 부력을 조절해 금빛 고리를 지나세요.",
+      "genre": "3D rigid airship",
+      "clearCondition": "고리 6개를 통과하면 클리어",
+      "failCondition": "실속하거나 구조에 충돌하면 실패",
+      "controls": "위로 밀면 상승, 아래로 밀면 하강, 좌우로 이동",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 44,
+      "thumbnail": "./airship-ballast/thumbnail.png",
+      "path": "./airship-ballast/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "amber-press",
+      "title": "호박 압착",
+      "description": "잎과 꽃, 곤충을 따뜻한 송진에 가두세요. 굳어 가는 모양에 따라 달라지는 압력을 읽고, 적당한 시점에 틀을 들어 올립니다.",
+      "genre": "3D resin pressing",
+      "clearCondition": "호박 네 알 굳히고 틀 열기",
+      "failCondition": "균열 · 송진 냉각 · 36초 초과",
+      "controls": "길게 눌러 호박 다지기, 손을 떼어 틀 열기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 36,
+      "thumbnail": "./amber-press/thumbnail.png",
+      "path": "./amber-press/index.html",
+      "publishedAt": "2026-09-12T00:44:00+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-resin-pressing",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "ash-ridge",
+      "title": "화산재 능선",
+      "description": "솟아오르는 화산재를 피해 무너지는 지붕 위를 달리세요. 골목을 뛰어넘으며 다섯 굴뚝의 불씨를 하나씩 챙기세요.",
+      "genre": "3D rooftop run",
+      "clearCondition": "불씨 5개 모두 지키기",
+      "failCondition": "추락, 재기둥 충돌, 불씨 유실 또는 시간 초과",
+      "controls": "좌우로 끌어 이동 · 짧게 탭해 점프",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 38,
+      "thumbnail": "./ash-ridge/thumbnail.png",
+      "path": "./ash-ridge/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-rooftop-run",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "atlas-sphere",
+      "title": "아틀라스 구",
+      "description": "하늘 유적의 기울기를 바꿔 아틀라스 구를 굴리세요. 돌다리가 무너지고 대리석 기둥이 앞길을 덮칩니다.",
+      "genre": "3D marble ruins",
+      "clearCondition": "84m 앞 제단의 중앙에 구슬 놓기",
+      "failCondition": "추락 · 기둥 충돌 · 시간 초과",
+      "controls": "상하좌우 드래그 · WASD 또는 방향키로 기울이기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 40,
+      "thumbnail": "./atlas-sphere/thumbnail.png",
+      "path": "./atlas-sphere/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-marble-ruins",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "aurora-harpoon",
+      "title": "극광 작살",
+      "description": "오로라가 비치는 유빙에서 서펀트의 파도 타는 움직임을 읽고 작살의 비행 시간만큼 앞을 겨누세요.",
+      "genre": "3D lead-shot hunt",
+      "clearCondition": "서펀트 머리 6회 명중",
+      "failCondition": "5회 빗나가거나 서펀트와 충돌",
+      "controls": "꾹 누르고 끌어 조준, 놓아 발사",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 44,
+      "thumbnail": "./aurora-harpoon/thumbnail.png",
+      "path": "./aurora-harpoon/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-lead-shot-hunt",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "avalanche-probe",
+      "title": "탐침 수색",
+      "description": "눈사태 현장 깊숙이 들어가 비콘 신호를 추적하세요. 눈 아래 단서를 따라 탐침으로 위치를 찾고 구조 깃발을 꽂습니다.",
+      "genre": "3D avalanche search",
+      "clearCondition": "매몰 위치에 깃발 꽂기",
+      "failCondition": "공기 소진, 탐침 6회 빗나감 또는 시간 초과",
+      "controls": "드래그로 이동, 탭으로 탐침, 꾹 눌러 표시",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 48,
+      "thumbnail": "./avalanche-probe/thumbnail.png",
+      "path": "./avalanche-probe/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "avalanche-sled",
+      "title": "눈사태 썰매",
+      "description": "눈을 가르며 전나무를 피해 산장까지 내려가세요.",
+      "genre": "3D sled dodge",
+      "clearCondition": "산장에 도착하면 클리어",
+      "failCondition": "나무나 절벽에 충돌하면 실패",
+      "controls": "드래그로 조향, 버튼을 길게 눌러 드리프트",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 38,
+      "thumbnail": "./avalanche-sled/thumbnail.png",
+      "path": "./avalanche-sled/index.html",
+      "publishedAt": "2026-09-12T00:08:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-sled-dodge",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "barrel-roll",
+      "title": "통 구르기",
+      "description": "알프스 농장의 내리막 247m를 달리세요. 구르는 나무통의 관성을 잡고 급커브, 돌무더기, 과속 방지턱을 넘어갑니다.",
+      "genre": "3D barrel guiding",
+      "clearCondition": "36초 안에 247m 아래 창고 도착",
+      "failCondition": "도랑 추락 · 균열 3회 · 시간 초과",
+      "controls": "좌우로 끌어 방향 바꾸기, 아래로 당겨 감속",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 36,
+      "thumbnail": "./barrel-roll/thumbnail.png",
+      "path": "./barrel-roll/index.html",
+      "publishedAt": "2026-09-12T01:44:13+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-barrel-guiding",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "beaver-weave",
+      "title": "비버 댐",
+      "description": "비버가 강물에 떠밀리기 전에 가지를 기둥 사이에 끼워 주세요. 진흙으로 물이 새는 곳을 막아 저수지를 채웁니다.",
+      "genre": "3D beaver dam",
+      "clearCondition": "가지를 엮어 저수율 88% 달성",
+      "failCondition": "댐 붕괴 또는 시간 초과",
+      "controls": "드래그로 가지 끼우기, 탭으로 진흙 메우기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 48,
+      "thumbnail": "./beaver-weave/thumbnail.png",
+      "path": "./beaver-weave/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "bee-garden",
+      "title": "꿀벌 정원",
+      "description": "꽃 여섯 송이를 잇는 비행 경로를 그리세요. 한 번에 그릴 수 있는 거리를 살피고 바람에 흔들리는 거미줄을 피하세요.",
+      "genre": "Path drawing",
+      "clearCondition": "꽃 6송이 모두 수분",
+      "failCondition": "장애물에 3회 충돌 또는 시간 초과",
+      "controls": "벌에서 출발하는 선을 그리고 놓아 비행",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 46,
+      "thumbnail": "./bee-garden/thumbnail.png",
+      "path": "./bee-garden/index.html",
+      "publishedAt": "2026-09-10T13:34:26+09:00",
+      "review": null
+    },
+    {
+      "id": "bellows-heart",
+      "title": "풀무 심장",
+      "description": "풀무를 두 번씩 눌러 화로 심장의 큰 박동과 작은 박동을 깨우세요.",
+      "genre": "3D bellows rhythm",
+      "clearCondition": "심장 박동 8회를 맞추면 클리어",
+      "failCondition": "불이 꺼지거나 과열되면 실패",
+      "controls": "고리가 겹칠 때마다 탭",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 36,
+      "thumbnail": "./bellows-heart/thumbnail.png",
+      "path": "./bellows-heart/index.html",
+      "publishedAt": "2026-09-12T00:08:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-bellows-rhythm",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "blast-charge",
+      "title": "용광로 장입",
+      "description": "장입차로 재료를 조합하고 송풍량을 조절해 선철을 네 차례 뽑으세요.",
+      "genre": "3D blast furnace",
+      "clearCondition": "선철을 네 번 뽑으면 클리어",
+      "failCondition": "노가 식거나 과열되거나 시간 초과 시 실패",
+      "controls": "재료 탭, 위아래로 불 조절, 출선 길게 누르기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 51,
+      "thumbnail": "./blast-charge/thumbnail.png",
+      "path": "./blast-charge/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "boiler-band",
+      "title": "보일러 압력",
+      "description": "네 밸브를 열고 닫아 증기기관의 압력을 다섯 단계로 안정시키세요.",
+      "genre": "3D pressure valves",
+      "clearCondition": "목표 압력을 다섯 번 유지하면 클리어",
+      "failCondition": "과압·실화 또는 시간 초과 시 실패",
+      "controls": "＋로 압력 올리기, −로 내리기, 다시 눌러 닫기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 44,
+      "thumbnail": "./boiler-band/thumbnail.png",
+      "path": "./boiler-band/index.html",
+      "publishedAt": "2026-09-12T00:08:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-pressure-valves",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "brick-helix",
+      "title": "나선 벽돌",
+      "description": "둥근 지붕 안에서 흔들리는 벽돌을 옮기고 줄눈이 굳기 전에 정렬해 나선형 벽을 닫으세요.",
+      "genre": "3D helical vault",
+      "clearCondition": "벽돌 12장으로 나선 한 바퀴 완성",
+      "failCondition": "줄눈 균열 누적, 벽 기울어짐 또는 시간 초과",
+      "controls": "상하좌우 드래그 조정 · 탭으로 줄눈 채우기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 50,
+      "thumbnail": "./brick-helix/thumbnail.png",
+      "path": "./brick-helix/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "bridge-build",
+      "title": "다리 짓기",
+      "description": "도심의 야간 부교를 연결하고 운전대를 잡으세요. 맞은편 접합부는 강물에 밀리고 도로 위에는 옆바람이 붑니다.",
+      "genre": "Length timing",
+      "clearCondition": "차량 5대를 건너보내기",
+      "failCondition": "차량 3대 추락 또는 시간 초과",
+      "controls": "꾹 눌러 다리 늘리기, 떼어 고정, 좌우로 차 이동",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 62,
+      "thumbnail": "./bridge-build/thumbnail.png",
+      "path": "./bridge-build/index.html",
+      "publishedAt": "2026-09-10T13:34:26+09:00",
+      "review": null
+    },
+    {
+      "id": "cable-car",
+      "title": "케이블카 기사",
+      "description": "야간 산악 노선을 운전하세요. 내리막과 바람에 흔들리는 객차를 달래고, 제동 거리를 읽어 세 승강장에 정확히 멈춥니다.",
+      "genre": "Speed control",
+      "clearCondition": "산악역 세 곳에 모두 정차",
+      "failCondition": "정차 실패 3회, 탈선 또는 시간 초과",
+      "controls": "길게 눌러 출발, 손을 떼어 멈추기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 59,
+      "thumbnail": "./cable-car/thumbnail.png",
+      "path": "./cable-car/index.html",
+      "publishedAt": "2026-09-10T13:34:26+09:00",
+      "review": null
+    },
+    {
+      "id": "canal-lock",
+      "title": "운하 수문",
+      "description": "화물선과 함께 계단식 운하를 건너세요. 뒷문을 잠그고 옆 칸 수위에 맞춰 화물선을 띄우거나 내려야 앞문을 열 수 있습니다.",
+      "genre": "3D canal locks",
+      "clearCondition": "화물선이 갑문 3개 통과",
+      "failCondition": "좌초, 범람 또는 시간 초과",
+      "controls": "내림·올림 길게 누르기 · 탭으로 뒷문과 앞문 조작",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 42,
+      "thumbnail": "./canal-lock/thumbnail.png",
+      "path": "./canal-lock/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-canal-locks",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "capstan-warp",
+      "title": "캡스턴 워프",
+      "description": "강풍에 밀리는 범선의 갑판에서 선원들과 함께 닻줄을 감으세요. 파도와 장력을 살피고 멈춤쇠를 제때 걸어 배를 빼내세요.",
+      "genre": "3D capstan warping",
+      "clearCondition": "6번 감아 깊은 바다 진입",
+      "failCondition": "밧줄 이탈, 선원 넘어짐 또는 시간 초과",
+      "controls": "시계 방향으로 끌어 회전 · 탭으로 멈춤쇠 고정",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 50,
+      "thumbnail": "./capstan-warp/thumbnail.png",
+      "path": "./capstan-warp/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "caravan-rope",
+      "title": "대상 밧줄",
+      "description": "낙타 다섯 마리를 한 줄로 묶어 사막을 건너세요. 뒤에서 따라오는 낙타까지 모래 구덩이를 피하고 오아시스에서 물을 먹이세요.",
+      "genre": "3D camel caravan",
+      "clearCondition": "오아시스 세 곳에서 급수",
+      "failCondition": "밧줄 파단, 모래 구덩이, 탈수 또는 급수 실패",
+      "controls": "좌우로 끌어 낙타 이끌기, 물가에서 탭해 물 먹이기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 52,
+      "thumbnail": "./caravan-rope/thumbnail.png",
+      "path": "./caravan-rope/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "carding-mill",
+      "title": "소모 기계",
+      "description": "뭉친 양모를 회전 빗으로 풀어 여섯 줄의 슬라이버를 만드세요. 원모의 양과 굵기에 따라 드럼 회전수를 바꾸세요.",
+      "genre": "3D carding engine",
+      "clearCondition": "슬라이버 6줄 완성",
+      "failCondition": "원모 엉킴 · 섬유 끊김 · 48초 초과",
+      "controls": "탭해 양털 넣기, 위아래로 끌어 속도 조절",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 48,
+      "thumbnail": "./carding-mill/thumbnail.png",
+      "path": "./carding-mill/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "cave-survey",
+      "title": "동굴 측량",
+      "description": "헤드램프를 끄고 켜며 지하 동굴을 측량하세요. 사방의 좁은 틈을 지나 입구로 돌아오면 측선이 이어집니다.",
+      "genre": "3D cave survey",
+      "clearCondition": "네 측점을 잇고 입구에서 마지막 측량",
+      "failCondition": "배터리 방전, 틈에 끼거나 시간 초과",
+      "controls": "방향으로 끌어 이동 · 탭으로 램프 · 꾹 눌러 측량",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 52,
+      "thumbnail": "./cave-survey/thumbnail.png",
+      "path": "./cave-survey/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "celadon-crack",
+      "title": "청자 빙렬",
+      "description": "가마의 열기와 바람을 맞춰 매병과 주병에 잔잔한 얼음무늬를 빚으세요.",
+      "genre": "3D celadon kiln",
+      "clearCondition": "빙렬을 낸 청자 두 점을 꺼내면 클리어",
+      "failCondition": "유약이 뜨거나 청자가 깨지거나 시간 초과 시 실패",
+      "controls": "상하 드래그로 통풍, 길게 눌러 꺼내기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 48,
+      "thumbnail": "./celadon-crack/thumbnail.png",
+      "path": "./celadon-crack/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "centrifuge-balance",
+      "title": "원심분리",
+      "description": "대칭 배치로 장치의 균형을 잡고 뚜껑을 잠그세요. 두 번 바뀌는 속도 구간을 따라가며 흔들리는 기계를 멈추세요.",
+      "genre": "3D centrifuge",
+      "clearCondition": "분리 100% 달성 후 완전 정지",
+      "failCondition": "본체 이탈 또는 시간 초과",
+      "controls": "튜브를 끌어 배치 · 가속 버튼을 길게 누르기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 46,
+      "thumbnail": "./centrifuge-balance/thumbnail.png",
+      "path": "./centrifuge-balance/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "chimney-brush",
+      "title": "굴뚝 청소",
+      "description": "벽돌 굴뚝의 흔들리는 발판을 딛고, 움직이는 그을음을 솔로 흩어 길을 내세요.",
+      "genre": "3D chimney climb",
+      "clearCondition": "발판 15곳을 따라 굴뚝 끝까지 도달",
+      "failCondition": "추락, 그을음 세 번 흡입 또는 시간 초과",
+      "controls": "좌우 점프를 눌러 거리 조절 · 솔질을 길게 눌러 준비",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 46,
+      "thumbnail": "./chimney-brush/thumbnail.png",
+      "path": "./chimney-brush/index.html",
+      "publishedAt": "2026-09-12T00:08:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-chimney-climb",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "claw-machine",
+      "title": "인형뽑기",
+      "description": "네온 오락실의 구슬 속에 일곱 친구가 기다려요. 레일을 세우고 남은 흔들림을 이용해 인형 중심을 잡으세요.",
+      "genre": "Claw timing",
+      "clearCondition": "봉제 인형 4마리를 배출구로 옮기기",
+      "failCondition": "5번 놓치거나 54초 초과",
+      "controls": "탭으로 레일 정지 · 다시 탭해 하강",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 54,
+      "thumbnail": "./claw-machine/thumbnail.png",
+      "path": "./claw-machine/index.html",
+      "publishedAt": "2026-09-10T13:34:26+09:00",
+      "review": null
+    },
+    {
+      "id": "cliff-belay",
+      "title": "확보 강하",
+      "description": "바위 절벽 위 확보자가 되어 들것을 하강시키세요. 빠른 낙석 회피, 뜨거워지는 제동 장치와 마지막 착지까지 손으로 조절합니다.",
+      "genre": "3D casualty lower",
+      "clearCondition": "들것을 천천히 착지시키기",
+      "failCondition": "낙석, 로프 손상, 착지 충격 또는 시간 초과",
+      "controls": "꾹 눌러 속도 줄이기, 짧게 탭해 낙석 피하기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 48,
+      "thumbnail": "./cliff-belay/thumbnail.png",
+      "path": "./cliff-belay/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "clock-repair",
+      "title": "시계 수리공",
+      "description": "회중시계 세 대를 정밀 수리하세요. 림에 각인된 숫자로 알맞은 톱니를 골라 넣고 손끝으로 태엽의 장력을 맞춥니다.",
+      "genre": "Gear puzzle",
+      "clearCondition": "회중시계 3대 가동",
+      "failCondition": "90초 초과",
+      "controls": "끌어 톱니 배치 · 길게 눌러 태엽 감기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 90,
+      "thumbnail": "./clock-repair/thumbnail.png",
+      "path": "./clock-repair/index.html",
+      "publishedAt": "2026-09-10T13:34:26+09:00",
+      "review": null
+    },
+    {
+      "id": "clock-ride",
+      "title": "시계 바늘",
+      "description": "한밤의 시계탑에서 돌아가는 바늘에 매달리세요. 악력을 아껴 가며 올라 시침으로 건너가고, 마지막 도약으로 12시 종을 울립니다.",
+      "genre": "3D clock riding",
+      "clearCondition": "시침을 거쳐 12시 종 울리기",
+      "failCondition": "추락 · 중앙 톱니 접촉 · 시간 초과",
+      "controls": "길게 눌러 매달리기 · 짧게 탭해 점프",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 36,
+      "thumbnail": "./clock-ride/thumbnail.png",
+      "path": "./clock-ride/index.html",
+      "publishedAt": "2026-09-12T00:44:00+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-clock-riding",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "cloud-chamber",
+      "title": "안개상자",
+      "description": "유리 안개상자의 압력과 냉각을 조절하세요. 선명한 궤적이 피어오르는 짧은 순간을 포착해 다섯 장의 관측 사진을 남깁니다.",
+      "genre": "3D cloud chamber",
+      "clearCondition": "서로 다른 궤적 5개 촬영",
+      "failCondition": "과팽창 · 결빙 · 시간 초과",
+      "controls": "꾹 눌러 팽창, 좌우로 온도 조절, 탭해 촬영",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 46,
+      "thumbnail": "./cloud-chamber/thumbnail.png",
+      "path": "./cloud-chamber/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "cloud-scoop",
+      "title": "구름 양떼",
+      "description": "먹구름을 피해 몽실몽실한 구름 양들을 하늘 목장으로 데려오세요.",
+      "genre": "3D cloud herding",
+      "clearCondition": "구름 양 6마리를 우리에 넣으면 클리어",
+      "failCondition": "폭풍 구름을 3번 뜨면 실패",
+      "controls": "끌어서 그물 이동, 손을 떼면 뜨기·놓기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 35,
+      "thumbnail": "./cloud-scoop/thumbnail.png",
+      "path": "./cloud-scoop/index.html",
+      "publishedAt": "2026-09-12T00:44:00+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-cloud-herding",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "cobble-camber",
+      "title": "마차길 포석",
+      "description": "골목의 포석을 하나씩 받쳐 빗물이 빠지는 경사를 만드세요. 물을 부어 고인 자리를 찾고 마차가 지날 길을 내세요.",
+      "genre": "3D cobblestone",
+      "clearCondition": "포석 3구간의 배수 시험 통과",
+      "failCondition": "돌이 뜨거나 물이 계속 고이거나 시간 초과",
+      "controls": "돌을 위아래로 끌어 조절 · 꾹 눌러 물 붓기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 48,
+      "thumbnail": "./cobble-camber/thumbnail.png",
+      "path": "./cobble-camber/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "coffer-pump",
+      "title": "코퍼댐",
+      "description": "강바닥 공사장에 구멍이 생겼습니다. 펌프가 과열되지 않도록 식히며 벽을 수리하고 세 배수구를 봉인하세요.",
+      "genre": "3D cofferdam pumps",
+      "clearCondition": "바닥 3곳 봉인 후 수위 10% 이하",
+      "failCondition": "수위 94% 이상 또는 시간 초과",
+      "controls": "길게 눌러 펌프 · 탭으로 누수 수리와 봉인",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 48,
+      "thumbnail": "./coffer-pump/thumbnail.png",
+      "path": "./coffer-pump/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "comet-net",
+      "title": "혜성 그물",
+      "description": "불빛이 가득한 옥상에서 혜성의 낙하지점을 읽고 그물을 움직이세요.",
+      "genre": "3D falling catch",
+      "clearCondition": "혜성 8개를 받으면 클리어",
+      "failCondition": "놓친 혜성 4개 또는 도시 피격 시 실패",
+      "controls": "화면 드래그로 그물 이동",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 30,
+      "thumbnail": "./comet-net/thumbnail.png",
+      "path": "./comet-net/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-falling-catch",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "constellation-herd",
+      "title": "별 목동",
+      "description": "별 일곱 개가 하늘을 벗어나기 전에 관성을 이용해 고리 안에 고정하세요.",
+      "genre": "3D star herding",
+      "clearCondition": "별 7개를 자리에 넣으면 클리어",
+      "failCondition": "별이 3개 달아나면 실패",
+      "controls": "드래그로 별을 밀기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 30,
+      "thumbnail": "./constellation-herd/thumbnail.png",
+      "path": "./constellation-herd/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-star-herding",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "copper-helix",
+      "title": "구리 나선",
+      "description": "눈금에서 목표 속도를 고르면 구리선이 감깁니다. 한 바퀴마다 신호에 맞춰 고정하세요.",
+      "genre": "3D coil winding",
+      "clearCondition": "구리선 8바퀴 감기",
+      "failCondition": "고정 실수 3회 또는 36초 초과",
+      "controls": "아래 눈금의 초록 칸을 누른 뒤 ‘지금 고정’ 누르기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 36,
+      "thumbnail": "./copper-helix/thumbnail.png",
+      "path": "./copper-helix/index.html",
+      "publishedAt": "2026-09-12T00:08:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-coil-winding",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "coral-choir",
+      "title": "산호 합창",
+      "description": "깊은 밤 산호들이 번갈아 빛납니다. 고리가 닫히는 순간에 맞춰 가오리를 올바른 산호로 데려가세요.",
+      "genre": "3D harmonic swim",
+      "clearCondition": "고리가 겹칠 때 화음 6마디 완성",
+      "failCondition": "불협화 3회 또는 시간 초과",
+      "controls": "끌어서 빛나는 산호로 수영",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 40,
+      "thumbnail": "./coral-choir/thumbnail.png",
+      "path": "./coral-choir/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-harmonic-swim",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "coral-frag",
+      "title": "산호 이식",
+      "description": "조류에 밀려나는 산호를 옮겨 심고 그늘을 펼쳐 햇살을 조절하세요. 밝을 때는 백화를 막고 옅은 빛에서 뿌리를 키웁니다.",
+      "genre": "3D coral planting",
+      "clearCondition": "산호 6조각 활착",
+      "failCondition": "조각 유실, 백화 또는 시간 초과",
+      "controls": "끌다 놓아 고정, 길게 눌러 차광",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 50,
+      "thumbnail": "./coral-frag/thumbnail.png",
+      "path": "./coral-frag/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "crab-pot",
+      "title": "게 통발",
+      "description": "조류에 밀리는 어선을 조타하며 게 통발을 수거하세요. 줄이 기울면 프로펠러에 얽힙니다.",
+      "genre": "3D crabbing",
+      "clearCondition": "게가 든 통발 6개 수거",
+      "failCondition": "프로펠러에 줄이 감기거나 시간 초과",
+      "controls": "탭해 통발 내리기, 꾹 눌러 올리기, 좌우로 배 이동",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 49,
+      "thumbnail": "./crab-pot/thumbnail.png",
+      "path": "./crab-pot/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "crane-lift",
+      "title": "종이학 상승",
+      "description": "기와지붕 사이로 종이학을 날려 등불을 피하고 꽃바람을 타세요.",
+      "genre": "3D origami climb",
+      "clearCondition": "상승기류 7개를 타면 클리어",
+      "failCondition": "날개 파손, 등불 충돌, 추락 또는 기류 3개 누락 시 실패",
+      "controls": "좌우로 끌어 이동, 한 번 탭해 날개 접고 펴기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 36,
+      "thumbnail": "./crane-lift/thumbnail.png",
+      "path": "./crane-lift/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-origami-climb",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "crystal-chime",
+      "title": "수정 풍경",
+      "description": "푸른 얼음 동굴에서 흔들리는 다섯 수정 풍경. 금빛 고리가 결정 끝에 닿을 때마다 두드려 공명을 일으키세요.",
+      "genre": "3D crystal chimes",
+      "clearCondition": "빛나는 수정 8회 맞히기",
+      "failCondition": "틀린 수정 3회 또는 34초 초과",
+      "controls": "금빛으로 바뀌는 수정 탭",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 34,
+      "thumbnail": "./crystal-chime/thumbnail.png",
+      "path": "./crystal-chime/index.html",
+      "publishedAt": "2026-09-12T00:44:00+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-crystal-chimes",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "curling-stone",
+      "title": "컬링 한 수",
+      "description": "화강암 스톤이 휘는 길을 읽고 빙판을 쓸어 가드 사이로 하우스를 공략하세요.",
+      "genre": "Precision slide",
+      "clearCondition": "빨간 원 안에 세 번 정지",
+      "failCondition": "네 번 놓치거나 시간 초과",
+      "controls": "아래로 당겼다 놓아 던지기, 꾹 눌러 얼음 쓸기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 32,
+      "thumbnail": "./curling-stone/thumbnail.png",
+      "path": "./curling-stone/index.html",
+      "publishedAt": "2026-09-10T13:34:26+09:00",
+      "review": null
+    },
+    {
+      "id": "dairy-yoke",
+      "title": "우유 멍에",
+      "description": "두 통을 채운 뒤 목장 길을 걸으세요. 양쪽 무게 차이와 웅덩이에서 튀는 발걸음이 우유를 흔듭니다.",
+      "genre": "3D milk yoke",
+      "clearCondition": "두 통을 각각 78% 이상 채워 창고에 도착",
+      "failCondition": "한쪽 통이 넘치거나 떨어지거나 시간 초과",
+      "controls": "누른 채 좌우로 소 따라가기 · 걷기 시작하면 좌우 박자 맞추기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 48,
+      "thumbnail": "./dairy-yoke/thumbnail.png",
+      "path": "./dairy-yoke/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "dam-gate",
+      "title": "댐 수문장",
+      "description": "계곡의 장맛비와 소강 상태를 예측해 세 수문을 운전하세요. 용량과 개폐 속도가 다른 문을 조합해 높은 수위 점수를 얻으세요.",
+      "genre": "Water control",
+      "clearCondition": "60초 동안 댐 수위 관리",
+      "failCondition": "수위가 8m 이하 또는 92m 이상",
+      "controls": "수문을 눌러 열기, 다시 눌러 닫기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 60,
+      "thumbnail": "./dam-gate/thumbnail.png",
+      "path": "./dam-gate/index.html",
+      "publishedAt": "2026-09-10T13:34:26+09:00",
+      "review": null
+    },
+    {
+      "id": "damascus-fold",
+      "title": "다마스커스",
+      "description": "달군 강철을 접고 불순물을 털어내며 예순네 겹의 물결무늬를 완성하세요.",
+      "genre": "3D pattern welding",
+      "clearCondition": "64층으로 접고 열처리를 끝내면 클리어",
+      "failCondition": "산화되거나 펴는 중 식거나 시간 초과 시 실패",
+      "controls": "꾹 눌러 달구고 탭해 접기, 옆으로 끌어 펴기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 49,
+      "thumbnail": "./damascus-fold/thumbnail.png",
+      "path": "./damascus-fold/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "daruma-strike",
+      "title": "달마 떨구기",
+      "description": "옻칠한 다섯 토막 위의 달마를 무사히 내려놓으세요. 망치의 높이와 탑의 흔들림을 함께 살펴야 합니다.",
+      "genre": "Strike timing",
+      "clearCondition": "달마를 세운 채 다섯 단 쳐내기",
+      "failCondition": "달마가 3회 넘어지거나 42초 초과",
+      "controls": "망치가 금띠 높이에 올 때 탭",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 42,
+      "thumbnail": "./daruma-strike/thumbnail.png",
+      "path": "./daruma-strike/index.html",
+      "publishedAt": "2026-09-10T13:34:26+09:00",
+      "review": null
+    },
+    {
+      "id": "desert-qanat",
+      "title": "카나트",
+      "description": "램프 한 개로 마른 지하 수로를 탐사하세요. 일곱 개의 버팀목을 나누어 쓰고 쌓인 토사를 걷어 내 샘물을 되찾으세요.",
+      "genre": "3D qanat repair",
+      "clearCondition": "토사 5곳을 걷어 내고 수맥 연결",
+      "failCondition": "천장 붕괴, 등유 소진 또는 시간 초과",
+      "controls": "드래그 이동 · 탭으로 버팀목 설치 · 꾹 눌러 토사 제거",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 52,
+      "thumbnail": "./desert-qanat/thumbnail.png",
+      "path": "./desert-qanat/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "diving-bell",
+      "title": "잠수종",
+      "description": "황동 잠수종으로 난파선의 유물을 건지세요. 갈고리와 호스 장력을 살피며 한 점씩 끌어올립니다.",
+      "genre": "3D diving bell",
+      "clearCondition": "유물 3점을 수면까지 인양하면 성공",
+      "failCondition": "호스가 끊어지거나 침수되면 실패",
+      "controls": "끌어서 이동, 유물 위에서 길게 눌러 집기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 50,
+      "thumbnail": "./diving-bell/thumbnail.png",
+      "path": "./diving-bell/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "draw-bridge",
+      "title": "도개교",
+      "description": "배의 기적과 마차의 접근을 살피며 도개교를 조작하세요. 무게추가 따라올 틈을 두고 들어 올린 뒤 다리를 내려 마차 길을 고정하세요.",
+      "genre": "3D bascule bridge",
+      "clearCondition": "배 4척과 마차 4대 통과",
+      "failCondition": "통행 중 충돌, 무게추 폭주 또는 시간 초과",
+      "controls": "길게 눌러 상승 · 놓아 하강 · 탭으로 잠금",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 52,
+      "thumbnail": "./draw-bridge/thumbnail.png",
+      "path": "./draw-bridge/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "drum-geyser",
+      "title": "간헐천 북",
+      "description": "온천에 잠긴 돌북 네 개가 번갈아 김을 내뿜습니다. 분출의 정점에 맞춰 연속 타격을 노리세요.",
+      "genre": "3D geyser drums",
+      "clearCondition": "분출에 맞춰 10회 타격",
+      "failCondition": "헛치거나 놓친 횟수 3회 또는 시간 초과",
+      "controls": "분출하는 북을 탭 · 키보드 1~4",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 36,
+      "thumbnail": "./drum-geyser/thumbnail.png",
+      "path": "./drum-geyser/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-geyser-drums",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "drum-skin",
+      "title": "북가죽",
+      "description": "네 개의 고리를 각각 당긴 뒤 채로 두드려 북을 조율합니다. 옆 고리와 이어진 가죽이 풀리기 전에 음을 맞추세요.",
+      "genre": "3D drum tuning",
+      "clearCondition": "네 고리 모두 기준 음에 맞춰 시험타",
+      "failCondition": "북가죽 찢김 · 34초 초과",
+      "controls": "고리를 안팎으로 끌기, 탭해 소리 확인",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 34,
+      "thumbnail": "./drum-skin/thumbnail.png",
+      "path": "./drum-skin/index.html",
+      "publishedAt": "2026-09-12T01:44:13+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-drum-tuning",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "dune-skimmer",
+      "title": "사구 스키머",
+      "description": "모래고래가 솟구치는 사막을 스키머로 달려 오아시스 결정을 운반하세요.",
+      "genre": "3D dune hover",
+      "clearCondition": "오아시스 결정 4개를 모으면 클리어",
+      "failCondition": "사구·고래 충돌 또는 결정 2개 누락 시 실패",
+      "controls": "좌우로 끌어 방향 바꾸기, 위로 가속, 아래로 감속",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 48,
+      "thumbnail": "./dune-skimmer/thumbnail.png",
+      "path": "./dune-skimmer/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-dune-hover",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "dust-devil",
+      "title": "용오름",
+      "description": "용오름 가장자리를 타고 상승하되 핵에 빨려 들지 마세요.",
+      "genre": "3D vortex climb",
+      "clearCondition": "고원 위에 착륙하면 클리어",
+      "failCondition": "핵에 휩쓸리거나 실속·착륙 실패 시 종료",
+      "controls": "좌우로 원의 크기 조절, 아래로 끌어 감속",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 44,
+      "thumbnail": "./dust-devil/thumbnail.png",
+      "path": "./dust-devil/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "echo-sonar",
+      "title": "박쥐 음파",
+      "description": "반사파로 동굴 지형을 알아내고 불빛을 따라 나방을 사냥하세요.",
+      "genre": "3D sonar flight",
+      "clearCondition": "나방 6마리를 잡으면 클리어",
+      "failCondition": "벽 충돌 또는 나방 3마리 누락 시 실패",
+      "controls": "드래그로 비행, 탭으로 음파",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 39,
+      "thumbnail": "./echo-sonar/thumbnail.png",
+      "path": "./echo-sonar/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-sonar-flight",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "echo-span",
+      "title": "메아리 다리",
+      "description": "노을이 비친 바위 능선을 달리고 메아리가 만든 얼음길로 틈을 건너세요. 뒤로 갈수록 얼려야 하는 거리가 길어집니다.",
+      "genre": "3D echo bridging",
+      "clearCondition": "여섯 틈을 넘어 건너편 돌문에 도달",
+      "failCondition": "길에서 벗어나거나 얼음이 녹아 추락",
+      "controls": "좌우로 끌어 이동, 탭해 1.4초간 길 얼리기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 38,
+      "thumbnail": "./echo-span/thumbnail.png",
+      "path": "./echo-span/index.html",
+      "publishedAt": "2026-09-12T00:08:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-echo-bridging",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "elephant-haul",
+      "title": "코끼리 견재",
+      "description": "야자수 숲의 굽은 임도를 따라 원목을 옮기세요. 통나무 뒷부분의 움직임까지 살피며 적재장 정지선에 맞춰 속도를 줄이세요.",
+      "genre": "3D elephant logging",
+      "clearCondition": "세 적재장에 통나무 한 개씩 내려놓기",
+      "failCondition": "시설물 충돌, 적재장 통과 또는 시간 초과",
+      "controls": "좌우로 끌어 이동, 꾹 눌러 멈추고 짐 내리기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 50,
+      "thumbnail": "./elephant-haul/thumbnail.png",
+      "path": "./elephant-haul/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "ember-raft",
+      "title": "불뗏목",
+      "description": "용암 강에서 뗏목의 키를 돌려 돌문을 통과하세요. 불기둥을 아슬아슬하게 비껴 파란 광석을 모으세요.",
+      "genre": "3D lava rafting",
+      "clearCondition": "돌문 6개 통과",
+      "failCondition": "강변, 불기둥 충돌 또는 돌문 이탈",
+      "controls": "좌우로 끌거나 방향키로 뗏목 움직이기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 38,
+      "thumbnail": "./ember-raft/thumbnail.png",
+      "path": "./ember-raft/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-lava-rafting",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "ember-walk",
+      "title": "불씨 길",
+      "description": "숯이 식는 색과 표식을 읽고 금빛 길로 달리세요. 재가 길을 막으면 뛰어넘고 발이 뜨거워지면 금빛 숯에서 식히세요.",
+      "genre": "3D ember path",
+      "clearCondition": "숯길 끝까지 도착",
+      "failCondition": "재에 추락, 발 과열 또는 시간 초과",
+      "controls": "좌우로 끌어 줄 이동 · 탭해 점프",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 38,
+      "thumbnail": "./ember-walk/thumbnail.png",
+      "path": "./ember-walk/index.html",
+      "publishedAt": "2026-09-12T00:44:00+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-ember-path",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "espresso-puck",
+      "title": "에스프레소",
+      "description": "세 가지 원두를 꾹 눌러 다지고 압력계를 살피세요. 짙은 갈색에서 꿀빛으로 옅어지는 순간에 추출을 끊으세요.",
+      "genre": "3D espresso shot",
+      "clearCondition": "정상 압력에서 에스프레소 3잔 완성",
+      "failCondition": "물길 쏠림, 과다 추출 또는 46초 초과",
+      "controls": "꾹 눌러 커피 가루 다지기, 탭해 추출 멈추기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 46,
+      "thumbnail": "./espresso-puck/thumbnail.png",
+      "path": "./espresso-puck/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "falcon-dive",
+      "title": "매 급강하",
+      "description": "구릉을 날며 토끼를 추적하세요. 급강하로 낚아채고 땅에 닿기 전에 날개를 펴세요.",
+      "genre": "3D stoop hunting",
+      "clearCondition": "토끼 5마리를 잡으면 클리어",
+      "failCondition": "지면 충돌 또는 토끼 4마리 누락 시 실패",
+      "controls": "꾹 눌러 내려가기, 좌우로 이동, 손 떼면 상승",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 34,
+      "thumbnail": "./falcon-dive/thumbnail.png",
+      "path": "./falcon-dive/index.html",
+      "publishedAt": "2026-09-12T00:44:00+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-stoop-hunting",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "farrier-nail",
+      "title": "편자",
+      "description": "발굽을 흔들리지 않게 받치고 망치가 못에 맞을 때 두드려 편자 한 쌍을 고정하세요.",
+      "genre": "3D horseshoeing",
+      "clearCondition": "편자 2개를 완성하면 클리어",
+      "failCondition": "못이 빗나가거나 말이 발을 빼면 실패",
+      "controls": "드래그로 발굽 각도, 탭으로 못",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 46,
+      "thumbnail": "./farrier-nail/thumbnail.png",
+      "path": "./farrier-nail/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "fencing-lunge",
+      "title": "펜싱 렁지",
+      "description": "피스트에서 상대의 스텝을 읽고 칼을 쳐낸 뒤 빈 곳으로 파고드세요.",
+      "genre": "3D fencing",
+      "clearCondition": "상대의 유효면을 다섯 번 터치",
+      "failCondition": "세 번 연속 빗맞히거나 시간 초과",
+      "controls": "좌우로 이동, 탭해 칼 쳐내기, 꾹 눌러 찌르기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 33,
+      "thumbnail": "./fencing-lunge/thumbnail.png",
+      "path": "./fencing-lunge/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "ferris-wheel",
+      "title": "관람차 탑승",
+      "description": "노을 진 부두의 대관람차를 운전하세요. 움직이는 객실을 승강장에 맞춰 세우고 바뀌는 회전 방향에 대응하세요.",
+      "genre": "Rotation timing",
+      "clearCondition": "손님 8명이 객실에 탑승",
+      "failCondition": "객실 3회 놓침 또는 시간 초과",
+      "controls": "꾹 눌러 멈추기, 탑승을 마치면 손 떼어 출발",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 49,
+      "thumbnail": "./ferris-wheel/thumbnail.png",
+      "path": "./ferris-wheel/index.html",
+      "publishedAt": "2026-09-10T13:34:26+09:00",
+      "review": null
+    },
+    {
+      "id": "fire-hose",
+      "title": "옥내 호스",
+      "description": "연기가 찬 복도에서 호스의 꺾임을 풀고 수압을 유지하며 방마다 번지는 불길을 누르세요.",
+      "genre": "3D hose advance",
+      "clearCondition": "복도 2곳과 발화실 화재 진압",
+      "failCondition": "수압 소진, 천장 가스 발화 또는 시간 초과",
+      "controls": "위로 끌어 이동, 좌우로 조준, 꾹 눌러 물 뿌리기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 50,
+      "thumbnail": "./fire-hose/thumbnail.png",
+      "path": "./fire-hose/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "fire-monitor",
+      "title": "소방정",
+      "description": "소방정의 두 물대포로 항만 창고를 지키세요. 압력을 조절하며 확산이 임박한 불길부터 진압하세요.",
+      "genre": "3D fireboat monitors",
+      "clearCondition": "네 구역 모두 화재 진압",
+      "failCondition": "호스 파열, 화재 확산 또는 시간 초과",
+      "controls": "불길을 눌러 물 뿌리기, 손을 떼어 압력 낮추기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 42,
+      "thumbnail": "./fire-monitor/thumbnail.png",
+      "path": "./fire-monitor/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "firefly-well",
+      "title": "반딧불 우물",
+      "description": "숲의 돌우물에 반딧불을 모으세요. 빠르게 끌면 반딧불이 흩어지고 돌풍이 올 때마다 등불이 약해집니다.",
+      "genre": "3D firefly herding",
+      "clearCondition": "반딧불 12마리를 우물에 모으기",
+      "failCondition": "등불 꺼짐 · 38초 초과",
+      "controls": "드래그로 손전등 이동",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 38,
+      "thumbnail": "./firefly-well/thumbnail.png",
+      "path": "./firefly-well/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-firefly-herding",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "fireworks-master",
+      "title": "불꽃 장인",
+      "description": "한강 여름 축제에서 발사 높이와 점화 시점을 맞춰 버드나무, 금빛 고리, 국화 모양 불꽃을 펼치세요.",
+      "genre": "Timing ignition",
+      "clearCondition": "지정 높이에서 불꽃 8발 점화",
+      "failCondition": "점화 실패 3회 또는 시간 초과",
+      "controls": "길게 눌렀다 떼어 발사 · 최고점에서 다시 탭",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 52,
+      "thumbnail": "./fireworks-master/thumbnail.png",
+      "path": "./fireworks-master/index.html",
+      "publishedAt": "2026-09-10T13:34:26+09:00",
+      "review": null
+    },
+    {
+      "id": "flood-bag",
+      "title": "모래주머니",
+      "description": "강물이 오르기 전에 포대를 쌓고 물이 새는 곳은 눌러 막으세요. 가장 약한 곳을 보강하며 마지막 큰 파도까지 견디세요.",
+      "genre": "3D flood fight",
+      "clearCondition": "수위 정점을 넘겨 43초 버티기",
+      "failCondition": "강물 범람 또는 누수로 둑 붕괴",
+      "controls": "끌기·길게 눌러 포대 쌓기 · 탭으로 누수 막기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 44,
+      "thumbnail": "./flood-bag/thumbnail.png",
+      "path": "./flood-bag/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "fog-buoy",
+      "title": "안개 부표",
+      "description": "새벽 항만의 조타수가 되어 메아리가 비추는 길을 따라 암초와 등부표 사이를 항해하세요.",
+      "genre": "3D fog horn",
+      "clearCondition": "부표 5쌍 사이 통과",
+      "failCondition": "암초 충돌, 부표 놓침 또는 항로 이탈",
+      "controls": "탭해 경적 울리기, 좌우로 끌어 방향 바꾸기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 41,
+      "thumbnail": "./fog-buoy/thumbnail.png",
+      "path": "./fog-buoy/index.html",
+      "publishedAt": "2026-09-12T00:08:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-fog-horn",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "forge-strike",
+      "title": "담금질",
+      "description": "쇠를 펴서 칼날을 만들고 물에 담그는 깊이를 조절해 식히세요.",
+      "genre": "3D heat timing",
+      "clearCondition": "타격 6회 후 물에 식히면 클리어",
+      "failCondition": "세 번 실수하거나 시간이 다 되면 실패",
+      "controls": "탭으로 타격, 길게 눌러 냉각",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 44,
+      "thumbnail": "./forge-strike/thumbnail.png",
+      "path": "./forge-strike/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-heat-timing",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "frost-pane",
+      "title": "성에 창",
+      "description": "나무 창틀에 서린 얼음을 걷어 내고 산골 마을의 불빛을 찾으세요. 손이 빠르면 섬세한 유리에 금이 갑니다.",
+      "genre": "3D frost drawing",
+      "clearCondition": "눈꽃 문양 80% 이상 드러내기",
+      "failCondition": "유리 균열 3회 또는 시간 초과",
+      "controls": "문양을 따라 천천히 드래그",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 38,
+      "thumbnail": "./frost-pane/thumbnail.png",
+      "path": "./frost-pane/index.html",
+      "publishedAt": "2026-09-12T01:44:13+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-frost-drawing",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "frost-skiff",
+      "title": "서리 스키프",
+      "description": "바람을 읽어 돛을 조절하고 은빛 러너로 얼음 위를 지그재그로 활주하세요.",
+      "genre": "3D ice sailing",
+      "clearCondition": "유빙 부표 다섯 쌍 사이 통과",
+      "failCondition": "빙릉 충돌, 부표 이탈 또는 시간 초과",
+      "controls": "상하 드래그로 돛 조절, 탭으로 방향 전환",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 42,
+      "thumbnail": "./frost-skiff/thumbnail.png",
+      "path": "./frost-skiff/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-ice-sailing",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "gear-mesh",
+      "title": "톱니 맞물림",
+      "description": "황동 태엽포로 시계탑의 축 다섯 개에 톱니를 쏘세요. 톱니 수와 도착할 순간의 회전 각도가 모두 맞아야 기계가 깨어납니다.",
+      "genre": "3D gear assembly",
+      "clearCondition": "회전축 5개에 톱니 장착",
+      "failCondition": "4회 걸림 또는 36초 초과",
+      "controls": "축으로 끌어 조준 · 손 떼어 발사",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 36,
+      "thumbnail": "./gear-mesh/thumbnail.png",
+      "path": "./gear-mesh/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-gear-assembly",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "glacier-wire",
+      "title": "빙하 열선",
+      "description": "얼음벽 속 결마다 열선을 대고 당기세요. 줄의 처짐과 남은 열을 보며 네 층의 표본을 잘라 냅니다.",
+      "genre": "3D heated cutting",
+      "clearCondition": "결을 따라 빙하 4층 절단",
+      "failCondition": "열선 파손, 과열 또는 시간 초과",
+      "controls": "상하 높이, 좌우 장력, 길게 눌러 가열",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 38,
+      "thumbnail": "./glacier-wire/thumbnail.png",
+      "path": "./glacier-wire/index.html",
+      "publishedAt": "2026-09-12T00:08:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-heated-cutting",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "glass-arrow",
+      "title": "유리 화살",
+      "description": "대성당의 장미창 다섯 개를 지나는 화살. 공중에 매달린 색유리가 흔들리는 방향과 횡풍을 읽어 비어 있는 중심을 통과하세요.",
+      "genre": "3D wind archery",
+      "clearCondition": "화살로 장미창 중심 5개 통과",
+      "failCondition": "색유리를 깨뜨리거나 36초 초과",
+      "controls": "드래그로 조준하고 손을 놓아 발사",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 36,
+      "thumbnail": "./glass-arrow/thumbnail.png",
+      "path": "./glass-arrow/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-wind-archery",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "glass-blowing",
+      "title": "유리공예",
+      "description": "숨을 조절하며 둥근 병, 긴 꽃병, 목이 좁은 물병을 만드세요.",
+      "genre": "Pressure control",
+      "clearCondition": "작품 3개를 균일하게 완성하면 클리어",
+      "failCondition": "3개를 망치면 실패",
+      "controls": "터치 유지로 불기, 떼면 정지",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 43,
+      "thumbnail": "./glass-blowing/thumbnail.png",
+      "path": "./glass-blowing/index.html",
+      "publishedAt": "2026-09-10T13:34:26+09:00",
+      "review": null
+    },
+    {
+      "id": "goat-ledge",
+      "title": "염소 암벽",
+      "description": "벼랑길에서 먹이로 선두를 유도하세요. 뒷줄이 같은 발자국을 따라오는 동안 무너질 돌을 피하고 다섯 마리를 산장으로 데려가세요.",
+      "genre": "3D ledge herding",
+      "clearCondition": "염소 5마리 산장 도착",
+      "failCondition": "추락 3회 또는 시간 초과",
+      "controls": "위아래로 끌어 발판 선택 · 누르면 전진",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 38,
+      "thumbnail": "./goat-ledge/thumbnail.png",
+      "path": "./goat-ledge/index.html",
+      "publishedAt": "2026-09-12T01:44:13+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-ledge-herding",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "gold-pan",
+      "title": "사금 장인",
+      "description": "팬을 흔들어 모래와 자갈을 털어내세요. 바닥에 금이 보이기 시작하면 속도를 바꿔 작은 조각까지 남겨야 합니다.",
+      "genre": "Shake rhythm",
+      "clearCondition": "금 10알 이상 모으기",
+      "failCondition": "금 5알 유실 또는 시간 초과",
+      "controls": "초록 눈금에 맞춰 좌우로 번갈아 밀기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 46,
+      "thumbnail": "./gold-pan/thumbnail.png",
+      "path": "./gold-pan/index.html",
+      "publishedAt": "2026-09-10T13:34:26+09:00",
+      "review": null
+    },
+    {
+      "id": "gondola-pole",
+      "title": "삿대 곤돌라",
+      "description": "해 질 녘 돌다리 사이를 비집고 지나는 곤돌라. 삿대의 힘과 무게 중심을 조절하세요.",
+      "genre": "3D Venetian poling",
+      "clearCondition": "다리 5개 통과",
+      "failCondition": "벽·배와 충돌, 균형 상실 또는 시간 초과",
+      "controls": "좌우 드래그로 삿대 방향, 누르고 밀다 놓기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 43,
+      "thumbnail": "./gondola-pole/thumbnail.png",
+      "path": "./gondola-pole/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "grain-silo",
+      "title": "곡식 사일로",
+      "description": "손을 놓아도 관성으로 돌아가는 양곡 엘리베이터입니다. 세 통 사이의 편차와 남은 곡식을 보며 슈트를 옮기세요.",
+      "genre": "3D grain elevator",
+      "clearCondition": "모두 80% 이상이고 최대 편차 15% 이내",
+      "failCondition": "곡식 넘침, 벨트 정지 또는 시간 초과",
+      "controls": "길게 눌러 벨트 가동 · 탭으로 다음 사일로 선택",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 48,
+      "thumbnail": "./grain-silo/thumbnail.png",
+      "path": "./grain-silo/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "grill-master",
+      "title": "꼬치 구이",
+      "description": "항구 숯불집에서 세 꼬치를 동시에 구우세요. 굵기마다 익는 시간이 다릅니다. 불을 조절하며 양쪽이 노릇해질 때 꺼내세요.",
+      "genre": "Cooking timing",
+      "clearCondition": "양면을 골고루 익힌 꼬치 6개 서빙",
+      "failCondition": "꼬치 3개를 태우거나 60초 초과",
+      "controls": "꼬치 탭으로 뒤집기·서빙, 좌우 드래그로 불 조절",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 60,
+      "thumbnail": "./grill-master/thumbnail.png",
+      "path": "./grill-master/index.html",
+      "publishedAt": "2026-09-10T13:34:26+09:00",
+      "review": null
+    },
+    {
+      "id": "gyro-keep",
+      "title": "자이로 성채",
+      "description": "구름 위 성벽을 따라 걸으며 황동 팽이를 운반하세요. 돌출된 발판마다 다른 방향으로 충격이 전해집니다.",
+      "genre": "3D gyroscope walk",
+      "clearCondition": "황동 팽이를 들고 36m 걷기",
+      "failCondition": "팽이가 기울어 떨어지거나 시간 초과",
+      "controls": "팽이가 기운 반대쪽으로 드래그 또는 방향키",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 36,
+      "thumbnail": "./gyro-keep/thumbnail.png",
+      "path": "./gyro-keep/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-gyroscope-walk",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "hammer-spin",
+      "title": "해머던지기",
+      "description": "해머의 무게에 맞춰 중심을 지키며 회전을 쌓고, 투척 구역이 열린 순간 손을 놓으세요.",
+      "genre": "3D hammer throw",
+      "clearCondition": "2·3·4회 회전해 투척 구역 안에 세 번 착지",
+      "failCondition": "구역 밖 투척, 중심 상실 또는 시간 초과",
+      "controls": "원형 드래그로 회전, 탭으로 투척",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 36,
+      "thumbnail": "./hammer-spin/thumbnail.png",
+      "path": "./hammer-spin/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "harp-gale",
+      "title": "바람 하프",
+      "description": "구름 협곡을 건너는 바람이 다섯 현을 밝혀요. 깃털이 닿는 순간 현을 뜯어 긴 여운을 남기세요.",
+      "genre": "3D wind harp",
+      "clearCondition": "알맞은 현을 8번 뜯기",
+      "failCondition": "현을 3번 잘못 뜯거나 36초 초과",
+      "controls": "바람이 빛낸 금빛 현 탭",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 36,
+      "thumbnail": "./harp-gale/thumbnail.png",
+      "path": "./harp-gale/index.html",
+      "publishedAt": "2026-09-12T00:08:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-wind-harp",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "hive-comb",
+      "title": "벌집 채밀",
+      "description": "나무틀 위의 봉한 꿀방을 골라 밀랍을 잘라 내세요. 경비벌이 돌아보는 순간 손을 멈춰야 합니다.",
+      "genre": "3D hive harvest",
+      "clearCondition": "밀랍을 벗겨 꿀방 6칸 채밀",
+      "failCondition": "벌에 세 번 쏘이거나 시간 초과",
+      "controls": "꿀방 안을 좌우로 문질러 자르기 · 바라볼 때 멈추기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 38,
+      "thumbnail": "./hive-comb/thumbnail.png",
+      "path": "./hive-comb/index.html",
+      "publishedAt": "2026-09-12T01:44:13+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-hive-harvest",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "hot-stick",
+      "title": "활선 작업",
+      "description": "작업대에서 흔들리는 절연 스틱을 조종하세요. 접지부와 주변 단자를 피해 점퍼 양 끝을 연결합니다.",
+      "genre": "3D live-line work",
+      "clearCondition": "점퍼 세 가닥의 양쪽 단자 여섯 곳 체결",
+      "failCondition": "접지부 접촉, 아크 발생 또는 시간 초과",
+      "controls": "끌어 스틱 이동 · 목표 위에서 꾹 눌러 고정",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 48,
+      "thumbnail": "./hot-stick/thumbnail.png",
+      "path": "./hot-stick/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "hourglass-climb",
+      "title": "모래시계 등반",
+      "description": "거대한 모래시계 안에서 움직이는 유리 발판을 밟고 위층까지 오르세요. 좁아지는 허리와 세 번의 모래 쇄도가 기다립니다.",
+      "genre": "3D hourglass climb",
+      "clearCondition": "12층 위 유리 방에 착지",
+      "failCondition": "모래에 묻히거나 36초 초과",
+      "controls": "착지점 탭으로 점프 · 좌우 드래그로 보정",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 36,
+      "thumbnail": "./hourglass-climb/thumbnail.png",
+      "path": "./hourglass-climb/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-hourglass-climb",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "ice-core-drill",
+      "title": "빙핵 시추",
+      "description": "회전하는 시추 날을 움직이는 얼음층에 맞추세요. 깊이마다 달라지는 저항과 날의 열을 살피며 빙핵을 꺼냅니다.",
+      "genre": "3D ice drilling",
+      "clearCondition": "깊이 100% 시추 후 빙핵 인출",
+      "failCondition": "균열, 시추 날 과열 또는 시간 초과",
+      "controls": "눌러 얼음 뚫기, 좌우로 중심 맞추기, 손 떼어 식히기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 36,
+      "thumbnail": "./ice-core-drill/thumbnail.png",
+      "path": "./ice-core-drill/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-ice-drilling",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "ice-floe-hop",
+      "title": "빙판 점프",
+      "description": "파도에 흔들리며 가라앉는 유빙 사이를 펭귄과 함께 점프하세요. 착지할 곳을 내다보고 발을 굴러야 합니다.",
+      "genre": "Timing jump",
+      "clearCondition": "유빙 15개를 건너 반대편 해안에 도착",
+      "failCondition": "바다에 빠지거나 시간이 다 되면 실패",
+      "controls": "길게 눌러 거리 조절, 손을 떼어 점프",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 48,
+      "thumbnail": "./ice-floe-hop/thumbnail.png",
+      "path": "./ice-floe-hop/index.html",
+      "publishedAt": "2026-09-10T13:34:26+09:00",
+      "review": null
+    },
+    {
+      "id": "ice-flute",
+      "title": "얼음 피리",
+      "description": "바람이 지나는 여섯 구멍 중 하나를 막고, 울림이 가장 맑을 때 손을 떼세요. 휘파람마다 얼음 피리가 빛납니다.",
+      "genre": "3D ice flute",
+      "clearCondition": "정확한 음 7회",
+      "failCondition": "구멍 또는 타이밍 실수 3회, 시간 초과",
+      "controls": "구멍을 눌러 막고 금테에 맞춰 놓기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 34,
+      "thumbnail": "./ice-flute/thumbnail.png",
+      "path": "./ice-flute/index.html",
+      "publishedAt": "2026-09-12T00:44:00+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-ice-flute",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "ice-geyser",
+      "title": "간헐 얼음",
+      "description": "목성이 뜬 얼음 위성에서 간헐천의 힘으로 균열을 건너세요. 분출 시점과 공중 자세를 조절해 움직이는 빙판에 착지합니다.",
+      "genre": "3D cryovolcano",
+      "clearCondition": "얼음 능선 5개를 건너면 성공",
+      "failCondition": "고온 분출, 추락 또는 시간 초과",
+      "controls": "눌러 충전, 떼어 도약, 공중에서 좌우로 끌기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 48,
+      "thumbnail": "./ice-geyser/thumbnail.png",
+      "path": "./ice-geyser/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "ice-rescue",
+      "title": "빙판 구조",
+      "description": "오로라 아래 갈라지는 호수를 건너 슬링을 던지고 얼음이 버티는 만큼만 힘을 주어 두 사람을 구조하세요.",
+      "genre": "3D ice rescue",
+      "clearCondition": "얼음 구멍의 두 사람 구조",
+      "failCondition": "얼음 붕괴, 구조 지연 또는 시간 초과",
+      "controls": "끌어 접근, 탭해 투척, 누르고 떼어 견인",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 48,
+      "thumbnail": "./ice-rescue/thumbnail.png",
+      "path": "./ice-rescue/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "ice-saw",
+      "title": "빙판 톱",
+      "description": "얼음톱으로 빙판의 네 변을 켜고 떠오른 얼음을 갈고리로 건지세요. 톱이 선을 벗어나면 발밑으로 균열이 번집니다.",
+      "genre": "3D ice harvesting",
+      "clearCondition": "썰매에 얼음 4덩이 싣기",
+      "failCondition": "빙판 붕괴, 얼음 침몰 또는 시간 초과",
+      "controls": "화살표대로 끌어 톱질, 길게 눌러 견인",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 48,
+      "thumbnail": "./ice-saw/thumbnail.png",
+      "path": "./ice-saw/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "icebreaker-bow",
+      "title": "쇄빙선",
+      "description": "가속한 무게로 푸른 빙맥을 깨고, 두꺼운 얼음에서는 배를 후진시켜 다시 충돌하세요.",
+      "genre": "3D icebreaking",
+      "clearCondition": "빙맥을 깨고 끝 부표에 도달",
+      "failCondition": "충돌, 빙맥에 갇힘 또는 시간 초과",
+      "controls": "끌어 방향 바꾸기, 꾹 눌러 가속, 탭해 후진",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 46,
+      "thumbnail": "./icebreaker-bow/thumbnail.png",
+      "path": "./icebreaker-bow/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "incense-coil",
+      "title": "향 코일",
+      "description": "향로를 둘러싼 돌풍을 접부채로 막으세요. 타들어 가는 나선과 남은 재를 보며 중심까지 연기를 잇습니다.",
+      "genre": "3D smoke guiding",
+      "clearCondition": "향의 불씨를 중심까지 지키기",
+      "failCondition": "연기 끊김 3회 · 36초 초과",
+      "controls": "향로 둘레를 따라 드래그",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 36,
+      "thumbnail": "./incense-coil/thumbnail.png",
+      "path": "./incense-coil/index.html",
+      "publishedAt": "2026-09-12T01:44:13+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-smoke-guiding",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "indigo-vat",
+      "title": "쪽물",
+      "description": "물에서 꺼낸 초록색 천이 바람에 닿아 쪽빛으로 변합니다. 색상 견본을 따라 담그는 깊이와 산화 시점을 맞춰 네 폭을 염색하세요.",
+      "genre": "3D indigo dyeing",
+      "clearCondition": "목표 농도에 맞춘 천 4폭",
+      "failCondition": "과침지 · 산화 중 재침지 2회 · 48초 초과",
+      "controls": "꾹 눌러 천 담그기, 손을 떼어 말리기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 48,
+      "thumbnail": "./indigo-vat/thumbnail.png",
+      "path": "./indigo-vat/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "ink-stick",
+      "title": "먹갈기",
+      "description": "벼루 위에서 원을 그리며 먹을 갈고 물로 점도를 맞추세요. 진한 먹이 준비되면 다섯 획을 차례대로 따라 써서 글자를 완성합니다.",
+      "genre": "3D ink grinding",
+      "clearCondition": "먹을 갈고 永 다섯 획 완성",
+      "failCondition": "먹이 너무 묽거나 갈라짐 · 시간 초과",
+      "controls": "원형 드래그 · 탭으로 물 · 점 따라 쓰기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 46,
+      "thumbnail": "./ink-stick/thumbnail.png",
+      "path": "./ink-stick/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "ion-sling",
+      "title": "이온 슬링",
+      "description": "행성 중력으로 궤도를 꺾어 중계 부표를 꿰뚫는 이온 탐사선.",
+      "genre": "3D gravity slingshot",
+      "clearCondition": "중계 부표 4개를 통과하면 클리어",
+      "failCondition": "행성에 충돌하거나 계 밖으로 나가면 실패",
+      "controls": "드래그로 조준 발사, 탭으로 궤도 수정",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 37,
+      "thumbnail": "./ion-sling/thumbnail.png",
+      "path": "./ion-sling/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-gravity-slingshot",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "iron-quench",
+      "title": "수조 담금",
+      "description": "달군 톱니를 물에 담그고 두께에 맞게 식혀 기계에 장착하세요.",
+      "genre": "3D quench timing",
+      "clearCondition": "담금 6회면 클리어",
+      "failCondition": "톱니가 세 번 휘거나 시간 초과 시 실패",
+      "controls": "김이 오를 때 누르고 눈금에 맞춰 떼기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 39,
+      "thumbnail": "./iron-quench/thumbnail.png",
+      "path": "./iron-quench/index.html",
+      "publishedAt": "2026-09-12T01:44:13+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-quench-timing",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "javelin-plant",
+      "title": "창던지기",
+      "description": "도움닫기 속도를 블록 다리에 싣고 바람에 맞춰 창의 투척각을 조절하세요.",
+      "genre": "3D javelin",
+      "clearCondition": "목표 거리를 넘기는 유효 투척 3회",
+      "failCondition": "발 구름선 침범, 납작한 투척 또는 시간 초과",
+      "controls": "꾹 눌러 달리고 놓아서 발 고정, 위로 끌어 던지기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 37,
+      "thumbnail": "./javelin-plant/thumbnail.png",
+      "path": "./javelin-plant/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "keirin-draft",
+      "title": "케이린",
+      "description": "경사진 벨로드롬 두 바퀴. 앞선 선수 뒤에서 힘을 비축하고 추월할 길을 찾으세요.",
+      "genre": "3D keirin",
+      "clearCondition": "두 바퀴를 달려 1위로 완주",
+      "failCondition": "휠 접촉, 페이서 추월 또는 1위 실패",
+      "controls": "좌우로 끌어 자리 잡기, 꾹 눌러 가속",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 34,
+      "thumbnail": "./keirin-draft/thumbnail.png",
+      "path": "./keirin-draft/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "kelp-cut",
+      "title": "다시마 채취",
+      "description": "바위에 뿌리를 내린 다시마를 배 위에서 수확하세요. 줄기와 배의 움직임을 맞추고 낫이 바위에 닿기 전에 당겨야 합니다.",
+      "genre": "3D kelp harvest",
+      "clearCondition": "다시마 8줄기 수확",
+      "failCondition": "프로펠러 얽힘, 낫 분실 또는 시간 초과",
+      "controls": "좌우로 끌어 이동, 꾹 눌러 낫을 내리고 떼어 수확",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 48,
+      "thumbnail": "./kelp-cut/thumbnail.png",
+      "path": "./kelp-cut/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "kelp-gate",
+      "title": "다시마 문",
+      "description": "물살에 맞춰 좁아졌다 넓어지는 다시마 사이로 잠수하세요. 멈춰 기다릴 순간과 힘껏 헤엄칠 순간을 고르세요.",
+      "genre": "3D kelp swim",
+      "clearCondition": "다시마 문 7개 통과",
+      "failCondition": "문에 얽히거나 제한 시간 초과",
+      "controls": "꾹 눌러 전진, 끌어 방향 바꾸기, 손 떼어 감속",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 38,
+      "thumbnail": "./kelp-gate/thumbnail.png",
+      "path": "./kelp-gate/index.html",
+      "publishedAt": "2026-09-12T00:08:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-kelp-swim",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "kendama-master",
+      "title": "켄다마",
+      "description": "가을빛 다실, 큰 컵에서 작은 컵으로 공을 건네다 마지막에는 나무 꼬챙이로 받으세요.",
+      "genre": "Catch timing",
+      "clearCondition": "켄다마 7회 연속 성공",
+      "failCondition": "공을 3회 놓치거나 52초 초과",
+      "controls": "탭해서 던지고 내려올 때 다시 탭",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 52,
+      "thumbnail": "./kendama-master/thumbnail.png",
+      "path": "./kendama-master/index.html",
+      "publishedAt": "2026-09-10T13:34:26+09:00",
+      "review": null
+    },
+    {
+      "id": "keystone-set",
+      "title": "쐐기돌",
+      "description": "수로교의 아치에 쐐기 모양 돌을 번갈아 놓고 꼭대기에 마지막 돌을 끼운 후 하중을 천천히 넘기세요.",
+      "genre": "3D masonry arch",
+      "clearCondition": "나무 받침 없이 아치 2개 세우기",
+      "failCondition": "좌우 하중 불균형, 받침 급강하 또는 시간 초과",
+      "controls": "돌을 끌어 끼우고 꾹 눌러 받침 내리기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 50,
+      "thumbnail": "./keystone-set/thumbnail.png",
+      "path": "./keystone-set/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "kiln-orbit",
+      "title": "가마 공전",
+      "description": "열두 구간을 고르게 익혀 달항아리 표면에 꽃무늬를 입히세요.",
+      "genre": "3D kiln balance",
+      "clearCondition": "유약 균일도 100%면 클리어",
+      "failCondition": "유약이 흘러내리거나 타면 실패",
+      "controls": "좌우로 끌어 회전 속도 조절",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 40,
+      "thumbnail": "./kiln-orbit/thumbnail.png",
+      "path": "./kiln-orbit/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-kiln-balance",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "koi-gate",
+      "title": "잉어 물길",
+      "description": "물이 도는 연못의 수문을 열어 잉어를 이끄세요. 옆으로 흐르는 물살을 타고 소용돌이를 피한 뒤 금빛 문으로 돌아옵니다.",
+      "genre": "3D current herding",
+      "clearCondition": "5마리를 연못 문으로 돌려보내기",
+      "failCondition": "잉어 3마리 유실 또는 시간 초과",
+      "controls": "수문 탭으로 왼쪽·직진·오른쪽 물길 전환",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 43,
+      "thumbnail": "./koi-gate/thumbnail.png",
+      "path": "./koi-gate/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-current-herding",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "kraken-well",
+      "title": "크라켄 우물",
+      "description": "깊은 우물 속에 도사리는 크라켄의 촉수를 피하며 빛나는 다섯 진주를 찾아 잠수하세요.",
+      "genre": "3D well descent",
+      "clearCondition": "유물 진주 5개 회수",
+      "failCondition": "촉수에 3회 붙잡히거나 진주 부족",
+      "controls": "드래그로 이동, 탭으로 촉수 돌파",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 39,
+      "thumbnail": "./kraken-well/thumbnail.png",
+      "path": "./kraken-well/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-well-descent",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "lacquer-layer",
+      "title": "옻칠",
+      "description": "나무 쟁반 위로 옻을 고르게 펴 바르고 먼지가 박히기 전에 털어내세요. 칠을 거듭하며 어두운 윤기 아래 자개 무늬를 완성합니다.",
+      "genre": "3D urushi",
+      "clearCondition": "옻칠 5켜를 칠하고 말리기",
+      "failCondition": "먼지 박힘 · 주름 · 50초 초과",
+      "controls": "드래그로 칠하기 · 먼지를 탭해 제거",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 50,
+      "thumbnail": "./lacquer-layer/thumbnail.png",
+      "path": "./lacquer-layer/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "lantern-drift",
+      "title": "등불 물길",
+      "description": "달빛 아래 물길 두 곳을 번갈아 바꾸세요. 돌기둥을 피해 나온 소원등 다섯 개가 사당 안에 들어가야 합니다.",
+      "genre": "3D lantern current",
+      "clearCondition": "사당에 소원등 5개 도착",
+      "failCondition": "세 등불이 꺼지거나 시간 초과",
+      "controls": "네 수문을 탭해 가운데와 옆길 바꾸기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 43,
+      "thumbnail": "./lantern-drift/thumbnail.png",
+      "path": "./lantern-drift/index.html",
+      "publishedAt": "2026-09-12T00:44:00+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-lantern-current",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "lantern-oil",
+      "title": "등잔 기름",
+      "description": "폭풍 속 범선의 선실에서 황동 주전자를 기울이세요. 파도를 따라 움직이는 세 등잔에 기름을 채워 불을 켭니다.",
+      "genre": "3D pouring on a swell",
+      "clearCondition": "등잔 3개 모두 채우기",
+      "failCondition": "기름 흘림 5회 · 36초 초과",
+      "controls": "좌우 드래그로 조준 · 아래로 당겨 붓기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 36,
+      "thumbnail": "./lantern-oil/thumbnail.png",
+      "path": "./lantern-oil/index.html",
+      "publishedAt": "2026-09-12T01:44:13+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-pouring-on-a-swell",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "lava-tube",
+      "title": "용암 동굴",
+      "description": "여섯 바퀴로 뜨거운 굴곡을 넘어 지상으로 나가세요. 기울기가 심할 땐 방향을 천천히 바꾸고 열이 오르면 방열판을 펼치세요.",
+      "genre": "3D lava-tube rover",
+      "clearCondition": "로버로 92m 용암 동굴 탈출",
+      "failCondition": "전복, 과열 또는 시간 초과",
+      "controls": "좌우로 끌어 이동, 위로 가속, 아래로 열 식히기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 50,
+      "thumbnail": "./lava-tube/thumbnail.png",
+      "path": "./lava-tube/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "ley-compass",
+      "title": "지맥 나침반",
+      "description": "달빛이 스민 거석 제단에서 나침반의 세 고리를 돌리세요. 과부하가 차기 전에 사방의 지맥을 중심으로 잇습니다.",
+      "genre": "3D ring alignment",
+      "clearCondition": "별빛을 따라 지맥 네 줄 연결",
+      "failCondition": "과부하 또는 38초 초과",
+      "controls": "세 고리 각각 회전 드래그 · 방향키",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 38,
+      "thumbnail": "./ley-compass/thumbnail.png",
+      "path": "./ley-compass/index.html",
+      "publishedAt": "2026-09-12T00:08:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-ring-alignment",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "lily-hop",
+      "title": "연잎 도약",
+      "description": "청개구리로 연잎을 건너 사당에 가세요. 빛나는 반딧불을 쫓되, 발밑의 잎이 잠기기 전에 다음 잎으로 뛰어야 합니다.",
+      "genre": "3D sinking pads",
+      "clearCondition": "연잎 길을 건너 사당에 도착",
+      "failCondition": "잠긴 잎에 착지하거나 발판 침수, 시간 초과",
+      "controls": "앞줄의 연잎을 직접 탭해 도약",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 36,
+      "thumbnail": "./lily-hop/thumbnail.png",
+      "path": "./lily-hop/index.html",
+      "publishedAt": "2026-09-12T00:44:00+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-sinking-pads",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "loom-shuttle",
+      "title": "베틀 북",
+      "description": "세 구간의 날실 사이로 북을 던져 한 줄씩 직조하세요. 갈수록 빨라지는 종광의 박자에 맞춰 양쪽에서 번갈아 북을 보냅니다.",
+      "genre": "3D weaving timing",
+      "clearCondition": "비단 무늬 5줄 완성",
+      "failCondition": "날실 걸림 3회 또는 36초 초과",
+      "controls": "날실이 열릴 때 탭으로 북 발사",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 36,
+      "thumbnail": "./loom-shuttle/thumbnail.png",
+      "path": "./loom-shuttle/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-weaving-timing",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "luge-line",
+      "title": "루지 라인",
+      "description": "오로라 아래의 얼음 트랙을 달리며 커브 전에 감속하세요.",
+      "genre": "3D luge driving",
+      "clearCondition": "게이트 12개를 통과하면 클리어",
+      "failCondition": "게이트를 놓치거나 전복하면 실패",
+      "controls": "드래그로 기울이기, 제동 버튼으로 감속",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 43,
+      "thumbnail": "./luge-line/thumbnail.png",
+      "path": "./luge-line/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "lunar-lander",
+      "title": "달 착륙선",
+      "description": "달의 낮은 중력에서 남은 연료와 관성을 계산해 세 착륙대를 찾아가세요.",
+      "genre": "Thrust control",
+      "clearCondition": "착륙 3회를 성공하면 클리어",
+      "failCondition": "충돌 시 즉시 실패",
+      "controls": "터치 유지로 추력, 좌우 드래그로 기울기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 38,
+      "thumbnail": "./lunar-lander/thumbnail.png",
+      "path": "./lunar-lander/index.html",
+      "publishedAt": "2026-09-10T13:34:26+09:00",
+      "review": null
+    },
+    {
+      "id": "maglev-switch",
+      "title": "자기부상 분기",
+      "description": "야간 급행 자기부상 열차의 선로와 속도를 조절해 마천루 사이의 고가 분기 다섯 곳을 통과하세요.",
+      "genre": "3D maglev junction",
+      "clearCondition": "5개 분기를 지정 속도로 통과하고 중앙역 정차",
+      "failCondition": "분기 오류, 속도 이탈 또는 제한 시간 초과",
+      "controls": "좌우 탭으로 분기 · 가속 길게 누르기 · 떼어 감속",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 48,
+      "thumbnail": "./maglev-switch/thumbnail.png",
+      "path": "./maglev-switch/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "magma-gondola",
+      "title": "마그마 곤돌라",
+      "description": "마그마 분출로 흔들리는 곤돌라에서 몸을 기울여 균형을 잡으세요. 다가오는 장애물은 제때 줄을 잘라 떨어뜨리세요.",
+      "genre": "3D gondola cut",
+      "clearCondition": "걸림줄 6개를 잘라 선착장까지 이동",
+      "failCondition": "곤돌라 전복, 걸림줄 충돌 또는 시간 초과",
+      "controls": "좌우로 끌어 균형 잡기 · 짧게 탭해 줄 자르기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 38,
+      "thumbnail": "./magma-gondola/thumbnail.png",
+      "path": "./magma-gondola/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-gondola-cut",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "magma-skip",
+      "title": "용암석 징검",
+      "description": "식어 가는 용암석이 무너지기 전에 좌우로 뛰어 13개 구간을 건너세요. 황금빛 테두리가 켜지는 순간이 도약 시점입니다.",
+      "genre": "3D cooling stones",
+      "clearCondition": "13번째 점프로 구조 깃발에 도착",
+      "failCondition": "용암 추락, 발밑 붕괴 또는 시간 초과",
+      "controls": "왼쪽 또는 오른쪽을 탭해 다음 줄로 점프",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 38,
+      "thumbnail": "./magma-skip/thumbnail.png",
+      "path": "./magma-skip/index.html",
+      "publishedAt": "2026-09-12T00:44:00+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-cooling-stones",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "mangrove-skiff",
+      "title": "맹그로브",
+      "description": "물이 빠지며 드러나는 모래톱과 맹그로브 뿌리 사이로 작은 배를 몰아 바다에 닿으세요.",
+      "genre": "3D mangrove poling",
+      "clearCondition": "114 m 앞 하구에 도착",
+      "failCondition": "뿌리에 걸리거나 수심 30 cm 미만",
+      "controls": "누른 채 좌우로 끌어 삿대 조절",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 41,
+      "thumbnail": "./mangrove-skiff/thumbnail.png",
+      "path": "./mangrove-skiff/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "meteor-anvil",
+      "title": "운석 모루",
+      "description": "낙하지점을 따라 움직이며 운석을 받아 금빛으로 식을 때 쳐내세요.",
+      "genre": "3D catch-and-forge",
+      "clearCondition": "담금질 6회면 클리어",
+      "failCondition": "네 번 놓치거나 운석이 식으면 실패",
+      "controls": "드래그로 모루 이동, 탭으로 타격",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 44,
+      "thumbnail": "./meteor-anvil/thumbnail.png",
+      "path": "./meteor-anvil/index.html",
+      "publishedAt": "2026-09-12T00:08:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-catch-and-forge",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "mill-stone",
+      "title": "맷돌",
+      "description": "돌아가는 맷돌에 맞춰 한 줌씩 부으세요. 남은 곡식의 무게가 다음 바퀴의 속도를 바꿉니다.",
+      "genre": "3D millstone feed",
+      "clearCondition": "곡식을 갈아 가루 8줌 완성",
+      "failCondition": "과다 투입으로 막힘, 빈 맷돌 정지 또는 시간 초과",
+      "controls": "구멍과 금빛 호가 겹칠 때 한 번 탭",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 34,
+      "thumbnail": "./mill-stone/thumbnail.png",
+      "path": "./mill-stone/index.html",
+      "publishedAt": "2026-09-12T01:44:13+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-millstone-feed",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "mill-wheel",
+      "title": "물레방아",
+      "description": "계곡의 물레방아로 밀을 실어 나르세요. 흐름에 따라 달라지는 속도를 읽고, 여덟 통에 중복 없이 밀을 넣으세요.",
+      "genre": "3D mill timing",
+      "clearCondition": "여덟 통에 한 번씩 밀 투입",
+      "failCondition": "빗맞힘·중복 합계 3회 또는 시간 초과",
+      "controls": "투입구 아래 빈 통이 올 때 탭 또는 Space",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 36,
+      "thumbnail": "./mill-wheel/thumbnail.png",
+      "path": "./mill-wheel/index.html",
+      "publishedAt": "2026-09-12T00:44:00+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-mill-timing",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "mine-air",
+      "title": "갱도 환기",
+      "description": "네 구간의 환기팬을 배기 방향으로 바꾸고 가스가 빠질 때마다 풍문을 열어 구조팀과 합류하세요.",
+      "genre": "3D mine ventilation",
+      "clearCondition": "풍문 4개를 열어 대피소 도착",
+      "failCondition": "가스 위험도 한계 도달 또는 시간 초과",
+      "controls": "위아래로 끌어 이동, 근처에서 탭해 팬과 문 조작",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 52,
+      "thumbnail": "./mine-air/thumbnail.png",
+      "path": "./mine-air/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "mine-cart",
+      "title": "광산 카트",
+      "description": "보석을 실어 나르는 광차입니다. 위아래로 갈라지는 선로를 전환하고 필요할 때만 제동해 끊어진 레일을 피하세요.",
+      "genre": "Switch timing",
+      "clearCondition": "보석 10개 수집",
+      "failCondition": "3회 추락 또는 시간 초과",
+      "controls": "탭해 위아래 선로 전환 · 길게 눌러 감속",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 46,
+      "thumbnail": "./mine-cart/thumbnail.png",
+      "path": "./mine-cart/index.html",
+      "publishedAt": "2026-09-10T13:34:26+09:00",
+      "review": null
+    },
+    {
+      "id": "moon-pool",
+      "title": "달 웅덩이",
+      "description": "잉어가 노니는 밤 연못에 물방울을 떨어뜨려 움직이는 달그림자 안에서 두 물결을 만나게 하세요.",
+      "genre": "3D ripple alignment",
+      "clearCondition": "달빛 안에서 두 물결이 4번 만나면 성공",
+      "failCondition": "물결 범람 또는 시간 초과",
+      "controls": "달 양쪽을 차례로 탭해 물결 보내기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 36,
+      "thumbnail": "./moon-pool/thumbnail.png",
+      "path": "./moon-pool/index.html",
+      "publishedAt": "2026-09-12T01:44:13+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-ripple-alignment",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "moonlight-greenhouse",
+      "title": "달빛 온실",
+      "description": "유리 온실의 황동 거울 여섯 개를 돌려 달빛의 길을 이으세요. 꽃봉오리마다 빛을 머물게 해 다섯 송이를 피웁니다.",
+      "genre": "Mirror reflection puzzle",
+      "clearCondition": "달빛으로 꽃 5송이 피우기",
+      "failCondition": "90초 안에 모두 피우지 못하면 실패",
+      "controls": "거울 탭으로 회전 · 거울에서 드래그해 광선 조준",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 90,
+      "thumbnail": "./moonlight-greenhouse/thumbnail.png",
+      "path": "./moonlight-greenhouse/index.html",
+      "publishedAt": "2026-09-09T20:44:18+09:00",
+      "review": null
+    },
+    {
+      "id": "morse-lighthouse",
+      "title": "모스 등대",
+      "description": "해무가 깔린 곶의 등대에서 불빛을 읽고 짧고 긴 섬광으로 답하세요. 매번 다른 점과 선을 기억해야 합니다.",
+      "genre": "Memory signal",
+      "clearCondition": "다섯 단계의 등대 신호를 그대로 답신",
+      "failCondition": "답신 3회 오류 또는 시간 초과",
+      "controls": "짧게 탭하면 점, 0.3초 이상 누르면 선",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 53,
+      "thumbnail": "./morse-lighthouse/thumbnail.png",
+      "path": "./morse-lighthouse/index.html",
+      "publishedAt": "2026-09-10T13:34:26+09:00",
+      "review": null
+    },
+    {
+      "id": "moss-climb",
+      "title": "이끼 등반",
+      "description": "빗물이 흐르는 바위에서 잠시 드러나는 턱을 잡으세요. 악력이 다하기 전에 이끼 절벽의 정상을 밟습니다.",
+      "genre": "3D wet climb",
+      "clearCondition": "바위 턱 8개를 올라 정상에 도착",
+      "failCondition": "악력 소진 · 38초 초과",
+      "controls": "고리가 겹칠 때 탭으로 바위 턱 잡기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 38,
+      "thumbnail": "./moss-climb/thumbnail.png",
+      "path": "./moss-climb/index.html",
+      "publishedAt": "2026-09-12T01:44:13+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-wet-climb",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "moth-lamp",
+      "title": "불나방 등",
+      "description": "휘날리는 달빛나방을 밝은 등불로 모으고 불꽃을 가려 구름문으로 데려가세요. 바람이 불 때는 불을 보호하세요.",
+      "genre": "3D moth lure",
+      "clearCondition": "달의 문으로 나방 9마리 이끌기",
+      "failCondition": "나방 화상 · 등불 꺼짐 · 38초 초과",
+      "controls": "드래그로 등불 이동 · 탭으로 밝기 전환",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 38,
+      "thumbnail": "./moth-lamp/thumbnail.png",
+      "path": "./moth-lamp/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-moth-lure",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "mushroom-cap",
+      "title": "버섯 구름",
+      "description": "거대한 버섯을 발판 삼아 숲을 건너세요. 보라색 독버섯을 피하고 금빛 버섯과 공중 고리에서 포자를 모읍니다.",
+      "genre": "3D cap bouncing",
+      "clearCondition": "금빛 포자 7개 모으기",
+      "failCondition": "독버섯 착지 · 추락 · 38초 초과",
+      "controls": "좌우 드래그로 착지 · 탭으로 높이 뛰기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 38,
+      "thumbnail": "./mushroom-cap/thumbnail.png",
+      "path": "./mushroom-cap/index.html",
+      "publishedAt": "2026-09-12T00:08:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-cap-bouncing",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "needle-canyon",
+      "title": "수정 바늘골",
+      "description": "우산으로 수정 바늘비를 막고 협곡의 가시 사이를 빠져나가 호수까지 내려가세요.",
+      "genre": "3D umbrella descent",
+      "clearCondition": "협곡 바닥에 도착하면 클리어",
+      "failCondition": "피격 3회 또는 제한 시간 초과 시 실패",
+      "controls": "좌우 드래그로 이동, 길게 눌러 우산 전개",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 40,
+      "thumbnail": "./needle-canyon/thumbnail.png",
+      "path": "./needle-canyon/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-umbrella-descent",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "neon-rail",
+      "title": "네온 레일",
+      "description": "전용곡 Night Current의 132 BPM에 맞춰 네 레인을 연주하세요. 엇박과 긴 노트를 이어 콤보를 쌓으세요.",
+      "genre": "3D rhythm",
+      "clearCondition": "곡이 끝날 때 정확도 70% 이상",
+      "failCondition": "미스 12회 또는 정확도 70% 미만",
+      "controls": "레인 터치 또는 D·F·J·K · 긴 노트는 유지",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 42,
+      "thumbnail": "./neon-rail/thumbnail.png",
+      "path": "./neon-rail/index.html",
+      "publishedAt": "2026-09-09T16:32:55+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-rhythm",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "nest-twig",
+      "title": "새둥지",
+      "description": "절벽 위에서 바람에 실려 오는 나뭇가지를 낚아채세요. 알맞은 길이의 가지를 하나씩 엮을수록 둥지 벽이 올라갑니다.",
+      "genre": "3D nest building",
+      "clearCondition": "알맞은 나뭇가지 8개로 둥지 짓기",
+      "failCondition": "다른 길이 선택과 놓침 합계 5회 또는 시간 초과",
+      "controls": "드래그로 부리를 이동해 길이에 맞는 가지 잡기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 36,
+      "thumbnail": "./nest-twig/thumbnail.png",
+      "path": "./nest-twig/index.html",
+      "publishedAt": "2026-09-12T01:44:13+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-nest-building",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "net-mend",
+      "title": "그물 수선",
+      "description": "출렁이는 갑판에서 수선용 북을 잇달아 꿰고 마지막 코에 매듭을 지으세요.",
+      "genre": "3D net mending",
+      "clearCondition": "찢어진 그물코 10곳 수선",
+      "failCondition": "그물 3회 손상 또는 시간 초과",
+      "controls": "고리에서 고리로 드래그, 탭으로 매듭",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 43,
+      "thumbnail": "./net-mend/thumbnail.png",
+      "path": "./net-mend/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "octopus-pot",
+      "title": "문어 항아리",
+      "description": "물살에 흔들리는 항아리를 조종해 바위 선반까지 내리고 문어가 미끼를 훔치기 직전에 회수하세요.",
+      "genre": "3D octopus pots",
+      "clearCondition": "항아리로 문어 5마리 잡기",
+      "failCondition": "미끼 4개 소진, 전복 또는 시간 초과",
+      "controls": "좌우로 끌어 단지를 내릴 곳 고르기, 탭해 건지기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 44,
+      "thumbnail": "./octopus-pot/thumbnail.png",
+      "path": "./octopus-pot/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "oil-derrick",
+      "title": "유정 굴착",
+      "description": "드릴의 힘을 맞춰 네 지층을 뚫으세요. 너무 세게 누르면 드릴이 걸리고 압력이 낮으면 기름이 솟구칩니다.",
+      "genre": "3D rotary drilling",
+      "clearCondition": "4개 지층을 뚫고 목표 심도 도달",
+      "failCondition": "드릴 걸림, 유정 분출 또는 시간 초과",
+      "controls": "위아래로 끌어 드릴 힘 조절, 펌프를 눌러 압력 올리기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 52,
+      "thumbnail": "./oil-derrick/thumbnail.png",
+      "path": "./oil-derrick/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "orbit-ringer",
+      "title": "오르빗 링",
+      "description": "고리 행성의 운석대를 헤치고 열두 개의 링 정중앙을 노리세요.",
+      "genre": "3D rail flight",
+      "clearCondition": "55초 안에 링 게이트 12개 통과",
+      "failCondition": "게이트 3회 미스 또는 충돌 시 실패",
+      "controls": "드래그 또는 방향키로 기수 조준",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 42,
+      "thumbnail": "./orbit-ringer/thumbnail.png",
+      "path": "./orbit-ringer/index.html",
+      "publishedAt": "2026-09-09T16:32:55+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-rail-flight",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "orchard-shake",
+      "title": "과수원 흔들기",
+      "description": "나무를 흔들어 사과를 따고 바구니로 받으세요. 길게 흔들수록 풋사과도 섞이고 열매가 멀리 튑니다.",
+      "genre": "3D tree shaking",
+      "clearCondition": "익은 사과 10개 수확",
+      "failCondition": "풋사과 5개를 받거나 시간 초과",
+      "controls": "눌러 나무 흔들기 · 좌우로 바구니 끌기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 36,
+      "thumbnail": "./orchard-shake/thumbnail.png",
+      "path": "./orchard-shake/index.html",
+      "publishedAt": "2026-09-12T01:44:13+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-tree-shaking",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "organ-flight",
+      "title": "파이프 비행",
+      "description": "오르간의 바람을 타고 날아가 파이프가 열리는 순간에 등불로 통과하세요.",
+      "genre": "3D pipe flight",
+      "clearCondition": "파이프 8개를 통과하면 클리어",
+      "failCondition": "닫히는 파이프에 끼이거나 공기가 소진되면 실패",
+      "controls": "드래그로 비행, 돌진 버튼으로 파이프 통과",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 42,
+      "thumbnail": "./organ-flight/thumbnail.png",
+      "path": "./organ-flight/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-pipe-flight",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "orrery-sync",
+      "title": "궤도 모형",
+      "description": "황동 천체 모형의 기어를 맞물려 세 날짜의 일식을 재현하세요.",
+      "genre": "3D orrery",
+      "clearCondition": "세 날짜에 달을 태양과 지구 사이에 정렬",
+      "failCondition": "과속으로 기어가 헛돌거나 관측 시간 초과",
+      "controls": "좌우 드래그로 회전, 탭으로 날짜 고정·해제",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 39,
+      "thumbnail": "./orrery-sync/thumbnail.png",
+      "path": "./orrery-sync/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "owl-silent",
+      "title": "올빼미 비행",
+      "description": "달빛만 밟으며 쥐를 잡고 마을을 깨우지 마세요.",
+      "genre": "3D silent flight",
+      "clearCondition": "쥐 6마리를 잡으면 클리어",
+      "failCondition": "소음 한도 초과, 지붕 충돌 또는 쥐 3마리 누락 시 실패",
+      "controls": "드래그로 활강, 탭으로 급강하",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 38,
+      "thumbnail": "./owl-silent/thumbnail.png",
+      "path": "./owl-silent/index.html",
+      "publishedAt": "2026-09-12T00:08:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-silent-flight",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "ox-cart",
+      "title": "달구지",
+      "description": "고갯길을 따라 수확한 밀을 장터에 실어 나르세요. 급커브에서 짐이 밀리고, 요철을 빨리 넘으면 바퀴가 들립니다.",
+      "genre": "3D load balance",
+      "clearCondition": "밀 자루를 싣고 62m 앞 장터 도착",
+      "failCondition": "짐 유실, 도랑 이탈 또는 시간 초과",
+      "controls": "좌우로 끌어 방향 바꾸기, 아래로 당겨 감속",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 38,
+      "thumbnail": "./ox-cart/thumbnail.png",
+      "path": "./ox-cart/index.html",
+      "publishedAt": "2026-09-12T01:44:13+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-load-balance",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "oyster-tong",
+      "title": "굴 집게",
+      "description": "바닥의 굴을 집게로 집어 올리세요. 깊이가 달라지고 물살이 배를 기울일 때마다 무게중심을 옮겨야 합니다.",
+      "genre": "3D oyster tongs",
+      "clearCondition": "굴 12개를 바구니에 담기",
+      "failCondition": "전복, 집게 이탈 또는 시간 초과",
+      "controls": "상하로 굴 집기와 인양, 좌우로 균형 잡기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 46,
+      "thumbnail": "./oyster-tong/thumbnail.png",
+      "path": "./oyster-tong/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "paper-screen",
+      "title": "창호지",
+      "description": "꽃이 핀 연못 앞에서 붓으로 풀을 바르고 종이를 펴세요. 햇살이 드는 쪽은 풀이 더 빨리 마릅니다.",
+      "genre": "3D hanji pasting",
+      "clearCondition": "창호지 네 칸 마감",
+      "failCondition": "주름 · 종이 찢어짐 · 46초 초과",
+      "controls": "점 따라 드래그 · 길게 눌러 당기기 · 풀 보충",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 46,
+      "thumbnail": "./paper-screen/thumbnail.png",
+      "path": "./paper-screen/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "parachute-drop",
+      "title": "낙하 투하",
+      "description": "마을 상공을 오가는 복엽기에서 보급품을 떨어뜨려 바람을 타고 표적에 착륙시키세요.",
+      "genre": "Drop timing",
+      "clearCondition": "짐 5개를 목표 안에 떨구면 클리어",
+      "failCondition": "3개를 빗나가면 실패",
+      "controls": "탭해 내려보내고 좌우로 끌어 낙하산 조종",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 43,
+      "thumbnail": "./parachute-drop/thumbnail.png",
+      "path": "./parachute-drop/index.html",
+      "publishedAt": "2026-09-10T13:34:26+09:00",
+      "review": null
+    },
+    {
+      "id": "parking-master",
+      "title": "주차의 달인",
+      "description": "항구 옥상 주차장에서 바퀴 각도와 브레이크를 조절해 전진·후진·평행주차를 마치세요.",
+      "genre": "Precision driving",
+      "clearCondition": "민트색 세 칸 안에 차를 반듯하게 정차",
+      "failCondition": "차나 벽에 세 번 접촉 또는 시간 초과",
+      "controls": "위아래로 끌어 전진·후진, 좌우로 방향 바꾸기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 84,
+      "thumbnail": "./parking-master/thumbnail.png",
+      "path": "./parking-master/index.html",
+      "publishedAt": "2026-09-10T13:34:26+09:00",
+      "review": null
+    },
+    {
+      "id": "pearl-lung",
+      "title": "진주 숨",
+      "description": "얕은 바다의 조개밭을 헤엄치며 진주를 한 알씩 수확하세요. 깊은 곳일수록 수면으로 돌아갈 숨을 남겨야 합니다.",
+      "genre": "3D breath dive",
+      "clearCondition": "진주 5개를 수면에 올리기",
+      "failCondition": "숨이 다하거나 시간 초과",
+      "controls": "드래그로 헤엄치기, 조개 가까이서 탭",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 40,
+      "thumbnail": "./pearl-lung/thumbnail.png",
+      "path": "./pearl-lung/index.html",
+      "publishedAt": "2026-09-12T00:44:00+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-breath-dive",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "pendulum-spire",
+      "title": "시계탑 강하",
+      "description": "시계탑 꼭대기에서 로프를 타고 하강합니다. 움직이는 진자와 회전하는 톱니를 피해 빈틈의 고리를 통과해 보세요.",
+      "genre": "3D clocktower rappel",
+      "clearCondition": "시계탑 바닥에 착지",
+      "failCondition": "톱니 · 진자 충돌 또는 시간 초과",
+      "controls": "좌우로 끌어 흔들기, 아래로 당겨 가속",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 38,
+      "thumbnail": "./pendulum-spire/thumbnail.png",
+      "path": "./pendulum-spire/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-clocktower-rappel",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "pigeon-loft",
+      "title": "전서구",
+      "description": "지붕 위로 전서구를 유인하고 매가 달려들기 전에 나무 문을 열어 주세요.",
+      "genre": "3D homing pigeons",
+      "clearCondition": "전서구 6마리를 들이면 클리어",
+      "failCondition": "매에게 잡히거나 길을 잃으면 실패",
+      "controls": "드래그로 유인, 탭으로 출입구",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 39,
+      "thumbnail": "./pigeon-loft/thumbnail.png",
+      "path": "./pigeon-loft/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "pile-driver",
+      "title": "말뚝 박기",
+      "description": "수상 바지선에서 조류와 쾌속정의 물결을 견디며 해머의 낙하지점을 조준해 다섯 말뚝을 박으세요.",
+      "genre": "3D pile driving",
+      "clearCondition": "말뚝 5본을 끝까지 박기",
+      "failCondition": "빗맞힘, 선체 기울기 12도 초과 또는 시간 초과",
+      "controls": "드래그로 바지선 이동 · 탭으로 해머 낙하",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 48,
+      "thumbnail": "./pile-driver/thumbnail.png",
+      "path": "./pile-driver/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "pinball-flipper",
+      "title": "핀볼",
+      "description": "보랏빛 토성의 궤도를 따라 강철 구슬을 쏘아 올리세요. 별 다섯 개를 모두 밝히면 보너스가 터집니다.",
+      "genre": "Pinball",
+      "clearCondition": "목표 점수 5,000점 달성",
+      "failCondition": "공 3개를 놓치거나 95초 초과",
+      "controls": "화면 왼쪽과 오른쪽을 따로 눌러 튕기기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 95,
+      "thumbnail": "./pinball-flipper/thumbnail.png",
+      "path": "./pinball-flipper/index.html",
+      "publishedAt": "2026-09-10T13:34:26+09:00",
+      "review": null
+    },
+    {
+      "id": "ping-pong",
+      "title": "탁구 랠리",
+      "description": "스핀이 걸린 탁구공의 궤적을 읽고 스무 번의 랠리를 이어 가세요.",
+      "genre": "Paddle rally",
+      "clearCondition": "20회 연속 리턴",
+      "failCondition": "세 번 놓치거나 시간 초과",
+      "controls": "좌우 드래그로 라켓 이동",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 37,
+      "thumbnail": "./ping-pong/thumbnail.png",
+      "path": "./ping-pong/index.html",
+      "publishedAt": "2026-09-10T13:34:26+09:00",
+      "review": null
+    },
+    {
+      "id": "polar-crane",
+      "title": "극성 크레인",
+      "description": "야간 컨테이너 터미널에서 전자석 극성을 전환하세요. 줄에 매달린 화물의 흔들림이 잦아들 때 정확하게 적재하세요.",
+      "genre": "3D magnetic crane",
+      "clearCondition": "N과 S 부두에 화물 5개 적재",
+      "failCondition": "극성 불일치, 수면 낙하 또는 시간 초과",
+      "controls": "끌어 크레인 이동 · 탭으로 극성 변경과 하역",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 48,
+      "thumbnail": "./polar-crane/thumbnail.png",
+      "path": "./polar-crane/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-magnetic-crane",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "pole-vault",
+      "title": "장대높이뛰기",
+      "description": "질주와 장대의 반발력을 이용해 몸을 뒤집고 5.08m까지 세 개의 바에 도전하세요.",
+      "genre": "3D pole vault",
+      "clearCondition": "3.72m, 4.38m, 5.08m 차례로 통과",
+      "failCondition": "박스 이탈, 바 접촉 또는 시간 초과",
+      "controls": "꾹 눌러 달리고 놓아 장대 꽂기, 위아래로 몸 돌리기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 33,
+      "thumbnail": "./pole-vault/thumbnail.png",
+      "path": "./pole-vault/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "pollen-lane",
+      "title": "꽃가루 길",
+      "description": "거대한 꽃길을 달려 금빛 꽃가루를 바구니에 담으세요. 꽃마다 순찰하던 벌이 낌새를 알아채면 뒤를 쫓습니다.",
+      "genre": "3D pollen gather",
+      "clearCondition": "꽃가루 여덟 뭉치 채집",
+      "failCondition": "벌에 3번 쏘이거나 시간 초과",
+      "controls": "화면 중앙 기준 드래그로 앞뒤와 좌우 이동",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 36,
+      "thumbnail": "./pollen-lane/thumbnail.png",
+      "path": "./pollen-lane/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-pollen-gather",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "pontoon-span",
+      "title": "부교",
+      "description": "강물에 떠밀리는 부함을 하나씩 연결하세요. 급류가 잦아들 때 짐수레를 밀어 맞은편 둑까지 운반하세요.",
+      "genre": "3D pontoon bridge",
+      "clearCondition": "부함 4개 연결 후 짐수레 도강",
+      "failCondition": "부함 유실, 핀 파손 또는 시간 초과",
+      "controls": "끌어 이동하고 탭으로 고정 · 길게 눌러 수레 밀기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 50,
+      "thumbnail": "./pontoon-span/thumbnail.png",
+      "path": "./pontoon-span/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "pool-bank",
+      "title": "당구 한 큐",
+      "description": "샹들리에 아래서 얇은 커트와 뱅크 샷으로 다섯 개의 테이블을 해결하세요.",
+      "genre": "Bank shot puzzle",
+      "clearCondition": "쿠션 조건을 지켜 번호 공 5개 포켓",
+      "failCondition": "7회 실패 또는 시간 초과",
+      "controls": "아래로 당기고 좌우로 조준 후 놓기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 43,
+      "thumbnail": "./pool-bank/thumbnail.png",
+      "path": "./pool-bank/index.html",
+      "publishedAt": "2026-09-10T13:34:26+09:00",
+      "review": null
+    },
+    {
+      "id": "potion-pour",
+      "title": "포션 장인",
+      "description": "달밤의 약방에서 별가루와 물약을 층층이 부으세요. 물약마다 흐르는 속도가 다르고, 관에 남은 마지막 한 방울까지 주문량에 포함됩니다.",
+      "genre": "Precision pour",
+      "clearCondition": "눈금에 맞춘 물약 5병 완성",
+      "failCondition": "주문 실패 3회 또는 48초 초과",
+      "controls": "누르는 동안 붓기 · 손 떼서 층 완성",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 48,
+      "thumbnail": "./potion-pour/thumbnail.png",
+      "path": "./potion-pour/index.html",
+      "publishedAt": "2026-09-10T13:34:26+09:00",
+      "review": null
+    },
+    {
+      "id": "printing-press",
+      "title": "활판 인쇄",
+      "description": "윤전기에서 두 색 판을 겹쳐 밤바다 포스터를 찍으세요. 그리퍼가 열린 순간에 종이를 넣고 인쇄 직전까지 판을 맞추세요.",
+      "genre": "3D two-color press",
+      "clearCondition": "두 색을 맞춰 8장 인쇄",
+      "failCondition": "판 오차 2 mm 초과 · 걸림 3회 · 48초 초과",
+      "controls": "좌우로 끌어 판 맞추기, 탭해 종이 넣기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 48,
+      "thumbnail": "./printing-press/thumbnail.png",
+      "path": "./printing-press/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "prism-bounce",
+      "title": "프리즘 반사",
+      "description": "별의 심장까지 반사광을 이으세요. 세 별자리를 따라 프리즘을 돌리며 빛을 가로채는 소용돌이를 통과합니다.",
+      "genre": "3D laser prism",
+      "clearCondition": "성소 핵 3개 점등",
+      "failCondition": "공허 누출 3회 또는 40초 초과",
+      "controls": "좌우 드래그로 프리즘 회전",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 40,
+      "thumbnail": "./prism-bounce/thumbnail.png",
+      "path": "./prism-bounce/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-laser-prism",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "pulley-cliff",
+      "title": "도르래 절벽",
+      "description": "바위 절벽을 세 줄로 오르세요. 이동하는 동안에도 낙석이 떨어지고 돌풍에 느슨해진 줄은 다시 당겨야 합니다.",
+      "genre": "3D pulley haul",
+      "clearCondition": "32m 위 정상 도착",
+      "failCondition": "줄이 끊어지거나 풀림, 낙석 또는 시간 초과",
+      "controls": "꾹 눌러 오르기 · 탭으로 다음 도르래에 연결",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 38,
+      "thumbnail": "./pulley-cliff/thumbnail.png",
+      "path": "./pulley-cliff/index.html",
+      "publishedAt": "2026-09-12T00:08:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-pulley-haul",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "quarry-block",
+      "title": "채석 블록",
+      "description": "채석장 위에서 움직이는 크레인입니다. 작업자가 지나갈 때는 멈추고 출렁임이 가라앉으면 부드럽게 내려놓으세요.",
+      "genre": "3D block lowering",
+      "clearCondition": "빈 받침에 석재 4개 안착",
+      "failCondition": "석재 파손, 일꾼 충돌 또는 시간 초과",
+      "controls": "끌어 조준 · 손을 떼고 꾹 눌러 하강 · 떼어 감속",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 38,
+      "thumbnail": "./quarry-block/thumbnail.png",
+      "path": "./quarry-block/index.html",
+      "publishedAt": "2026-09-12T01:44:13+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-block-lowering",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "quartz-tram",
+      "title": "석영 광차",
+      "description": "협곡을 달리는 광차의 선로를 좌우로 전환하세요. 끊긴 다리와 바위벽을 피하고 낮은 들보 아래로 몸을 숙이세요.",
+      "genre": "3D minecart switch",
+      "clearCondition": "갈림길 5개와 들보 5개를 통과해 금고 진입",
+      "failCondition": "선로 추락, 장애물 충돌 또는 시간 초과",
+      "controls": "탭해 좌우 선로 전환 · 길게 눌러 숙이기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 36,
+      "thumbnail": "./quartz-tram/thumbnail.png",
+      "path": "./quartz-tram/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-minecart-switch",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "radio-slew",
+      "title": "전파 접시",
+      "description": "고산 사막의 전파망원경으로 위성 신호를 추적하며 돌풍에서 안테나를 지키세요.",
+      "genre": "3D radio telescope",
+      "clearCondition": "위성 신호를 21.5초간 수신",
+      "failCondition": "돌풍으로 접시 파손 또는 수신 시간 초과",
+      "controls": "끌어 조준, ‘접기’를 꾹 눌러 돌풍 피하기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 39,
+      "thumbnail": "./radio-slew/thumbnail.png",
+      "path": "./radio-slew/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "rain-cistern",
+      "title": "빗물 수조",
+      "description": "비구름 아래 지붕을 하나씩 기울여 물줄기를 깔때기로 보내세요. 모인 물을 흘려보내는 홈통의 속도에는 한계가 있습니다.",
+      "genre": "3D rain catching",
+      "clearCondition": "마을 수조에 빗물 600L 모으기",
+      "failCondition": "홈통이 넘치거나 시간 초과",
+      "controls": "지붕별로 좌우 드래그 · 숫자키 선택 후 방향키 조절",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 36,
+      "thumbnail": "./rain-cistern/thumbnail.png",
+      "path": "./rain-cistern/index.html",
+      "publishedAt": "2026-09-12T00:08:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-rain-catching",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "rammed-earth",
+      "title": "판축",
+      "description": "두 흙을 배합하고 공이로 내리쳐 판축 성벽을 올리세요. 높은 곳일수록 햇살에 수분이 빨리 마릅니다.",
+      "genre": "3D rammed earth",
+      "clearCondition": "수분과 다짐을 맞춰 성벽 4켜 완성",
+      "failCondition": "과습으로 무너짐, 건조 균열 또는 시간 초과",
+      "controls": "흙을 골라 넣고 꾹 눌러 다지기, 위로 밀어 틀 빼기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 50,
+      "thumbnail": "./rammed-earth/thumbnail.png",
+      "path": "./rammed-earth/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "raven-mail",
+      "title": "까마귀 우편",
+      "description": "성벽 위에서 바람과 까마귀의 속도를 읽고 움직이는 가방에 서찰을 던지세요.",
+      "genre": "3D aerial toss",
+      "clearCondition": "서찰 6통을 전달하면 클리어",
+      "failCondition": "빗나감 5회면 실패",
+      "controls": "드래그로 조준, 놓으면 투척",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 34,
+      "thumbnail": "./raven-mail/thumbnail.png",
+      "path": "./raven-mail/index.html",
+      "publishedAt": "2026-09-12T00:44:00+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-aerial-toss",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "reef-sub",
+      "title": "산호 잠수정",
+      "description": "조류에 흔들리는 산호 고리 일곱 개를 따라가세요. 물탱크의 부력과 선회 반경을 조절해 암초 사이로 잠수하세요.",
+      "genre": "3D ballast submarine",
+      "clearCondition": "산호 고리 7개 통과",
+      "failCondition": "산호 충돌, 고리 놓침 또는 시간 초과",
+      "controls": "위아래로 끌어 깊이 조절, 좌우로 방향 바꾸기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 40,
+      "thumbnail": "./reef-sub/thumbnail.png",
+      "path": "./reef-sub/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-ballast-submarine",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "resin-catch",
+      "title": "송진 받기",
+      "description": "솔 향 가득한 공방에서 금빛 송진을 받아 초를 만드세요. 무거워지는 촛대 틀을 움직여 방울을 정확히 담으세요.",
+      "genre": "3D drip catch",
+      "clearCondition": "송진 9방울 받기",
+      "failCondition": "5방울을 흘리거나 36초 초과",
+      "controls": "드래그로 촛대 틀 이동",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 36,
+      "thumbnail": "./resin-catch/thumbnail.png",
+      "path": "./resin-catch/index.html",
+      "publishedAt": "2026-09-12T00:44:00+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-drip-catch",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "ribbon-kite",
+      "title": "극광 연",
+      "description": "밤하늘을 가로지르는 연의 장력을 조절해 오로라 리본을 엮으세요.",
+      "genre": "3D kite ribbons",
+      "clearCondition": "오로라 리본 6줄을 통과하면 클리어",
+      "failCondition": "연줄이 끊기거나 땅에 닿으면 실패",
+      "controls": "상하좌우로 끌어 연 조종, 손을 떼면 줄 풀기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 35,
+      "thumbnail": "./ribbon-kite/thumbnail.png",
+      "path": "./ribbon-kite/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-kite-ribbons",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "ridge-cornice",
+      "title": "코니스 능선",
+      "description": "바람에 몸이 흔들리는 칼날 능선에서 얇은 눈을 피하세요. 깃발마다 탐침을 꽂으면 단단한 쪽이 드러납니다.",
+      "genre": "3D cornice travel",
+      "clearCondition": "능선 여덟 구간을 건너 대피소 도착",
+      "failCondition": "눈 붕괴, 추락 또는 시간 초과",
+      "controls": "탭으로 지반 확인, 끌어서 이동",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 50,
+      "thumbnail": "./ridge-cornice/thumbnail.png",
+      "path": "./ridge-cornice/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "rift-skater",
+      "title": "균열 스케이트",
+      "description": "깃발 사이로 가속하고 균열을 뛰어넘어 빙하 560m를 횡단하세요.",
+      "genre": "3D ice rift skate",
+      "clearCondition": "반대편 빙하에 도착하면 클리어",
+      "failCondition": "균열에 빠지면 실패",
+      "controls": "드래그로 이동, 탭으로 점프, 공중 탭으로 회전",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 45,
+      "thumbnail": "./rift-skater/thumbnail.png",
+      "path": "./rift-skater/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-ice-rift-skate",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "rotary-kiln",
+      "title": "회전 가마",
+      "description": "회전통을 기울여 돌을 불길 한가운데에서 충분히 익힌 다음 식히세요.",
+      "genre": "3D cement kiln",
+      "clearCondition": "클링커 4톤을 완성하면 클리어",
+      "failCondition": "덜 익은 돌이 나오거나 가마가 녹으면 실패",
+      "controls": "좌우로 기울이고 길게 눌러 연료 공급",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 47,
+      "thumbnail": "./rotary-kiln/thumbnail.png",
+      "path": "./rotary-kiln/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "rune-stamp",
+      "title": "룬 인장",
+      "description": "한밤중 마법 공방에서 흐릿한 룬을 보고 석판에 인장을 찍으세요. 늦게 도착한 석판일수록 빠르게 지나갑니다.",
+      "genre": "3D rune stamping",
+      "clearCondition": "석판 6장에 정확하게 날인",
+      "failCondition": "오류·놓침 총 3회 또는 34초 초과",
+      "controls": "석판이 중앙에 올 때 같은 룬 버튼 탭",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 34,
+      "thumbnail": "./rune-stamp/thumbnail.png",
+      "path": "./rune-stamp/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-rune-stamping",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "sail-reef",
+      "title": "돛 줄여 묶기",
+      "description": "거친 파도에 기우는 갑판 위에서 붐을 조절하고 세 줄의 리프 포인트를 차례로 묶으세요.",
+      "genre": "3D reefing sail",
+      "clearCondition": "돛 세 단 접고 매듭 9개 묶기",
+      "failCondition": "돛 파손, 갑판 이탈 또는 시간 초과",
+      "controls": "좌우 드래그로 붐, 빛나는 매듭 탭",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 44,
+      "thumbnail": "./sail-reef/thumbnail.png",
+      "path": "./sail-reef/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "salmon-weir",
+      "title": "연어 어도",
+      "description": "계단식 어도에서 연어가 도약할 물살을 만드세요. 떠내려온 가지를 걷어내고 세 수문의 흐름을 조절합니다.",
+      "genre": "3D fish ladder",
+      "clearCondition": "연어 8마리 상류 도착",
+      "failCondition": "어도 막힘, 급류에 추락 또는 시간 초과",
+      "controls": "수문 탭, 길게 눌러 가지 제거",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 50,
+      "thumbnail": "./salmon-weir/thumbnail.png",
+      "path": "./salmon-weir/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "salt-grow",
+      "title": "소금 결정",
+      "description": "흔들리는 유리관으로 세 결정에 염수를 공급하세요. 한쪽이 마르는 동안 다른 결정을 돌보며 녹지 않게 키웁니다.",
+      "genre": "3D crystal growing",
+      "clearCondition": "세 결정 모두 4단계로 성장",
+      "failCondition": "과습 또는 빗나감 3회, 34초 초과",
+      "controls": "관이 마른 결정 위에 올 때 탭",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 34,
+      "thumbnail": "./salt-grow/thumbnail.png",
+      "path": "./salt-grow/index.html",
+      "publishedAt": "2026-09-12T00:44:00+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-crystal-growing",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "scaffold-plumb",
+      "title": "비계 수직",
+      "description": "외벽의 비계에서 몸의 무게로 강풍에 맞서세요. 양쪽 결속구를 잠그고 사다리로 다섯 층을 오르세요.",
+      "genre": "3D scaffolding",
+      "clearCondition": "비계 양쪽을 고정하며 처마까지 5층 오르기",
+      "failCondition": "과도한 기울기, 미고정 등반 또는 시간 초과",
+      "controls": "좌우 드래그 이동 · 탭으로 고정 · 위로 등반",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 50,
+      "thumbnail": "./scaffold-plumb/thumbnail.png",
+      "path": "./scaffold-plumb/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "scale-balance",
+      "title": "저울 달인",
+      "description": "황동으로 만든 양팔저울과 여섯 개의 추가 있습니다. 매번 바뀌는 목표 무게를 맞춰 다섯 건의 조제를 완료하세요.",
+      "genre": "Weight puzzle",
+      "clearCondition": "목표 무게 5개 맞추기",
+      "failCondition": "90초 초과",
+      "controls": "추 탭 또는 숫자 1~6으로 올리기 · 빼기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 90,
+      "thumbnail": "./scale-balance/thumbnail.png",
+      "path": "./scale-balance/index.html",
+      "publishedAt": "2026-09-10T13:34:26+09:00",
+      "review": null
+    },
+    {
+      "id": "scarab-roll",
+      "title": "쇠똥구리",
+      "description": "금빛 모래 위 쇠똥구리가 뒷발로 구슬을 밉니다. 언덕의 경사와 굽이를 읽고 꼭대기 둥지에 안착시키세요.",
+      "genre": "3D uphill roll",
+      "clearCondition": "구슬을 언덕 위 둥지에 넣기",
+      "failCondition": "구슬 추락 · 38초 초과",
+      "controls": "위로 밀어 가속 · 좌우로 밀어 방향 조절",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 38,
+      "thumbnail": "./scarab-roll/thumbnail.png",
+      "path": "./scarab-roll/index.html",
+      "publishedAt": "2026-09-12T00:44:00+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-uphill-roll",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "scull-catch",
+      "title": "스컬 캐치",
+      "description": "남해의 잔물결 위에서 당기고, 노를 눕히고, 다시 뻗어 여섯 물길을 지나는 싱글 스컬.",
+      "genre": "3D rowing scull",
+      "clearCondition": "여섯 쌍의 부표 사이 통과",
+      "failCondition": "노가 물에 걸리거나 부표 이탈, 시간 초과",
+      "controls": "아래로 끌어 노 젓기, 놓고 바로 탭해 노 눕히기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 43,
+      "thumbnail": "./scull-catch/thumbnail.png",
+      "path": "./scull-catch/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "seed-cannon",
+      "title": "절벽 파종",
+      "description": "떠다니는 절벽을 따라 올라가는 파종기입니다. 다음 화단의 위치를 내다보고 씨앗을 쏴 하늘 정원을 피우세요.",
+      "genre": "3D ballistic planting",
+      "clearCondition": "움직이는 화단 7곳에 씨앗 심기",
+      "failCondition": "5번 빗나가거나 38초 초과",
+      "controls": "드래그로 각도와 힘 조절 · 놓아 발사",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 38,
+      "thumbnail": "./seed-cannon/thumbnail.png",
+      "path": "./seed-cannon/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-ballistic-planting",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "seismograph-pen",
+      "title": "지진계",
+      "description": "야간 관측소에서 지진파가 밀려옵니다. 기록지 회전 속도와 펜 압력을 맞춰 끊기지 않은 세 파형을 남기세요.",
+      "genre": "3D seismograph",
+      "clearCondition": "지진파 3개 기록",
+      "failCondition": "펜 이탈, 잉크 끊김 또는 시간 초과",
+      "controls": "상하로 끌어 펜 압력 조절 · 탭으로 태엽 감기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 48,
+      "thumbnail": "./seismograph-pen/thumbnail.png",
+      "path": "./seismograph-pen/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "sheep-flank",
+      "title": "양몰이",
+      "description": "두 목양견과 함께 세 울타리 사이로 양 떼를 이끄세요. 좁은 문에서는 속도를 줄여 흩어진 양들을 모으세요.",
+      "genre": "3D sheepdog trial",
+      "clearCondition": "양 12마리 모두 우리에 도착",
+      "failCondition": "양 떼 분리, 절벽 이탈 또는 시간 초과",
+      "controls": "좌우로 끌어 목양견 이동 · 탭으로 앉히기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 50,
+      "thumbnail": "./sheep-flank/thumbnail.png",
+      "path": "./sheep-flank/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "shot-put",
+      "title": "포환던지기",
+      "description": "뒷발에서 끌어온 힘으로 포환을 밀고 앞발을 바꿔 원 안에 멈추세요.",
+      "genre": "3D shot put",
+      "clearCondition": "원 안에 멈추며 목표 거리 세 번 돌파",
+      "failCondition": "발이 턱을 침범하거나 시간 초과",
+      "controls": "왼쪽 충전, 오른쪽 이동, 탭 투척 후 왼쪽 감속",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 31,
+      "thumbnail": "./shot-put/thumbnail.png",
+      "path": "./shot-put/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "sieve-gem",
+      "title": "체 보석",
+      "description": "사막 발굴지의 모래를 털고 모서리에 보석을 모으세요. 체에서 튀어나가지 않도록 힘을 조절해 주머니로 기울이세요.",
+      "genre": "3D sieving",
+      "clearCondition": "보석을 8알 모으기",
+      "failCondition": "보석을 4알 흘리거나 36초 초과",
+      "controls": "좌우로 작게 흔든 뒤 오른쪽 아래로 기울이기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 36,
+      "thumbnail": "./sieve-gem/thumbnail.png",
+      "path": "./sieve-gem/index.html",
+      "publishedAt": "2026-09-12T00:08:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-sieving",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "silk-span",
+      "title": "비단 다리",
+      "description": "매의 발에 묶인 붉은 비단을 협곡 너머까지 이으세요. 돌풍을 읽고 몸을 기울여 구름 위 여섯 봉우리에 비단을 고정합니다.",
+      "genre": "3D wind weaving",
+      "clearCondition": "구름 위 고리 6곳에 비단 고정",
+      "failCondition": "비단이 끊어지거나 처짐 · 38초 초과",
+      "controls": "누르면 전진 · 상하좌우 드래그로 비행",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 38,
+      "thumbnail": "./silk-span/thumbnail.png",
+      "path": "./silk-span/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-wind-weaving",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "silkworm-reel",
+      "title": "실켜기",
+      "description": "김이 오르는 탕에서 고치를 풀고 물레에 감으세요. 온도와 감는 속도를 함께 조절하고 실 끝이 보일 때마다 새 고치를 잇습니다.",
+      "genre": "3D silk reeling",
+      "clearCondition": "고치를 이어 명주실 4타래 완성",
+      "failCondition": "실 끊김 · 과열 엉킴 · 48초 초과",
+      "controls": "길게 눌러 가열 · 좌우로 끌어 속도 조절",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 48,
+      "thumbnail": "./silkworm-reel/thumbnail.png",
+      "path": "./silkworm-reel/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "ski-jump",
+      "title": "스키점프",
+      "description": "웅크려 가속하고 도약한 뒤 한쪽 발을 앞으로 내밀어 착지하세요.",
+      "genre": "3D ski jump",
+      "clearCondition": "착지 3회가 텔레마크면 클리어",
+      "failCondition": "도약을 놓치거나 넘어지면 실패",
+      "controls": "길게 눌렀다 떼면 도약, 드래그로 착지",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 40,
+      "thumbnail": "./ski-jump/thumbnail.png",
+      "path": "./ski-jump/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "ski-slalom",
+      "title": "스키 슬라롬",
+      "description": "깃발 사이를 연속으로 통과하고 직선 구간에서 가속하세요.",
+      "genre": "Slalom steering",
+      "clearCondition": "17개 중 15개 이상 통과하고 완주",
+      "failCondition": "게이트 3회 누락 시 실패",
+      "controls": "화면 좌우 터치로 조향, 길게 눌러 가속",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 42,
+      "thumbnail": "./ski-slalom/thumbnail.png",
+      "path": "./ski-slalom/index.html",
+      "publishedAt": "2026-09-10T13:34:26+09:00",
+      "review": null
+    },
+    {
+      "id": "slalom-canoe",
+      "title": "카누 슬라롬",
+      "description": "거센 급류를 타고 내려가며 패들을 번갈아 젓고, 빨간 문에서는 소용돌이를 타고 거슬러 오르세요.",
+      "genre": "3D canoe slalom",
+      "clearCondition": "역류 3곳 포함 게이트 10개 통과",
+      "failCondition": "기둥 접촉, 코스 이탈 또는 전복",
+      "controls": "양쪽을 번갈아 탭해 젓기, 꾹 눌러 물살 버티기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 42,
+      "thumbnail": "./slalom-canoe/thumbnail.png",
+      "path": "./slalom-canoe/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "sluice-gold",
+      "title": "사금 수로",
+      "description": "나무 수로에 광석이 쏟아집니다. 금덩이가 여섯 걸림판을 지나기 전에 수문과 판의 각도를 맞춰 물살을 잡으세요.",
+      "genre": "3D sluice box",
+      "clearCondition": "금덩이 8개 회수",
+      "failCondition": "금 3개 유실, 모래에 막힘 또는 시간 초과",
+      "controls": "위아래로 밀어 유량 조절 · 탭으로 걸림판 회전",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 48,
+      "thumbnail": "./sluice-gold/thumbnail.png",
+      "path": "./sluice-gold/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "smoke-beacon",
+      "title": "봉화",
+      "description": "해 질 녘 산 너머에서 피어오르는 봉화를 지켜보고, 덮개를 열고 닫아 짧고 긴 연기 신호를 돌려보내세요.",
+      "genre": "3D smoke code",
+      "clearCondition": "봉화 신호 6개를 정확히 전송",
+      "failCondition": "신호 3회 오류 또는 48초 초과",
+      "controls": "누르면 연기를 막고 떼면 올리기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 48,
+      "thumbnail": "./smoke-beacon/thumbnail.png",
+      "path": "./smoke-beacon/index.html",
+      "publishedAt": "2026-09-12T00:44:00+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-smoke-code",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "smoke-crawl",
+      "title": "연기 크롤",
+      "description": "연기가 내려앉은 두 방을 수색하며 벽을 따라 이동하고, 구조한 사람을 출입문까지 옮기세요.",
+      "genre": "3D fire search",
+      "clearCondition": "두 사람을 찾아 한 명씩 출구로 이송",
+      "failCondition": "열기 노출, 방향 상실 또는 시간 초과",
+      "controls": "끌어 이동 · 길게 눌러 수색과 엎드리기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 58,
+      "thumbnail": "./smoke-crawl/thumbnail.png",
+      "path": "./smoke-crawl/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "solar-tack",
+      "title": "태양돛",
+      "description": "빛의 압력으로 가속하고 태양풍 속에서는 돛을 세워 위성 잔해를 지나세요.",
+      "genre": "3D solar sail",
+      "clearCondition": "도킹 링에 도착하면 클리어",
+      "failCondition": "잔해 충돌, 돛 파손 또는 시간 초과 시 실패",
+      "controls": "드래그로 돛 각, 탭으로 롤",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 46,
+      "thumbnail": "./solar-tack/thumbnail.png",
+      "path": "./solar-tack/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "solstice-glider",
+      "title": "하지 활강",
+      "description": "초록 능선을 따라 활강하며 상승기류를 타고 태양 조각을 모으세요.",
+      "genre": "3D hang glider",
+      "clearCondition": "태양 조각 8개를 모으면 클리어",
+      "failCondition": "지면·능선 충돌 또는 조각 3개 누락 시 실패",
+      "controls": "상하좌우 드래그 또는 방향키로 활강",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 48,
+      "thumbnail": "./solstice-glider/thumbnail.png",
+      "path": "./solstice-glider/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-hang-glider",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "spark-fuse",
+      "title": "도화선",
+      "description": "폐광 깊숙이 달리는 불씨를 따라가며 매번 달라지는 14개 갈림쇠와 빠르게 타들어 가는 도화선을 다루세요.",
+      "genre": "3D fuse routing",
+      "clearCondition": "도화선을 이어 폭약 4개 기폭",
+      "failCondition": "잘못된 갈림 3회 또는 시간 초과",
+      "controls": "탭으로 다음 갈림 전환 · 길게 눌러 감속",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 54,
+      "thumbnail": "./spark-fuse/thumbnail.png",
+      "path": "./spark-fuse/index.html",
+      "publishedAt": "2026-09-12T01:44:13+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-fuse-routing",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "spectro-slit",
+      "title": "분광 슬릿",
+      "description": "램프에서 나온 빛을 프리즘으로 가르고 분광기의 슬릿을 조절하세요. 흔들리는 빛을 따라가며 여섯 선을 초점에 담으세요.",
+      "genre": "3D spectrograph",
+      "clearCondition": "스펙트럼 선 6개 기록",
+      "failCondition": "램프 소진 · 초점 상실 · 시간 초과",
+      "controls": "좌우로 각도 조절, 위아래로 틈 조절, 탭해 기록",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 48,
+      "thumbnail": "./spectro-slit/thumbnail.png",
+      "path": "./spectro-slit/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "spider-silk",
+      "title": "거미줄 보행",
+      "description": "달빛 숲에 걸린 은빛 거미줄을 걸어 중심으로 향하세요. 발을 딛을 때마다 퍼지는 진동을 억누르고 이슬을 모으세요.",
+      "genre": "3D web walking",
+      "clearCondition": "거미줄 중심에 도착",
+      "failCondition": "진동 100%로 실이 끊기거나 36초 초과",
+      "controls": "드래그 이동 · 제자리에서 길게 눌러 진동 억제",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 36,
+      "thumbnail": "./spider-silk/thumbnail.png",
+      "path": "./spider-silk/index.html",
+      "publishedAt": "2026-09-12T00:08:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-web-walking",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "spiral-ascent",
+      "title": "나선 계단",
+      "description": "성당의 나선형 회랑이 회전합니다. 다음 발판이 돌아오는 박자를 읽고, 칼날이 휩쓰는 층을 건너 빛의 문에 도달하세요.",
+      "genre": "3D rotating stairs",
+      "clearCondition": "나선 계단 14개 건너기",
+      "failCondition": "추락 · 칼날 접촉 · 시간 초과",
+      "controls": "탭해 점프 · 좌우로 끌어 위치 조정",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 38,
+      "thumbnail": "./spiral-ascent/thumbnail.png",
+      "path": "./spiral-ascent/index.html",
+      "publishedAt": "2026-09-12T00:44:00+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-rotating-stairs",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "spore-vault",
+      "title": "포자 금고",
+      "description": "격리 온실에서 퍼져 나가는 포자를 뚫고 난초 여섯 송이를 구하세요. 포자가 번지는 곳을 읽고 안전한 길과 돌진을 조합하세요.",
+      "genre": "3D greenhouse dodge",
+      "clearCondition": "온실에서 난초 6송이 수집",
+      "failCondition": "포자에 3번 닿음 · 38초 초과",
+      "controls": "드래그로 이동 · 탭으로 짧게 돌진",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 38,
+      "thumbnail": "./spore-vault/thumbnail.png",
+      "path": "./spore-vault/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-greenhouse-dodge",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "springboard",
+      "title": "스프링보드",
+      "description": "3m 스프링보드에서 반발력을 끌어내고 공중에서 몸을 펴며 수직 입수를 노리세요.",
+      "genre": "3D springboard dive",
+      "clearCondition": "수직 입수 세 번",
+      "failCondition": "발판 이탈, 입수각 초과 또는 시간 초과",
+      "controls": "탭해 뛰고 꾹 눌렀다 놓기, 위아래로 자세 조절",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 32,
+      "thumbnail": "./springboard/thumbnail.png",
+      "path": "./springboard/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "stained-came",
+      "title": "스테인드 캠",
+      "description": "성당의 장미창에 보석빛 유리를 맞추고 납을 녹여 고정하세요. 남은 열을 살피며 여섯 이음새를 완성하세요.",
+      "genre": "3D stained glass",
+      "clearCondition": "색유리 여섯 장 납땜",
+      "failCondition": "유리 균열 · 납테 들뜸 · 48초 초과",
+      "controls": "드래그로 유리 끼우기 · 길게 눌렀다 떼어 납땜",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 48,
+      "thumbnail": "./stained-came/thumbnail.png",
+      "path": "./stained-came/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "stair-tide",
+      "title": "밀물 계단",
+      "description": "바다 위로 끊어진 현무암 계단을 건너세요. 물결이 계단을 삼키기 전에 방향과 도약 거리를 골라 등대까지 올라갑니다.",
+      "genre": "3D rising tide climb",
+      "clearCondition": "13개 돌계단을 건너 등대에 도착",
+      "failCondition": "바다에 빠지거나 36초 초과",
+      "controls": "도착할 쪽 탭 · 두 줄은 길게 점프",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 36,
+      "thumbnail": "./stair-tide/thumbnail.png",
+      "path": "./stair-tide/index.html",
+      "publishedAt": "2026-09-12T01:44:13+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-rising-tide-climb",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "star-mold",
+      "title": "별 주형",
+      "description": "도가니를 기울여 녹은 별빛을 다섯 갈래에 고르게 나누고 식히세요.",
+      "genre": "3D star casting",
+      "clearCondition": "주형을 완성하면 클리어",
+      "failCondition": "흘리거나 굳어버리면 실패",
+      "controls": "드래그로 도가니 기울기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 42,
+      "thumbnail": "./star-mold/thumbnail.png",
+      "path": "./star-mold/index.html",
+      "publishedAt": "2026-09-12T00:08:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-star-casting",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "star-trail",
+      "title": "별자리 잇기",
+      "description": "큰곰자리와 카시오페아자리, 오리온자리의 별을 따라 밤하늘을 수놓으세요.",
+      "genre": "Constellation puzzle",
+      "clearCondition": "별자리 3개를 모두 완성하면 클리어",
+      "failCondition": "잘못된 연결과 유성 충돌 합계 5회 시 실패",
+      "controls": "터치 드래그로 별을 순서대로 연결",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 32,
+      "thumbnail": "./star-trail/thumbnail.png",
+      "path": "./star-trail/index.html",
+      "publishedAt": "2026-09-10T13:34:26+09:00",
+      "review": null
+    },
+    {
+      "id": "steam-grade",
+      "title": "증기 언덕",
+      "description": "산악 증기기관차의 화실과 급수 밸브를 조작하며 연속 터널과 가파른 오르막을 돌파하세요.",
+      "genre": "3D steam locomotive",
+      "clearCondition": "기관차를 멈추지 않고 터널 너머 세 고개 통과",
+      "failCondition": "압력 과다, 오르막 정차 또는 시간 초과",
+      "controls": "상하로 끌어 가속 조절 · 석탄 탭 · 급수 길게 누르기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 50,
+      "thumbnail": "./steam-grade/thumbnail.png",
+      "path": "./steam-grade/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "storm-anchor",
+      "title": "폭풍 닻",
+      "description": "파도에 요동치는 뱃머리에서 바람을 읽고 황동 닻을 던져 표류를 막으세요.",
+      "genre": "3D ship anchoring",
+      "clearCondition": "암초 고리 네 곳에 닻 고정",
+      "failCondition": "계속 표류하거나 암초 충돌, 시간 초과",
+      "controls": "던질 곳을 향해 끌고 손을 놓아 닻 내리기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 37,
+      "thumbnail": "./storm-anchor/thumbnail.png",
+      "path": "./storm-anchor/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-ship-anchoring",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "sun-mirrors",
+      "title": "태양 거울",
+      "description": "구름 위 신전의 거울 네 개로 보석을 밝히세요. 해가 질수록 연결되는 거울이 늘어납니다. 열을 식히며 네 광선을 동시에 유지하세요.",
+      "genre": "3D mirror temple",
+      "clearCondition": "아침·정오·노을에 네 빛 동시 정렬",
+      "failCondition": "거울 과열 또는 40초 초과",
+      "controls": "거울 선택 후 좌우로 드래그",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 40,
+      "thumbnail": "./sun-mirrors/thumbnail.png",
+      "path": "./sun-mirrors/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-mirror-temple",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "sushi-conveyor",
+      "title": "스시 컨베이어",
+      "description": "저녁 항구의 작은 회전초밥집에서 연어, 참치, 문어 등 여섯 가지 초밥을 손님이 주문한 수량만큼 골라 내세요.",
+      "genre": "Arcade selection",
+      "clearCondition": "주문 8개를 정확히 완성",
+      "failCondition": "오선택 3회 또는 주문당 15초 초과",
+      "controls": "이동하는 접시에서 주문과 같은 초밥 탭",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 120,
+      "thumbnail": "./sushi-conveyor/thumbnail.png",
+      "path": "./sushi-conveyor/index.html",
+      "publishedAt": "2026-09-10T13:34:26+09:00",
+      "review": null
+    },
+    {
+      "id": "suspension-sag",
+      "title": "현수 케이블",
+      "description": "주탑 사이 케이블의 두 끝을 감고 풀어 늘어진 곡선을 맞추세요. 상판이 올라올 때마다 장력이 바뀝니다.",
+      "genre": "3D cable spinning",
+      "clearCondition": "하중 4단계에서 목표 곡선 유지",
+      "failCondition": "주탑 전도, 케이블 파단 또는 시간 초과",
+      "controls": "화면 양쪽에서 각각 위아래로 끌어 줄 길이 조절",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 50,
+      "thumbnail": "./suspension-sag/thumbnail.png",
+      "path": "./suspension-sag/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "tailwind-guide",
+      "title": "바람 길잡이",
+      "description": "하늘 위 풍향판을 돌려 종이비행기의 길을 냅니다. 바위산을 피하고 별을 모으며 비행 중에도 새 길을 열 수 있어요.",
+      "genre": "Path rotation puzzle",
+      "clearCondition": "종이비행기를 금빛 고리에 3번 배달",
+      "failCondition": "바위나 경계에 3회 충돌 · 105초 초과",
+      "controls": "타일을 눌러 회전 · 출발 후 눌러 감속",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 105,
+      "thumbnail": "./tailwind-guide/thumbnail.png",
+      "path": "./tailwind-guide/index.html",
+      "publishedAt": "2026-09-09T20:44:18+09:00",
+      "review": null
+    },
+    {
+      "id": "tandoor-wall",
+      "title": "탄두르",
+      "description": "뜨거운 공기가 도는 화덕에서 난을 한 장씩 굽습니다. 벽이 달아오를 때까지 불을 키우고, 빵이 부풀면 알맞게 떼어 내세요.",
+      "genre": "3D tandoor baking",
+      "clearCondition": "탄두르에서 난 6장 굽기",
+      "failCondition": "난을 태우거나 떨어뜨리거나 48초 초과",
+      "controls": "꾹 눌러 불 키우기, 짧게 탭해 붙이고 떼기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 48,
+      "thumbnail": "./tandoor-wall/thumbnail.png",
+      "path": "./tandoor-wall/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "tatami-edge",
+      "title": "다다미 선",
+      "description": "골풀을 나무망치로 다진 뒤 두 장의 다다미에 서로 다른 띠를 둘러 보세요. 천천히 되살아나는 두께를 조절하며 모서리마다 방향을 바꿉니다.",
+      "genre": "3D tatami binding",
+      "clearCondition": "다다미 2장 네 변 마감",
+      "failCondition": "모서리 들뜸 · 과다 압축 · 시간 초과",
+      "controls": "길게 눌러 다지기 · 방향에 맞춰 드래그",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 48,
+      "thumbnail": "./tatami-edge/thumbnail.png",
+      "path": "./tatami-edge/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "telescope-slew",
+      "title": "망원 추적",
+      "description": "천문대의 적도의식 망원경으로 구름과 오차를 피해 혜성의 움직임을 담으세요.",
+      "genre": "3D equatorial mount",
+      "clearCondition": "혜성 사진 다섯 장 촬영",
+      "failCondition": "시야 이탈, 구름 촬영 또는 관측 시간 초과",
+      "controls": "드래그로 추적, 탭으로 노출",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 36,
+      "thumbnail": "./telescope-slew/thumbnail.png",
+      "path": "./telescope-slew/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "tempo-conductor",
+      "title": "박자 지휘",
+      "description": "112 BPM의 전용곡 Clockwork Curtain에 맞춰 오케스트라를 이끄세요. 짧은 지휘와 길게 끄는 지휘를 이어 마지막 화음까지 완성하세요.",
+      "genre": "Rhythm timing",
+      "clearCondition": "곡이 끝날 때 정확도 75% 이상",
+      "failCondition": "5연속 미스 또는 정확도 75% 미만",
+      "controls": "음표가 고리에 닿으면 탭, 긴 음은 끝까지 누르기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 31,
+      "thumbnail": "./tempo-conductor/thumbnail.png",
+      "path": "./tempo-conductor/index.html",
+      "publishedAt": "2026-09-09T20:44:18+09:00",
+      "review": null
+    },
+    {
+      "id": "tessera-fall",
+      "title": "테세라 낙하",
+      "description": "금빛 공작새가 지키는 모자이크를 복원하세요. 색마다 다른 기둥, 모양마다 다른 높이에 받침을 옮겨 유리 조각을 끼워 넣으세요.",
+      "genre": "3D mosaic catch",
+      "clearCondition": "모자이크 12칸 완성",
+      "failCondition": "잘못 받거나 놓친 조각 5개 또는 38초 초과",
+      "controls": "드래그로 받침을 같은 색과 모양의 칸에 이동",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 38,
+      "thumbnail": "./tessera-fall/thumbnail.png",
+      "path": "./tessera-fall/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-mosaic-catch",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "tether-walk",
+      "title": "계류 보행",
+      "description": "안테나에 안전줄이 감기지 않도록 고리를 옮기며 손상된 패널을 교체하세요.",
+      "genre": "3D EVA tether",
+      "clearCondition": "패널 3장을 갈면 클리어",
+      "failCondition": "줄이 끊어지거나 안테나에 감기면 실패",
+      "controls": "끌어 이동, 탭해 고리 연결, 꾹 눌러 작업",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 39,
+      "thumbnail": "./tether-walk/thumbnail.png",
+      "path": "./tether-walk/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "thatch-ridge",
+      "title": "이엉 지붕",
+      "description": "처마에서 용마루까지 이엉을 번갈아 펼치고, 돌풍에 맞서 짚단이 벗겨지지 않도록 눌러 묶으세요.",
+      "genre": "3D thatching",
+      "clearCondition": "이엉 6줄을 용마루까지 묶기",
+      "failCondition": "돌풍에 이엉이 벗겨지거나 시간 초과",
+      "controls": "좌우 드래그로 펼치기 · 길게 눌러 고정 · 탭해 묶기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 48,
+      "thumbnail": "./thatch-ridge/thumbnail.png",
+      "path": "./thatch-ridge/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "thunder-rod",
+      "title": "낙뢰 막대",
+      "description": "폭풍 한가운데 절벽에서 번개가 닿을 곳을 예측하세요. 세 막대를 옮겨 연속 낙뢰까지 받아냅니다.",
+      "genre": "3D lightning intercept",
+      "clearCondition": "번개 여섯 번을 피뢰침으로 받기",
+      "failCondition": "낙뢰 세 번을 놓치거나 시간 초과",
+      "controls": "경고 원을 터치하거나 방향키와 Space로 설치",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 34,
+      "thumbnail": "./thunder-rod/thumbnail.png",
+      "path": "./thunder-rod/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-lightning-intercept",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "tide-bell",
+      "title": "만조 종",
+      "description": "안개가 감도는 목조 부두에 높이가 다른 세 종이 걸려 있습니다. 거품의 움직임과 물마루를 읽고 종을 울리세요.",
+      "genre": "3D wave timing",
+      "clearCondition": "파도에 맞춰 8번 타종",
+      "failCondition": "빗맞음 3회 또는 시간 초과",
+      "controls": "파도가 도착할 때 해당 종이나 아래 버튼 누르기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 38,
+      "thumbnail": "./tide-bell/thumbnail.png",
+      "path": "./tide-bell/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-wave-timing",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "tilt-marble",
+      "title": "틸트 마블",
+      "description": "나무와 석재로 만든 세 개의 미로를 직접 기울이세요. 벽에서 튕기는 구슬의 관성을 읽고 빨간 구멍 옆을 돌아 골인하세요.",
+      "genre": "3D tilt physics",
+      "clearCondition": "55초 안에 구슬 미로 3개 탈출",
+      "failCondition": "구멍 낙하 또는 시간 초과",
+      "controls": "드래그 또는 방향키로 판 기울이기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 55,
+      "thumbnail": "./tilt-marble/thumbnail.png",
+      "path": "./tilt-marble/index.html",
+      "publishedAt": "2026-09-09T16:32:55+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-tilt-physics",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "timber-bent",
+      "title": "목구조 기립",
+      "description": "건초밭에서 헛간의 나무 골조를 일으키세요. 두 줄의 장력과 돌풍을 읽고 수직이 되는 순간 핀을 꽂으세요.",
+      "genre": "3D timber raising",
+      "clearCondition": "골조 3개를 수직에 맞춰 핀으로 고정",
+      "failCondition": "뒤틀림, 수직 초과로 전도 또는 시간 초과",
+      "controls": "위로 당겨 세우기, 좌우로 균형 잡고 탭해 핀 고정",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 50,
+      "thumbnail": "./timber-bent/thumbnail.png",
+      "path": "./timber-bent/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "titration-drop",
+      "title": "적정",
+      "description": "뷰렛에 맺힌 방울의 양과 플라스크의 색을 살피세요. 세 시료를 번갈아 섞고 종말점 근처에서 미세 주입으로 전환합니다.",
+      "genre": "3D titration",
+      "clearCondition": "종말점 3개 오차 ±0.3 mL 이내",
+      "failCondition": "과다 주입 · 시료 넘침 · 46초 초과",
+      "controls": "탭으로 한 방울 · 길게 눌러 섞기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 46,
+      "thumbnail": "./titration-drop/thumbnail.png",
+      "path": "./titration-drop/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "tomb-seal",
+      "title": "봉인 돌",
+      "description": "횃불로 밝힌 묘실의 비밀. 세 겹의 회전 석판에서 같은 상형문자를 찾아 과부하 전에 무덤을 봉인하세요.",
+      "genre": "3D seal alignment",
+      "clearCondition": "세 고리 정렬을 3번 완성",
+      "failCondition": "과부하 100% 또는 36초 초과",
+      "controls": "각 고리를 드래그해 같은 문양을 12시에 맞추기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 36,
+      "thumbnail": "./tomb-seal/thumbnail.png",
+      "path": "./tomb-seal/index.html",
+      "publishedAt": "2026-09-12T01:44:13+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-seal-alignment",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "torch-relay",
+      "title": "횃불 계주",
+      "description": "어두워지는 능선 위로 불을 나르는 횃불 계주입니다. 돌풍을 견디고 봉화에 가까이 다가가 불을 이어 붙이세요.",
+      "genre": "3D torch run",
+      "clearCondition": "봉화 네 곳에 불붙이기",
+      "failCondition": "횃불 소멸 또는 38초 초과",
+      "controls": "좌우 드래그로 이동 · 제자리에서 눌러 보호",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 38,
+      "thumbnail": "./torch-relay/thumbnail.png",
+      "path": "./torch-relay/index.html",
+      "publishedAt": "2026-09-12T01:44:13+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-torch-run",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "traffic-light",
+      "title": "신호 지휘관",
+      "description": "러시아워 항구의 교차로를 맡으세요. 진입한 차가 빠져나갈 때까지 두 신호를 멈춰 충돌을 막으세요.",
+      "genre": "Traffic control",
+      "clearCondition": "제한 시간 안에 차량 20대 통과",
+      "failCondition": "충돌 3회, 대기 10대 초과 또는 시간 초과",
+      "controls": "누르면 양쪽 정지 · 놓으면 반대 방향으로 전환",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 46,
+      "thumbnail": "./traffic-light/thumbnail.png",
+      "path": "./traffic-light/index.html",
+      "publishedAt": "2026-09-10T13:34:26+09:00",
+      "review": null
+    },
+    {
+      "id": "trawler-haul",
+      "title": "저인망",
+      "description": "해저 지형을 따라 그물의 입구를 조정하고 조류에 실려 오는 물고기를 잡으세요. 만선 후에는 줄의 장력을 보며 감아야 합니다.",
+      "genre": "3D bottom trawl",
+      "clearCondition": "어군 7무리 포획 후 양망",
+      "failCondition": "바닥 걸림, 그물 파손, 어획 부족 또는 시간 초과",
+      "controls": "위아래로 그물 이동, 만선 후 길게 눌러 감기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 49,
+      "thumbnail": "./trawler-haul/thumbnail.png",
+      "path": "./trawler-haul/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "treasure-dive",
+      "title": "보물 잠수",
+      "description": "수몰된 도시에서 기둥 사이를 누비며 보물을 회수하세요. 해파리를 피하고 남은 산소로 수면까지 올라와야 합니다.",
+      "genre": "Oxygen management",
+      "clearCondition": "보물 5개를 싣고 수면 귀환",
+      "failCondition": "산소 고갈 또는 시간 초과",
+      "controls": "끌어서 잠수 방향 조절, 떼면 감속",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 55,
+      "thumbnail": "./treasure-dive/thumbnail.png",
+      "path": "./treasure-dive/index.html",
+      "publishedAt": "2026-09-10T13:34:26+09:00",
+      "review": null
+    },
+    {
+      "id": "triple-jump",
+      "title": "세단뛰기",
+      "description": "달리는 힘을 오른발 홉과 스텝으로 이어 가고 모래 위로 몸을 날리세요.",
+      "genre": "3D triple jump",
+      "clearCondition": "홉·스텝·점프를 이어 유효 기록 세 번",
+      "failCondition": "발구름판 침범, 착지 타이밍 실패 또는 시간 초과",
+      "controls": "꾹 눌러 달리고 놓아 첫 점프, 두 번 탭해 연결",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 32,
+      "thumbnail": "./triple-jump/thumbnail.png",
+      "path": "./triple-jump/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "tug-berth",
+      "title": "예인 접안",
+      "description": "조류를 이겨내며 예인선의 추력으로 화물선을 돌려 안벽의 녹색 선석에 천천히 대세요.",
+      "genre": "3D ship docking",
+      "clearCondition": "녹색 선석에 정지 후 2초 유지",
+      "failCondition": "과속 충돌, 항로 이탈이나 시간 초과",
+      "controls": "끌어 배 옮기기, 제자리에서 꾹 눌러 멈추기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 49,
+      "thumbnail": "./tug-berth/thumbnail.png",
+      "path": "./tug-berth/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "turbine-gate",
+      "title": "수차 터빈",
+      "description": "회전 중인 수차의 안내 깃을 열어 전력 수요에 맞추세요. 발전기가 버틸 수 없는 순간에는 차단기를 사용하세요.",
+      "genre": "3D hydro turbine",
+      "clearCondition": "50초 안에 정격 운전 누적 40초",
+      "failCondition": "과속, 정지 또는 정격 시간 부족",
+      "controls": "좌우로 밀어 수문 조절 · 탭으로 부하 차단·연결",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 50,
+      "thumbnail": "./turbine-gate/thumbnail.png",
+      "path": "./turbine-gate/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "vacuum-jar",
+      "title": "진공종",
+      "description": "유리종 속의 푸른 결정을 말리세요. 새어드는 공기와 회전 펌프의 관성을 고려해 압력을 유지하고 유리의 균열을 막으세요.",
+      "genre": "3D vacuum pump",
+      "clearCondition": "목표 구간에서 30초 유지",
+      "failCondition": "유리 균열 · 펌프 역류 · 시간 초과",
+      "controls": "길게 눌러 펌프 · 짧게 탭해 압력 해제",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 48,
+      "thumbnail": "./vacuum-jar/thumbnail.png",
+      "path": "./vacuum-jar/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "vacuum-tube-post",
+      "title": "진공 튜브 배송",
+      "description": "고층 건물 사이를 잇는 진공관에서 소포 무게와 관성에 맞춰 공기압을 뒤집고 수취함에 정차하세요.",
+      "genre": "Physics timing",
+      "clearCondition": "5개 소포를 수취함에 저속으로 배송",
+      "failCondition": "소포 3개 파손 또는 시간 초과",
+      "controls": "올리기 · 내리기 밸브를 길게 눌러 가속과 감속",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 52,
+      "thumbnail": "./vacuum-tube-post/thumbnail.png",
+      "path": "./vacuum-tube-post/index.html",
+      "publishedAt": "2026-09-09T20:44:18+09:00",
+      "review": null
+    },
+    {
+      "id": "vine-switch",
+      "title": "덩굴 전환",
+      "description": "활강 도르래로 열대우림의 덩굴 사이를 달리세요. 갈림길마다 끊기기 전에 새 덩굴을 잡고 반대편까지 건넙니다.",
+      "genre": "3D zipline switch",
+      "clearCondition": "여섯 번 전환해 118 m 망루 도착",
+      "failCondition": "갈림길 추락 · 36초 초과",
+      "controls": "갈림길에서 탭으로 덩굴 전환",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 36,
+      "thumbnail": "./vine-switch/thumbnail.png",
+      "path": "./vine-switch/index.html",
+      "publishedAt": "2026-09-12T00:08:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-zipline-switch",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "void-ring",
+      "title": "공허 고리",
+      "description": "고리의 긴 축을 따라 기체를 돌려 블랙홀 입구를 통과하세요.",
+      "genre": "3D ring threading",
+      "clearCondition": "고리 6개를 통과하면 클리어",
+      "failCondition": "고리에 스치면 실패",
+      "controls": "드래그로 이동, 버튼으로 날개 회전",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 34,
+      "thumbnail": "./void-ring/thumbnail.png",
+      "path": "./void-ring/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-ring-threading",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "weather-sonde",
+      "title": "기상 존데",
+      "description": "관측 기구에 얼음이 쌓이기 전에 구름을 뚫고 올라 목표 고도에서 신호를 보내세요.",
+      "genre": "3D radiosonde",
+      "clearCondition": "목표 고도에서 자료를 보내면 클리어",
+      "failCondition": "과압·빙결·실속 또는 관측 시간 초과 시 실패",
+      "controls": "탭해 모래 버리기, 꾹 눌러 가스 빼기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 42,
+      "thumbnail": "./weather-sonde/thumbnail.png",
+      "path": "./weather-sonde/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "well-bucket",
+      "title": "우물 두레박",
+      "description": "네 차례 두레박을 내려 샘물을 길어 올리세요. 젖은 돌턱을 피해 줄의 흔들림을 다스리고 돌아올 때는 무거워진 통을 이끄세요.",
+      "genre": "3D well lowering",
+      "clearCondition": "물을 담아 네 차례 끌어 올리기",
+      "failCondition": "우물 벽에 3회 충돌 또는 시간 초과",
+      "controls": "눌러 내리기 · 좌우로 끌어 줄 조절",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 36,
+      "thumbnail": "./well-bucket/thumbnail.png",
+      "path": "./well-bucket/index.html",
+      "publishedAt": "2026-09-12T00:44:00+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-well-lowering",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "whale-blow",
+      "title": "고래 숨결",
+      "description": "파도를 스치며 활강하다 고래의 숨결 위에서 망토를 펼치세요. 하늘에 흩어진 용연향을 모아 바다를 건너세요.",
+      "genre": "3D whale updraft",
+      "clearCondition": "용연향 5개 모으기",
+      "failCondition": "추락, 고래와 충돌 또는 용연향 놓침",
+      "controls": "좌우로 끌어 이동, 탭해 올라가기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 42,
+      "thumbnail": "./whale-blow/thumbnail.png",
+      "path": "./whale-blow/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-whale-updraft",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "wheel-barrow",
+      "title": "외바퀴 수레",
+      "description": "수레를 밀며 네 군데 솟은 널빤지를 건너세요. 벽돌이 쏠릴 때 반대로 기울이거나 잠시 멈춰 균형을 되찾으세요.",
+      "genre": "3D wheelbarrow",
+      "clearCondition": "벽돌을 싣고 24m 앞 비계에 도착",
+      "failCondition": "수레 전복, 벽돌 유실 또는 시간 초과",
+      "controls": "가운데를 눌러 전진, 좌우로 끌어 균형 잡기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 36,
+      "thumbnail": "./wheel-barrow/thumbnail.png",
+      "path": "./wheel-barrow/index.html",
+      "publishedAt": "2026-09-12T01:44:13+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-wheelbarrow",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "whiskey-cut",
+      "title": "증류 컷",
+      "description": "화력을 조절하며 헤드, 하트, 테일이 바뀌는 순간에 맞춰 병을 옮기세요.",
+      "genre": "3D pot still",
+      "clearCondition": "하트만 받아 한 배치를 마치면 클리어",
+      "failCondition": "구간이 섞이거나 타거나 시간 초과 시 실패",
+      "controls": "상하로 화력 조절, 병을 탭해 전환",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 49,
+      "thumbnail": "./whiskey-cut/thumbnail.png",
+      "path": "./whiskey-cut/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    },
+    {
+      "id": "wind-lantern",
+      "title": "바람 등롱",
+      "description": "달빛 아래 출렁이는 다리를 건너 등불을 바치세요. 돌풍을 맞을 쪽으로 몸을 옮기고 등롱을 품어 불씨를 지켜야 합니다.",
+      "genre": "3D lantern escort",
+      "clearCondition": "등롱을 지켜 52m 앞 사당 도착",
+      "failCondition": "소등 · 다리에서 추락 · 38초 초과",
+      "controls": "좌우 드래그로 위치 조절 · 누른 채 바람 막기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 38,
+      "thumbnail": "./wind-lantern/thumbnail.png",
+      "path": "./wind-lantern/index.html",
+      "publishedAt": "2026-09-11T17:15:21+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-lantern-escort",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "windmill-set",
+      "title": "풍차 날개",
+      "description": "운하를 따라 부는 돌풍에 맞춰 네 장의 날개를 기울이세요. 회전 속도와 날개에 걸리는 힘이 제분량을 바꿉니다.",
+      "genre": "3D sail angle",
+      "clearCondition": "밀가루 100% 생산",
+      "failCondition": "날개 파손, 회전 정지 또는 시간 초과",
+      "controls": "좌우로 끌어 풍차 날개 각도 조절",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 36,
+      "thumbnail": "./windmill-set/thumbnail.png",
+      "path": "./windmill-set/index.html",
+      "publishedAt": "2026-09-12T00:44:00+09:00",
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-sail-angle",
+        "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "wreck-buoy",
+      "title": "침선 부표",
+      "description": "너울에 밀리는 조사선을 조타해 침선의 고리에 줄을 연결하고 세 개의 부표를 띄우세요.",
+      "genre": "3D wreck marking",
+      "clearCondition": "고리 3개에 표지 부표 고정",
+      "failCondition": "줄 파손, 선체 침수 또는 시간 초과",
+      "controls": "고리로 끌어 이동, 손을 뗐다 꾹 눌러 줄 내리기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 47,
+      "thumbnail": "./wreck-buoy/thumbnail.png",
+      "path": "./wreck-buoy/index.html",
+      "publishedAt": "2026-09-12T11:37:45+09:00",
+      "review": null
+    }
+  ],
+  "hash": "b12a95ac8ac581f6317d4864ae659127c24457a1411d4249d4a54c117ac762c9"
+}

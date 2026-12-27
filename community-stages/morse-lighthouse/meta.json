@@ -1,0 +1,16 @@
+{
+  "id": "morse-lighthouse",
+  "title": "모스 등대",
+  "description": "해무가 깔린 곶의 등대에서 불빛을 읽고 짧고 긴 섬광으로 답하세요. 매번 다른 점과 선을 기억해야 합니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "Memory signal",
+  "clearCondition": "다섯 단계의 등대 신호를 그대로 답신",
+  "failCondition": "답신 3회 오류 또는 시간 초과",
+  "controls": "짧게 탭하면 점, 0.3초 이상 누르면 선",
+  "estimatedSeconds": 53,
+  "supportsPortrait": true
+}

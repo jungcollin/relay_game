@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>절벽 파종</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#c5fb80;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="절벽 파종">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 드래그로 각도와 힘 조절 · 놓아 발사. ↑ ↓ 각도 · ← → 힘 · 스페이스를 놓아 발사. 움직이는 화단 7곳에 씨앗 심기. 5번 빗나가거나 38초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="절벽 파종" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"옆으로 끌어 씨앗이 갈 방향을 골라요"],[7,"화단이 움직일 곳에 조준한 뒤 놓아요"],[14,"씨앗이 날아가는 동안 기다려요"],[23,"꽃이 피면 다음 화단을 겨눠요"]],"end":29,"moves":[[4,0.5,0.5],[6,0.57,0.47],[9,0.63088,0.47444],[11]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/farm/bloom.js"></script>
+  <script src="../sdk/v2/grove/glint.js"></script>
+  <script src="../sdk/v2/scenes/elysium.js"></script>
+  <script src="../sdk/v2/scenes/mossrock.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "seed-cannon",
+      "title": "절벽 파종",
+      "description": "떠다니는 절벽을 따라 올라가는 파종기입니다. 다음 화단의 위치를 내다보고 씨앗을 쏴 하늘 정원을 피우세요.",
+      "creator": "collin",
+      "genre": "3D ballistic planting",
+      "clearCondition": "움직이는 화단 7곳에 씨앗 심기",
+      "failCondition": "5번 빗나가거나 38초 초과",
+      "controls": "드래그로 각도와 힘 조절 · 놓아 발사",
+      "estimatedSeconds": 38,
+      "caption": "SKY ORCHARD　/　SEED GUN",
+      "keys": "↑ ↓ 각도 · ← → 힘 · 스페이스를 놓아 발사",
+      "win": "일곱 정원에 꽃이 피었어요",
+      "tip": "씨앗이 날아가는 동안에도 화단은 움직여요. 화단이 갈 방향으로 앞서 쏘세요. 궤적이 낮으면 각도와 힘을 함께 올리세요.",
+      "brief": "구름 절벽을 오르며 일곱 송이 꽃을 피우세요.",
+      "instruction": "위아래로 각도, 좌우로 힘을 바꿔요. 흙이 점선 끝에 닿을 순간을 예상하고 손을 떼세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

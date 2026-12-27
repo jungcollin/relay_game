@@ -1,0 +1,16 @@
+{
+  "id": "silk-span",
+  "title": "비단 다리",
+  "description": "매의 발에 묶인 붉은 비단을 협곡 너머까지 이으세요. 돌풍을 읽고 몸을 기울여 구름 위 여섯 봉우리에 비단을 고정합니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D wind weaving",
+  "clearCondition": "구름 위 고리 6곳에 비단 고정",
+  "failCondition": "비단이 끊어지거나 처짐 · 38초 초과",
+  "controls": "누르면 전진 · 상하좌우 드래그로 비행",
+  "estimatedSeconds": 38,
+  "supportsPortrait": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "sieve-gem",
+  "title": "체 보석",
+  "description": "사막 발굴지의 모래를 털고 모서리에 보석을 모으세요. 체에서 튀어나가지 않도록 힘을 조절해 주머니로 기울이세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D sieving",
+  "clearCondition": "보석을 8알 모으기",
+  "failCondition": "보석을 4알 흘리거나 36초 초과",
+  "controls": "좌우로 작게 흔든 뒤 오른쪽 아래로 기울이기",
+  "estimatedSeconds": 36,
+  "supportsPortrait": true
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>기상 존데</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <style>:root{--accent:#ffda74;--title:7.60vw;--ink:#101c29;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="기상 존데">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 탭해 모래 버리기, 꾹 눌러 가스 빼기. Space 짧게 투하 · 길게 배기. 목표 고도에서 자료를 보내면 클리어. 과압·빙결·실속 또는 관측 시간 초과 시 실패.</p>
+    <canvas id="game" tabindex="0" aria-label="기상 존데" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"화면을 짧게 탭해 모래를 떨어뜨려요"],[9,"한 번씩 나눠 버리면 더 빨리 올라가요"],[22,"너무 빨라지면 길게 눌러 가스를 빼요"]],"end":40,"moves":[[0,0.48,0.55],[0],[4,0.48,0.55],[4],[8,0.48,0.55],[8],[12,0.48,0.55],[12]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/air/clouds.js"></script>
+  <script src="../sdk/v2/air/envelope.js"></script>
+  <script src="../sdk/v2/scenes/sunrise.js"></script>
+  <script src="../sdk/v2/scenes/cumulus.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "weather-sonde",
+      "title": "기상 존데",
+      "description": "관측 기구에 얼음이 쌓이기 전에 구름을 뚫고 올라 목표 고도에서 신호를 보내세요.",
+      "creator": "collin",
+      "genre": "3D radiosonde",
+      "clearCondition": "목표 고도에서 자료를 보내면 클리어",
+      "failCondition": "과압·빙결·실속 또는 관측 시간 초과 시 실패",
+      "controls": "탭해 모래 버리기, 꾹 눌러 가스 빼기",
+      "estimatedSeconds": 42,
+      "caption": "Stratosphere　/　Radiosonde",
+      "keys": "Space 짧게 투하 · 길게 배기",
+      "win": "관측 자료 수신",
+      "tip": "너무 빠르면 압력이 높아져요. 목표 고도에서 속도를 초당 0.24 km 아래로 맞추세요.",
+      "brief": "19~22 km에서 속도를 낮춰 관측 자료를 보내세요.",
+      "instruction": "탭하면 모래가 떨어지고 길게 누르면 가스가 빠집니다. 얼음층은 빠르게, 목표 구간은 천천히 지나세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

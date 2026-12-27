@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>갱도 환기</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#a6f4c8;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="갱도 환기">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 위아래로 끌어 이동, 근처에서 탭해 팬과 문 조작. ↑ ↓ 이동 · Space 팬 전환 / 풍문 열기. 풍문 4개를 열어 대피소 도착. 가스 위험도 한계 도달 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="갱도 환기" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"위로 밀어 환풍기까지 다가가요"],[7,"잠깐 놓고 탭해 환풍기를 켜요"],[14,"다시 위로 밀어 바람길의 문까지 가요"],[27,"문 앞에서 탭해 열어요"]],"end":41,"moves":[[0,0.5,0.5],[0,0.5,0.217],[8],[8,0.722,0.456],[8],[9,0.5,0.5],[9,0.5,0.217],[30],[30,0.722,0.456],[30],[31,0.5,0.5],[31,0.5,0.217]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/scenes/deepmine.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "mine-air",
+      "title": "갱도 환기",
+      "description": "네 구간의 환기팬을 배기 방향으로 바꾸고 가스가 빠질 때마다 풍문을 열어 구조팀과 합류하세요.",
+      "creator": "collin",
+      "genre": "3D mine ventilation",
+      "clearCondition": "풍문 4개를 열어 대피소 도착",
+      "failCondition": "가스 위험도 한계 도달 또는 시간 초과",
+      "controls": "위아래로 끌어 이동, 근처에서 탭해 팬과 문 조작",
+      "estimatedSeconds": 52,
+      "caption": "DRIFT RESCUE　/　VENTILATION",
+      "keys": "↑ ↓ 이동 · Space 팬 전환 / 풍문 열기",
+      "win": "대피소 진입",
+      "tip": "풍문이 잠겼으면 뒤로 끌어 팬까지 돌아가세요. 배기로 바꿔 위험도가 내려간 다음 다시 전진하세요.",
+      "brief": "갱도에 쌓인 가스를 빼며 대피소까지 걸어가세요.",
+      "instruction": "위로 끌어 걷고 아래로 끌어 돌아가세요. 팬 앞에서 탭해 배기로 바꾸고, 계기가 안전 구간에 들어오면 풍문 앞에서 탭해 여세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "id": "farrier-nail",
+  "title": "편자",
+  "description": "발굽을 흔들리지 않게 받치고 망치가 못에 맞을 때 두드려 편자 한 쌍을 고정하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D horseshoeing",
+  "clearCondition": "편자 2개를 완성하면 클리어",
+  "failCondition": "못이 빗나가거나 말이 발을 빼면 실패",
+  "controls": "드래그로 발굽 각도, 탭으로 못",
+  "estimatedSeconds": 46,
+  "supportsPortrait": true
+}

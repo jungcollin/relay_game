@@ -1,0 +1,16 @@
+{
+  "id": "drum-geyser",
+  "title": "간헐천 북",
+  "description": "온천에 잠긴 돌북 네 개가 번갈아 김을 내뿜습니다. 분출의 정점에 맞춰 연속 타격을 노리세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D geyser drums",
+  "clearCondition": "분출에 맞춰 10회 타격",
+  "failCondition": "헛치거나 놓친 횟수 3회 또는 시간 초과",
+  "controls": "분출하는 북을 탭 · 키보드 1~4",
+  "estimatedSeconds": 36,
+  "supportsPortrait": true
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>동굴 측량</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffdb6d;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="동굴 측량">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 방향으로 끌어 이동 · 탭으로 램프 · 꾹 눌러 측량. 방향키 이동 · Space 탭으로 조명, 길게 눌러 측량. 네 측점을 잇고 입구에서 마지막 측량. 배터리 방전, 틈에 끼거나 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="동굴 측량" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"한 번 탭해 램프를 끄고 앞으로 나아가요"],[15,"종유석에 가까워지면 멈춰요"],[28,"짧게 탭해 다시 불을 켜요"],[32,"그 자리에서 길게 눌러 측량해요"],[42,"첫 구간 연결!"]],"end":50,"moves":[[0,0.44,0.558],[0],[1,0.5,0.5],[1,0.60884,0.37885],[31],[31,0.44,0.558],[31],[32,0.538,0.695],[43],[43,0.5,0.5],[43,0.55585,0.36547]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/magma/tram.js"></script>
+  <script src="../sdk/v2/scenes/deepmine.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "cave-survey",
+      "title": "동굴 측량",
+      "description": "헤드램프를 끄고 켜며 지하 동굴을 측량하세요. 사방의 좁은 틈을 지나 입구로 돌아오면 측선이 이어집니다.",
+      "creator": "collin",
+      "genre": "3D cave survey",
+      "clearCondition": "네 측점을 잇고 입구에서 마지막 측량",
+      "failCondition": "배터리 방전, 틈에 끼거나 시간 초과",
+      "controls": "방향으로 끌어 이동 · 탭으로 램프 · 꾹 눌러 측량",
+      "estimatedSeconds": 52,
+      "caption": "CAVE SURVEY　/　FIVE STATIONS",
+      "keys": "방향키 이동 · Space 탭으로 조명, 길게 눌러 측량",
+      "win": "동굴 지도 완성",
+      "tip": "넓은 길에서는 램프를 끄세요. 좁은 곳에 갇히면 램프를 켜고 파란 표식 사이로 빠져나가세요.",
+      "brief": "네 측점을 차례로 잇고 입구에서 지도를 완성하세요.",
+      "instruction": "갈 방향으로 끌어 이동하세요. 빛나는 원 안에 멈춰 꾹 누르면 측량합니다. 탭해 램프를 아끼고, 좁은 틈과 측점에서는 켜세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

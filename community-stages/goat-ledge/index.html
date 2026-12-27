@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>염소 암벽</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffbd3c;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="염소 암벽">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 위아래로 끌어 발판 선택 · 누르면 전진. ↑ ↓ 발판 고르기 · → 길게 눌러 이동. 염소 5마리 산장 도착. 추락 3회 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="염소 암벽" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"누른 채로 절벽 길을 걸어요"],[5,"금이 간 발판은 위아래로 끌어 피해요"],[22,"다음에 밟을 단단한 돌을 골라요"],[41,"빈 길이 보이면 아래로 옮겨요"]],"end":57,"moves":[[0,0.5,0.5],[0,0.69,0.5],[5,0.69,0.328],[26,0.69,0.5],[46,0.69,0.672]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/farm/flock.js"></script>
+  <script src="../sdk/v2/frost/hut.js"></script>
+  <script src="../sdk/v2/scenes/highland.js"></script>
+  <script src="../sdk/v2/scenes/pasture.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="../sdk/v2/scenes/pine.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "goat-ledge",
+      "title": "염소 암벽",
+      "description": "벼랑길에서 먹이로 선두를 유도하세요. 뒷줄이 같은 발자국을 따라오는 동안 무너질 돌을 피하고 다섯 마리를 산장으로 데려가세요.",
+      "creator": "collin",
+      "genre": "3D ledge herding",
+      "clearCondition": "염소 5마리 산장 도착",
+      "failCondition": "추락 3회 또는 시간 초과",
+      "controls": "위아래로 끌어 발판 선택 · 누르면 전진",
+      "estimatedSeconds": 38,
+      "caption": "IBEX　/　CLOUD PASS",
+      "keys": "↑ ↓ 발판 고르기 · → 길게 눌러 이동",
+      "win": "염소 다섯 마리 도착",
+      "tip": "선두의 발자국을 따라갑니다. 바로 옆 단으로만 뛰므로 큰 높이 차이는 미리 한 단씩 옮기세요.",
+      "brief": "풀잎으로 염소 다섯 마리를 산장까지 이끄세요.",
+      "instruction": "위·가운데·아래 발판 중 풀이 난 곳에 손가락을 두세요. 누르면 이동하고 놓으면 멈춥니다. 금이 간 붉은 바위는 무너집니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

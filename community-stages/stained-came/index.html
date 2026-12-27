@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>스테인드 캠</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#f9ca70;--title:6.33vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="스테인드 캠">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 드래그로 유리 끼우기 · 길게 눌렀다 떼어 납땜. 방향키로 이동 · 스페이스를 눌러 가열. 색유리 여섯 장 납땜. 유리 균열 · 납테 들뜸 · 48초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="스테인드 캠" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"유리 조각을 금빛 테두리 안으로 끌어요"],[8,"놓지 말고 계속 눌러 이음새를 데워요"],[19,"초록 칸까지 올라오는 걸 봐요"],[23,"손을 떼면 조각이 고정돼요"]],"end":35,"moves":[[0,0.831,0.559],[1,0.79399,0.54459],[2,0.75728,0.52992],[3,0.72058,0.51525],[4,0.68387,0.50058],[5,0.64716,0.48591],[6,0.61045,0.47124],[7,0.57375,0.45658],[8,0.53704,0.44191],[26],[31,0.831,0.559],[32,0.77883,0.55673],[33,0.72696,0.55419],[34,0.67508,0.55166]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/prepare.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/clockwork/dial.js"></script>
+  <script src="../sdk/v2/scenes/nave.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "stained-came",
+      "title": "스테인드 캠",
+      "description": "성당의 장미창에 보석빛 유리를 맞추고 납을 녹여 고정하세요. 남은 열을 살피며 여섯 이음새를 완성하세요.",
+      "creator": "collin",
+      "genre": "3D stained glass",
+      "clearCondition": "색유리 여섯 장 납땜",
+      "failCondition": "유리 균열 · 납테 들뜸 · 48초 초과",
+      "controls": "드래그로 유리 끼우기 · 길게 눌렀다 떼어 납땜",
+      "estimatedSeconds": 48,
+      "caption": "CATHEDRAL GLASS　/　THE ROSE",
+      "keys": "방향키로 이동 · 스페이스를 눌러 가열",
+      "win": "여섯 빛깔 장미창이 완성됐어요",
+      "tip": "처음에는 납이 천천히 녹습니다. 앞서 지진 열이 남을수록 다음 이음새는 빨리 달아오릅니다.",
+      "brief": "색유리 여섯 장을 끼워 장미창을 완성하세요.",
+      "instruction": "색유리를 금빛 테두리로 끌어 맞추세요. 그대로 눌러 납을 녹이고 바늘이 초록 띠에 들어오면 손을 떼세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

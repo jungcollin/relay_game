@@ -1,0 +1,16 @@
+{
+  "id": "keystone-set",
+  "title": "쐐기돌",
+  "description": "수로교의 아치에 쐐기 모양 돌을 번갈아 놓고 꼭대기에 마지막 돌을 끼운 후 하중을 천천히 넘기세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D masonry arch",
+  "clearCondition": "나무 받침 없이 아치 2개 세우기",
+  "failCondition": "좌우 하중 불균형, 받침 급강하 또는 시간 초과",
+  "controls": "돌을 끌어 끼우고 꾹 눌러 받침 내리기",
+  "estimatedSeconds": 50,
+  "supportsPortrait": true
+}

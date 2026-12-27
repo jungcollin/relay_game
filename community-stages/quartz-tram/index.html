@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>석영 광차</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffcf53;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="석영 광차">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 탭해 좌우 선로 전환 · 길게 눌러 숙이기. Space 탭으로 전환 · 길게 눌러 숙이기. 갈림길 5개와 들보 5개를 통과해 금고 진입. 선로 추락, 장애물 충돌 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="석영 광차" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"갈림길 너머의 표식을 확인해요"],[17,"길이 맞으면 누르지 않아도 돼요"],[39,"선로가 고정되면 그대로 통과해요"],[57,"낮은 들보 앞에서는 길게 눌러 숙여요"],[76,"통과하면 손을 떼고 다음 길을 골라요"]],"end":85,"moves":[[62,0.35,0.611],[77],[78,0.511,0.66],[78]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/prepare.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/magma/tram.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/scenes/deepmine.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "quartz-tram",
+      "title": "석영 광차",
+      "description": "협곡을 달리는 광차의 선로를 좌우로 전환하세요. 끊긴 다리와 바위벽을 피하고 낮은 들보 아래로 몸을 숙이세요.",
+      "creator": "collin",
+      "genre": "3D minecart switch",
+      "clearCondition": "갈림길 5개와 들보 5개를 통과해 금고 진입",
+      "failCondition": "선로 추락, 장애물 충돌 또는 시간 초과",
+      "controls": "탭해 좌우 선로 전환 · 길게 눌러 숙이기",
+      "estimatedSeconds": 36,
+      "caption": "VAULT EXPRESS　/　QUARTZ TRAM",
+      "keys": "Space 탭으로 전환 · 길게 눌러 숙이기",
+      "win": "석영 금고 진입",
+      "tip": "선로는 앞바퀴가 갈림길에 닿으면 잠깁니다. 낮은 들보가 올 때 미리 눌러 몸을 숙이세요.",
+      "brief": "선로를 골라 석영 금고로 들어가세요.",
+      "instruction": "파란 화살표 방향으로 가도록 탭해 선로를 바꾸세요. 노란 빗금이 보이면 길게 눌러 몸을 낮추고, 통과하면 손을 떼세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

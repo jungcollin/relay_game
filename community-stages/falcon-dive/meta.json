@@ -1,0 +1,16 @@
+{
+  "id": "falcon-dive",
+  "title": "매 급강하",
+  "description": "구릉을 날며 토끼를 추적하세요. 급강하로 낚아채고 땅에 닿기 전에 날개를 펴세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D stoop hunting",
+  "clearCondition": "토끼 5마리를 잡으면 클리어",
+  "failCondition": "지면 충돌 또는 토끼 4마리 누락 시 실패",
+  "controls": "꾹 눌러 내려가기, 좌우로 이동, 손 떼면 상승",
+  "estimatedSeconds": 34,
+  "supportsPortrait": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "crane-lift",
+  "title": "종이학 상승",
+  "description": "기와지붕 사이로 종이학을 날려 등불을 피하고 꽃바람을 타세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D origami climb",
+  "clearCondition": "상승기류 7개를 타면 클리어",
+  "failCondition": "날개 파손, 등불 충돌, 추락 또는 기류 3개 누락 시 실패",
+  "controls": "좌우로 끌어 이동, 한 번 탭해 날개 접고 펴기",
+  "estimatedSeconds": 36,
+  "supportsPortrait": true
+}

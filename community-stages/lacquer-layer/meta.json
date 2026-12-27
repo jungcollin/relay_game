@@ -1,0 +1,16 @@
+{
+  "id": "lacquer-layer",
+  "title": "옻칠",
+  "description": "나무 쟁반 위로 옻을 고르게 펴 바르고 먼지가 박히기 전에 털어내세요. 칠을 거듭하며 어두운 윤기 아래 자개 무늬를 완성합니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D urushi",
+  "clearCondition": "옻칠 5켜를 칠하고 말리기",
+  "failCondition": "먼지 박힘 · 주름 · 50초 초과",
+  "controls": "드래그로 칠하기 · 먼지를 탭해 제거",
+  "estimatedSeconds": 50,
+  "supportsPortrait": true
+}

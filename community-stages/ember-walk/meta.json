@@ -1,0 +1,16 @@
+{
+  "id": "ember-walk",
+  "title": "불씨 길",
+  "description": "숯이 식는 색과 표식을 읽고 금빛 길로 달리세요. 재가 길을 막으면 뛰어넘고 발이 뜨거워지면 금빛 숯에서 식히세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D ember path",
+  "clearCondition": "숯길 끝까지 도착",
+  "failCondition": "재에 추락, 발 과열 또는 시간 초과",
+  "controls": "좌우로 끌어 줄 이동 · 탭해 점프",
+  "estimatedSeconds": 38,
+  "supportsPortrait": true
+}

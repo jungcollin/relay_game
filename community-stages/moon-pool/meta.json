@@ -1,0 +1,16 @@
+{
+  "id": "moon-pool",
+  "title": "달 웅덩이",
+  "description": "잉어가 노니는 밤 연못에 물방울을 떨어뜨려 움직이는 달그림자 안에서 두 물결을 만나게 하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D ripple alignment",
+  "clearCondition": "달빛 안에서 두 물결이 4번 만나면 성공",
+  "failCondition": "물결 범람 또는 시간 초과",
+  "controls": "달 양쪽을 차례로 탭해 물결 보내기",
+  "estimatedSeconds": 36,
+  "supportsPortrait": true
+}

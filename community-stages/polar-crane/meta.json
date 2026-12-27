@@ -1,0 +1,16 @@
+{
+  "id": "polar-crane",
+  "title": "극성 크레인",
+  "description": "야간 컨테이너 터미널에서 전자석 극성을 전환하세요. 줄에 매달린 화물의 흔들림이 잦아들 때 정확하게 적재하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D magnetic crane",
+  "clearCondition": "N과 S 부두에 화물 5개 적재",
+  "failCondition": "극성 불일치, 수면 낙하 또는 시간 초과",
+  "controls": "끌어 크레인 이동 · 탭으로 극성 변경과 하역",
+  "estimatedSeconds": 48,
+  "supportsPortrait": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "avalanche-sled",
+  "title": "눈사태 썰매",
+  "description": "눈을 가르며 전나무를 피해 산장까지 내려가세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D sled dodge",
+  "clearCondition": "산장에 도착하면 클리어",
+  "failCondition": "나무나 절벽에 충돌하면 실패",
+  "controls": "드래그로 조향, 버튼을 길게 눌러 드리프트",
+  "estimatedSeconds": 38,
+  "supportsPortrait": true
+}

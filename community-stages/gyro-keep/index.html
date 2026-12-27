@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>자이로 성채</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#7bffca;--title:6.33vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="자이로 성채">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 팽이가 기운 반대쪽으로 드래그 또는 방향키. 방향키로 앞뒤 · 좌우 보정. 황동 팽이를 들고 36m 걷기. 팽이가 기울어 떨어지거나 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="자이로 성채" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"흰 점이 기운 쪽과 반대로 조금씩 끌어요"],[23,"중앙으로 돌아오면 손을 떼요"],[40,"오른쪽 아래로 살짝 당겨 균형을 잡아요"],[54,"턱에 부딪히면 왼쪽으로 밀어 되돌려요"]],"end":67,"moves":[[0,0.5,0.5],[0,0.47,0.485],[3],[10,0.5,0.5],[10,0.48424,0.48212],[11],[12,0.5,0.5],[12,0.48124,0.48306],[13],[14,0.5,0.5],[14,0.47924,0.48474],[15],[17,0.5,0.5],[17,0.47586,0.48669],[18],[22,0.5,0.5],[22,0.47137,0.49009],[23],[42,0.5,0.5],[42,0.5087,0.52003],[43,0.50952,0.51805],[44],[46,0.5,0.5],[46,0.5117,0.51796],[47],[50,0.5,0.5],[50,0.50912,0.51804],[51],[55,0.5,0.5],[55,0.42049,0.51858],[56,0.42028,0.51775],[57,0.42213,0.51594],[58,0.42556,0.51343],[59,0.4303,0.51045],[60,0.43606,0.50726],[61,0.44256,0.50406],[62,0.44949,0.50102],[63,0.4565,0.49826],[64,0.46333,0.49586],[65],[66,0.5,0.5],[66,0.46942,0.49108]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/builder/masonry.js"></script>
+  <script src="../sdk/v2/clockwork/dial.js"></script>
+  <script src="../sdk/v2/scenes/echopeaks.js"></script>
+  <script src="../sdk/v2/scenes/limestone.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "gyro-keep",
+      "title": "자이로 성채",
+      "description": "구름 위 성벽을 따라 걸으며 황동 팽이를 운반하세요. 돌출된 발판마다 다른 방향으로 충격이 전해집니다.",
+      "creator": "collin",
+      "genre": "3D gyroscope walk",
+      "clearCondition": "황동 팽이를 들고 36m 걷기",
+      "failCondition": "팽이가 기울어 떨어지거나 시간 초과",
+      "controls": "팽이가 기운 반대쪽으로 드래그 또는 방향키",
+      "estimatedSeconds": 36,
+      "caption": "SKY FORT　/　BALANCE",
+      "keys": "방향키로 앞뒤 · 좌우 보정",
+      "win": "성문까지 균형을 지켰어요",
+      "tip": "한 번에 길게 밀면 반대쪽으로 쏠립니다. 흰 점이 중심으로 돌아오면 손을 놓고 다음 요철을 준비하세요.",
+      "brief": "팽이를 쓰러뜨리지 않고 성벽 36m를 건너세요.",
+      "instruction": "계기판에서 흰 점이 기운 반대 방향으로 끌어 중앙에 맞추세요. 주황 발판을 밟으면 팽이가 크게 흔들립니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

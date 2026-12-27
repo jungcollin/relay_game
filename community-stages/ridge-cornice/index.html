@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>코니스 능선</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffcf4d;--title:6.33vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="코니스 능선">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 탭으로 지반 확인, 끌어서 이동. 방향키로 이동　스페이스 탐침. 능선 여덟 구간을 건너 대피소 도착. 눈 붕괴, 추락 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="코니스 능선" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"먼저 화면을 탭해 단단한 곳을 찾아요"],[6,"알려 준 쪽으로 끌어 걸어가요"],[21,"다음 구간에 들어갈 때까지 그 길을 따라가요"],[34,"새 구간에서는 다시 탭해요"]],"end":44,"moves":[[0,0.48,0.55],[0],[5,0.5,0.5],[5,0.327,0.454],[8,0.35469,0.313],[10,0.41497,0.313],[12,0.45511,0.313],[15,0.48884,0.313],[27,0.52336,0.313],[33,0.48567,0.313],[36],[36,0.48,0.55],[36],[41,0.5,0.5],[41,0.53166,0.313]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/frost/alpine.js"></script>
+  <script src="../sdk/v2/frost/ice.js"></script>
+  <script src="../sdk/v2/frost/camp.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/frost/guide.js"></script>
+  <script src="../sdk/v2/frost/hut.js"></script>
+  <script src="../sdk/v2/scenes/dusk.js"></script>
+  <script src="../sdk/v2/scenes/drift.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "ridge-cornice",
+      "title": "코니스 능선",
+      "description": "바람에 몸이 흔들리는 칼날 능선에서 얇은 눈을 피하세요. 깃발마다 탐침을 꽂으면 단단한 쪽이 드러납니다.",
+      "creator": "collin",
+      "genre": "3D cornice travel",
+      "clearCondition": "능선 여덟 구간을 건너 대피소 도착",
+      "failCondition": "눈 붕괴, 추락 또는 시간 초과",
+      "controls": "탭으로 지반 확인, 끌어서 이동",
+      "estimatedSeconds": 50,
+      "caption": "SUMMIT　/　CORNICE",
+      "keys": "방향키로 이동　스페이스 탐침",
+      "win": "마지막 능선 통과",
+      "tip": "깃발 근처의 넓은 곳에서 탐침을 대세요. 가느다란 균열이 생기면 안내한 쪽으로 바로 비켜서세요.",
+      "brief": "눈이 쌓여 허공으로 튀어나온 능선 너머 대피소에 도착하세요.",
+      "instruction": "깃발마다 탭해 안전한 쪽을 찾으세요. 앞과 옆으로 끌어 단단한 눈 위를 걷고, 돌풍이 불면 몸을 돌려 버티세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

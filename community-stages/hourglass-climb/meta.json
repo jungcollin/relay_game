@@ -1,0 +1,16 @@
+{
+  "id": "hourglass-climb",
+  "title": "모래시계 등반",
+  "description": "거대한 모래시계 안에서 움직이는 유리 발판을 밟고 위층까지 오르세요. 좁아지는 허리와 세 번의 모래 쇄도가 기다립니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D hourglass climb",
+  "clearCondition": "12층 위 유리 방에 착지",
+  "failCondition": "모래에 묻히거나 36초 초과",
+  "controls": "착지점 탭으로 점프 · 좌우 드래그로 보정",
+  "estimatedSeconds": 36,
+  "supportsPortrait": true
+}

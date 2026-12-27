@@ -1,0 +1,16 @@
+{
+  "id": "sail-reef",
+  "title": "돛 줄여 묶기",
+  "description": "거친 파도에 기우는 갑판 위에서 붐을 조절하고 세 줄의 리프 포인트를 차례로 묶으세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D reefing sail",
+  "clearCondition": "돛 세 단 접고 매듭 9개 묶기",
+  "failCondition": "돛 파손, 갑판 이탈 또는 시간 초과",
+  "controls": "좌우 드래그로 붐, 빛나는 매듭 탭",
+  "estimatedSeconds": 44,
+  "supportsPortrait": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "dairy-yoke",
+  "title": "우유 멍에",
+  "description": "두 통을 채운 뒤 목장 길을 걸으세요. 양쪽 무게 차이와 웅덩이에서 튀는 발걸음이 우유를 흔듭니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D milk yoke",
+  "clearCondition": "두 통을 각각 78% 이상 채워 창고에 도착",
+  "failCondition": "한쪽 통이 넘치거나 떨어지거나 시간 초과",
+  "controls": "누른 채 좌우로 소 따라가기 · 걷기 시작하면 좌우 박자 맞추기",
+  "estimatedSeconds": 48,
+  "supportsPortrait": true
+}

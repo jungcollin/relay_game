@@ -1,0 +1,16 @@
+{
+  "id": "sun-mirrors",
+  "title": "태양 거울",
+  "description": "구름 위 신전의 거울 네 개로 보석을 밝히세요. 해가 질수록 연결되는 거울이 늘어납니다. 열을 식히며 네 광선을 동시에 유지하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D mirror temple",
+  "clearCondition": "아침·정오·노을에 네 빛 동시 정렬",
+  "failCondition": "거울 과열 또는 40초 초과",
+  "controls": "거울 선택 후 좌우로 드래그",
+  "estimatedSeconds": 40,
+  "supportsPortrait": true
+}

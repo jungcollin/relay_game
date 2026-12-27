@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>메아리 다리</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#64fbfd;--title:6.33vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="메아리 다리">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 좌우로 끌어 이동, 탭해 1.4초간 길 얼리기. ← → 이동　스페이스 외치기. 여섯 틈을 넘어 건너편 돌문에 도달. 길에서 벗어나거나 얼음이 녹아 추락.</p>
+    <canvas id="game" tabindex="0" aria-label="메아리 다리" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"길 한가운데를 따라 달려요"],[21,"앞이 끊긴 곳에서는 점프 대신 길을 얼려요"],[40,"좌우로 끌어 다음 길에 몸을 맞춰요"],[51,"신호가 뜰 때 놓고 탭하면 다리가 생겨요"],[60,"얼음이 녹기 전 건너가요"]],"end":71,"moves":[[44,0.5,0.5],[44,0.53165,0.5],[45,0.52178,0.5],[46,0.52103,0.5],[47,0.52107,0.5],[48,0.52118,0.5],[49,0.52117,0.5],[50,0.52094,0.5],[51,0.52043,0.5],[52,0.51921,0.5],[53,0.51744,0.5],[54,0.51565,0.5],[55,0.51367,0.5],[56,0.51148,0.5],[57,0.50909,0.5],[58],[58,0.48,0.55],[58],[65,0.5,0.5],[65,0.46674,0.5],[66,0.46943,0.5],[67,0.47141,0.5],[68,0.47105,0.5],[69,0.46876,0.5],[70,0.46543,0.5]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/frost/alpine.js"></script>
+  <script src="../sdk/v2/frost/ice.js"></script>
+  <script src="../sdk/v2/air/clouds.js"></script>
+  <script src="../sdk/v2/scenes/echopeaks.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="../sdk/v2/scenes/pine.js"></script>
+  <script src="../sdk/v2/scenes/drift.js"></script>
+  <script src="../sdk/v2/scenes/cumulus.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "echo-span",
+      "title": "메아리 다리",
+      "description": "노을이 비친 바위 능선을 달리고 메아리가 만든 얼음길로 틈을 건너세요. 뒤로 갈수록 얼려야 하는 거리가 길어집니다.",
+      "creator": "collin",
+      "genre": "3D echo bridging",
+      "clearCondition": "여섯 틈을 넘어 건너편 돌문에 도달",
+      "failCondition": "길에서 벗어나거나 얼음이 녹아 추락",
+      "controls": "좌우로 끌어 이동, 탭해 1.4초간 길 얼리기",
+      "estimatedSeconds": 38,
+      "caption": "FROZEN ECHO　/　CLOUD PASS",
+      "keys": "← → 이동　스페이스 외치기",
+      "win": "구름 고개 돌파",
+      "tip": "너무 일찍 외치면 건너기 전에 녹습니다. 주황 불빛이 켜질 때까지 기다렸다가 탭하고, 얼음 위에서도 방향을 잡으세요.",
+      "brief": "메아리로 안개를 얼려 여섯 협곡을 건너세요.",
+      "instruction": "자동으로 달립니다. 좌우로 끌어 길을 따라가고, 틈 앞에서 손을 뗐다 탭하세요. 얼음길은 1.4초 동안 유지됩니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>파이프 비행</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <style>:root{--accent:#ffd176;--title:6.33vw;--ink:#101c29;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="파이프 비행">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 드래그로 비행, 돌진 버튼으로 파이프 통과. 방향키로 이동 · Space 돌진. 파이프 8개를 통과하면 클리어. 닫히는 파이프에 끼이거나 공기가 소진되면 실패.</p>
+    <canvas id="game" tabindex="0" aria-label="파이프 비행" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"위로 끌어 입구 가운데에 맞춰요"],[12,"정면을 유지하고 문이 열리길 기다려요"],[25,"열리는 순간 돌진을 눌러요"],[35,"통과하면 다음 입구를 찾아요"]],"end":48,"moves":[[0,0.5,0.5],[0,0.42647,0.3837],[30],[30,0],[30],[37,0.5,0.5],[37,0.65207,0.63069]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/prepare.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/air/lantern.js"></script>
+  <script src="../sdk/v2/scenes/nave.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "organ-flight",
+      "title": "파이프 비행",
+      "description": "오르간의 바람을 타고 날아가 파이프가 열리는 순간에 등불로 통과하세요.",
+      "creator": "collin",
+      "genre": "3D pipe flight",
+      "clearCondition": "파이프 8개를 통과하면 클리어",
+      "failCondition": "닫히는 파이프에 끼이거나 공기가 소진되면 실패",
+      "controls": "드래그로 비행, 돌진 버튼으로 파이프 통과",
+      "estimatedSeconds": 42,
+      "caption": "Cathedral　/　Brass wind",
+      "keys": "방향키로 이동 · Space 돌진",
+      "win": "빛이 닿은 곳",
+      "tip": "출구까지 닿는 시간을 생각하세요. 파이프가 닫히는 중이면 한 번 더 열릴 때까지 기다리세요.",
+      "brief": "공기가 다 빠지기 전에 등불을 오르간 파이프 여덟 개로 통과시키세요.",
+      "instruction": "끌어서 입구 중앙을 맞추세요. 앞에서 멈추면 열리는 타이밍에 돌진하세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

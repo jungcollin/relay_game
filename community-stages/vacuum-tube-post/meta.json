@@ -1,0 +1,16 @@
+{
+  "id": "vacuum-tube-post",
+  "title": "진공 튜브 배송",
+  "description": "고층 건물 사이를 잇는 진공관에서 소포 무게와 관성에 맞춰 공기압을 뒤집고 수취함에 정차하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "Physics timing",
+  "clearCondition": "5개 소포를 수취함에 저속으로 배송",
+  "failCondition": "소포 3개 파손 또는 시간 초과",
+  "controls": "올리기 · 내리기 밸브를 길게 눌러 가속과 감속",
+  "estimatedSeconds": 52,
+  "supportsPortrait": true
+}

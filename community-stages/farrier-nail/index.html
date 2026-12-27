@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>편자</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <style>:root{--accent:#ffdb9c;--title:10.00vw}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="편자">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 드래그로 발굽 각도, 탭으로 못. ← → 발굽 각도　SPACE 못 박기. 편자 2개를 완성하면 클리어. 못이 빗나가거나 말이 발을 빼면 실패.</p>
+    <canvas id="game" tabindex="0" aria-label="편자" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"발굽을 왼쪽으로 조금 끌어 맞춰요"],[9,"손을 떼고 망치가 다가올 때까지 기다려요"],[18,"두 고리가 겹치면 한 번 탭해요"],[28,"다음 표시에 맞춰 이번엔 오른쪽으로 끌어요"]],"end":45,"moves":[[0,0.5,0.5],[0,0.40116,0.53],[1],[21,0.48,0.55],[21],[29,0.5,0.5],[29,0.56426,0.53],[30]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/atelier/studio.js"></script>
+  <script src="../sdk/v2/scenes/stable.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "farrier-nail",
+      "title": "편자",
+      "description": "발굽을 흔들리지 않게 받치고 망치가 못에 맞을 때 두드려 편자 한 쌍을 고정하세요.",
+      "creator": "collin",
+      "genre": "3D horseshoeing",
+      "clearCondition": "편자 2개를 완성하면 클리어",
+      "failCondition": "못이 빗나가거나 말이 발을 빼면 실패",
+      "controls": "드래그로 발굽 각도, 탭으로 못",
+      "estimatedSeconds": 46,
+      "caption": "Stable  ·  02",
+      "keys": "← → 발굽 각도　SPACE 못 박기",
+      "win": "새 편자 한 쌍",
+      "tip": "각도를 맞춘 뒤 손을 떼고 기다리세요. 원이 겹칠 때 한 번만 두드리세요.",
+      "brief": "발굽을 받치고 편자 두 개에 못을 여섯 개씩 박으세요.",
+      "instruction": "좌우로 끌어 발굽을 고정하세요. 손을 뗐다가 고리가 겹칠 때 탭하세요."
+    };
+    const onPress = mountStage(game,meta,makeStudio);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

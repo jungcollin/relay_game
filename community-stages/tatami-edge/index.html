@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>다다미 선</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#e6f4a8;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="다다미 선">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 길게 눌러 다지기 · 방향에 맞춰 드래그. 스페이스로 두드리기 · 방향키로 띠 감기. 다다미 2장 네 변 마감. 모서리 들뜸 · 과다 압축 · 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="다다미 선" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"먼저 화면을 길게 눌러 다져요"],[15,"방향을 확인한 뒤 손을 떼요"],[22,"오른쪽으로 끝까지 끌어 모서리를 접어요"],[32,"이번에는 아래쪽으로 끌어요"]],"end":45,"moves":[[6,0.5,0.5],[22],[23,0.146,0.5],[23,0.215,0.5],[24,0.284,0.5],[25,0.353,0.5],[26,0.422,0.5],[27,0.491,0.5],[28,0.56,0.5],[29,0.629,0.5],[30,0.698,0.5],[31,0.767,0.5],[32,0.836,0.5],[33],[35,0.5,0.325],[35,0.5,0.353],[36,0.5,0.381],[37,0.5,0.409],[38,0.5,0.437],[39,0.5,0.465],[40,0.5,0.493],[41,0.5,0.521],[42],[44,0.854,0.5],[44,0.785,0.5]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/loom/fabric.js"></script>
+  <script src="../sdk/v2/clockwork/dial.js"></script>
+  <script src="../sdk/v2/scenes/threadhouse.js"></script>
+  <script src="../sdk/v2/scenes/straw.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "tatami-edge",
+      "title": "다다미 선",
+      "description": "골풀을 나무망치로 다진 뒤 두 장의 다다미에 서로 다른 띠를 둘러 보세요. 천천히 되살아나는 두께를 조절하며 모서리마다 방향을 바꿉니다.",
+      "creator": "collin",
+      "genre": "3D tatami binding",
+      "clearCondition": "다다미 2장 네 변 마감",
+      "failCondition": "모서리 들뜸 · 과다 압축 · 시간 초과",
+      "controls": "길게 눌러 다지기 · 방향에 맞춰 드래그",
+      "estimatedSeconds": 48,
+      "caption": "RUSH MAT　/　THE LAST SEAM",
+      "keys": "스페이스로 두드리기 · 방향키로 띠 감기",
+      "win": "다다미 두 장을 완성했어요",
+      "tip": "다다미가 서서히 부풉니다. 바늘이 아래로 내려가면 다시 짧게 두드리세요. 엉뚱한 방향으로 당기면 모서리가 들뜹니다.",
+      "brief": "골풀을 다져 다다미 두 장의 테두리를 마감하세요.",
+      "instruction": "길게 눌러 망치로 다지세요. 바늘이 초록 띠에 오면 놓고 화살표 방향으로 끌어 네 변에 띠를 두르세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

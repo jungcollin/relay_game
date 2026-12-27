@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>불나방 등</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffd27a;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="불나방 등">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 드래그로 등불 이동 · 탭으로 밝기 전환. 방향키로 이동 · 스페이스로 밝기 전환. 달의 문으로 나방 9마리 이끌기. 나방 화상 · 등불 꺼짐 · 38초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="불나방 등" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"등불을 나방 가까이로 끌어 모아요"],[6,"몰려오면 손을 떼고 탭해 불을 가려요"],[13,"모인 나방을 문 쪽으로 이끌어요"],[22,"문 안으로 들어간 만큼 점수를 얻어요"]],"end":35,"moves":[[0,0.5,0.5],[0,0.19308,0.55099],[7],[7,0.48,0.55],[7],[8,0.5,0.5],[8,0.5,0.36891],[25],[25,0.48,0.55],[25],[26,0.5,0.5],[26,0.5,0.61985]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/air/lantern.js"></script>
+  <script src="../sdk/v2/grove/glint.js"></script>
+  <script src="../sdk/v2/scenes/gloaming.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "moth-lamp",
+      "title": "불나방 등",
+      "description": "휘날리는 달빛나방을 밝은 등불로 모으고 불꽃을 가려 구름문으로 데려가세요. 바람이 불 때는 불을 보호하세요.",
+      "creator": "collin",
+      "genre": "3D moth lure",
+      "clearCondition": "달의 문으로 나방 9마리 이끌기",
+      "failCondition": "나방 화상 · 등불 꺼짐 · 38초 초과",
+      "controls": "드래그로 등불 이동 · 탭으로 밝기 전환",
+      "estimatedSeconds": 38,
+      "caption": "MOON GATE　/　LUNA MOTHS",
+      "keys": "방향키로 이동 · 스페이스로 밝기 전환",
+      "win": "아홉 마리가 달의 문을 건넜어요",
+      "tip": "한 무리씩 모아 보세요. 나방이 밝은 등불에 너무 가까이 있으면 타 버립니다. 돌풍도 불을 가려 막을 수 있어요.",
+      "brief": "불나방 아홉 마리를 달의 문으로 이끄세요.",
+      "instruction": "등불을 끌어 밝은 빛으로 나방을 부르세요. 모이기 시작하면 탭해 불을 가리고 위쪽 문으로 데려가세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

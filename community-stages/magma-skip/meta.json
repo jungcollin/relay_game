@@ -1,0 +1,16 @@
+{
+  "id": "magma-skip",
+  "title": "용암석 징검",
+  "description": "식어 가는 용암석이 무너지기 전에 좌우로 뛰어 13개 구간을 건너세요. 황금빛 테두리가 켜지는 순간이 도약 시점입니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D cooling stones",
+  "clearCondition": "13번째 점프로 구조 깃발에 도착",
+  "failCondition": "용암 추락, 발밑 붕괴 또는 시간 초과",
+  "controls": "왼쪽 또는 오른쪽을 탭해 다음 줄로 점프",
+  "estimatedSeconds": 38,
+  "supportsPortrait": true
+}

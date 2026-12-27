@@ -1,0 +1,16 @@
+{
+  "id": "cable-car",
+  "title": "케이블카 기사",
+  "description": "야간 산악 노선을 운전하세요. 내리막과 바람에 흔들리는 객차를 달래고, 제동 거리를 읽어 세 승강장에 정확히 멈춥니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "Speed control",
+  "clearCondition": "산악역 세 곳에 모두 정차",
+  "failCondition": "정차 실패 3회, 탈선 또는 시간 초과",
+  "controls": "길게 눌러 출발, 손을 떼어 멈추기",
+  "estimatedSeconds": 59,
+  "supportsPortrait": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "sluice-gold",
+  "title": "사금 수로",
+  "description": "나무 수로에 광석이 쏟아집니다. 금덩이가 여섯 걸림판을 지나기 전에 수문과 판의 각도를 맞춰 물살을 잡으세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D sluice box",
+  "clearCondition": "금덩이 8개 회수",
+  "failCondition": "금 3개 유실, 모래에 막힘 또는 시간 초과",
+  "controls": "위아래로 밀어 유량 조절 · 탭으로 걸림판 회전",
+  "estimatedSeconds": 48,
+  "supportsPortrait": true
+}

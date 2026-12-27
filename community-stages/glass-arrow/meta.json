@@ -1,0 +1,16 @@
+{
+  "id": "glass-arrow",
+  "title": "유리 화살",
+  "description": "대성당의 장미창 다섯 개를 지나는 화살. 공중에 매달린 색유리가 흔들리는 방향과 횡풍을 읽어 비어 있는 중심을 통과하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D wind archery",
+  "clearCondition": "화살로 장미창 중심 5개 통과",
+  "failCondition": "색유리를 깨뜨리거나 36초 초과",
+  "controls": "드래그로 조준하고 손을 놓아 발사",
+  "estimatedSeconds": 36,
+  "supportsPortrait": true
+}

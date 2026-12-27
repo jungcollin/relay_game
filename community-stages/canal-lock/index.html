@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>운하 수문</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <link rel="stylesheet" href="../sdk/v2/space/lock.css">
+  <style>:root{--accent:#ffb635;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="운하 수문">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 내림·올림 길게 누르기 · 탭으로 뒷문과 앞문 조작. 1 내림 · 2 올림 · 3 수문 조작. 화물선이 갑문 3개 통과. 좌초, 범람 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="운하 수문" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"먼저 뒷문을 닫고 올림을 길게 눌러요"],[13,"양쪽 물높이가 같아질 때까지 기다려요"],[22,"손을 떼고 앞문을 열어요"],[35,"예인 버튼을 길게 눌러 배를 통과시켜요"],[57,"다음 배가 오면 뒷문부터 닫아요"]],"end":64,"moves":[[0,2],[0],[1,1],[24],[25,2],[25],[37,2],[59],[60,2],[60],[61,0]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sea/boat.js"></script>
+  <script src="../sdk/v2/sea/ship.js"></script>
+  <script src="../sdk/v2/river/hydro.js"></script>
+  <script src="../sdk/v2/river/towpath.js"></script>
+  <script src="../sdk/v2/scenes/locktown.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "canal-lock",
+      "title": "운하 수문",
+      "description": "화물선과 함께 계단식 운하를 건너세요. 뒷문을 잠그고 옆 칸 수위에 맞춰 화물선을 띄우거나 내려야 앞문을 열 수 있습니다.",
+      "creator": "collin",
+      "genre": "3D canal locks",
+      "clearCondition": "화물선이 갑문 3개 통과",
+      "failCondition": "좌초, 범람 또는 시간 초과",
+      "controls": "내림·올림 길게 누르기 · 탭으로 뒷문과 앞문 조작",
+      "estimatedSeconds": 42,
+      "caption": "CANAL LINE　/　STAIRCASE",
+      "keys": "1 내림 · 2 올림 · 3 수문 조작",
+      "win": "세 갑문 통과",
+      "tip": "가운데 표시가 초록 구간에 들어오면 물의 높이가 맞습니다. 배가 다 지나간 뒤에 뒷문부터 닫으세요.",
+      "brief": "세 갑문을 통과해 창고까지 화물을 나르세요.",
+      "instruction": "뒤쪽 문을 닫고 올림·내림을 길게 눌러 옆 칸 수위에 맞추세요. 두 수위가 같아지면 앞문을 여세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

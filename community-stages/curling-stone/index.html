@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>컬링 한 수</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/arena/track.css">
+  <style>:root{--accent:#ffdf41;--title:6.33vw;--ink:#081327;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="컬링 한 수">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 아래로 당겼다 놓아 던지기, 꾹 눌러 얼음 쓸기. ← → 조준　↑ ↓ 세기　스페이스로 투구·쓸기. 빨간 원 안에 세 번 정지. 네 번 놓치거나 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="컬링 한 수" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"아래로 당기며 좌우로 방향을 맞춰요"],[2,"짧을 것 같으면 놓고 다시 눌러 얼음을 쓸어요"],[12,"손을 떼고 스톤이 멈출 곳을 봐요"],[30,"가운데 원에 가까울수록 좋아요"],[64,"중앙 근처에 멈췄어요"]],"end":68,"moves":[[0,0.5,0.5],[0,0.551,0.614],[1],[2,0.551,0.614],[10]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/arena/field.js"></script>
+  <script src="../sdk/v2/scenes/coliseum.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "curling-stone",
+      "title": "컬링 한 수",
+      "description": "화강암 스톤이 휘는 길을 읽고 빙판을 쓸어 가드 사이로 하우스를 공략하세요.",
+      "creator": "Anonymous Creator",
+      "genre": "Precision slide",
+      "clearCondition": "빨간 원 안에 세 번 정지",
+      "failCondition": "네 번 놓치거나 시간 초과",
+      "controls": "아래로 당겼다 놓아 던지기, 꾹 눌러 얼음 쓸기",
+      "estimatedSeconds": 32,
+      "caption": "Ice　/　Draw",
+      "keys": "← → 조준　↑ ↓ 세기　스페이스로 투구·쓸기",
+      "win": "버튼을 향한 세 수",
+      "tip": "점선 끝은 쓸지 않았을 때의 예상 위치입니다. 쓸면 스톤이 덜 휘고 더 멀리 갑니다.",
+      "brief": "상대 스톤을 피해 빨간 원 안에 세 번 멈추세요.",
+      "instruction": "아래로 당겨 힘을 정하고 좌우로 조준해 놓으세요. 짧게 갈 때는 얼음을 길게 눌러 쓸어 주세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

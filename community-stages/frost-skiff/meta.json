@@ -1,0 +1,16 @@
+{
+  "id": "frost-skiff",
+  "title": "서리 스키프",
+  "description": "바람을 읽어 돛을 조절하고 은빛 러너로 얼음 위를 지그재그로 활주하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D ice sailing",
+  "clearCondition": "유빙 부표 다섯 쌍 사이 통과",
+  "failCondition": "빙릉 충돌, 부표 이탈 또는 시간 초과",
+  "controls": "상하 드래그로 돛 조절, 탭으로 방향 전환",
+  "estimatedSeconds": 42,
+  "supportsPortrait": true
+}

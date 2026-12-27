@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>해머던지기</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/arena/track.css">
+  <style>:root{--accent:#ffb963;--title:7.60vw;--ink:#081327;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="해머던지기">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 원형 드래그로 회전, 탭으로 투척. ← → 한쪽으로 회전　떼면 감속　스페이스 투척. 2·3·4회 회전해 투척 구역 안에 세 번 착지. 구역 밖 투척, 중심 상실 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="해머던지기" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"손가락으로 선수 주위에 원을 그려요"],[19,"같은 방향으로 크게 돌려 속도를 올려요"],[35,"필요한 만큼 돌면 손을 떼요"],[48,"화살표가 초록 칸에 오길 기다려요"],[63,"초록 안에서 탭해 던져요"],[79,"선 안에 떨어지는지 보세요"],[103,"첫 투척 성공!"]],"end":108,"moves":[[0,0.777,0.5],[1,0.74721,0.56631],[2,0.7064,0.59804],[3,0.66969,0.61619],[4,0.63339,0.62883],[5,0.59101,0.63884],[6,0.53102,0.64608],[7,0.42913,0.64211],[8,0.27785,0.58781],[9,0.22416,0.48656],[10,0.25916,0.42738],[11,0.29938,0.39864],[12,0.3357,0.38165],[13,0.37244,0.36951],[14,0.41654,0.35983],[15,0.48089,0.35335],[16,0.59197,0.36134],[17,0.74077,0.42732],[18,0.77278,0.52557],[19,0.73447,0.57827],[20,0.69493,0.60444],[21,0.6589,0.62041],[22,0.62157,0.63209],[23,0.57547,0.64144],[24,0.50614,0.64696],[25,0.38547,0.63385],[26,0.24433,0.55657],[27,0.23163,0.46359],[28,0.27183,0.41665],[29,0.31066,0.3927],[30,0.34653,0.37762],[31,0.38462,0.36636],[32,0.43302,0.35736],[33,0.50803,0.35306],[34,0.63826,0.37262],[35,0.76648,0.45987],[36,0.76306,0.54604],[37],[68,0.48,0.55],[68]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/arena/field.js"></script>
+  <script src="../sdk/v2/scenes/stadium.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "hammer-spin",
+      "title": "해머던지기",
+      "description": "해머의 무게에 맞춰 중심을 지키며 회전을 쌓고, 투척 구역이 열린 순간 손을 놓으세요.",
+      "creator": "collin",
+      "genre": "3D hammer throw",
+      "clearCondition": "2·3·4회 회전해 투척 구역 안에 세 번 착지",
+      "failCondition": "구역 밖 투척, 중심 상실 또는 시간 초과",
+      "controls": "원형 드래그로 회전, 탭으로 투척",
+      "estimatedSeconds": 36,
+      "caption": "Throw　/　Hammer",
+      "keys": "← → 한쪽으로 회전　떼면 감속　스페이스 투척",
+      "win": "해머 세 번 성공",
+      "tip": "한 방향으로 고르게 돌리세요. 회전 수가 차면 손을 떼고 화살표가 초록 구간에 올 때 탭하세요.",
+      "brief": "해머를 회전시켜 부채꼴 안에 세 번 던지세요.",
+      "instruction": "선수 주위에 원을 그리세요. 필요한 만큼 돌면 손을 떼고, 화살표가 초록 영역에 오면 탭하세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

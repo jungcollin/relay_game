@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>문어 항아리</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffcb43;--title:6.33vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="문어 항아리">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 좌우로 끌어 단지를 내릴 곳 고르기, 탭해 건지기. ← → 방향과 투하　스페이스로 회수. 항아리로 문어 5마리 잡기. 미끼 4개 소진, 전복 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="문어 항아리" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"왼쪽으로 끌어 문어 위를 맞춰요"],[11,"원 안에 머물러 통발을 내려요"],[27,"손을 떼고 문어가 들어오길 기다려요"],[40,"입구가 빛나면 한 번 눌러 걷어 올려요"]],"end":56,"moves":[[0,0.5,0.5],[0,0.314,0.648],[8,0.37301,0.648],[10,0.42782,0.648],[13,0.4814,0.648],[22,0.52637,0.648],[26,0.57041,0.648],[27],[45,0.48,0.55],[45]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/sea/boat.js"></script>
+  <script src="../sdk/v2/sea/deep.js"></script>
+  <script src="../sdk/v2/sea/tentacles.js"></script>
+  <script src="../sdk/v2/scenes/lagoon.js"></script>
+  <script src="../sdk/v2/scenes/seabed.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "octopus-pot",
+      "title": "문어 항아리",
+      "description": "물살에 흔들리는 항아리를 조종해 바위 선반까지 내리고 문어가 미끼를 훔치기 직전에 회수하세요.",
+      "creator": "collin",
+      "genre": "3D octopus pots",
+      "clearCondition": "항아리로 문어 5마리 잡기",
+      "failCondition": "미끼 4개 소진, 전복 또는 시간 초과",
+      "controls": "좌우로 끌어 단지를 내릴 곳 고르기, 탭해 건지기",
+      "estimatedSeconds": 44,
+      "caption": "Coast　/　Tako",
+      "keys": "← → 방향과 투하　스페이스로 회수",
+      "win": "문어 다섯 마리 수확",
+      "tip": "조류가 항아리를 밀어냅니다. 한가운데에 맞춘 뒤 초록 신호가 켜지자마자 탭하세요.",
+      "brief": "바위 선반에 항아리를 놓고 문어 다섯 마리를 잡으세요.",
+      "instruction": "좌우로 끌며 원 안으로 항아리를 내리세요. 바닥에 닿으면 손을 떼고 문어가 들어왔을 때 탭하세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

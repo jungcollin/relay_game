@@ -1,0 +1,16 @@
+{
+  "id": "lantern-oil",
+  "title": "등잔 기름",
+  "description": "폭풍 속 범선의 선실에서 황동 주전자를 기울이세요. 파도를 따라 움직이는 세 등잔에 기름을 채워 불을 켭니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D pouring on a swell",
+  "clearCondition": "등잔 3개 모두 채우기",
+  "failCondition": "기름 흘림 5회 · 36초 초과",
+  "controls": "좌우 드래그로 조준 · 아래로 당겨 붓기",
+  "estimatedSeconds": 36,
+  "supportsPortrait": true
+}

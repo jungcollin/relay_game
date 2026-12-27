@@ -1,0 +1,16 @@
+{
+  "id": "torch-relay",
+  "title": "횃불 계주",
+  "description": "어두워지는 능선 위로 불을 나르는 횃불 계주입니다. 돌풍을 견디고 봉화에 가까이 다가가 불을 이어 붙이세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D torch run",
+  "clearCondition": "봉화 네 곳에 불붙이기",
+  "failCondition": "횃불 소멸 또는 38초 초과",
+  "controls": "좌우 드래그로 이동 · 제자리에서 눌러 보호",
+  "estimatedSeconds": 38,
+  "supportsPortrait": true
+}

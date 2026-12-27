@@ -1,0 +1,16 @@
+{
+  "id": "espresso-puck",
+  "title": "에스프레소",
+  "description": "세 가지 원두를 꾹 눌러 다지고 압력계를 살피세요. 짙은 갈색에서 꿀빛으로 옅어지는 순간에 추출을 끊으세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D espresso shot",
+  "clearCondition": "정상 압력에서 에스프레소 3잔 완성",
+  "failCondition": "물길 쏠림, 과다 추출 또는 46초 초과",
+  "controls": "꾹 눌러 커피 가루 다지기, 탭해 추출 멈추기",
+  "estimatedSeconds": 46,
+  "supportsPortrait": true
+}

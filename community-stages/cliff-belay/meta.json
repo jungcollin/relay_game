@@ -1,0 +1,16 @@
+{
+  "id": "cliff-belay",
+  "title": "확보 강하",
+  "description": "바위 절벽 위 확보자가 되어 들것을 하강시키세요. 빠른 낙석 회피, 뜨거워지는 제동 장치와 마지막 착지까지 손으로 조절합니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D casualty lower",
+  "clearCondition": "들것을 천천히 착지시키기",
+  "failCondition": "낙석, 로프 손상, 착지 충격 또는 시간 초과",
+  "controls": "꾹 눌러 속도 줄이기, 짧게 탭해 낙석 피하기",
+  "estimatedSeconds": 48,
+  "supportsPortrait": true
+}

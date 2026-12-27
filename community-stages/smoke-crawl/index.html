@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>연기 크롤</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#82ffcb;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="연기 크롤">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 끌어 이동 · 길게 눌러 수색과 엎드리기. 방향키 이동 · Space 수색과 엎드리기. 두 사람을 찾아 한 명씩 출구로 이송. 열기 노출, 방향 상실 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="연기 크롤" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"주황색 신호를 향해 끌어서 이동해요"],[20,"벽을 따라 연기 속으로 들어가요"],[33,"열기가 강하면 멈추고 꾹 눌러 엎드려요"],[46,"신호 가까이에서 길게 눌러 구조해요"],[63,"구조한 사람을 초록 출구로 데려가요"]],"end":73,"moves":[[0,0.5,0.5],[0,0.44534,0.26015],[21,0.41797,0.26808],[23,0.25554,0.47255],[32,0.48834,0.25428],[44,0.43379,0.26308],[55],[55,0],[64],[64,0.5,0.5],[64,0.51881,0.74528]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/city/blaze.js"></script>
+  <script src="../sdk/v2/city/crew.js"></script>
+  <script src="../sdk/v2/scenes/smog.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "smoke-crawl",
+      "title": "연기 크롤",
+      "description": "연기가 내려앉은 두 방을 수색하며 벽을 따라 이동하고, 구조한 사람을 출입문까지 옮기세요.",
+      "creator": "collin",
+      "genre": "3D fire search",
+      "clearCondition": "두 사람을 찾아 한 명씩 출구로 이송",
+      "failCondition": "열기 노출, 방향 상실 또는 시간 초과",
+      "controls": "끌어 이동 · 길게 눌러 수색과 엎드리기",
+      "estimatedSeconds": 58,
+      "caption": "ENGINE 17　/　SEARCH & RESCUE",
+      "keys": "방향키 이동 · Space 수색과 엎드리기",
+      "win": "두 사람 대피 완료",
+      "tip": "벽 가까이 이동하면 방향을 잃지 않아요. 꾹 누르고 몸을 낮추면 열기와 혼란이 가라앉습니다.",
+      "brief": "연기 아래로 기어가 두 사람을 한 명씩 출구로 옮기세요.",
+      "instruction": "가려는 쪽으로 끌어 이동하세요. 주황색 신호 옆에서 꾹 눌러 구조한 뒤 초록색 출구까지 끌어오세요. 열기가 강하면 멈춰서 꾹 누르세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>다리 짓기</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffcb47;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="다리 짓기">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 꾹 눌러 다리 늘리기, 떼어 고정, 좌우로 차 이동. 스페이스로 연장　← → 조향. 차량 5대를 건너보내기. 차량 3대 추락 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="다리 짓기" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"화면을 꾹 눌러 다리를 늘여요"],[15,"맞은편 길에 닿는지 아래 눈금을 봐요"],[24,"초록 칸에서 손을 떼어 길이를 고정해요"],[35,"다리 위에서는 좌우로 끌어 운전해요"],[59,"건너편까지 가면 성공!"]],"end":68,"moves":[[0,0.5,0.5],[27],[36,0.5,0.54],[36,0.5,0.5],[37,0.5,0.5],[38,0.5,0.5],[39,0.5,0.5],[40,0.5,0.5],[41,0.50241,0.5],[42,0.51276,0.5],[43,0.52348,0.5],[44,0.53199,0.5],[45,0.53654,0.5],[46,0.53596,0.5],[47,0.5255,0.5],[48,0.51487,0.5],[49,0.50472,0.5],[50,0.49569,0.5],[51,0.48834,0.5],[52,0.48314,0.5],[53,0.48041,0.5],[54,0.48033,0.5],[55,0.48288,0.5],[56,0.4879,0.5],[57,0.49503,0.5],[58,0.50315,0.5],[59,0.50757,0.5],[60,0.50697,0.5],[61,0.501,0.5],[62,0.50002,0.5],[63,0.50002,0.5],[64,0.50002,0.5],[65]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/magma/tyre.js"></script>
+  <script src="../sdk/v2/city/sedan.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/city/towers.js"></script>
+  <script src="../sdk/v2/scenes/twilight.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "bridge-build",
+      "title": "다리 짓기",
+      "description": "도심의 야간 부교를 연결하고 운전대를 잡으세요. 맞은편 접합부는 강물에 밀리고 도로 위에는 옆바람이 붑니다.",
+      "creator": "Anonymous Creator",
+      "genre": "Length timing",
+      "clearCondition": "차량 5대를 건너보내기",
+      "failCondition": "차량 3대 추락 또는 시간 초과",
+      "controls": "꾹 눌러 다리 늘리기, 떼어 고정, 좌우로 차 이동",
+      "estimatedSeconds": 62,
+      "caption": "NIGHT SHIFT　/　DRAWBRIDGE",
+      "keys": "스페이스로 연장　← → 조향",
+      "win": "야간 수송 완료",
+      "tip": "초록 구간의 가운데에서 놓으면 안정적으로 맞물립니다. 차가 한쪽으로 밀리면 반대쪽으로 끌어 중앙선을 지키세요.",
+      "brief": "다리를 맞물리고 차량 다섯 대를 건너보내세요.",
+      "instruction": "길게 눌러 다리를 늘리고 초록 구간에서 놓으세요. 차가 출발하면 좌우로 끌어 횡풍을 버티세요. 세 번 추락하면 끝입니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

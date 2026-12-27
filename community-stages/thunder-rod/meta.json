@@ -1,0 +1,16 @@
+{
+  "id": "thunder-rod",
+  "title": "낙뢰 막대",
+  "description": "폭풍 한가운데 절벽에서 번개가 닿을 곳을 예측하세요. 세 막대를 옮겨 연속 낙뢰까지 받아냅니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D lightning intercept",
+  "clearCondition": "번개 여섯 번을 피뢰침으로 받기",
+  "failCondition": "낙뢰 세 번을 놓치거나 시간 초과",
+  "controls": "경고 원을 터치하거나 방향키와 Space로 설치",
+  "estimatedSeconds": 34,
+  "supportsPortrait": true
+}

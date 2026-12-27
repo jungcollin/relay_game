@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>사금 수로</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffbd48;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="사금 수로">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 위아래로 밀어 유량 조절 · 탭으로 걸림판 회전. ↑ ↓ 수문 조절 · Space 걸림판 회전. 금덩이 8개 회수. 금 3개 유실, 모래에 막힘 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="사금 수로" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"한 번 눌러 금이 흐를 판을 바꿔요"],[5,"위아래로 끌어 물살을 초록 칸에 맞춰요"],[17,"금이 걸릴 때까지 유지해요"],[23,"한 번 눌러 다음 판으로 넘겨요"]],"end":38,"moves":[[0,0.48,0.55],[0],[1,0.5,0.5],[1,0.51,0.42605],[2],[24,0.48,0.55],[24],[25,0.5,0.5],[25,0.51,0.40563],[26]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/scenes/klondike.js"></script>
+  <script src="../sdk/v2/scenes/sand.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "sluice-gold",
+      "title": "사금 수로",
+      "description": "나무 수로에 광석이 쏟아집니다. 금덩이가 여섯 걸림판을 지나기 전에 수문과 판의 각도를 맞춰 물살을 잡으세요.",
+      "creator": "collin",
+      "genre": "3D sluice box",
+      "clearCondition": "금덩이 8개 회수",
+      "failCondition": "금 3개 유실, 모래에 막힘 또는 시간 초과",
+      "controls": "위아래로 밀어 유량 조절 · 탭으로 걸림판 회전",
+      "estimatedSeconds": 48,
+      "caption": "KLONDIKE　/　LONG TOM",
+      "keys": "↑ ↓ 수문 조절 · Space 걸림판 회전",
+      "win": "사금 여덟 덩이 채취",
+      "tip": "유량이 적으면 모래가 쌓입니다. 물살이 거세지면 수문을 미리 내리세요.",
+      "brief": "흐르는 자갈 속에서 금덩이 여덟 개를 걸러내세요.",
+      "instruction": "탭으로 걸림판을 돌려 목표 눈금에 맞추고, 위아래로 밀어 물살을 초록 구간에 두세요. 여섯 번째 판이 마지막 기회입니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

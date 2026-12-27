@@ -1,0 +1,16 @@
+{
+  "id": "prism-bounce",
+  "title": "프리즘 반사",
+  "description": "별의 심장까지 반사광을 이으세요. 세 별자리를 따라 프리즘을 돌리며 빛을 가로채는 소용돌이를 통과합니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D laser prism",
+  "clearCondition": "성소 핵 3개 점등",
+  "failCondition": "공허 누출 3회 또는 40초 초과",
+  "controls": "좌우 드래그로 프리즘 회전",
+  "estimatedSeconds": 40,
+  "supportsPortrait": true
+}

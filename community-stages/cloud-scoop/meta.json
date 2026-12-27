@@ -1,0 +1,16 @@
+{
+  "id": "cloud-scoop",
+  "title": "구름 양떼",
+  "description": "먹구름을 피해 몽실몽실한 구름 양들을 하늘 목장으로 데려오세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D cloud herding",
+  "clearCondition": "구름 양 6마리를 우리에 넣으면 클리어",
+  "failCondition": "폭풍 구름을 3번 뜨면 실패",
+  "controls": "끌어서 그물 이동, 손을 떼면 뜨기·놓기",
+  "estimatedSeconds": 35,
+  "supportsPortrait": true
+}

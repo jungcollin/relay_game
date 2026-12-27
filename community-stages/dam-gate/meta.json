@@ -1,0 +1,16 @@
+{
+  "id": "dam-gate",
+  "title": "댐 수문장",
+  "description": "계곡의 장맛비와 소강 상태를 예측해 세 수문을 운전하세요. 용량과 개폐 속도가 다른 문을 조합해 높은 수위 점수를 얻으세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "Water control",
+  "clearCondition": "60초 동안 댐 수위 관리",
+  "failCondition": "수위가 8m 이하 또는 92m 이상",
+  "controls": "수문을 눌러 열기, 다시 눌러 닫기",
+  "estimatedSeconds": 60,
+  "supportsPortrait": true
+}

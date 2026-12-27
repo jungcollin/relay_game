@@ -1,0 +1,16 @@
+{
+  "id": "mine-air",
+  "title": "갱도 환기",
+  "description": "네 구간의 환기팬을 배기 방향으로 바꾸고 가스가 빠질 때마다 풍문을 열어 구조팀과 합류하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D mine ventilation",
+  "clearCondition": "풍문 4개를 열어 대피소 도착",
+  "failCondition": "가스 위험도 한계 도달 또는 시간 초과",
+  "controls": "위아래로 끌어 이동, 근처에서 탭해 팬과 문 조작",
+  "estimatedSeconds": 52,
+  "supportsPortrait": true
+}

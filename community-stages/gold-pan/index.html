@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>사금 장인</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffcc47;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="사금 장인">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 초록 눈금에 맞춰 좌우로 번갈아 밀기. ← → 번갈아 흔들기. 금 10알 이상 모으기. 금 5알 유실 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="사금 장인" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"오른쪽으로 밀어 모래를 씻어요"],[4,"초록 눈금에 맞춰 왼쪽으로 밀어요"],[14,"손을 떼지 않고 좌우로 번갈아 움직여요"],[32,"모래가 사라질 때까지 이 박자를 유지해요"],[49,"금만 남으면 수확 성공!"]],"end":54,"moves":[[0,0.5,0.5],[0,0.754,0.539],[4,0.247,0.539],[8,0.754,0.539],[12,0.247,0.539],[16,0.754,0.539],[20,0.247,0.539],[24,0.754,0.539],[29,0.247,0.539],[34,0.754,0.539],[39,0.247,0.539],[44,0.754,0.539],[49,0.247,0.539],[50]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/scenes/klondike.js"></script>
+  <script src="../sdk/v2/scenes/sand.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "gold-pan",
+      "title": "사금 장인",
+      "description": "팬을 흔들어 모래와 자갈을 털어내세요. 바닥에 금이 보이기 시작하면 속도를 바꿔 작은 조각까지 남겨야 합니다.",
+      "creator": "Anonymous Creator",
+      "genre": "Shake rhythm",
+      "clearCondition": "금 10알 이상 모으기",
+      "failCondition": "금 5알 유실 또는 시간 초과",
+      "controls": "초록 눈금에 맞춰 좌우로 번갈아 밀기",
+      "estimatedSeconds": 46,
+      "caption": "KLONDIKE　/　PAY DIRT",
+      "keys": "← → 번갈아 흔들기",
+      "win": "금 열 알 채취",
+      "tip": "먼저 옆으로 한 번 미세요. 모래가 줄면 다음 눈금이 느려집니다. 손을 떼고 새로 시작해도 됩니다.",
+      "brief": "강바닥의 모래를 씻어 금 열 알을 남기세요.",
+      "instruction": "팬을 좌우로 번갈아 미세요. 눈금이 초록 구간에 올 때마다 방향을 바꾸세요. 너무 빨리 흔들면 금도 흘러갑니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

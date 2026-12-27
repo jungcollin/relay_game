@@ -1,0 +1,16 @@
+{
+  "id": "tomb-seal",
+  "title": "봉인 돌",
+  "description": "횃불로 밝힌 묘실의 비밀. 세 겹의 회전 석판에서 같은 상형문자를 찾아 과부하 전에 무덤을 봉인하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D seal alignment",
+  "clearCondition": "세 고리 정렬을 3번 완성",
+  "failCondition": "과부하 100% 또는 36초 초과",
+  "controls": "각 고리를 드래그해 같은 문양을 12시에 맞추기",
+  "estimatedSeconds": 36,
+  "supportsPortrait": true
+}

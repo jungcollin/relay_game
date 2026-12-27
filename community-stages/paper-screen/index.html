@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>창호지</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <link rel="stylesheet" href="../sdk/v2/space/lock.css">
+  <style>:root{--accent:#ffeaba;--title:10.00vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="창호지">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 점 따라 드래그 · 길게 눌러 당기기 · 풀 보충. 방향키로 칠하기 · 1 풀 보충 · 스페이스로 당기기. 창호지 네 칸 마감. 주름 · 종이 찢어짐 · 46초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="창호지" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"종이 위의 빛나는 점까지 끌어요"],[10,"다음 점도 따라가며 자리를 맞춰요"],[18,"놓은 뒤 다시 꾹 눌러 종이를 펴요"],[30,"신호가 뜨면 손을 떼어 한 칸을 마쳐요"]],"end":42,"moves":[[6,0.5,0.5],[6,0.18164,0.37212],[10,0.4051,0.37212],[14,0.4051,0.45956],[18,0.18164,0.45956],[22],[23,0.18164,0.45956],[34],[40,0],[40],[41,0.5,0.5],[41,0.81836,0.37212]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/clockwork/dial.js"></script>
+  <script src="../sdk/v2/scenes/garden.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "paper-screen",
+      "title": "창호지",
+      "description": "꽃이 핀 연못 앞에서 붓으로 풀을 바르고 종이를 펴세요. 햇살이 드는 쪽은 풀이 더 빨리 마릅니다.",
+      "creator": "collin",
+      "genre": "3D hanji pasting",
+      "clearCondition": "창호지 네 칸 마감",
+      "failCondition": "주름 · 종이 찢어짐 · 46초 초과",
+      "controls": "점 따라 드래그 · 길게 눌러 당기기 · 풀 보충",
+      "estimatedSeconds": 46,
+      "caption": "MULBERRY PAPER　/　THE LATTICE",
+      "keys": "방향키로 칠하기 · 1 풀 보충 · 스페이스로 당기기",
+      "win": "매화 창호가 완성됐어요",
+      "tip": "마른 붓은 주름을 남깁니다. 당기다가 초록 띠가 지나기 전에 놓으세요.",
+      "brief": "격자 네 곳에 매화 창호지를 붙이세요.",
+      "instruction": "붓을 끌어 빛나는 점을 순서대로 이으세요. 풀이 부족하면 보충하세요. 한 칸을 다 바른 뒤에는 길게 눌러 펴고 초록 띠에서 놓으세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

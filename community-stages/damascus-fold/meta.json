@@ -1,0 +1,16 @@
+{
+  "id": "damascus-fold",
+  "title": "다마스커스",
+  "description": "달군 강철을 접고 불순물을 털어내며 예순네 겹의 물결무늬를 완성하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D pattern welding",
+  "clearCondition": "64층으로 접고 열처리를 끝내면 클리어",
+  "failCondition": "산화되거나 펴는 중 식거나 시간 초과 시 실패",
+  "controls": "꾹 눌러 달구고 탭해 접기, 옆으로 끌어 펴기",
+  "estimatedSeconds": 49,
+  "supportsPortrait": true
+}

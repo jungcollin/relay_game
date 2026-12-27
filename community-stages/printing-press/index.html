@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>활판 인쇄</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#68f4ff;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="활판 인쇄">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 좌우로 끌어 판 맞추기, 탭해 종이 넣기. ← → 판 조정 · 스페이스 급지. 두 색을 맞춰 8장 인쇄. 판 오차 2 mm 초과 · 걸림 3회 · 48초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="활판 인쇄" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"옆으로 끌어 두 색을 겹쳐요"],[10,"움직이는 판을 따라 조금씩 끌어요"],[19,"손을 떼고 신호에 맞춰 탭해 종이를 넣어요"],[24,"인쇄가 끝날 때까지 두 색을 맞춰요"],[30,"한 장 인쇄 완료!"]],"end":36,"moves":[[3,0.45,0.53],[5,0.58,0.53],[7,0.67,0.53],[10,0.75,0.53],[13,0.744,0.53],[16,0.702,0.53],[18],[22,0.53,0.54],[22],[24,0.6,0.52],[26,0.58,0.52],[28,0.55,0.52],[29]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/clockwork/dial.js"></script>
+  <script src="../sdk/v2/lab/readout.js"></script>
+  <script src="../sdk/v2/scenes/foundry.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "printing-press",
+      "title": "활판 인쇄",
+      "description": "윤전기에서 두 색 판을 겹쳐 밤바다 포스터를 찍으세요. 그리퍼가 열린 순간에 종이를 넣고 인쇄 직전까지 판을 맞추세요.",
+      "creator": "collin",
+      "genre": "3D two-color press",
+      "clearCondition": "두 색을 맞춰 8장 인쇄",
+      "failCondition": "판 오차 2 mm 초과 · 걸림 3회 · 48초 초과",
+      "controls": "좌우로 끌어 판 맞추기, 탭해 종이 넣기",
+      "estimatedSeconds": 48,
+      "caption": "OVERPRINT　/　MIDNIGHT EDITION",
+      "keys": "← → 판 조정 · 스페이스 급지",
+      "win": "초판 여덟 장을 찍었어요",
+      "tip": "판의 오차가 2 mm를 넘으면 인쇄에 실패합니다. 종이를 넣은 뒤에도 롤러가 찍는 순간까지 조절할 수 있어요.",
+      "brief": "두 색의 십자를 맞춘 뒤 여덟 장을 찍으세요.",
+      "instruction": "좌우로 끌어 파란 십자를 붉은 십자에 맞추세요. 바늘이 초록 띠에 들어올 때마다 탭으로 급지하세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

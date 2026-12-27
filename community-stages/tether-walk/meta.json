@@ -1,0 +1,16 @@
+{
+  "id": "tether-walk",
+  "title": "계류 보행",
+  "description": "안테나에 안전줄이 감기지 않도록 고리를 옮기며 손상된 패널을 교체하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D EVA tether",
+  "clearCondition": "패널 3장을 갈면 클리어",
+  "failCondition": "줄이 끊어지거나 안테나에 감기면 실패",
+  "controls": "끌어 이동, 탭해 고리 연결, 꾹 눌러 작업",
+  "estimatedSeconds": 39,
+  "supportsPortrait": true
+}

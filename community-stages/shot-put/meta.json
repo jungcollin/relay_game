@@ -1,0 +1,16 @@
+{
+  "id": "shot-put",
+  "title": "포환던지기",
+  "description": "뒷발에서 끌어온 힘으로 포환을 밀고 앞발을 바꿔 원 안에 멈추세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D shot put",
+  "clearCondition": "원 안에 멈추며 목표 거리 세 번 돌파",
+  "failCondition": "발이 턱을 침범하거나 시간 초과",
+  "controls": "왼쪽 충전, 오른쪽 이동, 탭 투척 후 왼쪽 감속",
+  "estimatedSeconds": 31,
+  "supportsPortrait": true
+}

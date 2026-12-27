@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>스테이지 플레이 - One Life Relay</title>
+    <meta name="description" content="One Life Relay의 게임을 플레이하고 좋아요와 댓글을 남기세요." />
+    <meta name="theme-color" content="#0c0c0d" />
+    <link rel="icon" href="../favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png?v=20260908" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=20260908" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+    <link rel="stylesheet" href="../styles.css?v=20261228b" />
+  </head>
+  <body class="page-play">
+    <a class="skip-link" href="#play-frame">게임으로 건너뛰기</a>
+    <main id="main-content" tabindex="-1"></main>
+    <footer class="site-footer">
+      <span>© 2026 One Life Relay</span>
+      <nav aria-label="사이트">
+        <a href="../about.html">서비스 소개</a>
+        <a href="../community-stages/creators.html">만든이</a>
+        <a href="https://jungcollin.github.io/collin-portfolio" target="_blank" rel="noopener noreferrer">포트폴리오</a>
+        <a href="https://buymeacoffee.com/collinworks" target="_blank" rel="noopener noreferrer">후원</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+        <a href="../terms.html">이용약관</a>
+      </nav>
+    </footer>
+
+    <script src="./relay-runtime.js?v=20261228"></script>
+    <script src="./registry.js?v=20261228"></script>
+    <script src="../assets/media/index.js?v=20261228"></script>
+    <script src="../app/ui/site.js?v=20261228"></script>
+    <script src="../app/infrastructure/api-client.js?v=20261228"></script>
+    <script src="../app/infrastructure/local-storage.js?v=20261228"></script>
+    <script src="./relay-api.js?v=20261228"></script>
+    <script src="./likes-client.js?v=20261228"></script>
+    <script src="./ranking-client.js?v=20261228"></script>
+    <script>
+      (function () {
+        var COMMENT_NAME_KEY = "one-life-relay-comment-name";
+
+        var ui = window.RelayUI;
+        var shellEl = document.getElementById("main-content");
+        var entries = window.COMMUNITY_STAGE_REGISTRY || [];
+        var params = new URLSearchParams(window.location.search);
+        var stageId = params.get("stage");
+        var playMode = params.get("mode") === "practice" ? "practice" : "gallery";
+
+        function escapeHtml(v) {
+          return String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+        }
+
+        function formatDate(value) {
+          if (!value) return "";
+          var d = new Date(value);
+          if (isNaN(d.getTime())) return "";
+          return new Intl.DateTimeFormat("ko-KR", { month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" }).format(d);
+        }
+
+        function getSavedName() {
+          try { return window.localStorage.getItem(COMMENT_NAME_KEY) || ""; } catch(e) { return ""; }
+        }
+
+        function saveName(name) {
+          try { window.localStorage.setItem(COMMENT_NAME_KEY, name); } catch(e) {}
+        }
+
+        var stage = entries.find(function (e) { return e.id === stageId; });
+
+        if (!stage) {
+          document.body.classList.remove("page-play");
+          shellEl.innerHTML = '<div class="prose"><h1>게임을 찾을 수 없습니다</h1><p>주소가 바뀌었거나 내려간 게임입니다.</p><a class="cta" href="./gallery.html">스테이지 모두 보기</a></div>';
+          return;
+        }
+
+        var creator = ui.creatorOf(stage);
+        var creatorLink = '<a href="' + escapeHtml(ui.creatorUrl(creator)) + '">' + escapeHtml(creator.name) + "</a>";
+
+        var myVote = (window.LikesClient.getCachedVotes() || {})[stageId] || 0;
+        var currentScore = 0;
+
+        document.title = stage.title + " - One Life Relay";
+        var description = (playMode === "practice" ? "연습 모드. " : "") + (stage.clearCondition || stage.description || stage.title);
+        var metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) metaDesc.setAttribute("content", description);
+        if (window.RelayLocalStore) window.RelayLocalStore.recordRecent(stage.id);
+        var canonicalEl = document.createElement("link");
+        canonicalEl.rel = "canonical";
+        canonicalEl.href = "https://relay.collinworks.dev/community-stages/play.html?stage=" + encodeURIComponent(stage.id);
+        document.head.appendChild(canonicalEl);
+
+        shellEl.innerHTML =
+          '<section class="play-view" aria-labelledby="stage-title">' +
+            '<div class="play-bar">' +
+              '<a class="icon-button" id="play-back" href="./gallery.html" aria-label="스테이지 목록으로">' + ui.icon("back") + "</a>" +
+              '<div class="play-title"><h1 id="stage-title">' + escapeHtml(stage.title) + "</h1>" +
+                "<p>" + (playMode === "practice" ? "연습 · " : "") + escapeHtml(stage.clearCondition) + "</p></div>" +
+            "</div>" +
+            '<div class="stage-frame" data-fit="' + (stage.supportsPortrait ? "full" : "wide") + '">' +
+              '<iframe id="play-frame" sandbox="allow-scripts allow-pointer-lock" title="' + escapeHtml(stage.title) + ' 플레이 화면"></iframe>' +
+              '<div id="play-overlay" class="play-result" hidden>' +
+                '<h2 id="overlay-title"></h2><p id="overlay-copy"></p>' +
+                '<div><button id="play-retry" class="cta" type="button">다시 하기</button><a class="ghost" href="./gallery.html">다른 게임 고르기</a></div>' +
+              "</div>" +
+            "</div>" +
+          "</section>" +
+          '<div class="play-tools">' +
+            '<button id="play-vote-up" class="tool-button" type="button" aria-pressed="' + (myVote === 1) + '" aria-label="좋아요">' + ui.icon("heart") + '<span id="play-vote-score" aria-label="좋아요 점수">0</span></button>' +
+            '<button id="play-vote-down" class="tool-button" type="button" aria-pressed="' + (myVote === -1) + '" aria-label="별로예요">' + ui.icon("down") + "</button>" +
+            '<button id="play-fav" class="tool-button" type="button" aria-pressed="false">' + ui.icon("save") + "<span>저장</span></button>" +
+            '<span class="spacer"></span>' +
+            '<a class="tool-button" href="#play-more">정보와 댓글</a>' +
+          "</div>" +
+          '<p id="vote-feedback" class="list-feedback" aria-live="polite"></p>' +
+          '<div class="play-below" id="play-more">' +
+            "<section>" +
+              "<h2>댓글</h2>" +
+              '<form id="comment-form" class="comment-form">' +
+                '<label class="sr-only" for="comment-name">닉네임</label>' +
+                '<input id="comment-name" name="authorName" type="text" placeholder="닉네임…" maxlength="24" autocomplete="nickname" value="' + escapeHtml(getSavedName()) + '" />' +
+                '<label class="sr-only" for="comment-text">댓글 내용</label>' +
+                '<textarea id="comment-text" name="commentBody" placeholder="댓글을 입력해 주세요…" maxlength="500" rows="1"></textarea>' +
+                '<button class="comment-submit" type="submit">등록</button>' +
+              "</form>" +
+              '<p id="comment-status" class="form-status" aria-live="polite"></p>' +
+              '<ul id="comment-list"><li>댓글을 불러오는 중…</li></ul>' +
+            "</section>" +
+            "<section>" +
+              "<h2>게임 정보</h2>" +
+              '<dl class="play-facts">' +
+                "<dt>만든이</dt><dd>" + creatorLink + "</dd>" +
+                "<dt>성공</dt><dd>" + escapeHtml(stage.clearCondition) + "</dd>" +
+                "<dt>장르</dt><dd>" + escapeHtml(stage.genre) + "</dd>" +
+              "</dl>" +
+              '<h2 style="margin-top:36px">과거 공개 기록</h2>' +
+              '<div id="ranking-content"><p>기록을 불러오는 중…</p></div>' +
+              '<form id="report-form" class="report-form"><details>' +
+                "<summary>게임 신고</summary>" +
+                '<label class="sr-only" for="report-reason">신고 사유</label>' +
+                '<select id="report-reason" required>' +
+                  '<option value="broken">깨짐</option>' +
+                  '<option value="abuse">혐오·괴롭힘</option>' +
+                  '<option value="spam">스팸</option>' +
+                  '<option value="spoiler">스포일러</option>' +
+                  '<option value="other">기타</option>' +
+                "</select>" +
+                '<label class="sr-only" for="report-detail">상세</label>' +
+                '<textarea id="report-detail" maxlength="500" rows="3" placeholder="어떤 문제가 있나요?"></textarea>' +
+                '<button type="submit">신고 보내기</button>' +
+                '<p id="report-status" class="form-status" aria-live="polite"></p>' +
+              "</details></form>" +
+            "</section>" +
+          "</div>";
+        // 목록에서 왔으면 보던 자리로 돌아간다.
+        document.getElementById("play-back").addEventListener("click", function (event) {
+          if (/\/gallery\.html/.test(document.referrer) && window.history.length > 1) {
+            event.preventDefault();
+            window.history.back();
+          }
+        });
+
+        // === DOM refs ===
+        var frameEl = document.getElementById("play-frame");
+        var overlayEl = document.getElementById("play-overlay");
+        var overlayTitleEl = document.getElementById("overlay-title");
+        var overlayCopyEl = document.getElementById("overlay-copy");
+        var retryBtn = document.getElementById("play-retry");
+        var upBtn = document.getElementById("play-vote-up");
+        var downBtn = document.getElementById("play-vote-down");
+        var scoreEl = document.getElementById("play-vote-score");
+        var voteFeedbackEl = document.getElementById("vote-feedback");
+        var commentForm = document.getElementById("comment-form");
+        var commentNameEl = document.getElementById("comment-name");
+        var commentTextEl = document.getElementById("comment-text");
+        var commentListEl = document.getElementById("comment-list");
+        var commentStatusEl = document.getElementById("comment-status");
+        var rankingContentEl = document.getElementById("ranking-content");
+        var favBtn = document.getElementById("play-fav");
+        var reportForm = document.getElementById("report-form");
+        var reportStatusEl = document.getElementById("report-status");
+        var stageMessageToken = "";
+
+        // === Ranking helpers ===
+        function formatRankingDate(isoStr) {
+          if (!isoStr) return "";
+          var d = new Date(isoStr);
+          return (d.getMonth() + 1) + "." + String(d.getDate()).padStart(2, "0");
+        }
+
+        function renderRankingTable(rankings) {
+          if (!rankings || !rankings.length) {
+            rankingContentEl.innerHTML = '<p>저장된 기록이 없습니다.</p>';
+            return;
+          }
+          var html = '<table class="record-table"><thead><tr>' +
+            '<th>#</th><th>이름</th><th>시간</th><th>날짜</th>' +
+            '</tr></thead><tbody>';
+          rankings.forEach(function (r, i) {
+            html += '<tr>' +
+              '<td>' + (i + 1) + '</td>' +
+              '<td>' + escapeHtml(r.player_name) + '</td>' +
+              '<td>' + r.duration_sec + '초</td>' +
+              '<td>' + formatRankingDate(r.updated_at) + '</td>' +
+              '</tr>';
+          });
+          html += '</tbody></table>';
+          rankingContentEl.innerHTML = html;
+        }
+
+        function refreshRankingTable() {
+          window.RankingClient.fetchRankings(stageId)
+            .then(renderRankingTable)
+            .catch(function () {
+              rankingContentEl.innerHTML = '<p>랭킹을 불러오지 못했습니다.</p>';
+            });
+        }
+
+        // Load ranking on page init
+        refreshRankingTable();
+
+        // === Stage load ===
+        function loadStage() {
+          overlayEl.hidden = true;
+          stageMessageToken = makeStageMessageToken();
+          frameEl.src = window.RelayRuntime.buildStageUrl(stage.path, {
+            runId: "gallery-" + Date.now(), clearCount: 0, history: [], previousStageId: null,
+            relayToken: stageMessageToken,
+          });
+        }
+
+        function makeStageMessageToken() {
+          if (window.crypto && window.crypto.randomUUID) return window.crypto.randomUUID();
+          var bytes = new Uint8Array(24);
+          window.crypto.getRandomValues(bytes);
+          return Array.from(bytes, function (value) { return value.toString(16).padStart(2, "0"); }).join("");
+        }
+
+        var stageMessageHandlers = {
+          ready: function () {},
+          cleared: function (payload) {
+            var dur = +(Number(payload.durationSec) || 0).toFixed(1);
+            overlayTitleEl.textContent = "통과했습니다";
+            overlayCopyEl.textContent = dur > 0 ? dur + "초 걸렸습니다." : "";
+            overlayEl.hidden = false;
+          },
+          failed: function (payload) {
+            overlayTitleEl.textContent = "실패했습니다";
+            overlayCopyEl.textContent = "여기서는 몇 번이든 다시 할 수 있습니다.";
+            overlayEl.hidden = false;
+          },
+        };
+
+        window.addEventListener("message", function (event) {
+          var message = event.data;
+          var payloadStageId = message && message.type === "ready" ? message.payload && message.payload.id : message && message.payload && message.payload.stageId;
+          if (event.source !== frameEl.contentWindow || !message ||
+              message.channel !== "one-life-relay-stage" || message.token !== stageMessageToken ||
+              !message.payload || typeof message.payload !== "object" || payloadStageId !== stage.id) return;
+          // Keep the stage's own result, retry and demonstration controls accessible.
+          if (message.payload.hasResultScreen === true) return;
+          if (stageMessageHandlers[message.type]) stageMessageHandlers[message.type](message.payload);
+        });
+
+        retryBtn.addEventListener("click", loadStage);
+
+        // === Vote ===
+        function handleVote(voteValue) {
+          if (upBtn.disabled) return;
+          upBtn.disabled = true;
+          downBtn.disabled = true;
+          voteFeedbackEl.textContent = "";
+
+          var oldScore = currentScore;
+          var oldVote = myVote;
+          var newVote = (oldVote === voteValue) ? 0 : voteValue;
+          var newScore = oldScore - oldVote + newVote;
+
+          myVote = newVote;
+          currentScore = newScore;
+          scoreEl.textContent = newScore;
+          upBtn.setAttribute("aria-pressed", String(newVote === 1));
+          downBtn.setAttribute("aria-pressed", String(newVote === -1));
+
+          window.LikesClient.castVote(stageId, voteValue)
+            .then(function () {
+              upBtn.disabled = false;
+              downBtn.disabled = false;
+            })
+            .catch(function () {
+              myVote = oldVote; currentScore = oldScore;
+              scoreEl.textContent = oldScore;
+              upBtn.setAttribute("aria-pressed", String(oldVote === 1));
+              downBtn.setAttribute("aria-pressed", String(oldVote === -1));
+              voteFeedbackEl.textContent = "투표를 저장하지 못했습니다. 잠시 후 다시 시도해 주세요.";
+              upBtn.disabled = false; downBtn.disabled = false;
+            });
+        }
+
+        upBtn.addEventListener("click", function () { handleVote(1); });
+        downBtn.addEventListener("click", function () { handleVote(-1); });
+
+        Promise.all([
+          window.LikesClient.fetchVoteScores().catch(function () { return new Map(); }),
+          window.LikesClient.fetchMyVotes().catch(function () { return {}; }),
+        ]).then(function (results) {
+          var scores = results[0];
+          var votes = results[1];
+          var s = scores.get(stageId);
+          currentScore = s ? s.score : 0;
+          myVote = votes[stageId] || 0;
+          scoreEl.textContent = currentScore;
+          upBtn.setAttribute("aria-pressed", String(myVote === 1));
+          downBtn.setAttribute("aria-pressed", String(myVote === -1));
+        });
+
+        // === Comments ===
+        function commentsRequest(path, opts) {
+          if (!window.RelayApi) {
+            return Promise.reject(new Error("Relay API is not loaded"));
+          }
+          return window.RelayApi.request(path, opts || {});
+        }
+
+        function renderComments(comments) {
+          if (!comments || !comments.length) {
+            commentListEl.innerHTML = '<li>아직 댓글이 없습니다. 첫 댓글을 남겨보세요!</li>';
+            return;
+          }
+          commentListEl.innerHTML = comments.map(function (c) {
+            return '<li class="comment-item">' +
+              '<div class="comment-header">' +
+                '<span class="comment-author">' + escapeHtml(c.author_name) + '</span>' +
+                '<span class="comment-date">' + escapeHtml(formatDate(c.created_at)) + '</span>' +
+                (c.mine && c.id ? '<button type="button" class="comment-delete" data-comment-id="' + escapeHtml(String(c.id)) + '">삭제</button>' : '') +
+              '</div>' +
+              '<p class="comment-body">' + escapeHtml(c.body) + '</p>' +
+            '</li>';
+          }).join("");
+        }
+
+        function loadComments() {
+          commentsRequest("/v1/stages/" + encodeURIComponent(stageId) + "/comments?limit=50", { auth: true })
+            .catch(function () {
+              return commentsRequest("/v1/stages/" + encodeURIComponent(stageId) + "/comments?limit=50");
+            })
+            .then(function (payload) {
+              renderComments((payload && payload.comments) || []);
+            })
+            .catch(function () {
+              commentListEl.innerHTML = '<li>댓글을 불러오지 못했습니다.</li>';
+            });
+        }
+
+        commentTextEl.addEventListener("keydown", function (event) {
+          if ((event.metaKey || event.ctrlKey) && event.key === "Enter") {
+            event.preventDefault();
+            commentForm.requestSubmit();
+          }
+        });
+
+        commentForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var name = (commentNameEl.value || "").trim().slice(0, 24);
+          var body = (commentTextEl.value || "").trim().slice(0, 500);
+
+          if (name.length < 1) {
+            commentStatusEl.textContent = "닉네임을 입력해주세요.";
+            commentNameEl.focus();
+            return;
+          }
+          if (body.length < 1) {
+            commentStatusEl.textContent = "댓글 내용을 입력해주세요.";
+            commentTextEl.focus();
+            return;
+          }
+
+          var submitBtn = commentForm.querySelector(".comment-submit");
+          submitBtn.disabled = true;
+          submitBtn.dataset.loading = "true";
+          commentStatusEl.textContent = "등록 중…";
+
+          commentsRequest("/v1/stages/" + encodeURIComponent(stageId) + "/comments", {
+            method: "POST",
+            auth: true,
+            body: {
+              author_name: name,
+              body: body,
+            },
+          })
+            .then(function () {
+              saveName(name);
+              commentTextEl.value = "";
+              commentStatusEl.textContent = "댓글을 등록했습니다.";
+              submitBtn.disabled = false;
+              submitBtn.dataset.loading = "false";
+              loadComments();
+            })
+            .catch(function (err) {
+              commentStatusEl.textContent = "등록 실패: " + err.message;
+              submitBtn.disabled = false;
+              submitBtn.dataset.loading = "false";
+            });
+        });
+
+        window.addEventListener("keydown", function(e) {
+          var active = document.activeElement;
+          function isInteractiveControl(el) {
+            var hops = 0;
+            while (el && hops < 12) {
+              var tag = (el.tagName || "").toUpperCase();
+              if (tag === "A" || tag === "BUTTON" || tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "SUMMARY" || tag === "LABEL") {
+                return true;
+              }
+              if (el.isContentEditable) return true;
+              el = el.parentElement;
+              hops += 1;
+            }
+            return false;
+          }
+          if (e.key === "Enter" && overlayEl && !overlayEl.hidden) {
+            if (isInteractiveControl(active)) return;
+            e.preventDefault();
+            retryBtn.click();
+            return;
+          }
+          if ([32, 37, 38, 39, 40].indexOf(e.keyCode) > -1) {
+            if (isInteractiveControl(active)) return;
+            e.preventDefault();
+          }
+        }, { capture: false });
+
+        commentListEl.addEventListener("click", function (event) {
+          var button = event.target.closest(".comment-delete");
+          if (!button) return;
+          commentsRequest("/v1/comments/" + encodeURIComponent(button.dataset.commentId), {
+            method: "DELETE",
+            auth: true,
+          }).then(function () {
+            loadComments();
+          }).catch(function (err) {
+            commentStatusEl.textContent = err.message || "삭제하지 못했습니다.";
+          });
+        });
+
+        if (favBtn && window.RelayLocalStore) {
+          var favActive = window.RelayLocalStore.isFavorite(stageId);
+          favBtn.setAttribute("aria-pressed", favActive ? "true" : "false");
+          favBtn.lastElementChild.textContent = favActive ? "저장됨" : "저장";
+          favBtn.addEventListener("click", function () {
+            var result = window.RelayLocalStore.toggleFavorite(stageId);
+            favBtn.setAttribute("aria-pressed", result.active ? "true" : "false");
+            favBtn.lastElementChild.textContent = result.active ? "저장됨" : "저장";
+          });
+        }
+
+        if (reportForm) {
+          reportForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            var reason = document.getElementById("report-reason").value;
+            var detail = document.getElementById("report-detail").value;
+            reportStatusEl.textContent = "보내는 중…";
+            commentsRequest("/v1/reports", {
+              method: "POST",
+              auth: true,
+              body: { stage_id: stageId, reason: reason, detail: detail },
+            }).then(function () {
+              reportStatusEl.textContent = "신고를 접수했습니다.";
+            }).catch(function (err) {
+              reportStatusEl.textContent = err.message || "신고를 보내지 못했습니다.";
+            });
+          });
+        }
+
+        loadComments();
+        loadStage();
+      })();
+    </script>
+  </body>
+</html>

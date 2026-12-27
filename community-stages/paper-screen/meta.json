@@ -1,0 +1,16 @@
+{
+  "id": "paper-screen",
+  "title": "창호지",
+  "description": "꽃이 핀 연못 앞에서 붓으로 풀을 바르고 종이를 펴세요. 햇살이 드는 쪽은 풀이 더 빨리 마릅니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D hanji pasting",
+  "clearCondition": "창호지 네 칸 마감",
+  "failCondition": "주름 · 종이 찢어짐 · 46초 초과",
+  "controls": "점 따라 드래그 · 길게 눌러 당기기 · 풀 보충",
+  "estimatedSeconds": 46,
+  "supportsPortrait": true
+}

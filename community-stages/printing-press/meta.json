@@ -1,0 +1,16 @@
+{
+  "id": "printing-press",
+  "title": "활판 인쇄",
+  "description": "윤전기에서 두 색 판을 겹쳐 밤바다 포스터를 찍으세요. 그리퍼가 열린 순간에 종이를 넣고 인쇄 직전까지 판을 맞추세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D two-color press",
+  "clearCondition": "두 색을 맞춰 8장 인쇄",
+  "failCondition": "판 오차 2 mm 초과 · 걸림 3회 · 48초 초과",
+  "controls": "좌우로 끌어 판 맞추기, 탭해 종이 넣기",
+  "estimatedSeconds": 48,
+  "supportsPortrait": true
+}

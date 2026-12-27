@@ -1,0 +1,16 @@
+{
+  "id": "windmill-set",
+  "title": "풍차 날개",
+  "description": "운하를 따라 부는 돌풍에 맞춰 네 장의 날개를 기울이세요. 회전 속도와 날개에 걸리는 힘이 제분량을 바꿉니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D sail angle",
+  "clearCondition": "밀가루 100% 생산",
+  "failCondition": "날개 파손, 회전 정지 또는 시간 초과",
+  "controls": "좌우로 끌어 풍차 날개 각도 조절",
+  "estimatedSeconds": 36,
+  "supportsPortrait": true
+}

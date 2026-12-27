@@ -1,0 +1,16 @@
+{
+  "id": "kraken-well",
+  "title": "크라켄 우물",
+  "description": "깊은 우물 속에 도사리는 크라켄의 촉수를 피하며 빛나는 다섯 진주를 찾아 잠수하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D well descent",
+  "clearCondition": "유물 진주 5개 회수",
+  "failCondition": "촉수에 3회 붙잡히거나 진주 부족",
+  "controls": "드래그로 이동, 탭으로 촉수 돌파",
+  "estimatedSeconds": 39,
+  "supportsPortrait": true
+}

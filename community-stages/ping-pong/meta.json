@@ -1,0 +1,16 @@
+{
+  "id": "ping-pong",
+  "title": "탁구 랠리",
+  "description": "스핀이 걸린 탁구공의 궤적을 읽고 스무 번의 랠리를 이어 가세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "Paddle rally",
+  "clearCondition": "20회 연속 리턴",
+  "failCondition": "세 번 놓치거나 시간 초과",
+  "controls": "좌우 드래그로 라켓 이동",
+  "estimatedSeconds": 37,
+  "supportsPortrait": true
+}

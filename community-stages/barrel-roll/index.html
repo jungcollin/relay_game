@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>통 구르기</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#fbd54c;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="통 구르기">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 좌우로 끌어 방향 바꾸기, 아래로 당겨 감속. ← → 진로 변경　↓ 제동. 36초 안에 247m 아래 창고 도착. 도랑 추락 · 균열 3회 · 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="통 구르기" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"길을 따라 좌우로 나무통을 몰아요"],[17,"바위는 일찍 옆으로 피해요"],[33,"턱이 다가오면 아래로 끌어 속도를 줄여요"],[43,"초록 칸에서 턱을 넘겨요"]],"end":58,"moves":[[0,0.5,0.5],[0,0.54227,0.504],[1,0.51317,0.504],[2,0.50836,0.504],[3,0.50829,0.504],[4,0.50907,0.504],[5,0.51009,0.504],[6,0.51127,0.504],[7,0.50243,0.504],[8,0.49875,0.504],[9,0.49878,0.504],[10,0.49953,0.504],[11,0.50054,0.504],[12,0.50172,0.504],[13,0.50302,0.504],[14,0.5044,0.504],[15,0.50583,0.504],[16,0.50725,0.504],[17,0.5086,0.504],[18,0.50983,0.504],[19,0.51787,0.504],[20,0.53202,0.504],[21,0.53549,0.504],[22,0.53681,0.504],[23,0.53725,0.504],[24,0.53699,0.504],[25,0.53601,0.504],[26,0.53426,0.504],[27,0.53167,0.504],[28,0.5282,0.504],[29,0.52381,0.504],[30,0.64481,0.504],[31,0.63449,0.504],[32,0.60505,0.504],[33,0.54579,0.504],[34,0.50168,0.504],[35,0.48462,0.504],[36,0.47306,0.504],[37,0.4624,0.504],[38,0.45211,0.691],[39,0.4443,0.691],[40,0.43987,0.691],[41,0.43759,0.691],[42,0.36978,0.691],[43,0.38858,0.691],[44,0.41156,0.504],[45,0.42783,0.691],[46,0.45384,0.504],[47,0.46252,0.504],[48,0.46368,0.691],[49,0.46506,0.504],[50,0.46634,0.504],[51,0.46635,0.691],[52,0.46806,0.504],[53,0.46999,0.504],[54,0.4709,0.504],[55,0.47207,0.504],[56,0.47378,0.504],[57,0.472,0.504]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/farm/pasture.js"></script>
+  <script src="../sdk/v2/farm/barn.js"></script>
+  <script src="../sdk/v2/scenes/highland.js"></script>
+  <script src="../sdk/v2/scenes/pasture.js"></script>
+  <script src="../sdk/v2/scenes/oak.js"></script>
+  <script src="../sdk/v2/scenes/sand.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "barrel-roll",
+      "title": "통 구르기",
+      "description": "알프스 농장의 내리막 247m를 달리세요. 구르는 나무통의 관성을 잡고 급커브, 돌무더기, 과속 방지턱을 넘어갑니다.",
+      "creator": "collin",
+      "genre": "3D barrel guiding",
+      "clearCondition": "36초 안에 247m 아래 창고 도착",
+      "failCondition": "도랑 추락 · 균열 3회 · 시간 초과",
+      "controls": "좌우로 끌어 방향 바꾸기, 아래로 당겨 감속",
+      "estimatedSeconds": 36,
+      "caption": "ALPINE RUN　/　THE COOPER",
+      "keys": "← → 진로 변경　↓ 제동",
+      "win": "창고 앞에 도착했어요",
+      "tip": "아래로 당긴 채 좌우로 조향할 수 있어요. 턱을 지나면 브레이크를 풀어 시간을 아끼세요.",
+      "brief": "나무통을 굴려 언덕 아래 창고까지 보내세요.",
+      "instruction": "좌우로 끌어 바위와 도랑을 피하세요. 빗금 턱이 오면 아래로 당겨 초속 9m까지 줄이세요. 균열이 세 번 생기면 깨집니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

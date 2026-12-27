@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>체 보석</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#5cffd3;--title:9.50vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="체 보석">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 좌우로 작게 흔든 뒤 오른쪽 아래로 기울이기. 좌우 방향키로 흔들기 · →와 ↓를 함께 눌러 담기. 보석을 8알 모으기. 보석을 4알 흘리거나 36초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="체 보석" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"화면 가운데를 눌러 좌우로 작게 흔들어요"],[15,"크게 기울이지 않고 촘촘하게 흔들어요"],[31,"모래가 빠지면 오른쪽 아래로 기울여요"],[41,"그대로 유지하면 보석이 쏟아져요"]],"end":52,"moves":[[0,0.5,0.5],[0,0.5,0.5],[1,0.59331,0.5],[2,0.61087,0.5],[3,0.53844,0.5],[4,0.43481,0.5],[5,0.38409,0.5],[6,0.42746,0.5],[7,0.52971,0.5],[8,0.60785,0.5],[9,0.59844,0.5],[10,0.50913,0.5],[11,0.41241,0.5],[12,0.38679,0.5],[13,0.45306,0.5],[14,0.55744,0.5],[15,0.61519,0.5],[16,0.57944,0.5],[17,0.47921,0.5],[18,0.39585,0.5],[19,0.39704,0.5],[20,0.4818,0.5],[21,0.58134,0.5],[22,0.61485,0.5],[23,0.55514,0.5],[24,0.45067,0.5],[25,0.38624,0.5],[26,0.41415,0.5],[27,0.51175,0.5],[28,0.59981,0.5],[29,0.60685,0.5],[30,0.52716,0.5],[31,0.42542,0.5],[32,0.38422,0.5],[33,0.437,0.5],[34,0.54092,0.5],[35,0.61162,0.5],[36,0.59172,0.5],[37,0.49737,0.5],[38,0.55137,0.541],[39,0.60537,0.582],[40,0.65937,0.623],[41,0.71337,0.664],[42,0.725,0.693],[43,0.725,0.693],[44,0.725,0.693],[45,0.725,0.693],[46,0.725,0.693],[47,0.725,0.693],[48,0.725,0.693],[49,0.725,0.693],[50]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/grove/glint.js"></script>
+  <script src="../sdk/v2/loom/fabric.js"></script>
+  <script src="../sdk/v2/scenes/scarabsun.js"></script>
+  <script src="../sdk/v2/scenes/sand.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "sieve-gem",
+      "title": "체 보석",
+      "description": "사막 발굴지의 모래를 털고 모서리에 보석을 모으세요. 체에서 튀어나가지 않도록 힘을 조절해 주머니로 기울이세요.",
+      "creator": "collin",
+      "genre": "3D sieving",
+      "clearCondition": "보석을 8알 모으기",
+      "failCondition": "보석을 4알 흘리거나 36초 초과",
+      "controls": "좌우로 작게 흔든 뒤 오른쪽 아래로 기울이기",
+      "estimatedSeconds": 36,
+      "caption": "DESERT　/　GEM HUNTER",
+      "keys": "좌우 방향키로 흔들기 · →와 ↓를 함께 눌러 담기",
+      "win": "모래 속 보석 여덟 알을 찾았어요",
+      "tip": "손을 화면 가운데에 놓고 짧게 왕복하세요. 모래가 빠지면 오른쪽 아래로 끌어 잠시 멈추세요.",
+      "brief": "모래를 거르고 보석 여덟 알을 주머니에 담으세요.",
+      "instruction": "체를 좌우로 작게 흔들다가 모래가 빠지면 오른쪽 아래로 천천히 끌어 기울이세요. 너무 세게 흔들면 보석이 튑니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

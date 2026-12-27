@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>버섯 구름</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffd760;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="버섯 구름">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 좌우 드래그로 착지 · 탭으로 높이 뛰기. ← → 착지 조절 · 스페이스 높이 뛰기. 금빛 포자 7개 모으기. 독버섯 착지 · 추락 · 38초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="버섯 구름" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"처음에는 화면 가운데를 짧게 눌러요"],[10,"다음 버섯이 있는 쪽을 봐요"],[14,"왼쪽으로 끌고 착지할 때 멈춰요"],[28,"보라색 독버섯은 피해요"],[40,"높은 포자는 탭한 뒤 옆으로 끌어 잡아요"]],"end":59,"moves":[[0,0.48,0.55],[0],[14,0.5,0.5],[14,0.204,0.512],[15,0.204,0.512],[16,0.204,0.512],[17,0.3125,0.512],[18],[19,0.5,0.5],[19,0.4239,0.512],[20],[42,0.48,0.55],[42],[43,0.5,0.5],[43,0.796,0.512],[44,0.796,0.512],[45,0.796,0.512],[46,0.6819,0.512],[47],[48,0.5,0.5],[48,0.5753,0.512],[49]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/river/frog.js"></script>
+  <script src="../sdk/v2/grove/glint.js"></script>
+  <script src="../sdk/v2/scenes/gloaming.js"></script>
+  <script src="../sdk/v2/scenes/mossrock.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "mushroom-cap",
+      "title": "버섯 구름",
+      "description": "거대한 버섯을 발판 삼아 숲을 건너세요. 보라색 독버섯을 피하고 금빛 버섯과 공중 고리에서 포자를 모읍니다.",
+      "creator": "collin",
+      "genre": "3D cap bouncing",
+      "clearCondition": "금빛 포자 7개 모으기",
+      "failCondition": "독버섯 착지 · 추락 · 38초 초과",
+      "controls": "좌우 드래그로 착지 · 탭으로 높이 뛰기",
+      "estimatedSeconds": 38,
+      "caption": "FAIRY RINGS　/　SPORE HOP",
+      "keys": "← → 착지 조절 · 스페이스 높이 뛰기",
+      "win": "포자 일곱 개를 숲 너머로 옮겼어요",
+      "tip": "노란 버섯에 착지하면 낮은 포자를 얻습니다. 위쪽 고리가 보이면 탭으로 높이 뛰세요. 보라색 독버섯은 피해야 해요.",
+      "brief": "청개구리와 함께 금빛 포자 일곱 개를 모으세요.",
+      "instruction": "통통 튀는 동안 좌우로 끌어 착지할 곳을 잡으세요. ‘높이’가 뜨면 출발 직후 탭해 공중 포자를 모으세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

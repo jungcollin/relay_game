@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>바람 하프</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffd264;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="바람 하프">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 바람이 빛낸 금빛 현 탭. 왼쪽부터 숫자 1~5 · ← → 선택 후 스페이스. 알맞은 현을 8번 뜯기. 현을 3번 잘못 뜯거나 36초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="바람 하프" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"바람이 지나가며 현을 밝히는 걸 봐요"],[8,"금빛이 된 현 위를 한 번 눌러요"],[18,"바람이 다음 줄을 고를 때까지 기다려요"],[25,"새로 밝아진 줄을 눌러요"]],"end":37,"moves":[[15,0.35985,0.484],[15],[28,0.5,0.484],[28]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/festival/instrument.js"></script>
+  <script src="../sdk/v2/grove/glint.js"></script>
+  <script src="../sdk/v2/clockwork/dial.js"></script>
+  <script src="../sdk/v2/scenes/echopeaks.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "harp-gale",
+      "title": "바람 하프",
+      "description": "구름 협곡을 건너는 바람이 다섯 현을 밝혀요. 깃털이 닿는 순간 현을 뜯어 긴 여운을 남기세요.",
+      "creator": "collin",
+      "genre": "3D wind harp",
+      "clearCondition": "알맞은 현을 8번 뜯기",
+      "failCondition": "현을 3번 잘못 뜯거나 36초 초과",
+      "controls": "바람이 빛낸 금빛 현 탭",
+      "estimatedSeconds": 36,
+      "caption": "RIDGE　/　VOICE OF THE WIND",
+      "keys": "왼쪽부터 숫자 1~5 · ← → 선택 후 스페이스",
+      "win": "여덟 음이 골짜기로 퍼졌어요",
+      "tip": "낮은 구름 사이를 가르는 깃털이 금빛 현에 닿을 때 탭하세요. 바람이 없을 때 현을 뜯어도 실수로 기록돼요.",
+      "brief": "바람이 밝힌 하프의 현을 여덟 번 뜯으세요.",
+      "instruction": "깃털이 다가오는 금빛 현을 탭하세요. 깃털이 현에 닿는 순간을 맞추면 공명합니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

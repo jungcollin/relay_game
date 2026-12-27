@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>구름 양떼</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <style>:root{--accent:#8dfacf;--title:7.60vw;--ink:#101c29;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="구름 양떼">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 끌어서 그물 이동, 손을 떼면 뜨기·놓기. 방향키로 이동 · Space로 뜨기와 놓기. 구름 양 6마리를 우리에 넣으면 클리어. 폭풍 구름을 3번 뜨면 실패.</p>
+    <canvas id="game" tabindex="0" aria-label="구름 양떼" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"구름 양이 있는 쪽으로 그물을 끌어요"],[12,"양과 겹칠 때 손을 떼어 잡아요"],[20,"다시 눌러 우리까지 그물을 끌어요"],[39,"우리 안에서 놓으면 한 마리 성공!"]],"end":54,"moves":[[0,0.5,0.5],[0,0.195,0.356],[8,0.24671,0.33608],[15,0.27668,0.2986],[19],[23,0.5,0.5],[23,0.795,0.664],[49],[53,0.5,0.5],[53,0.34037,0.31299]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/rigid.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/air/clouds.js"></script>
+  <script src="../sdk/v2/scenes/sunrise.js"></script>
+  <script src="../sdk/v2/scenes/cumulus.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "cloud-scoop",
+      "title": "구름 양떼",
+      "description": "먹구름을 피해 몽실몽실한 구름 양들을 하늘 목장으로 데려오세요.",
+      "creator": "collin",
+      "genre": "3D cloud herding",
+      "clearCondition": "구름 양 6마리를 우리에 넣으면 클리어",
+      "failCondition": "폭풍 구름을 3번 뜨면 실패",
+      "controls": "끌어서 그물 이동, 손을 떼면 뜨기·놓기",
+      "estimatedSeconds": 35,
+      "caption": "Cloud ranch　/　Shepherd",
+      "keys": "방향키로 이동 · Space로 뜨기와 놓기",
+      "win": "양떼가 모였어요",
+      "tip": "번개 표시가 켜진 먹구름과 겹치면 그물을 들지 말고 기다리세요.",
+      "brief": "떠다니는 구름 양 여섯 마리를 울타리 안으로 옮기세요.",
+      "instruction": "그물이 닿을 때까지 끌다가 손을 떼세요. 양을 뜬 뒤에는 우리까지 끌고 가서 다시 놓으세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

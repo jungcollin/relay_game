@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>스키점프</title>
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/race.css">
+  <style>:root{--tint:#c0f537;--size:18vw;--small:20vw}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="스키점프">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 길게 눌렀다 떼면 도약, 드래그로 착지. SPACE 길게 눌렀다 떼기　← → 공중 균형. 착지 3회가 텔레마크면 클리어. 도약을 놓치거나 넘어지면 실패.</p>
+    <canvas id="game" tabindex="0" aria-label="스키점프" aria-describedby="help"></canvas>
+    <section id="menu" aria-labelledby="title">
+      <p class="label">스키점프</p>
+      <h1 id="title" lang="en">SKI <em>JUMP</em></h1>
+      <div class="guide">
+        <p>세 번 도약하고 한발을 앞세워 착지하세요.</p>
+        <p class="keys">SPACE 길게 눌렀다 떼기　← → 공중 균형</p>
+        <p class="touch">꾹 누르다 도약선에서 떼기 · 드래그로 착지</p>
+        <button type="button" id="go" disabled>출발하기 <span aria-hidden="true">➜</span></button>
+      </div>
+    </section>
+    <section id="hud" aria-label="경기 정보" hidden>
+      <div class="route"><b id="value"></b> <span id="unit"></span><div class="meter"><i id="progress"></i></div></div>
+      <div class="pace"><b id="speed"></b> km/h<p id="status"></p></div>
+      <div class="points"><p id="feedback" role="status"></p><b id="points">0</b> PT</div>
+      <div id="prompt" role="status"></div>
+      <div id="balance" aria-hidden="true" hidden><i id="window"></i><i id="pin"></i></div>
+      <button type="button" id="action"></button>
+    </section>
+    <section id="result" aria-labelledby="headline" hidden>
+      <p class="label">스키점프</p>
+      <h2 id="headline"></h2>
+      <p id="explain"></p>
+      <p id="stats"></p>
+      <button type="button" id="again">다시 도전 <span aria-hidden="true">➜</span></button>
+    </section>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"웅크리기를 길게 눌러 속도를 올려요"],[28,"손을 떼지 말고 활주로 끝을 봐요"],[52,"끝의 초록 구간에 맞춰 손을 떼요"],[64,"공중에서는 오른쪽으로 끌어 균형을 잡아요"],[88,"눈금을 초록 칸에 유지한 채 착지해요"],[110,"첫 착지 성공!"]],"end":117,"moves":[[1,true],[61,false],[64,0.57],[110,null]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/sport/race.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/sport/skater.js"></script>
+  <script src="../sdk/v2/sport/slope.js"></script>
+  <script src="maps.js"></script>
+  <script src="run.js"></script>
+  <script>
+    const meta = {
+      "id": "ski-jump",
+      "title": "스키점프",
+      "description": "웅크려 가속하고 도약한 뒤 한쪽 발을 앞으로 내밀어 착지하세요.",
+      "creator": "collin",
+      "genre": "3D ski jump",
+      "clearCondition": "착지 3회가 텔레마크면 클리어",
+      "failCondition": "도약을 놓치거나 넘어지면 실패",
+      "controls": "길게 눌렀다 떼면 도약, 드래그로 착지",
+      "estimatedSeconds": 40,
+      "win": "세 번의 착지 성공",
+      "tip": "도약선에서 손을 떼고, 공중에서 흰 눈금을 맞추세요."
+    };
+    const startInput = raceScreen(course,meta,makeSlope);
+    document.getElementById("game").addEventListener("pointerdown",startInput);
+  </script>
+</body>
+</html>

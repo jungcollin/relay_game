@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>모래시계 등반</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#87f6ed;--title:5.43vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="모래시계 등반">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 착지점 탭으로 점프 · 좌우 드래그로 보정. ← → 이동　스페이스 점프. 12층 위 유리 방에 착지. 모래에 묻히거나 36초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="모래시계 등반" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"오른쪽 위 발판을 직접 눌러요"],[10,"다음 발판을 눌러 왼쪽으로 뛰어요"],[20,"움직이는 발판은 조금 앞을 겨냥해요"],[31,"누른 채 옆으로 끌면 착지점을 고칠 수 있어요"]],"end":39,"moves":[[0,0.70018,0.404],[1,0.70018,0.398],[2,0.70018,0.398],[3,0.70018,0.398],[4,0.70018,0.398],[5,0.70018,0.398],[6,0.70018,0.398],[7,0.70018,0.398],[7],[11,0.33978,0.404],[12,0.33978,0.398],[13,0.33978,0.398],[14,0.33978,0.398],[15,0.33978,0.398],[16,0.33978,0.398],[17,0.33978,0.398],[18,0.33978,0.398],[18],[22,0.6659,0.404],[23,0.66797,0.398],[24,0.66797,0.398],[25,0.66797,0.398],[26,0.66797,0.398],[27,0.66797,0.398],[28,0.66797,0.398],[29,0.66797,0.398],[29],[33,0.33034,0.404],[34,0.33034,0.398],[35,0.33034,0.398],[36,0.33034,0.398],[37,0.33034,0.398],[38,0.33034,0.398]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/clockwork/leap.js"></script>
+  <script src="../sdk/v2/scenes/badlands.js"></script>
+  <script src="../sdk/v2/scenes/sand.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "hourglass-climb",
+      "title": "모래시계 등반",
+      "description": "거대한 모래시계 안에서 움직이는 유리 발판을 밟고 위층까지 오르세요. 좁아지는 허리와 세 번의 모래 쇄도가 기다립니다.",
+      "creator": "collin",
+      "genre": "3D hourglass climb",
+      "clearCondition": "12층 위 유리 방에 착지",
+      "failCondition": "모래에 묻히거나 36초 초과",
+      "controls": "착지점 탭으로 점프 · 좌우 드래그로 보정",
+      "estimatedSeconds": 36,
+      "caption": "HIGH DESERT　/　THE GLASS",
+      "keys": "← → 이동　스페이스 점프",
+      "win": "위 유리 방에 도착했어요",
+      "tip": "노란 모래가 한꺼번에 치솟기 전에 높이를 확보하세요. 파란 발판이 움직일 때는 도착할 자리를 미리 겨냥하세요.",
+      "brief": "모래에 묻히기 전에 유리 계단을 오르세요.",
+      "instruction": "가고 싶은 곳을 탭하면 그쪽으로 점프합니다. 손을 뗄 때까지 좌우로 끌어 착지점을 바꾸세요. 움직이는 발판도 있습니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

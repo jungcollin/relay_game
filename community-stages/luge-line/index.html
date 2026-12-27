@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>루지 라인</title>
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/race.css">
+  <style>:root{--tint:#60ffe8;--size:18.8vw;--small:19vw}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="루지 라인">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 드래그로 기울이기, 제동 버튼으로 감속. ← → 기울이기　SPACE 제동. 게이트 12개를 통과하면 클리어. 게이트를 놓치거나 전복하면 실패.</p>
+    <canvas id="game" tabindex="0" aria-label="루지 라인" aria-describedby="help"></canvas>
+    <section id="menu" aria-labelledby="title">
+      <p class="label">루지 라인</p>
+      <h1 id="title" lang="en">LUGE <em>LINE</em></h1>
+      <div class="guide">
+        <p>속도 제한을 지키며 게이트 12개를 통과하세요.</p>
+        <p class="keys">← → 기울이기　SPACE 제동</p>
+        <p class="touch">좌우로 조향 · 아래로 당기거나 버튼으로 제동</p>
+        <button type="button" id="go" disabled>출발하기 <span aria-hidden="true">➜</span></button>
+      </div>
+    </section>
+    <section id="hud" aria-label="경기 정보" hidden>
+      <div class="route"><b id="value"></b> <span id="unit"></span><div class="meter"><i id="progress"></i></div></div>
+      <div class="pace"><b id="speed"></b> km/h<p id="status"></p></div>
+      <div class="points"><p id="feedback" role="status"></p><b id="points">0</b> PT</div>
+      <div id="prompt" role="status"></div>
+      <div id="balance" aria-hidden="true" hidden><i id="window"></i><i id="pin"></i></div>
+      <button type="button" id="action"></button>
+    </section>
+    <section id="result" aria-labelledby="headline" hidden>
+      <p class="label">루지 라인</p>
+      <h2 id="headline"></h2>
+      <p id="explain"></p>
+      <p id="stats"></p>
+      <button type="button" id="again">다시 도전 <span aria-hidden="true">➜</span></button>
+    </section>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"왼쪽으로 살짝 끌어 첫 문에 맞춰요"],[25,"곡선을 따라 문 중앙으로 통과해요"],[42,"다음 문은 오른쪽으로 끌어요"],[71,"속도 제한 표식을 찾아요"],[87,"제동을 길게 눌러 감속해요"],[99,"속도가 내려가면 제동을 놓아요"]],"end":109,"moves":[[5,-1.05],[43,1.24],[77,1.77],[90,null],[91,true],[99,false]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/sport/race.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/sport/skater.js"></script>
+  <script src="../sdk/v2/sport/slope.js"></script>
+  <script src="maps.js"></script>
+  <script src="run.js"></script>
+  <script>
+    const meta = {
+      "id": "luge-line",
+      "title": "루지 라인",
+      "description": "오로라 아래의 얼음 트랙을 달리며 커브 전에 감속하세요.",
+      "creator": "collin",
+      "genre": "3D luge driving",
+      "clearCondition": "게이트 12개를 통과하면 클리어",
+      "failCondition": "게이트를 놓치거나 전복하면 실패",
+      "controls": "드래그로 기울이기, 제동 버튼으로 감속",
+      "estimatedSeconds": 43,
+      "win": "얼음 트랙 완주",
+      "tip": "커브 전에 제동 버튼을 눌러 제한 속도 아래로 줄이세요."
+    };
+    const startInput = raceScreen(course,meta,makeSlope);
+    document.getElementById("game").addEventListener("pointerdown",startInput);
+  </script>
+</body>
+</html>

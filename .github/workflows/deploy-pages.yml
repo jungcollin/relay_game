@@ -1,0 +1,77 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/verify.yml
+    permissions:
+      contents: read
+
+  deploy:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          # 게시 시각을 병합 기록에서 찾는다.
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Build static artifact
+        env:
+          GAME_ORIGIN: ${{ vars.GAME_ORIGIN }}
+        run: |
+          node relay-tools/scripts/build_pages_site.js --host-only --out _site
+          for attempt in {1..30}; do
+            version=$(curl --max-time 10 -fsS "$GAME_ORIGIN/revision.txt?rev=$GITHUB_SHA" || true)
+            if [ "$version" = "$GITHUB_SHA" ]; then
+              curl --max-time 10 -fsSI "$GAME_ORIGIN/community-stages/scale-balance/" | grep -Ei '^content-security-policy:.*sandbox .*connect-src .none.'
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "Game site is not ready for this commit" >&2
+          exit 1
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

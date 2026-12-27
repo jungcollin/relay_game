@@ -1,0 +1,13 @@
+#panel{width:min(930px,94vw);gap:1.3em}
+#actions button{min-width:76px;padding-inline:.91em}
+#scale{width:clamp(185px,27vw,348px)}
+@media(orientation:portrait){
+ #panel:has(#actions:not(:empty)){grid-template-columns:1fr;gap:1.34em}
+ #panel:has(#actions:not(:empty)) #scale{width:min(76vw,348px)}
+ #actions{width:min(88vw,440px)}
+ #actions button{flex:1;min-width:44px;padding-inline:.43em}
+}
+@media(max-width:595px) and (orientation:landscape){
+ #actions button{min-width:44px;padding-inline:.48em;font-size:12px}
+ #scale{font-size:11px;width:37vw}
+}

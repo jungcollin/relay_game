@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>극광 연</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <style>:root{--accent:#7cffe1;--title:9.50vw;--ink:#101c29;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="극광 연">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 상하좌우로 끌어 연 조종, 손을 떼면 줄 풀기. 방향키로 조종 · 떼면 장력 완화. 오로라 리본 6줄을 통과하면 클리어. 연줄이 끊기거나 땅에 닿으면 실패.</p>
+    <canvas id="game" tabindex="0" aria-label="극광 연" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"왼쪽 위 빛으로 연을 끌어요"],[9,"빛 안에 연을 두고 유지해요"],[24,"연줄이 팽팽해지면 잠깐 손을 떼요"],[32,"빛을 채워 리본을 얻었어요"]],"end":39,"moves":[[0,0.5,0.5],[0,0.27639,0.49962],[5,0.30587,0.47348],[13,0.33477,0.44557],[24,0.27815,0.45585],[28],[29,0.5,0.5],[29,0.26342,0.47754],[34,0.59361,0.26075],[38]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/scenes/aurora.js"></script>
+  <script src="../sdk/v2/scenes/pine.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "ribbon-kite",
+      "title": "극광 연",
+      "description": "밤하늘을 가로지르는 연의 장력을 조절해 오로라 리본을 엮으세요.",
+      "creator": "collin",
+      "genre": "3D kite ribbons",
+      "clearCondition": "오로라 리본 6줄을 통과하면 클리어",
+      "failCondition": "연줄이 끊기거나 땅에 닿으면 실패",
+      "controls": "상하좌우로 끌어 연 조종, 손을 떼면 줄 풀기",
+      "estimatedSeconds": 35,
+      "caption": "Polar lights　/　Sky silk",
+      "keys": "방향키로 조종 · 떼면 장력 완화",
+      "win": "극광을 수놓다",
+      "tip": "연줄이 붉어지기 전에 잠시 힘을 빼세요. 너무 오래 놓으면 연이 가라앉아요.",
+      "brief": "빛나는 원 안에 연을 머물게 해 오로라 여섯 줄기를 엮으세요.",
+      "instruction": "끌어서 연을 움직이세요. 돌풍에 장력이 높아지면 잠깐 손을 뗐다 다시 잡으세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>태양돛</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/space/suit.css">
+  <style>:root{--accent:#ffdb60;--title:10.00vw;--ink:#090f1d;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="태양돛">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 드래그로 돛 각, 탭으로 롤. 좌우 방향키로 선회 · Space로 돛 회전. 도킹 링에 도착하면 클리어. 잔해 충돌, 돛 파손 또는 시간 초과 시 실패.</p>
+    <canvas id="game" tabindex="0" aria-label="태양돛" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"오른쪽으로 끌어 잔해를 피해요"],[15,"중앙이 맞으면 손을 떼고 기다려요"],[48,"이번에는 왼쪽으로 이동해요"],[70,"태양풍 경고가 뜨면 한 번 탭해요"]],"end":85,"moves":[[0,0.5,0.5],[0,0.8,0.5],[6,0.68415,0.5],[8,0.57796,0.5],[9],[11,0.5,0.5],[11,0.44939,0.5],[16],[51,0.5,0.5],[51,0.2,0.5],[64,0.29179,0.5],[66,0.40534,0.5],[67],[69,0.5,0.5],[69,0.5568,0.5],[75],[77,0.43,0.58],[77]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/rigid.js"></script>
+  <script src="../sdk/v2/air/prepare.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/space/outer.js"></script>
+  <script src="../sdk/v2/space/station.js"></script>
+  <script src="../sdk/v2/scenes/helios.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "solar-tack",
+      "title": "태양돛",
+      "description": "빛의 압력으로 가속하고 태양풍 속에서는 돛을 세워 위성 잔해를 지나세요.",
+      "creator": "collin",
+      "genre": "3D solar sail",
+      "clearCondition": "도킹 링에 도착하면 클리어",
+      "failCondition": "잔해 충돌, 돛 파손 또는 시간 초과 시 실패",
+      "controls": "드래그로 돛 각, 탭으로 롤",
+      "estimatedSeconds": 46,
+      "caption": "Sunward　/　Light sail",
+      "keys": "좌우 방향키로 선회 · Space로 돛 회전",
+      "win": "태양 궤도 도킹",
+      "tip": "돛을 세울 때는 바람을 덜 받아 속도가 떨어져요. 펼치라는 신호가 오면 바로 탭하세요.",
+      "brief": "태양풍을 타고 50초 안에 도킹하세요.",
+      "instruction": "좌우로 끌어 잔해를 피하세요. 태양풍 경고가 뜨면 탭해 돛을 세우고 바람이 잦아들면 다시 탭해 펼치세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

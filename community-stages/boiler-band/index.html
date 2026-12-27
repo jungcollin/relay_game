@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>보일러 압력</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <style>:root{--accent:#ffe29f;--title:6.33vw}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="보일러 압력">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. ＋로 압력 올리기, −로 내리기, 다시 눌러 닫기. 1 주입　2 증압　3 배기　4 방출. 목표 압력을 다섯 번 유지하면 클리어. 과압·실화 또는 시간 초과 시 실패.</p>
+    <canvas id="game" tabindex="0" aria-label="보일러 압력" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"증압 ++를 눌러 압력을 빠르게 올려요"],[6,"같은 버튼을 다시 눌러 닫아요"],[12,"주입 +를 잠깐 열어 조금 더 올려요"],[20,"초록 칸에 오면 둘 다 닫고 기다려요"],[37,"초록 칸을 지키면 한 단계 성공!"]],"end":49,"moves":[[0,1],[0],[9,1],[9],[13,0],[13],[17,0],[17]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/atelier/studio.js"></script>
+  <script src="../sdk/v2/scenes/foundry.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "boiler-band",
+      "title": "보일러 압력",
+      "description": "네 밸브를 열고 닫아 증기기관의 압력을 다섯 단계로 안정시키세요.",
+      "creator": "collin",
+      "genre": "3D pressure valves",
+      "clearCondition": "목표 압력을 다섯 번 유지하면 클리어",
+      "failCondition": "과압·실화 또는 시간 초과 시 실패",
+      "controls": "＋로 압력 올리기, −로 내리기, 다시 눌러 닫기",
+      "estimatedSeconds": 44,
+      "caption": "Steam  ·  05",
+      "keys": "1 주입　2 증압　3 배기　4 방출",
+      "win": "기관 시동",
+      "tip": "바늘은 밸브를 닫아도 조금 더 움직입니다. 목표에 닿기 전에 잠가 보세요.",
+      "brief": "네 밸브로 압력을 조절해 다섯 구간을 차례로 통과하세요.",
+      "instruction": "＋를 누르면 압력이 오르고 −를 누르면 내려갑니다. 바늘이 초록 칸에 닿기 직전 같은 버튼을 다시 눌러 닫으세요."
+    };
+    const onPress = mountStage(game,meta,makeStudio);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

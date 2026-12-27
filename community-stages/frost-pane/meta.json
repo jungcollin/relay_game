@@ -1,0 +1,16 @@
+{
+  "id": "frost-pane",
+  "title": "성에 창",
+  "description": "나무 창틀에 서린 얼음을 걷어 내고 산골 마을의 불빛을 찾으세요. 손이 빠르면 섬세한 유리에 금이 갑니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D frost drawing",
+  "clearCondition": "눈꽃 문양 80% 이상 드러내기",
+  "failCondition": "유리 균열 3회 또는 시간 초과",
+  "controls": "문양을 따라 천천히 드래그",
+  "estimatedSeconds": 38,
+  "supportsPortrait": true
+}

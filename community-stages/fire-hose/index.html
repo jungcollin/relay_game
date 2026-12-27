@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>옥내 호스</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <link rel="stylesheet" href="../sdk/v2/space/lock.css">
+  <style>:root{--accent:#60d9ff;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="옥내 호스">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 위로 끌어 이동, 좌우로 조준, 꾹 눌러 물 뿌리기. ↑ 전진 · ← → 조준 · Space 주수 · 1 풀기. 복도 2곳과 발화실 화재 진압. 수압 소진, 천장 가스 발화 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="옥내 호스" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"위로 밀어 불 가까이로 가요"],[13,"호스가 꺾이면 호스 풀기를 눌러요"],[21,"더 가까이 접근해요"],[27,"불을 향해 꾹 눌러 물을 뿌려요"],[51,"첫 불길이 완전히 꺼질 때까지 유지해요"]],"end":62,"moves":[[0,0.5,0.5],[0,0.25127,0.231],[17],[17,0],[17],[18,0.5,0.5],[18,0.25127,0.231],[34],[34,0.25127,0.475],[58],[58,0.5,0.5],[58,0.74095,0.231],[61],[61,0],[61]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/city/blaze.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/city/crew.js"></script>
+  <script src="../sdk/v2/scenes/smog.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "fire-hose",
+      "title": "옥내 호스",
+      "description": "연기가 찬 복도에서 호스의 꺾임을 풀고 수압을 유지하며 방마다 번지는 불길을 누르세요.",
+      "creator": "collin",
+      "genre": "3D hose advance",
+      "clearCondition": "복도 2곳과 발화실 화재 진압",
+      "failCondition": "수압 소진, 천장 가스 발화 또는 시간 초과",
+      "controls": "위로 끌어 이동, 좌우로 조준, 꾹 눌러 물 뿌리기",
+      "estimatedSeconds": 50,
+      "caption": "ENGINE 17　/　NOZZLE TEAM",
+      "keys": "↑ 전진 · ← → 조준 · Space 주수 · 1 풀기",
+      "win": "발화실 진압",
+      "tip": "호스가 꺾이면 ‘호스 풀기’를 누르세요. 천장이 달아오르면 물을 잠깐 뿌려 식히세요.",
+      "brief": "호스를 끌고 들어가 복도와 발화실의 세 불길을 끄세요.",
+      "instruction": "위로 끌어 전진하고 좌우로 조준하세요. 불이 사정권에 들면 그쪽 화면을 꾹 눌러 물을 뿌리세요. 호스가 꺾이면 풀기 버튼을 누르세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

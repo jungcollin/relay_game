@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>밀물 계단</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffdf75;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="밀물 계단">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 도착할 쪽 탭 · 두 줄은 길게 점프. ← → 방향 + 스페이스　가운데는 스페이스. 13개 돌계단을 건너 등대에 도착. 바다에 빠지거나 36초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="밀물 계단" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"오른쪽 발판은 화면 오른쪽을 눌러요"],[9,"이번엔 왼쪽을 짧게 눌러요"],[18,"두 줄 발판은 가운데를 길게 눌러요"],[26,"흰 선이 초록에 오면 손을 떼요"],[37,"두 칸을 건너뛰었어요"]],"end":44,"moves":[[0,0.789,0.516],[0],[10,0.211,0.516],[10],[20,0.5,0.518],[29]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/clockwork/leap.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/sea/spray.js"></script>
+  <script src="../sdk/v2/scenes/mistbay.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "stair-tide",
+      "title": "밀물 계단",
+      "description": "바다 위로 끊어진 현무암 계단을 건너세요. 물결이 계단을 삼키기 전에 방향과 도약 거리를 골라 등대까지 올라갑니다.",
+      "creator": "collin",
+      "genre": "3D rising tide climb",
+      "clearCondition": "13개 돌계단을 건너 등대에 도착",
+      "failCondition": "바다에 빠지거나 36초 초과",
+      "controls": "도착할 쪽 탭 · 두 줄은 길게 점프",
+      "estimatedSeconds": 36,
+      "caption": "FLOOD TIDE　/　THE BEACON",
+      "keys": "← → 방향 + 스페이스　가운데는 스페이스",
+      "win": "등대에 도착했어요",
+      "tip": "점프 직전까지 끌어 방향을 바꿀 수 있어요. 두 줄 발판은 초록 구간까지 길게 누르고, 한 줄 발판은 짧게 탭하세요.",
+      "brief": "밀물이 차오르기 전에 등대 문까지 건너세요.",
+      "instruction": "발판이 있는 쪽을 탭하세요. 화면은 왼쪽·가운데·오른쪽으로 나뉩니다. 노란 두 줄 발판은 길게 눌러 초록 구간에서 놓으세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

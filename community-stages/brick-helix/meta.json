@@ -1,0 +1,16 @@
+{
+  "id": "brick-helix",
+  "title": "나선 벽돌",
+  "description": "둥근 지붕 안에서 흔들리는 벽돌을 옮기고 줄눈이 굳기 전에 정렬해 나선형 벽을 닫으세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D helical vault",
+  "clearCondition": "벽돌 12장으로 나선 한 바퀴 완성",
+  "failCondition": "줄눈 균열 누적, 벽 기울어짐 또는 시간 초과",
+  "controls": "상하좌우 드래그 조정 · 탭으로 줄눈 채우기",
+  "estimatedSeconds": 50,
+  "supportsPortrait": true
+}

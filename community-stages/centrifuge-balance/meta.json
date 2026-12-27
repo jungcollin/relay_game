@@ -1,0 +1,16 @@
+{
+  "id": "centrifuge-balance",
+  "title": "원심분리",
+  "description": "대칭 배치로 장치의 균형을 잡고 뚜껑을 잠그세요. 두 번 바뀌는 속도 구간을 따라가며 흔들리는 기계를 멈추세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D centrifuge",
+  "clearCondition": "분리 100% 달성 후 완전 정지",
+  "failCondition": "본체 이탈 또는 시간 초과",
+  "controls": "튜브를 끌어 배치 · 가속 버튼을 길게 누르기",
+  "estimatedSeconds": 46,
+  "supportsPortrait": true
+}

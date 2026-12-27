@@ -1,0 +1,16 @@
+{
+  "id": "scarab-roll",
+  "title": "쇠똥구리",
+  "description": "금빛 모래 위 쇠똥구리가 뒷발로 구슬을 밉니다. 언덕의 경사와 굽이를 읽고 꼭대기 둥지에 안착시키세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D uphill roll",
+  "clearCondition": "구슬을 언덕 위 둥지에 넣기",
+  "failCondition": "구슬 추락 · 38초 초과",
+  "controls": "위로 밀어 가속 · 좌우로 밀어 방향 조절",
+  "estimatedSeconds": 38,
+  "supportsPortrait": true
+}

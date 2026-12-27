@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>별 목동</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/space/suit.css">
+  <style>:root{--accent:#fbe383;--title:9.50vw;--ink:#090f1d;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="별 목동">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 드래그로 별을 밀기. 방향키로 이동 · Space를 눌러 별 잡기. 별 7개를 자리에 넣으면 클리어. 별이 3개 달아나면 실패.</p>
+    <canvas id="game" tabindex="0" aria-label="별 목동" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"흰 별을 잡고 빈 고리로 끌어요"],[11,"갑자기 놓으면 별이 튕겨 나가요"],[21,"고리 안에서 별이 멈춘 뒤 손을 떼요"],[31,"한 개 고정! 다음 별을 찾아요"]],"end":39,"moves":[[0,0.88063,0.44598],[1,0.26785,0.51938],[32],[33,0.51421,0.22962],[34,0.3569,0.39081]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/space/outer.js"></script>
+  <script src="../sdk/v2/space/celestial.js"></script>
+  <script src="../sdk/v2/scenes/umbra.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "constellation-herd",
+      "title": "별 목동",
+      "description": "별 일곱 개가 하늘을 벗어나기 전에 관성을 이용해 고리 안에 고정하세요.",
+      "creator": "collin",
+      "genre": "3D star herding",
+      "clearCondition": "별 7개를 자리에 넣으면 클리어",
+      "failCondition": "별이 3개 달아나면 실패",
+      "controls": "드래그로 별을 밀기",
+      "estimatedSeconds": 30,
+      "caption": "Astral shepherd",
+      "keys": "방향키로 이동 · Space를 눌러 별 잡기",
+      "win": "일곱 별의 귀환",
+      "tip": "별이 손보다 늦게 따라옵니다. 고리에 먼저 도착해 잠깐 기다려 보세요.",
+      "brief": "떠도는 별 일곱 개를 고리 안에 멈추세요.",
+      "instruction": "흰 별을 끌어 안쪽의 빈 고리에 살며시 놓으세요. 별이 가라앉을 때까지 눌러야 멀리 튕기지 않습니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "id": "rift-skater",
+  "title": "균열 스케이트",
+  "description": "깃발 사이로 가속하고 균열을 뛰어넘어 빙하 560m를 횡단하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D ice rift skate",
+  "clearCondition": "반대편 빙하에 도착하면 클리어",
+  "failCondition": "균열에 빠지면 실패",
+  "controls": "드래그로 이동, 탭으로 점프, 공중 탭으로 회전",
+  "estimatedSeconds": 45,
+  "supportsPortrait": true
+}

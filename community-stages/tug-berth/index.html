@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>예인 접안</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#fcba37;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="예인 접안">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 끌어 배 옮기기, 제자리에서 꾹 눌러 멈추기. 방향키로 밀기　스페이스를 길게 눌러 제동. 녹색 선석에 정지 후 2초 유지. 과속 충돌, 항로 이탈이나 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="예인 접안" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"화면 위로 밀어 배를 움직여요"],[14,"왼쪽과 오른쪽으로 끌어 방향을 맞춰요"],[36,"부두 앞에서는 중앙을 꾹 눌러 멈춰요"]],"end":53,"moves":[[0,0.5,0.5],[0,0.684,0.316],[11,0.6453,0.316],[14,0.60003,0.316],[17,0.56642,0.316],[23,0.53077,0.316],[40,0.50382,0.35403],[43,0.46245,0.3719]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/sea/boat.js"></script>
+  <script src="../sdk/v2/sea/ship.js"></script>
+  <script src="../sdk/v2/sea/port.js"></script>
+  <script src="../sdk/v2/sea/spray.js"></script>
+  <script src="../sdk/v2/scenes/breakwater.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "tug-berth",
+      "title": "예인 접안",
+      "description": "조류를 이겨내며 예인선의 추력으로 화물선을 돌려 안벽의 녹색 선석에 천천히 대세요.",
+      "creator": "collin",
+      "genre": "3D ship docking",
+      "clearCondition": "녹색 선석에 정지 후 2초 유지",
+      "failCondition": "과속 충돌, 항로 이탈이나 시간 초과",
+      "controls": "끌어 배 옮기기, 제자리에서 꾹 눌러 멈추기",
+      "estimatedSeconds": 49,
+      "caption": "Harbor　/　Tug",
+      "keys": "방향키로 밀기　스페이스를 길게 눌러 제동",
+      "win": "선석 04 접안 완료",
+      "tip": "화물선은 손을 떼도 계속 움직입니다. 가까이에서 제동하고 느리게 옆으로 붙이세요.",
+      "brief": "화물선을 오른쪽 녹색 선석에 대고 2초간 멈추세요.",
+      "instruction": "밀 방향으로 끌어 예인선을 움직이세요. 놓고 다시 꾹 누르면 역추력으로 제동합니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

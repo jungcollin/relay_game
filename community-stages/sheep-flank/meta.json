@@ -1,0 +1,16 @@
+{
+  "id": "sheep-flank",
+  "title": "양몰이",
+  "description": "두 목양견과 함께 세 울타리 사이로 양 떼를 이끄세요. 좁은 문에서는 속도를 줄여 흩어진 양들을 모으세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D sheepdog trial",
+  "clearCondition": "양 12마리 모두 우리에 도착",
+  "failCondition": "양 떼 분리, 절벽 이탈 또는 시간 초과",
+  "controls": "좌우로 끌어 목양견 이동 · 탭으로 앉히기",
+  "estimatedSeconds": 50,
+  "supportsPortrait": true
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>안개 부표</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffc34a;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="안개 부표">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 탭해 경적 울리기, 좌우로 끌어 방향 바꾸기. ← → 조타　스페이스로 경적. 부표 5쌍 사이 통과. 암초 충돌, 부표 놓침 또는 항로 이탈.</p>
+    <canvas id="game" tabindex="0" aria-label="안개 부표" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"짧게 눌러 경적을 울려요"],[7,"메아리가 오는 쪽으로 배를 돌려요"],[19,"보이는 두 불빛 사이로 끌어가요"],[46,"통과하면 다음 부표를 찾을 준비를 해요"],[61,"다시 짧게 눌러 경적을 울려요"]],"end":69,"moves":[[0,0.48,0.55],[0],[1,0.5,0.5],[1,0.32624,0.711],[11,0.35028,0.711],[13,0.3826,0.711],[15,0.40812,0.711],[18,0.43499,0.711],[22,0.45786,0.711],[29,0.47886,0.711],[38],[41,0.5,0.5],[41,0.4859,0.711],[43],[57,0.5,0.5],[57,0.51598,0.711],[63],[64,0.48,0.55],[64],[65,0.5,0.5],[65,0.67376,0.711]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/sea/boat.js"></script>
+  <script src="../sdk/v2/sea/ship.js"></script>
+  <script src="../sdk/v2/sea/spray.js"></script>
+  <script src="../sdk/v2/scenes/mistbay.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "fog-buoy",
+      "title": "안개 부표",
+      "description": "새벽 항만의 조타수가 되어 메아리가 비추는 길을 따라 암초와 등부표 사이를 항해하세요.",
+      "creator": "collin",
+      "genre": "3D fog horn",
+      "clearCondition": "부표 5쌍 사이 통과",
+      "failCondition": "암초 충돌, 부표 놓침 또는 항로 이탈",
+      "controls": "탭해 경적 울리기, 좌우로 끌어 방향 바꾸기",
+      "estimatedSeconds": 41,
+      "caption": "Pilot　/　Fog",
+      "keys": "← → 조타　스페이스로 경적",
+      "win": "해무 구간 통과",
+      "tip": "경적을 울리면 뱃머리 앞쪽 안개가 열립니다. 조타를 일찍 풀어 남은 관성으로 통과하세요.",
+      "brief": "안개 속 다섯 쌍의 부표 사이를 빠져나가세요.",
+      "instruction": "짧게 탭해 경적을 울리세요. 안개가 걷히는 1.2초 동안 항로를 확인하고 좌우로 끌어 조타하세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

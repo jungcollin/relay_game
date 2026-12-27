@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>궤도 모형</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <style>:root{--accent:#ffdb82;--title:7.60vw;--ink:#090f1d;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="궤도 모형">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 좌우 드래그로 회전, 탭으로 날짜 고정·해제. ← → 기어 회전　스페이스 연결·해제. 세 날짜에 달을 태양과 지구 사이에 정렬. 과속으로 기어가 헛돌거나 관측 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="궤도 모형" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"오른쪽으로 살짝 밀어 지구를 돌려요"],[21,"날짜가 가까워지면 중앙으로 되돌려요"],[37,"손을 떼고 짧게 탭해 날짜를 고정해요"],[45,"달을 돌려 태양과 지구 사이에 둬요"],[63,"손을 떼고 일식이 일어나길 기다려요"]],"end":80,"moves":[[0,0.5,0.5],[0,0.681,0.5],[37,0.6431,0.5],[39,0.60194,0.5],[41,0.56913,0.5],[42],[42,0.48,0.55],[42],[43,0.5,0.5],[43,0.708,0.5],[63,0.6499,0.5],[64],[77,0.48,0.55],[77],[78,0.5,0.5],[78,0.681,0.5]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/atelier/studio.js"></script>
+  <script src="../sdk/v2/atelier/gears.js"></script>
+  <script src="../sdk/v2/space/outer.js"></script>
+  <script src="../sdk/v2/scenes/observatory.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "orrery-sync",
+      "title": "궤도 모형",
+      "description": "황동 천체 모형의 기어를 맞물려 세 날짜의 일식을 재현하세요.",
+      "creator": "collin",
+      "genre": "3D orrery",
+      "clearCondition": "세 날짜에 달을 태양과 지구 사이에 정렬",
+      "failCondition": "과속으로 기어가 헛돌거나 관측 시간 초과",
+      "controls": "좌우 드래그로 회전, 탭으로 날짜 고정·해제",
+      "estimatedSeconds": 39,
+      "caption": "Astrarium　·　III",
+      "keys": "← → 기어 회전　스페이스 연결·해제",
+      "win": "세 번의 일식",
+      "tip": "멀리 끌수록 기어가 빨리 돕니다. 날짜를 맞춘 뒤 탭하면 달만 움직여요.",
+      "brief": "황금 눈금에 지구를 맞추고 일식 세 번을 관측하세요.",
+      "instruction": "좌우로 조금 끌어 돌리고, 날짜가 맞으면 탭하세요. 달을 태양과 지구 사이에 놓고 손을 떼세요."
+    };
+    const onPress = mountStage(game,meta,makeStudio);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

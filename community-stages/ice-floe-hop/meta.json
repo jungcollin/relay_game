@@ -1,0 +1,16 @@
+{
+  "id": "ice-floe-hop",
+  "title": "빙판 점프",
+  "description": "파도에 흔들리며 가라앉는 유빙 사이를 펭귄과 함께 점프하세요. 착지할 곳을 내다보고 발을 굴러야 합니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "Timing jump",
+  "clearCondition": "유빙 15개를 건너 반대편 해안에 도착",
+  "failCondition": "바다에 빠지거나 시간이 다 되면 실패",
+  "controls": "길게 눌러 거리 조절, 손을 떼어 점프",
+  "estimatedSeconds": 48,
+  "supportsPortrait": true
+}

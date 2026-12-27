@@ -1,0 +1,16 @@
+{
+  "id": "potion-pour",
+  "title": "포션 장인",
+  "description": "달밤의 약방에서 별가루와 물약을 층층이 부으세요. 물약마다 흐르는 속도가 다르고, 관에 남은 마지막 한 방울까지 주문량에 포함됩니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "Precision pour",
+  "clearCondition": "눈금에 맞춘 물약 5병 완성",
+  "failCondition": "주문 실패 3회 또는 48초 초과",
+  "controls": "누르는 동안 붓기 · 손 떼서 층 완성",
+  "estimatedSeconds": 48,
+  "supportsPortrait": true
+}

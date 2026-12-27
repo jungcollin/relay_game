@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>소모 기계</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffe6a8;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="소모 기계">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 탭해 양털 넣기, 위아래로 끌어 속도 조절. 스페이스로 투입 · ↑ ↓ 드럼 속도. 슬라이버 6줄 완성. 원모 엉킴 · 섬유 끊김 · 48초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="소모 기계" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"먼저 짧게 눌러 양털을 넣어요"],[7,"위로 끌어 빗는 속도를 높여요"],[19,"양털이 엉키지 않게 초록 칸을 유지해요"],[40,"양털 한 줄 완성!"]],"end":48,"moves":[[6,0.48,0.55],[6],[7,0.5,0.5],[7,0.5,0.39131],[7],[18,0.5,0.5],[18,0.5,0.52756],[18],[29,0.5,0.5],[29,0.5,0.52686],[29],[41,0.5,0.5],[41,0.5,0.52655],[41],[42,0.5,0.5],[42,0.5,0.54972],[42]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/loom/fabric.js"></script>
+  <script src="../sdk/v2/clockwork/dial.js"></script>
+  <script src="../sdk/v2/lab/readout.js"></script>
+  <script src="../sdk/v2/scenes/threadhouse.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "carding-mill",
+      "title": "소모 기계",
+      "description": "뭉친 양모를 회전 빗으로 풀어 여섯 줄의 슬라이버를 만드세요. 원모의 양과 굵기에 따라 드럼 회전수를 바꾸세요.",
+      "creator": "collin",
+      "genre": "3D carding engine",
+      "clearCondition": "슬라이버 6줄 완성",
+      "failCondition": "원모 엉킴 · 섬유 끊김 · 48초 초과",
+      "controls": "탭해 양털 넣기, 위아래로 끌어 속도 조절",
+      "estimatedSeconds": 48,
+      "caption": "WOOL MILL　/　THE CARDER",
+      "keys": "스페이스로 투입 · ↑ ↓ 드럼 속도",
+      "win": "고른 슬라이버 여섯 줄을 뽑았어요",
+      "tip": "원모를 넣으면 속도를 올리고, 양모가 줄어들면 천천히 낮추세요. 너무 많이 넣으면 엉킵니다.",
+      "brief": "양모를 빗어 고른 섬유 다발 여섯 줄을 뽑으세요.",
+      "instruction": "원모가 적을 때 탭해 보충하세요. 위아래로 끌어 드럼 속도를 초록 띠에 맞추세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

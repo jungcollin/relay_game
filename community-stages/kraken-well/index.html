@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>크라켄 우물</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#57ffcb;--title:6.33vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="크라켄 우물">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 드래그로 이동, 탭으로 촉수 돌파. 방향키로 잠수부 이동　스페이스로 돌파. 유물 진주 5개 회수. 촉수에 3회 붙잡히거나 진주 부족.</p>
+    <canvas id="game" tabindex="0" aria-label="크라켄 우물" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"진주 쪽으로 끌어가요"],[10,"촉수에 닿기 직전 손을 떼고 탭해요"],[21,"다시 눌러 진주 쪽으로 이동해요"],[31,"다음 촉수를 피하거나 뚫고 나가요"],[44,"진주를 하나 얻었어요"]],"end":51,"moves":[[0,0.5,0.5],[0,0.66978,0.39429],[4,0.5892,0.44446],[5,0.56093,0.46206],[7,0.52216,0.4862],[8],[14,0.48,0.55],[14],[35,0.48,0.55],[35],[44,0.5,0.5],[44,0.30061,0.48436]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sea/tentacles.js"></script>
+  <script src="../sdk/v2/sea/diver.js"></script>
+  <script src="../sdk/v2/scenes/shoal.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "kraken-well",
+      "title": "크라켄 우물",
+      "description": "깊은 우물 속에 도사리는 크라켄의 촉수를 피하며 빛나는 다섯 진주를 찾아 잠수하세요.",
+      "creator": "collin",
+      "genre": "3D well descent",
+      "clearCondition": "유물 진주 5개 회수",
+      "failCondition": "촉수에 3회 붙잡히거나 진주 부족",
+      "controls": "드래그로 이동, 탭으로 촉수 돌파",
+      "estimatedSeconds": 39,
+      "caption": "Abyss　/　Kraken",
+      "keys": "방향키로 잠수부 이동　스페이스로 돌파",
+      "win": "심해의 보물 회수",
+      "tip": "빛나는 진주 쪽으로 미리 이동하세요. 촉수가 맞닿기 직전에 한 번 탭하면 빠져나옵니다.",
+      "brief": "우물 아래로 잠수하며 빛나는 유물 진주 다섯 개를 회수하세요.",
+      "instruction": "끌어 잠수부를 움직이고 촉수에 닿기 직전에 탭해 통과하세요. 세 번 붙잡히면 끝납니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>시계탑 강하</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffd762;--title:6.33vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="시계탑 강하">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 좌우로 끌어 흔들기, 아래로 당겨 가속. ← → 스윙　↓ 빠르게 하강. 시계탑 바닥에 착지. 톱니 · 진자 충돌 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="시계탑 강하" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"오른쪽으로 끌어 첫 고리를 향해요"],[10,"기울기를 줄여 톱니 사이를 지나가요"],[32,"다음 고리는 왼쪽으로 끌어 통과해요"]],"end":55,"moves":[[0,0.5,0.5],[0,0.69176,0.5],[1,0.68886,0.5],[2,0.65496,0.5],[3,0.51493,0.5],[4,0.50034,0.5],[5,0.50867,0.5],[6,0.50889,0.5],[7,0.51047,0.5],[8,0.51106,0.5],[9,0.51154,0.5],[10,0.51181,0.5],[11,0.51199,0.5],[12,0.5121,0.5],[13,0.51217,0.5],[14,0.51221,0.5],[15,0.51224,0.5],[16,0.51226,0.5],[17,0.51227,0.5],[18,0.51228,0.5],[19,0.51228,0.5],[20,0.51228,0.5],[21,0.51229,0.5],[22,0.51229,0.5],[23,0.51229,0.5],[24,0.51229,0.5],[25,0.51229,0.5],[26,0.51229,0.5],[27,0.51229,0.5],[28,0.51229,0.5],[29,0.51229,0.5],[30,0.51229,0.5],[31,0.51229,0.5],[32,0.51229,0.5],[33,0.51229,0.5],[34,0.51229,0.5],[35,0.51229,0.5],[36,0.51229,0.5],[37,0.51229,0.5],[38,0.51229,0.5],[39,0.51229,0.5],[40,0.308,0.5],[41,0.308,0.5],[42,0.30802,0.5],[43,0.30833,0.5],[44,0.31283,0.5],[45,0.36425,0.5],[46,0.50871,0.5],[47,0.49361,0.5],[48,0.49297,0.5],[49,0.49002,0.5],[50,0.4889,0.5],[51,0.48798,0.5],[52,0.48747,0.5],[53,0.48712,0.5],[54,0.48691,0.5]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/atelier/gears.js"></script>
+  <script src="../sdk/v2/clockwork/dial.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/scenes/chronos.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "pendulum-spire",
+      "title": "시계탑 강하",
+      "description": "시계탑 꼭대기에서 로프를 타고 하강합니다. 움직이는 진자와 회전하는 톱니를 피해 빈틈의 고리를 통과해 보세요.",
+      "creator": "collin",
+      "genre": "3D clocktower rappel",
+      "clearCondition": "시계탑 바닥에 착지",
+      "failCondition": "톱니 · 진자 충돌 또는 시간 초과",
+      "controls": "좌우로 끌어 흔들기, 아래로 당겨 가속",
+      "estimatedSeconds": 38,
+      "caption": "CLOCK TOWER　/　THE SHAFT",
+      "keys": "← → 스윙　↓ 빠르게 하강",
+      "win": "시계탑 바닥에 닿았어요",
+      "tip": "방향을 바꿔도 잠깐은 원래 방향으로 몸이 쏠립니다. 진자가 다가오기 전에 미리 옆으로 움직이세요.",
+      "brief": "밧줄로 시계탑 88m를 내려가세요.",
+      "instruction": "화면을 좌우로 끌어 몸을 흔드세요. 톱니 사이 고리를 지나고, 진자와 연결된 막대까지 피해 바닥에 착지하세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

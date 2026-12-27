@@ -1,0 +1,16 @@
+{
+  "id": "parachute-drop",
+  "title": "낙하 투하",
+  "description": "마을 상공을 오가는 복엽기에서 보급품을 떨어뜨려 바람을 타고 표적에 착륙시키세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "Drop timing",
+  "clearCondition": "짐 5개를 목표 안에 떨구면 클리어",
+  "failCondition": "3개를 빗나가면 실패",
+  "controls": "탭해 내려보내고 좌우로 끌어 낙하산 조종",
+  "estimatedSeconds": 43,
+  "supportsPortrait": true
+}

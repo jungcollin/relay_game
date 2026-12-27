@@ -1,0 +1,16 @@
+{
+  "id": "seismograph-pen",
+  "title": "지진계",
+  "description": "야간 관측소에서 지진파가 밀려옵니다. 기록지 회전 속도와 펜 압력을 맞춰 끊기지 않은 세 파형을 남기세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D seismograph",
+  "clearCondition": "지진파 3개 기록",
+  "failCondition": "펜 이탈, 잉크 끊김 또는 시간 초과",
+  "controls": "상하로 끌어 펜 압력 조절 · 탭으로 태엽 감기",
+  "estimatedSeconds": 48,
+  "supportsPortrait": true
+}

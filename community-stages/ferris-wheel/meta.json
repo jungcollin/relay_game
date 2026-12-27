@@ -1,0 +1,16 @@
+{
+  "id": "ferris-wheel",
+  "title": "관람차 탑승",
+  "description": "노을 진 부두의 대관람차를 운전하세요. 움직이는 객실을 승강장에 맞춰 세우고 바뀌는 회전 방향에 대응하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "Rotation timing",
+  "clearCondition": "손님 8명이 객실에 탑승",
+  "failCondition": "객실 3회 놓침 또는 시간 초과",
+  "controls": "꾹 눌러 멈추기, 탑승을 마치면 손 떼어 출발",
+  "estimatedSeconds": 49,
+  "supportsPortrait": true
+}

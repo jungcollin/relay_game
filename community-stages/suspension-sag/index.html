@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>현수 케이블</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffd75c;--title:6.33vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="현수 케이블">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 화면 양쪽에서 각각 위아래로 끌어 줄 길이 조절. ← → 윈치 선택　↑ ↓ 감기와 풀기. 하중 4단계에서 목표 곡선 유지. 주탑 전도, 케이블 파단 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="현수 케이블" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"왼쪽 화면에서 위로 끌어 줄을 감아요"],[17,"흰 줄이 점선에 오면 그쪽은 놓아요"],[22,"오른쪽 화면에서도 위로 끌어요"],[36,"낮은 쪽을 조금 더 감아 수평을 맞춰요"],[44,"손을 떼고 다리가 고정되길 기다려요"],[67,"다리의 첫 칸이 고정됐어요"]],"end":71,"moves":[[0,0.243,0.5],[0,0.243,0.282],[1,0.243,0.282],[2,0.243,0.282],[3,0.243,0.282],[4,0.243,0.282],[5,0.243,0.282],[6,0.243,0.282],[7,0.243,0.282],[8,0.243,0.282],[9,0.243,0.282],[10,0.243,0.282],[11,0.243,0.282],[12,0.243,0.282],[13,0.243,0.282],[14,0.243,0.282],[15,0.243,0.282],[16,0.243,0.282],[17,0.243,0.282],[18,0.243,0.282],[19,0.243,0.282],[20,0.243,0.282],[21,0.243,0.282],[22],[22,0.757,0.5],[22,0.757,0.282],[23,0.757,0.282],[24,0.757,0.282],[25,0.757,0.282],[26,0.757,0.282],[27,0.757,0.282],[28,0.757,0.282],[29,0.757,0.282],[30,0.757,0.282],[31,0.757,0.282],[32,0.757,0.282],[33,0.757,0.282],[34,0.757,0.282],[35,0.757,0.282],[36,0.757,0.282],[37,0.757,0.282],[38,0.757,0.36258],[39],[39,0.243,0.5],[39,0.243,0.282],[40,0.243,0.282],[41,0.243,0.282],[42,0.243,0.282],[43,0.243,0.32747],[44,0.243,0.41297],[45]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/scenes/dockworks.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "suspension-sag",
+      "title": "현수 케이블",
+      "description": "주탑 사이 케이블의 두 끝을 감고 풀어 늘어진 곡선을 맞추세요. 상판이 올라올 때마다 장력이 바뀝니다.",
+      "creator": "collin",
+      "genre": "3D cable spinning",
+      "clearCondition": "하중 4단계에서 목표 곡선 유지",
+      "failCondition": "주탑 전도, 케이블 파단 또는 시간 초과",
+      "controls": "화면 양쪽에서 각각 위아래로 끌어 줄 길이 조절",
+      "estimatedSeconds": 50,
+      "caption": "CATENARY　/　MAIN CABLE",
+      "keys": "← → 윈치 선택　↑ ↓ 감기와 풀기",
+      "win": "현수교 개통",
+      "tip": "두 윈치를 조금씩 번갈아 돌리세요. 한쪽만 계속 돌리면 주탑이 기울고, 너무 팽팽하면 케이블이 끊어집니다.",
+      "brief": "두 윈치로 케이블을 맞춰 교량 상판을 올리세요.",
+      "instruction": "왼쪽이나 오른쪽 화면에서 위로 끌면 감기고 아래로 끌면 풀립니다. 흰 케이블을 점선에 맞추고 손을 떼세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

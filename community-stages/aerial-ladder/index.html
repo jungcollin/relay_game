@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>고가사다리</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffe04c;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="고가사다리">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 드래그로 조준 · 계속 눌러 사다리 연장. 방향키 조준 · Space 사다리 연장. 창가의 세 사람을 태워 지상까지 구조. 외벽 충돌, 강풍 속 과도한 연장 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="고가사다리" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"창문 쪽으로 끌어 조준점을 맞춰요"],[6,"연장을 누른 채 사다리를 올려요"],[23,"창문까지 닿을 때까지 유지해요"],[37,"사람이 타면 자동으로 내려와요"],[54,"한 명 구조! 다음 창문을 찾아요"]],"end":61,"moves":[[0,0.5,0.5],[0,0.33742,0.45918],[0],[1,0],[40],[56,0.5,0.5],[56,0.68264,0.2975],[56],[57,0]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/city/blaze.js"></script>
+  <script src="../sdk/v2/scenes/smog.js"></script>
+  <script src="../sdk/v2/scenes/sootbrick.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "aerial-ladder",
+      "title": "고가사다리",
+      "description": "불타는 아파트 창틀에 사다리차의 바구니를 대세요. 사다리를 길게 뻗을수록 바람에 더 많이 밀립니다.",
+      "creator": "collin",
+      "genre": "3D aerial ladder",
+      "clearCondition": "창가의 세 사람을 태워 지상까지 구조",
+      "failCondition": "외벽 충돌, 강풍 속 과도한 연장 또는 시간 초과",
+      "controls": "드래그로 조준 · 계속 눌러 사다리 연장",
+      "estimatedSeconds": 50,
+      "caption": "ENGINE 17　/　HIGH RISE",
+      "keys": "방향키 조준 · Space 사다리 연장",
+      "win": "전원 지상 구조",
+      "tip": "표적이 초록색으로 변하면 연장하세요. 돌풍이 불 때는 잠시 손을 떼고 바람 반대쪽으로 조준하세요.",
+      "brief": "불길을 피해 손을 흔드는 세 사람을 지상으로 데려오세요.",
+      "instruction": "끌어서 조준점을 창틀에 맞추고 그대로 꾹 누르세요. 바람에 밀리면 손을 떼고 다시 맞추세요. 탑승하면 자동으로 내려옵니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

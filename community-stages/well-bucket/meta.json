@@ -1,0 +1,16 @@
+{
+  "id": "well-bucket",
+  "title": "우물 두레박",
+  "description": "네 차례 두레박을 내려 샘물을 길어 올리세요. 젖은 돌턱을 피해 줄의 흔들림을 다스리고 돌아올 때는 무거워진 통을 이끄세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D well lowering",
+  "clearCondition": "물을 담아 네 차례 끌어 올리기",
+  "failCondition": "우물 벽에 3회 충돌 또는 시간 초과",
+  "controls": "눌러 내리기 · 좌우로 끌어 줄 조절",
+  "estimatedSeconds": 36,
+  "supportsPortrait": true
+}

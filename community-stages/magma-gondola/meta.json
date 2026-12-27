@@ -1,0 +1,16 @@
+{
+  "id": "magma-gondola",
+  "title": "마그마 곤돌라",
+  "description": "마그마 분출로 흔들리는 곤돌라에서 몸을 기울여 균형을 잡으세요. 다가오는 장애물은 제때 줄을 잘라 떨어뜨리세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D gondola cut",
+  "clearCondition": "걸림줄 6개를 잘라 선착장까지 이동",
+  "failCondition": "곤돌라 전복, 걸림줄 충돌 또는 시간 초과",
+  "controls": "좌우로 끌어 균형 잡기 · 짧게 탭해 줄 자르기",
+  "estimatedSeconds": 38,
+  "supportsPortrait": true
+}

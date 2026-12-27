@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>맹그로브</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#caff72;--title:9.50vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="맹그로브">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 누른 채 좌우로 끌어 삿대 조절. ← → 방향　스페이스로 삿대 젓기. 114 m 앞 하구에 도착. 뿌리에 걸리거나 수심 30 cm 미만.</p>
+    <canvas id="game" tabindex="0" aria-label="맹그로브" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"누른 채 오른쪽으로 끌어 노를 저어요"],[16,"물길을 따라 조금씩 돌아요"],[35,"부딪치기 전에 중앙으로 돌아와요"]],"end":51,"moves":[[0,0.5,0.5],[0,0.62347,0.673],[6,0.58656,0.673],[11,0.55405,0.673],[18,0.51594,0.673],[23,0.47632,0.673]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/rigid.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/sea/boat.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/sea/boatman.js"></script>
+  <script src="../sdk/v2/scenes/mangroves.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "mangrove-skiff",
+      "title": "맹그로브",
+      "description": "물이 빠지며 드러나는 모래톱과 맹그로브 뿌리 사이로 작은 배를 몰아 바다에 닿으세요.",
+      "creator": "collin",
+      "genre": "3D mangrove poling",
+      "clearCondition": "114 m 앞 하구에 도착",
+      "failCondition": "뿌리에 걸리거나 수심 30 cm 미만",
+      "controls": "누른 채 좌우로 끌어 삿대 조절",
+      "estimatedSeconds": 41,
+      "caption": "Estuary　/　Ebb",
+      "keys": "← → 방향　스페이스로 삿대 젓기",
+      "win": "강이 바다로",
+      "tip": "저절로 흘러가는 동안에도 물은 빠집니다. 모래가 보이는 곳에서 멀어지세요.",
+      "brief": "물이 빠지기 전에 뿌리 사이를 지나 하구로 탈출하세요.",
+      "instruction": "길게 누르면 삿대를 계속 젓습니다. 좌우로 끌어 방향을 바꾸고 하늘색 고리를 따라가세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

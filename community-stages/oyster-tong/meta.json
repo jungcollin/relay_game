@@ -1,0 +1,16 @@
+{
+  "id": "oyster-tong",
+  "title": "굴 집게",
+  "description": "바닥의 굴을 집게로 집어 올리세요. 깊이가 달라지고 물살이 배를 기울일 때마다 무게중심을 옮겨야 합니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D oyster tongs",
+  "clearCondition": "굴 12개를 바구니에 담기",
+  "failCondition": "전복, 집게 이탈 또는 시간 초과",
+  "controls": "상하로 굴 집기와 인양, 좌우로 균형 잡기",
+  "estimatedSeconds": 46,
+  "supportsPortrait": true
+}

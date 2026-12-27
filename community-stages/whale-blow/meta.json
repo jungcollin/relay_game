@@ -1,0 +1,16 @@
+{
+  "id": "whale-blow",
+  "title": "고래 숨결",
+  "description": "파도를 스치며 활강하다 고래의 숨결 위에서 망토를 펼치세요. 하늘에 흩어진 용연향을 모아 바다를 건너세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D whale updraft",
+  "clearCondition": "용연향 5개 모으기",
+  "failCondition": "추락, 고래와 충돌 또는 용연향 놓침",
+  "controls": "좌우로 끌어 이동, 탭해 올라가기",
+  "estimatedSeconds": 42,
+  "supportsPortrait": true
+}

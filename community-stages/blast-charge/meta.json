@@ -1,0 +1,16 @@
+{
+  "id": "blast-charge",
+  "title": "용광로 장입",
+  "description": "장입차로 재료를 조합하고 송풍량을 조절해 선철을 네 차례 뽑으세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D blast furnace",
+  "clearCondition": "선철을 네 번 뽑으면 클리어",
+  "failCondition": "노가 식거나 과열되거나 시간 초과 시 실패",
+  "controls": "재료 탭, 위아래로 불 조절, 출선 길게 누르기",
+  "estimatedSeconds": 51,
+  "supportsPortrait": true
+}

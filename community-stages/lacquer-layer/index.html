@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>옻칠</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#f7de99;--title:10.00vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="옻칠">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 드래그로 칠하기 · 먼지를 탭해 제거. 방향키로 붓질 · 스페이스로 먼지 털기. 옻칠 5켜를 칠하고 말리기. 먼지 박힘 · 주름 · 50초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="옻칠" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"화면을 가로질러 넓게 칠해요"],[12,"반짝이는 먼지가 있는지 봐요"],[17,"손을 떼고 먼지 위를 한 번 눌러요"],[24,"빈 곳에 이어서 얇게 칠해요"]],"end":38,"moves":[[7,0.14812,0.41399],[10,0.39212,0.41399],[13,0.63612,0.41399],[16,0.85188,0.41399],[16],[19,0.7439,0.52461],[19],[22,0.14812,0.47152],[25,0.39212,0.47152],[28,0.63612,0.47152],[31,0.85188,0.47152],[31],[34,0.14812,0.52905],[37,0.39212,0.52905]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/scenes/studio.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "lacquer-layer",
+      "title": "옻칠",
+      "description": "나무 쟁반 위로 옻을 고르게 펴 바르고 먼지가 박히기 전에 털어내세요. 칠을 거듭하며 어두운 윤기 아래 자개 무늬를 완성합니다.",
+      "creator": "collin",
+      "genre": "3D urushi",
+      "clearCondition": "옻칠 5켜를 칠하고 말리기",
+      "failCondition": "먼지 박힘 · 주름 · 50초 초과",
+      "controls": "드래그로 칠하기 · 먼지를 탭해 제거",
+      "estimatedSeconds": 50,
+      "caption": "EVENING GLOSS　/　LACQUER",
+      "keys": "방향키로 붓질 · 스페이스로 먼지 털기",
+      "win": "윤이 흐르는 나전 쟁반 완성",
+      "tip": "한 자리를 다섯 번 칠하면 주름집니다. 위부터 한 줄씩 칠하세요. 건조 중에도 먼지를 떼어 내세요.",
+      "brief": "나무 쟁반에 옻칠 다섯 켜를 올리세요.",
+      "instruction": "넓게 쓸어 얇고 고르게 칠하세요. 먼지가 내려오면 반짝이는 점을 탭하고 다음 켜를 칠하기 전에 말리세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

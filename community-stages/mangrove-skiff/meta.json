@@ -1,0 +1,16 @@
+{
+  "id": "mangrove-skiff",
+  "title": "맹그로브",
+  "description": "물이 빠지며 드러나는 모래톱과 맹그로브 뿌리 사이로 작은 배를 몰아 바다에 닿으세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D mangrove poling",
+  "clearCondition": "114 m 앞 하구에 도착",
+  "failCondition": "뿌리에 걸리거나 수심 30 cm 미만",
+  "controls": "누른 채 좌우로 끌어 삿대 조절",
+  "estimatedSeconds": 41,
+  "supportsPortrait": true
+}

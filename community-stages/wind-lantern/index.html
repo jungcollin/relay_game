@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>바람 등롱</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffda72;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="바람 등롱">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 좌우 드래그로 위치 조절 · 누른 채 바람 막기. ← → 몸 옮기기 · 스페이스로 가리기. 등롱을 지켜 52m 앞 사당 도착. 소등 · 다리에서 추락 · 38초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="바람 등롱" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"앞에서 불어오는 바람을 살펴봐요"],[15,"어느 쪽을 막아야 하는지 확인해요"],[24,"왼쪽으로 밀고 그 자리에서 길게 눌러요"],[41,"돌풍이 멎을 때까지 불씨를 보호해요"],[52,"손을 떼고 다음 사당으로 가요"]],"end":57,"moves":[[26,0.5,0.5],[26,0.286,0.56],[52]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/air/lantern.js"></script>
+  <script src="../sdk/v2/grove/glint.js"></script>
+  <script src="../sdk/v2/grove/gust.js"></script>
+  <script src="../sdk/v2/scenes/moonwood.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="../sdk/v2/scenes/pine.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "wind-lantern",
+      "title": "바람 등롱",
+      "description": "달빛 아래 출렁이는 다리를 건너 등불을 바치세요. 돌풍을 맞을 쪽으로 몸을 옮기고 등롱을 품어 불씨를 지켜야 합니다.",
+      "creator": "collin",
+      "genre": "3D lantern escort",
+      "clearCondition": "등롱을 지켜 52m 앞 사당 도착",
+      "failCondition": "소등 · 다리에서 추락 · 38초 초과",
+      "controls": "좌우 드래그로 위치 조절 · 누른 채 바람 막기",
+      "estimatedSeconds": 38,
+      "caption": "MOON PASS　/　THE OFFERING",
+      "keys": "← → 몸 옮기기 · 스페이스로 가리기",
+      "win": "사당에 등불을 바쳤어요",
+      "tip": "불어오는 쪽으로 먼저 옮긴 뒤 바람이 지나갈 때까지 누르세요. 반대편 끝에 서 있으면 다리 아래로 밀려날 수 있어요.",
+      "brief": "꺼지기 전에 등롱을 산 위 사당으로 옮기세요.",
+      "instruction": "바람이 오면 화살표 쪽으로 밀고 꾹 눌러 몸으로 막으세요. 잦아들면 손을 떼야 발걸음이 빨라져요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

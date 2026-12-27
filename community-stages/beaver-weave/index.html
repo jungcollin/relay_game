@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>비버 댐</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffce51;--title:9.50vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="비버 댐">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 드래그로 가지 끼우기, 탭으로 진흙 메우기. 스페이스를 누른 채 방향키　짧게 눌러 메우기. 가지를 엮어 저수율 88% 달성. 댐 붕괴 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="비버 댐" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"밝은 홈까지 위로 밀어요"],[5,"잠깐 멈췄다가 고정되면 손을 떼요"],[11,"다음 홈은 오른쪽으로 밀어요"],[17,"물이 새면 한 번 탭해 막아요"],[24,"다시 빈 홈에 가지를 넣어요"]],"end":36,"moves":[[0,0.5,0.5],[0,0.20789,0.211],[6],[11,0.5,0.5],[11,0.74339,0.211],[17],[22,0.48,0.55],[22],[27,0.5,0.5],[27,0.5172,0.211],[33]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/river/creek.js"></script>
+  <script src="../sdk/v2/river/beaver.js"></script>
+  <script src="../sdk/v2/scenes/alpriver.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="../sdk/v2/scenes/pine.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "beaver-weave",
+      "title": "비버 댐",
+      "description": "비버가 강물에 떠밀리기 전에 가지를 기둥 사이에 끼워 주세요. 진흙으로 물이 새는 곳을 막아 저수지를 채웁니다.",
+      "creator": "collin",
+      "genre": "3D beaver dam",
+      "clearCondition": "가지를 엮어 저수율 88% 달성",
+      "failCondition": "댐 붕괴 또는 시간 초과",
+      "controls": "드래그로 가지 끼우기, 탭으로 진흙 메우기",
+      "estimatedSeconds": 48,
+      "caption": "WILLOW　/　LODGE",
+      "keys": "스페이스를 누른 채 방향키　짧게 눌러 메우기",
+      "win": "비버의 저수지",
+      "tip": "가지가 강물에 밀립니다. 좌우로 밀어 홈에 맞추고 청록색으로 변하면 놓으세요. 물이 샐 때는 먼저 틈을 막으세요.",
+      "brief": "비버와 함께 나뭇가지를 엮어 강물을 가두세요.",
+      "instruction": "위를 향해 끌어 밝은 틈에 가지를 끼우세요. 고정되면 손을 놓고, 물이 새면 짧게 탭해 진흙을 바르세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

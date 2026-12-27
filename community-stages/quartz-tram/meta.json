@@ -1,0 +1,16 @@
+{
+  "id": "quartz-tram",
+  "title": "석영 광차",
+  "description": "협곡을 달리는 광차의 선로를 좌우로 전환하세요. 끊긴 다리와 바위벽을 피하고 낮은 들보 아래로 몸을 숙이세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D minecart switch",
+  "clearCondition": "갈림길 5개와 들보 5개를 통과해 금고 진입",
+  "failCondition": "선로 추락, 장애물 충돌 또는 시간 초과",
+  "controls": "탭해 좌우 선로 전환 · 길게 눌러 숙이기",
+  "estimatedSeconds": 36,
+  "supportsPortrait": true
+}

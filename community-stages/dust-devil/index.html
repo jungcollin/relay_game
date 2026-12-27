@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>용오름</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <style>:root{--accent:#9dfc7c;--title:10.00vw;--ink:#101c29;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="용오름">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 좌우로 원의 크기 조절, 아래로 끌어 감속. ← → 반경 조절 · Space 감속. 고원 위에 착륙하면 클리어. 핵에 휩쓸리거나 실속·착륙 실패 시 종료.</p>
+    <canvas id="game" tabindex="0" aria-label="용오름" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"좌우로 조금씩 끌어 초록 띠에 맞춰요"],[13,"흰 바늘을 보며 바깥쪽으로 보정해요"],[27,"돌풍이 오면 움직이는 초록 띠를 따라가요"],[44,"바람이 약해지면 원래 위치로 와요"],[64,"기류 안에 있으면 더 높이 올라가요"],[75,"15미터를 넘었어요"]],"end":80,"moves":[[0,0.5,0.5],[0,0.23545,0.35],[2,0.40756,0.35],[3,0.53897,0.35],[4,0.64122,0.35],[5,0.71001,0.35],[14,0.61052,0.35],[17,0.53304,0.35],[25,0.46322,0.35],[36,0.39419,0.35],[45,0.48214,0.35],[47,0.58397,0.35],[49,0.68127,0.35],[54,0.58626,0.35],[56,0.4862,0.35],[67,0.57123,0.35]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/air/nature.js"></script>
+  <script src="../sdk/v2/air/wings.js"></script>
+  <script src="../sdk/v2/scenes/badlands.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="../sdk/v2/scenes/sand.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "dust-devil",
+      "title": "용오름",
+      "description": "용오름 가장자리를 타고 상승하되 핵에 빨려 들지 마세요.",
+      "creator": "collin",
+      "genre": "3D vortex climb",
+      "clearCondition": "고원 위에 착륙하면 클리어",
+      "failCondition": "핵에 휩쓸리거나 실속·착륙 실패 시 종료",
+      "controls": "좌우로 원의 크기 조절, 아래로 끌어 감속",
+      "estimatedSeconds": 44,
+      "caption": "Vortex　/　Microlight",
+      "keys": "← → 반경 조절 · Space 감속",
+      "win": "고원 착륙",
+      "tip": "핵은 왼쪽에 있어요. 가장자리에서 돌풍을 견디고 착륙 직전 감속하세요.",
+      "brief": "용오름 가장자리를 타고 35 m까지 오른 뒤 고원에 착륙하세요.",
+      "instruction": "좌우로 끌어 반경을 초록 구간에 맞추세요. 활주로가 가까워지면 아래로 끌어 감속하세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

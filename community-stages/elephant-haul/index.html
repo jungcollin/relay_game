@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>코끼리 견재</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#fff066;--title:6.33vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="코끼리 견재">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 좌우로 끌어 이동, 꾹 눌러 멈추고 짐 내리기. ← → 조향　스페이스 길게 정지. 세 적재장에 통나무 한 개씩 내려놓기. 시설물 충돌, 적재장 통과 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="코끼리 견재" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"오른쪽으로 끌어 첫 굽이를 돌아요"],[13,"길 한가운데를 따라가요"],[29,"통나무가 흔들리면 조금씩 방향을 바꿔요"],[48,"길이 꺾이는 쪽으로 조금씩 끌어요"],[85,"도착하면 손을 뗐다가 길게 눌러요"],[95,"흔들림이 멎을 때까지 잡고 있어요"],[106,"통나무를 내려놓았어요"]],"end":111,"moves":[[0,0.5,0.5],[0,0.57182,0.5],[1,0.57678,0.5],[2,0.58044,0.5],[3,0.58312,0.5],[4,0.58508,0.5],[5,0.58651,0.5],[6,0.58754,0.5],[7,0.58826,0.5],[8,0.58873,0.5],[9,0.58901,0.5],[10,0.58912,0.5],[11,0.58909,0.5],[12,0.58891,0.5],[13,0.58862,0.5],[14,0.5882,0.5],[15,0.58766,0.5],[16,0.58701,0.5],[17,0.58624,0.5],[18,0.58535,0.5],[19,0.58435,0.5],[20,0.58322,0.5],[21,0.58198,0.5],[22,0.58062,0.5],[23,0.57913,0.5],[24,0.57752,0.5],[25,0.5758,0.5],[26,0.57165,0.5],[27,0.56513,0.5],[28,0.55843,0.5],[29,0.55162,0.5],[30,0.54478,0.5],[31,0.53798,0.5],[32,0.53126,0.5],[33,0.52467,0.5],[34,0.51825,0.5],[35,0.51203,0.5],[36,0.50604,0.5],[37,0.5003,0.5],[38,0.49484,0.5],[39,0.48966,0.5],[40,0.48477,0.5],[41,0.48017,0.5],[42,0.47588,0.5],[43,0.47188,0.5],[44,0.46817,0.5],[45,0.46475,0.5],[46,0.46161,0.5],[47,0.45874,0.5],[48,0.45612,0.5],[49,0.45376,0.5],[50,0.45163,0.5],[51,0.44973,0.5],[52,0.44804,0.5],[53,0.44656,0.5],[54,0.44526,0.5],[55,0.44414,0.5],[56,0.4432,0.5],[57,0.4424,0.5],[58,0.44176,0.5],[59,0.44124,0.5],[60,0.44085,0.5],[61,0.44058,0.5],[62,0.4404,0.5],[63,0.44032,0.5],[64,0.44031,0.5],[65,0.44038,0.5],[66,0.44051,0.5],[67,0.44069,0.5],[68,0.44091,0.5],[69,0.44117,0.5],[70,0.44144,0.5],[71,0.44174,0.5],[72,0.44204,0.5],[73,0.44233,0.5],[74,0.44262,0.5],[75,0.44289,0.5],[76,0.44314,0.5],[77,0.44335,0.5],[78,0.44353,0.5],[79,0.44367,0.5],[80,0.44376,0.5],[81,0.4438,0.5],[82,0.44378,0.5],[83,0.44371,0.5],[84,0.44359,0.5],[85,0.4434,0.5],[86,0.44315,0.5],[87,0.44284,0.5],[88,0.44247,0.5],[89,0.44205,0.5],[90,0.44157,0.5],[91,0.44104,0.5],[92,0.44047,0.5],[93],[93,0.44047,0.5],[106]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/builder/palm.js"></script>
+  <script src="../sdk/v2/scenes/jungle.js"></script>
+  <script src="../sdk/v2/scenes/sand.js"></script>
+  <script src="../sdk/v2/scenes/pasture.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "elephant-haul",
+      "title": "코끼리 견재",
+      "description": "야자수 숲의 굽은 임도를 따라 원목을 옮기세요. 통나무 뒷부분의 움직임까지 살피며 적재장 정지선에 맞춰 속도를 줄이세요.",
+      "creator": "collin",
+      "genre": "3D elephant logging",
+      "clearCondition": "세 적재장에 통나무 한 개씩 내려놓기",
+      "failCondition": "시설물 충돌, 적재장 통과 또는 시간 초과",
+      "controls": "좌우로 끌어 이동, 꾹 눌러 멈추고 짐 내리기",
+      "estimatedSeconds": 50,
+      "caption": "TEAK　/　LOGGING CAMP",
+      "keys": "← → 조향　스페이스 길게 정지",
+      "win": "수송 완료",
+      "tip": "모퉁이에서 급히 꺾으면 긴 통나무의 뒤가 옆으로 휩쓸립니다. 선이 가까워지면 길 가운데에서 미리 멈추세요.",
+      "brief": "코끼리를 이끌고 세 적재장에 통나무를 하나씩 내리세요.",
+      "instruction": "좌우로 조금씩 끌어 길을 따라가세요. 노란 정지선 앞에서 손을 뗐다 꾹 눌러 코끼리를 세우고 뒤의 통나무가 멎을 때까지 기다리세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

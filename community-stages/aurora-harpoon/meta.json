@@ -1,0 +1,16 @@
+{
+  "id": "aurora-harpoon",
+  "title": "극광 작살",
+  "description": "오로라가 비치는 유빙에서 서펀트의 파도 타는 움직임을 읽고 작살의 비행 시간만큼 앞을 겨누세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D lead-shot hunt",
+  "clearCondition": "서펀트 머리 6회 명중",
+  "failCondition": "5회 빗나가거나 서펀트와 충돌",
+  "controls": "꾹 누르고 끌어 조준, 놓아 발사",
+  "estimatedSeconds": 44,
+  "supportsPortrait": true
+}

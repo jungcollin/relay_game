@@ -1,0 +1,16 @@
+{
+  "id": "seed-cannon",
+  "title": "절벽 파종",
+  "description": "떠다니는 절벽을 따라 올라가는 파종기입니다. 다음 화단의 위치를 내다보고 씨앗을 쏴 하늘 정원을 피우세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D ballistic planting",
+  "clearCondition": "움직이는 화단 7곳에 씨앗 심기",
+  "failCondition": "5번 빗나가거나 38초 초과",
+  "controls": "드래그로 각도와 힘 조절 · 놓아 발사",
+  "estimatedSeconds": 38,
+  "supportsPortrait": true
+}

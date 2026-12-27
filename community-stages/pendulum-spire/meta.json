@@ -1,0 +1,16 @@
+{
+  "id": "pendulum-spire",
+  "title": "시계탑 강하",
+  "description": "시계탑 꼭대기에서 로프를 타고 하강합니다. 움직이는 진자와 회전하는 톱니를 피해 빈틈의 고리를 통과해 보세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D clocktower rappel",
+  "clearCondition": "시계탑 바닥에 착지",
+  "failCondition": "톱니 · 진자 충돌 또는 시간 초과",
+  "controls": "좌우로 끌어 흔들기, 아래로 당겨 가속",
+  "estimatedSeconds": 38,
+  "supportsPortrait": true
+}

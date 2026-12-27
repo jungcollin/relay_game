@@ -1,0 +1,16 @@
+{
+  "id": "suspension-sag",
+  "title": "현수 케이블",
+  "description": "주탑 사이 케이블의 두 끝을 감고 풀어 늘어진 곡선을 맞추세요. 상판이 올라올 때마다 장력이 바뀝니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D cable spinning",
+  "clearCondition": "하중 4단계에서 목표 곡선 유지",
+  "failCondition": "주탑 전도, 케이블 파단 또는 시간 초과",
+  "controls": "화면 양쪽에서 각각 위아래로 끌어 줄 길이 조절",
+  "estimatedSeconds": 50,
+  "supportsPortrait": true
+}

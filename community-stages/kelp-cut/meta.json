@@ -1,0 +1,16 @@
+{
+  "id": "kelp-cut",
+  "title": "다시마 채취",
+  "description": "바위에 뿌리를 내린 다시마를 배 위에서 수확하세요. 줄기와 배의 움직임을 맞추고 낫이 바위에 닿기 전에 당겨야 합니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D kelp harvest",
+  "clearCondition": "다시마 8줄기 수확",
+  "failCondition": "프로펠러 얽힘, 낫 분실 또는 시간 초과",
+  "controls": "좌우로 끌어 이동, 꾹 눌러 낫을 내리고 떼어 수확",
+  "estimatedSeconds": 48,
+  "supportsPortrait": true
+}

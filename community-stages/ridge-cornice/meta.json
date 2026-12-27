@@ -1,0 +1,16 @@
+{
+  "id": "ridge-cornice",
+  "title": "코니스 능선",
+  "description": "바람에 몸이 흔들리는 칼날 능선에서 얇은 눈을 피하세요. 깃발마다 탐침을 꽂으면 단단한 쪽이 드러납니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D cornice travel",
+  "clearCondition": "능선 여덟 구간을 건너 대피소 도착",
+  "failCondition": "눈 붕괴, 추락 또는 시간 초과",
+  "controls": "탭으로 지반 확인, 끌어서 이동",
+  "estimatedSeconds": 50,
+  "supportsPortrait": true
+}

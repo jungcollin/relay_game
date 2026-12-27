@@ -1,0 +1,16 @@
+{
+  "id": "treasure-dive",
+  "title": "보물 잠수",
+  "description": "수몰된 도시에서 기둥 사이를 누비며 보물을 회수하세요. 해파리를 피하고 남은 산소로 수면까지 올라와야 합니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "Oxygen management",
+  "clearCondition": "보물 5개를 싣고 수면 귀환",
+  "failCondition": "산소 고갈 또는 시간 초과",
+  "controls": "끌어서 잠수 방향 조절, 떼면 감속",
+  "estimatedSeconds": 55,
+  "supportsPortrait": true
+}

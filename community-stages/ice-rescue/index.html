@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>빙판 구조</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffb83d;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="빙판 구조">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 끌어 접근, 탭해 투척, 누르고 떼어 견인. 방향키 이동　스페이스 던지기·길게 누르기. 얼음 구멍의 두 사람 구조. 얼음 붕괴, 구조 지연 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="빙판 구조" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"오른쪽 위로 밀어 구조하러 가요"],[22,"거리가 줄어드는지 확인해요"],[37,"가까워지면 손을 떼고 탭해 줄을 던져요"],[49,"연결되면 눌렀다 떼며 천천히 당겨요"]],"end":70,"moves":[[0,0.5,0.5],[0,0.54856,0.29261],[41],[42,0.48,0.55],[42],[50,0.48,0.55]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/frost/ice.js"></script>
+  <script src="../sdk/v2/sea/pack.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/sea/spray.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/scenes/aurora.js"></script>
+  <script src="../sdk/v2/scenes/glacier.js"></script>
+  <script src="../sdk/v2/scenes/floe.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "ice-rescue",
+      "title": "빙판 구조",
+      "description": "오로라 아래 갈라지는 호수를 건너 슬링을 던지고 얼음이 버티는 만큼만 힘을 주어 두 사람을 구조하세요.",
+      "creator": "collin",
+      "genre": "3D ice rescue",
+      "clearCondition": "얼음 구멍의 두 사람 구조",
+      "failCondition": "얼음 붕괴, 구조 지연 또는 시간 초과",
+      "controls": "끌어 접근, 탭해 투척, 누르고 떼어 견인",
+      "estimatedSeconds": 48,
+      "caption": "RESCUE　/　NORTH LAKE",
+      "keys": "방향키 이동　스페이스 던지기·길게 누르기",
+      "win": "두 사람 모두 구조",
+      "tip": "얼음 구멍 가장자리는 약합니다. 3~4 m 떨어져서 던지고 당기다 쉬기를 반복하세요.",
+      "brief": "빙판이 무너지기 전에 두 사람을 건져 올리세요.",
+      "instruction": "끌어서 접근하고 노란 선에 도착하면 손을 뗐다가 탭해 슬링을 던지세요. 길게 눌러 당기고 균열이 커지면 놓으세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

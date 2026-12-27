@@ -1,0 +1,16 @@
+{
+  "id": "spark-fuse",
+  "title": "도화선",
+  "description": "폐광 깊숙이 달리는 불씨를 따라가며 매번 달라지는 14개 갈림쇠와 빠르게 타들어 가는 도화선을 다루세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D fuse routing",
+  "clearCondition": "도화선을 이어 폭약 4개 기폭",
+  "failCondition": "잘못된 갈림 3회 또는 시간 초과",
+  "controls": "탭으로 다음 갈림 전환 · 길게 눌러 감속",
+  "estimatedSeconds": 54,
+  "supportsPortrait": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "indigo-vat",
+  "title": "쪽물",
+  "description": "물에서 꺼낸 초록색 천이 바람에 닿아 쪽빛으로 변합니다. 색상 견본을 따라 담그는 깊이와 산화 시점을 맞춰 네 폭을 염색하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D indigo dyeing",
+  "clearCondition": "목표 농도에 맞춘 천 4폭",
+  "failCondition": "과침지 · 산화 중 재침지 2회 · 48초 초과",
+  "controls": "꾹 눌러 천 담그기, 손을 떼어 말리기",
+  "estimatedSeconds": 48,
+  "supportsPortrait": true
+}

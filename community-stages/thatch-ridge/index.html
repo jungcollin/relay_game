@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>이엉 지붕</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffdc70;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="이엉 지붕">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 좌우 드래그로 펼치기 · 길게 눌러 고정 · 탭해 묶기. ← → 펼치기 · 스페이스로 누르거나 묶기. 이엉 6줄을 용마루까지 묶기. 돌풍에 이엉이 벗겨지거나 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="이엉 지붕" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"오른쪽으로 끌어 짚을 펼쳐요"],[10,"바람이 불면 놓고 제자리에서 꾹 눌러요"],[22,"바람이 멎으면 다시 옆으로 펼쳐요"],[35,"끝에서 짧게 탭해 묶어요"]],"end":44,"moves":[[0,0.5,0.5],[0,0.784,0.5],[1,0.784,0.5],[2,0.784,0.5],[3,0.784,0.5],[4,0.784,0.5],[5,0.784,0.5],[6,0.784,0.5],[7,0.784,0.5],[8,0.784,0.5],[9,0.784,0.5],[10,0.784,0.5],[11,0.784,0.5],[12],[12,0.5,0.551],[24,0.784,0.5],[25,0.784,0.5],[26,0.784,0.5],[27,0.784,0.5],[28,0.784,0.5],[29,0.784,0.5],[30,0.784,0.5],[31,0.784,0.5],[32,0.784,0.5],[33,0.784,0.5],[34,0.784,0.5],[35,0.784,0.5],[36,0.784,0.5],[37,0.784,0.5],[38],[38,0.48,0.55],[38]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/farm/pasture.js"></script>
+  <script src="../sdk/v2/scenes/oldtown.js"></script>
+  <script src="../sdk/v2/scenes/pasture.js"></script>
+  <script src="../sdk/v2/scenes/oak.js"></script>
+  <script src="../sdk/v2/scenes/straw.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "thatch-ridge",
+      "title": "이엉 지붕",
+      "description": "처마에서 용마루까지 이엉을 번갈아 펼치고, 돌풍에 맞서 짚단이 벗겨지지 않도록 눌러 묶으세요.",
+      "creator": "collin",
+      "genre": "3D thatching",
+      "clearCondition": "이엉 6줄을 용마루까지 묶기",
+      "failCondition": "돌풍에 이엉이 벗겨지거나 시간 초과",
+      "controls": "좌우 드래그로 펼치기 · 길게 눌러 고정 · 탭해 묶기",
+      "estimatedSeconds": 48,
+      "caption": "THATCHING　/　ROOF RIDGE",
+      "keys": "← → 펼치기 · 스페이스로 누르거나 묶기",
+      "win": "지붕 완성",
+      "tip": "짚을 깔수록 가장자리가 느슨해집니다. 바람이 강할 때는 꾹 눌러 겹침을 늘리고, 잦아들면 손을 뗀 뒤 한 번 더 누르세요.",
+      "brief": "여섯 줄의 이엉을 겹쳐 용마루까지 덮으세요.",
+      "instruction": "화살표 쪽으로 끌어 짚을 펼치세요. 바람이 거세면 놓았다가 제자리를 꾹 눌러 짚을 잡고, 잦아들면 탭해서 묶으세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

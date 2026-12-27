@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>거미줄 보행</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#9dffee;--title:6.33vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="거미줄 보행">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 드래그 이동 · 제자리에서 길게 눌러 진동 억제. 방향키 이동 · 멈춰서 스페이스로 진동 낮추기. 거미줄 중심에 도착. 진동 100%로 실이 끊기거나 36초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="거미줄 보행" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"가운데 꽃으로 끌어가요"],[12,"이슬에 닿으면 흔들림이 줄어요"],[22,"돌풍이 오기 전에 중앙에서 멈춰요"],[28,"움직이지 말고 꾹 눌러 바람을 버텨요"],[40,"돌풍이 지나가면 다시 움직여요"]],"end":50,"moves":[[0,0.5,0.5],[0,0.58664,0.41258],[1,0.58664,0.41258],[2,0.58665,0.41258],[3,0.58665,0.41258],[4,0.58665,0.41258],[5,0.58665,0.41258],[6,0.58665,0.41258],[7,0.58665,0.41258],[8,0.58665,0.41258],[9,0.58665,0.41258],[10,0.58666,0.41258],[11,0.58666,0.41259],[12,0.58666,0.41259],[13,0.57596,0.42338],[14,0.55802,0.44149],[15,0.39192,0.42113],[16,0.3873,0.42337],[17,0.38595,0.42405],[18,0.38553,0.42427],[19,0.38538,0.42435],[20,0.38533,0.42437],[21,0.38531,0.42439],[22,0.40904,0.44005],[23,0.43171,0.45499],[24,0.37784,0.42848],[25,0.37763,0.42861],[26,0.37757,0.42864],[27,0.37755,0.42865],[28,0.5,0.5],[29,0.5,0.5],[30,0.5,0.5],[31,0.5,0.5],[32,0.5,0.5],[33,0.5,0.5],[34,0.5,0.5],[35,0.5,0.5],[36,0.5,0.5],[37,0.5,0.5],[38,0.5,0.5],[39,0.5,0.5],[40,0.5,0.5],[41,0.5,0.5],[42,0.5,0.5],[43,0.5,0.5],[44,0.5,0.5],[45,0.5,0.5],[46,0.5,0.5],[47,0.5,0.5],[48,0.37754,0.42866],[49,0.37754,0.42866]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/grove/legs.js"></script>
+  <script src="../sdk/v2/grove/glint.js"></script>
+  <script src="../sdk/v2/scenes/gloaming.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "spider-silk",
+      "title": "거미줄 보행",
+      "description": "달빛 숲에 걸린 은빛 거미줄을 걸어 중심으로 향하세요. 발을 딛을 때마다 퍼지는 진동을 억누르고 이슬을 모으세요.",
+      "creator": "collin",
+      "genre": "3D web walking",
+      "clearCondition": "거미줄 중심에 도착",
+      "failCondition": "진동 100%로 실이 끊기거나 36초 초과",
+      "controls": "드래그 이동 · 제자리에서 길게 눌러 진동 억제",
+      "estimatedSeconds": 36,
+      "caption": "DEWPOINT　/　NIGHT WEAVER",
+      "keys": "방향키 이동 · 멈춰서 스페이스로 진동 낮추기",
+      "win": "중심에 무사히 도착했어요",
+      "tip": "붉은 가시에 닿으면 진동이 급히 올라가요. 돌풍 전에 멈춰 꾹 누르고, 푸른 이슬을 모아 거미줄을 진정시키세요.",
+      "brief": "진동을 낮추며 거미줄 한가운데로 가세요.",
+      "instruction": "드래그해 걷고 손가락을 시작점에 두고 누르면 진동이 줄어요. 붉은 가시와 돌풍을 조심하세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

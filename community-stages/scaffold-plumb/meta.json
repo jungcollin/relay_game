@@ -1,0 +1,16 @@
+{
+  "id": "scaffold-plumb",
+  "title": "비계 수직",
+  "description": "외벽의 비계에서 몸의 무게로 강풍에 맞서세요. 양쪽 결속구를 잠그고 사다리로 다섯 층을 오르세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D scaffolding",
+  "clearCondition": "비계 양쪽을 고정하며 처마까지 5층 오르기",
+  "failCondition": "과도한 기울기, 미고정 등반 또는 시간 초과",
+  "controls": "좌우 드래그 이동 · 탭으로 고정 · 위로 등반",
+  "estimatedSeconds": 50,
+  "supportsPortrait": true
+}

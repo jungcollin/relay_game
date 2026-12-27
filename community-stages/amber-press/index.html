@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>호박 압착</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffc96d;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="호박 압착">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 길게 눌러 호박 다지기, 손을 떼어 틀 열기. 스페이스로 압착 · 떼어 압력 해제. 호박 네 알 굳히고 틀 열기. 균열 · 송진 냉각 · 36초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="호박 압착" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"꾹 누르면 압력이 올라가요"],[13,"눌렀다 떼며 초록 띠를 따라가요"],[37,"굳었다는 신호가 뜨면 손을 완전히 떼요"],[48,"한 알 완성!"]],"end":53,"moves":[[5,0.5,0.5],[15],[16,0.5,0.5],[17],[18,0.5,0.5],[19],[20,0.5,0.5],[22],[23,0.5,0.5],[25],[26,0.5,0.5],[27],[28,0.5,0.5],[30],[31,0.5,0.5],[33],[34,0.5,0.5],[35],[36,0.5,0.5],[38],[39,0.5,0.5],[40]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/clockwork/dial.js"></script>
+  <script src="../sdk/v2/lab/readout.js"></script>
+  <script src="../sdk/v2/scenes/forge.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "amber-press",
+      "title": "호박 압착",
+      "description": "잎과 꽃, 곤충을 따뜻한 송진에 가두세요. 굳어 가는 모양에 따라 달라지는 압력을 읽고, 적당한 시점에 틀을 들어 올립니다.",
+      "creator": "collin",
+      "genre": "3D resin pressing",
+      "clearCondition": "호박 네 알 굳히고 틀 열기",
+      "failCondition": "균열 · 송진 냉각 · 36초 초과",
+      "controls": "길게 눌러 호박 다지기, 손을 떼어 틀 열기",
+      "estimatedSeconds": 36,
+      "caption": "GILDED FOREST　/　AMBER",
+      "keys": "스페이스로 압착 · 떼어 압력 해제",
+      "win": "숲의 기억을 담았어요",
+      "tip": "압력이 너무 높으면 호박이 깨집니다. 송진이 굳기 전에 너무 오래 쉬면 식어 버려요.",
+      "brief": "숲의 조각을 호박 네 알에 봉인하세요.",
+      "instruction": "길게 눌러 압력을 올리고 손을 떼어 낮추세요. 초록 구간을 따라가다 굳으면 손을 완전히 놓으세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

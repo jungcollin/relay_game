@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>프리즘 반사</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#b3d6ff;--title:6.33vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="프리즘 반사">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 좌우 드래그로 프리즘 회전. ← → 회전 · 빛이 닿으면 멈추기. 성소 핵 3개 점등. 공허 누출 3회 또는 40초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="프리즘 반사" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"왼쪽으로 끌어 다음 고리에 빛을 넣어요"],[10,"손을 떼고 빛이 이어질 때까지 기다려요"],[20,"다음 프리즘은 오른쪽으로 돌려요"]],"end":35,"moves":[[5,0.5,0.5],[6,0.43,0.5],[7,0.33,0.49],[8,0.21,0.482],[9,0.09727,0.474],[10],[21,0.5,0.5],[22,0.55,0.5],[23,0.62,0.5],[24,0.74,0.49],[25,0.82033,0.474],[26]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/lab/ray.js"></script>
+  <script src="../sdk/v2/scenes/umbra.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "prism-bounce",
+      "title": "프리즘 반사",
+      "description": "별의 심장까지 반사광을 이으세요. 세 별자리를 따라 프리즘을 돌리며 빛을 가로채는 소용돌이를 통과합니다.",
+      "creator": "collin",
+      "genre": "3D laser prism",
+      "clearCondition": "성소 핵 3개 점등",
+      "failCondition": "공허 누출 3회 또는 40초 초과",
+      "controls": "좌우 드래그로 프리즘 회전",
+      "estimatedSeconds": 40,
+      "caption": "STAR VAULT　/　PRISMATIC",
+      "keys": "← → 회전 · 빛이 닿으면 멈추기",
+      "win": "세 성소에 빛이 돌아왔어요",
+      "tip": "붉은 소용돌이에 빛이 머물면 에너지가 샙니다. 화살표 방향으로 끌고 고리가 차오를 때 손을 놓으세요.",
+      "brief": "프리즘 네 개를 거쳐 성소 핵 세 곳을 밝히세요.",
+      "instruction": "좌우로 끌어 밝은 프리즘을 돌리세요. 다음 고리에 빛이 잠시 머무르면 연결됩니다. 붉은 소용돌이를 피하세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

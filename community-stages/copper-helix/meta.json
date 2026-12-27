@@ -1,0 +1,16 @@
+{
+  "id": "copper-helix",
+  "title": "구리 나선",
+  "description": "눈금에서 목표 속도를 고르면 구리선이 감깁니다. 한 바퀴마다 신호에 맞춰 고정하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D coil winding",
+  "clearCondition": "구리선 8바퀴 감기",
+  "failCondition": "고정 실수 3회 또는 36초 초과",
+  "controls": "아래 눈금의 초록 칸을 누른 뒤 ‘지금 고정’ 누르기",
+  "estimatedSeconds": 36,
+  "supportsPortrait": true
+}

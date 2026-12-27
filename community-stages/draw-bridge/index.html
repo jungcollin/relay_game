@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>도개교</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffcc5d;--title:10.00vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="도개교">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 길게 눌러 상승 · 놓아 하강 · 탭으로 잠금. Space 길게 눌러 상승 · 짧게 눌러 잠금. 배 4척과 마차 4대 통과. 통행 중 충돌, 무게추 폭주 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="도개교" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"화면을 길게 눌러 다리를 올려요"],[17,"배가 지나가는 동안 계속 누르고 있어요"],[43,"다 지나면 손을 떼어 다리를 내려요"],[60,"끝까지 내려오면 한 번 탭해 잠가요"]],"end":73,"moves":[[0,0.5,0.5],[47],[64,0.48,0.55],[64]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/rigid.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/sea/boat.js"></script>
+  <script src="../sdk/v2/sea/ship.js"></script>
+  <script src="../sdk/v2/river/hydro.js"></script>
+  <script src="../sdk/v2/river/towpath.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/river/cart.js"></script>
+  <script src="../sdk/v2/river/horse.js"></script>
+  <script src="../sdk/v2/scenes/locktown.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "draw-bridge",
+      "title": "도개교",
+      "description": "배의 기적과 마차의 접근을 살피며 도개교를 조작하세요. 무게추가 따라올 틈을 두고 들어 올린 뒤 다리를 내려 마차 길을 고정하세요.",
+      "creator": "collin",
+      "genre": "3D bascule bridge",
+      "clearCondition": "배 4척과 마차 4대 통과",
+      "failCondition": "통행 중 충돌, 무게추 폭주 또는 시간 초과",
+      "controls": "길게 눌러 상승 · 놓아 하강 · 탭으로 잠금",
+      "estimatedSeconds": 52,
+      "caption": "BASCULE　/　PORT TRAFFIC",
+      "keys": "Space 길게 눌러 상승 · 짧게 눌러 잠금",
+      "win": "수륙 통행 완료",
+      "tip": "무게추 눈금이 끝에 닿지 않도록 잠깐씩 쉬면서 올리세요. 마차가 떠나면 잠금이 풀립니다.",
+      "brief": "화물선 네 척과 마차 네 대를 차례로 보내세요.",
+      "instruction": "누르면 다리가 올라가고 손을 떼면 내려옵니다. 배가 지나간 뒤 다리를 내려 탭으로 잠그세요. 무게추가 늦으면 잠깐 손을 떼세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

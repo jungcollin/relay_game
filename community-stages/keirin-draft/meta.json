@@ -1,0 +1,16 @@
+{
+  "id": "keirin-draft",
+  "title": "케이린",
+  "description": "경사진 벨로드롬 두 바퀴. 앞선 선수 뒤에서 힘을 비축하고 추월할 길을 찾으세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D keirin",
+  "clearCondition": "두 바퀴를 달려 1위로 완주",
+  "failCondition": "휠 접촉, 페이서 추월 또는 1위 실패",
+  "controls": "좌우로 끌어 자리 잡기, 꾹 눌러 가속",
+  "estimatedSeconds": 34,
+  "supportsPortrait": true
+}

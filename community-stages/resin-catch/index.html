@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>송진 받기</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffd56e;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="송진 받기">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 드래그로 촛대 틀 이동. ← → 틀 이동 · 숫자 1~4 주둥이 선택. 송진 9방울 받기. 5방울을 흘리거나 36초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="송진 받기" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"첫 방울이 떨어질 2번 아래로 옮겨요"],[12,"방울이 틀에 들어올 때까지 기다려요"],[23,"3번 주둥이 아래로 틀을 끌어요"],[36,"중앙에서 받아야 흘리지 않아요"]],"end":46,"moves":[[4,0.5,0.5],[4,0.39446,0.713],[27,0.60554,0.713]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/grove/glint.js"></script>
+  <script src="../sdk/v2/city/blaze.js"></script>
+  <script src="../sdk/v2/clockwork/dial.js"></script>
+  <script src="../sdk/v2/scenes/distillery.js"></script>
+  <script src="../sdk/v2/scenes/pinebark.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "resin-catch",
+      "title": "송진 받기",
+      "description": "솔 향 가득한 공방에서 금빛 송진을 받아 초를 만드세요. 무거워지는 촛대 틀을 움직여 방울을 정확히 담으세요.",
+      "creator": "collin",
+      "genre": "3D drip catch",
+      "clearCondition": "송진 9방울 받기",
+      "failCondition": "5방울을 흘리거나 36초 초과",
+      "controls": "드래그로 촛대 틀 이동",
+      "estimatedSeconds": 36,
+      "caption": "AMBERLIGHT　/　CANDLE WORKS",
+      "keys": "← → 틀 이동 · 숫자 1~4 주둥이 선택",
+      "win": "아홉 방울로 촛불을 밝혔어요",
+      "tip": "주둥이에서 송진이 맺히면 미리 이동하세요. 틀이 무거워질수록 제자리에 멈추기까지 시간이 더 걸려요.",
+      "brief": "송진 아홉 방울을 받아 초에 불을 붙이세요.",
+      "instruction": "불이 켜진 주둥이 아래로 틀을 드래그하세요. 방울이 닿기 전에 멈추면 연속 점수가 올라요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

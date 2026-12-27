@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>자기부상 분기</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <link rel="stylesheet" href="../sdk/v2/space/lock.css">
+  <style>:root{--accent:#7bffef;--title:5.43vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="자기부상 분기">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 좌우 탭으로 분기 · 가속 길게 누르기 · 떼어 감속. ← → 분기 · ↑ 또는 스페이스 가속. 5개 분기를 지정 속도로 통과하고 중앙역 정차. 분기 오류, 속도 이탈 또는 제한 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="자기부상 분기" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"표시된 왼쪽 선로 버튼을 눌러요"],[8,"가속을 놓아 속도를 조절해요"],[20,"꾹 눌렀다 떼며 초록 칸을 유지해요"],[51,"갈림길까지 속도를 맞춰 가요"],[75,"통과하면 다음 선로를 골라요"]],"end":84,"moves":[[0,0],[0],[1,1],[14],[22,1],[27],[36,1],[42],[52,1],[58],[68,1],[74],[78,2],[78],[79,1]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/city/towers.js"></script>
+  <script src="../sdk/v2/scenes/metro.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "maglev-switch",
+      "title": "자기부상 분기",
+      "description": "야간 급행 자기부상 열차의 선로와 속도를 조절해 마천루 사이의 고가 분기 다섯 곳을 통과하세요.",
+      "creator": "collin",
+      "genre": "3D maglev junction",
+      "clearCondition": "5개 분기를 지정 속도로 통과하고 중앙역 정차",
+      "failCondition": "분기 오류, 속도 이탈 또는 제한 시간 초과",
+      "controls": "좌우 탭으로 분기 · 가속 길게 누르기 · 떼어 감속",
+      "estimatedSeconds": 48,
+      "caption": "AIRLINK　/　CENTRAL EXPRESS",
+      "keys": "← → 분기 · ↑ 또는 스페이스 가속",
+      "win": "중앙역 도착",
+      "tip": "분기 전에 방향부터 결정하고 속도를 맞추세요. 마지막 분기를 넘으면 손을 떼고 정차하세요.",
+      "brief": "다섯 번 분기한 뒤 중앙역에 감속 진입하세요.",
+      "instruction": "화살표로 선로를 고르고 가속을 길게 누르세요. 손을 떼면 감속합니다. 분기점을 지날 때마다 속도계의 밝은 구간에 맞추세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

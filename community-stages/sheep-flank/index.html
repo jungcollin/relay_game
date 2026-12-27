@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>양몰이</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffcd52;--title:10.00vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="양몰이">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 좌우로 끌어 목양견 이동 · 탭으로 앉히기. ← → 개 이동 · Space 앉아. 양 12마리 모두 우리에 도착. 양 떼 분리, 절벽 이탈 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="양몰이" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"목양견을 왼쪽 깃발 쪽으로 끌어요"],[13,"깃발이 가까워지면 멈출 준비를 해요"],[20,"손을 떼고 한 번 탭해 앉혀요"],[27,"그대로 기다리면 양이 모여요"]],"end":41,"moves":[[0,0.5,0.5],[0,0.33361,0.5],[22],[22,0.48,0.55],[22]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/farm/flock.js"></script>
+  <script src="../sdk/v2/farm/pasture.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/scenes/meadow.js"></script>
+  <script src="../sdk/v2/scenes/pasture.js"></script>
+  <script src="../sdk/v2/scenes/oak.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "sheep-flank",
+      "title": "양몰이",
+      "description": "두 목양견과 함께 세 울타리 사이로 양 떼를 이끄세요. 좁은 문에서는 속도를 줄여 흩어진 양들을 모으세요.",
+      "creator": "collin",
+      "genre": "3D sheepdog trial",
+      "clearCondition": "양 12마리 모두 우리에 도착",
+      "failCondition": "양 떼 분리, 절벽 이탈 또는 시간 초과",
+      "controls": "좌우로 끌어 목양견 이동 · 탭으로 앉히기",
+      "estimatedSeconds": 50,
+      "caption": "SHEPHERD　/　GREEN FOLD",
+      "keys": "← → 개 이동 · Space 앉아",
+      "win": "열두 마리 모두 귀가",
+      "tip": "선두가 깃발에 다가가면 한 번 탭하세요. 양들이 모여 있는 동안 두 번째 줄까지 천천히 지나갑니다.",
+      "brief": "두 목양견으로 양 열두 마리를 우리에 넣으세요.",
+      "instruction": "좌우로 끌어 양 떼를 빨간 깃발 사이로 모세요. 울타리 앞에서 한 번 탭하면 개들이 앉고 양들이 좁게 모입니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "id": "crystal-chime",
+  "title": "수정 풍경",
+  "description": "푸른 얼음 동굴에서 흔들리는 다섯 수정 풍경. 금빛 고리가 결정 끝에 닿을 때마다 두드려 공명을 일으키세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D crystal chimes",
+  "clearCondition": "빛나는 수정 8회 맞히기",
+  "failCondition": "틀린 수정 3회 또는 34초 초과",
+  "controls": "금빛으로 바뀌는 수정 탭",
+  "estimatedSeconds": 34,
+  "supportsPortrait": true
+}

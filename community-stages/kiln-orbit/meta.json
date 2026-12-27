@@ -1,0 +1,16 @@
+{
+  "id": "kiln-orbit",
+  "title": "가마 공전",
+  "description": "열두 구간을 고르게 익혀 달항아리 표면에 꽃무늬를 입히세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D kiln balance",
+  "clearCondition": "유약 균일도 100%면 클리어",
+  "failCondition": "유약이 흘러내리거나 타면 실패",
+  "controls": "좌우로 끌어 회전 속도 조절",
+  "estimatedSeconds": 40,
+  "supportsPortrait": true
+}

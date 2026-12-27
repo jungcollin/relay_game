@@ -1,0 +1,16 @@
+{
+  "id": "spider-silk",
+  "title": "거미줄 보행",
+  "description": "달빛 숲에 걸린 은빛 거미줄을 걸어 중심으로 향하세요. 발을 딛을 때마다 퍼지는 진동을 억누르고 이슬을 모으세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D web walking",
+  "clearCondition": "거미줄 중심에 도착",
+  "failCondition": "진동 100%로 실이 끊기거나 36초 초과",
+  "controls": "드래그 이동 · 제자리에서 길게 눌러 진동 억제",
+  "estimatedSeconds": 36,
+  "supportsPortrait": true
+}

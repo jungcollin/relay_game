@@ -1,0 +1,16 @@
+{
+  "id": "gear-mesh",
+  "title": "톱니 맞물림",
+  "description": "황동 태엽포로 시계탑의 축 다섯 개에 톱니를 쏘세요. 톱니 수와 도착할 순간의 회전 각도가 모두 맞아야 기계가 깨어납니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D gear assembly",
+  "clearCondition": "회전축 5개에 톱니 장착",
+  "failCondition": "4회 걸림 또는 36초 초과",
+  "controls": "축으로 끌어 조준 · 손 떼어 발사",
+  "estimatedSeconds": 36,
+  "supportsPortrait": true
+}

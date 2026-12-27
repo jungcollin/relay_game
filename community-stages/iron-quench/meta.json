@@ -1,0 +1,16 @@
+{
+  "id": "iron-quench",
+  "title": "수조 담금",
+  "description": "달군 톱니를 물에 담그고 두께에 맞게 식혀 기계에 장착하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D quench timing",
+  "clearCondition": "담금 6회면 클리어",
+  "failCondition": "톱니가 세 번 휘거나 시간 초과 시 실패",
+  "controls": "김이 오를 때 누르고 눈금에 맞춰 떼기",
+  "estimatedSeconds": 39,
+  "supportsPortrait": true
+}

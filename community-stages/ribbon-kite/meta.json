@@ -1,0 +1,16 @@
+{
+  "id": "ribbon-kite",
+  "title": "극광 연",
+  "description": "밤하늘을 가로지르는 연의 장력을 조절해 오로라 리본을 엮으세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D kite ribbons",
+  "clearCondition": "오로라 리본 6줄을 통과하면 클리어",
+  "failCondition": "연줄이 끊기거나 땅에 닿으면 실패",
+  "controls": "상하좌우로 끌어 연 조종, 손을 떼면 줄 풀기",
+  "estimatedSeconds": 35,
+  "supportsPortrait": true
+}

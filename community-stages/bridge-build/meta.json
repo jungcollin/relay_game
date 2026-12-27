@@ -1,0 +1,16 @@
+{
+  "id": "bridge-build",
+  "title": "다리 짓기",
+  "description": "도심의 야간 부교를 연결하고 운전대를 잡으세요. 맞은편 접합부는 강물에 밀리고 도로 위에는 옆바람이 붑니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "Length timing",
+  "clearCondition": "차량 5대를 건너보내기",
+  "failCondition": "차량 3대 추락 또는 시간 초과",
+  "controls": "꾹 눌러 다리 늘리기, 떼어 고정, 좌우로 차 이동",
+  "estimatedSeconds": 62,
+  "supportsPortrait": true
+}

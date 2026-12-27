@@ -1,0 +1,16 @@
+{
+  "id": "vacuum-jar",
+  "title": "진공종",
+  "description": "유리종 속의 푸른 결정을 말리세요. 새어드는 공기와 회전 펌프의 관성을 고려해 압력을 유지하고 유리의 균열을 막으세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D vacuum pump",
+  "clearCondition": "목표 구간에서 30초 유지",
+  "failCondition": "유리 균열 · 펌프 역류 · 시간 초과",
+  "controls": "길게 눌러 펌프 · 짧게 탭해 압력 해제",
+  "estimatedSeconds": 48,
+  "supportsPortrait": true
+}

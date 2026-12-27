@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>분광 슬릿</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <link rel="stylesheet" href="../sdk/v2/space/lock.css">
+  <style>:root{--accent:#94ddff;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="분광 슬릿">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 좌우로 각도 조절, 위아래로 틈 조절, 탭해 기록. ← → 프리즘　↑ ↓ 슬릿　스페이스 기록. 스펙트럼 선 6개 기록. 램프 소진 · 초점 상실 · 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="분광 슬릿" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"좌우로 끌어 흰 선과 색 선을 겹쳐요"],[9,"위아래로 폭을 맞추고 기록을 눌러요"],[19,"다음 색 선으로 다시 이동해요"],[29,"초점이 잡히면 기록!"]],"end":37,"moves":[[6,0.5,0.5],[6,0.45371,0.52113],[7,0.41711,0.53362],[8,0.39534,0.54024],[9,0.38523,0.54379],[12,0.37894,0.54655],[15],[15,0],[15],[21,0.5,0.5],[21,0.44927,0.47558],[22,0.40126,0.46029],[23,0.36051,0.45216],[24,0.33318,0.44794],[25,0.31947,0.44552],[27,0.31315,0.44329],[31],[31,0],[31]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/lab/readout.js"></script>
+  <script src="../sdk/v2/lab/ray.js"></script>
+  <script src="../sdk/v2/scenes/optics.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "spectro-slit",
+      "title": "분광 슬릿",
+      "description": "램프에서 나온 빛을 프리즘으로 가르고 분광기의 슬릿을 조절하세요. 흔들리는 빛을 따라가며 여섯 선을 초점에 담으세요.",
+      "creator": "collin",
+      "genre": "3D spectrograph",
+      "clearCondition": "스펙트럼 선 6개 기록",
+      "failCondition": "램프 소진 · 초점 상실 · 시간 초과",
+      "controls": "좌우로 각도 조절, 위아래로 틈 조절, 탭해 기록",
+      "estimatedSeconds": 48,
+      "caption": "OPTICAL BENCH　/　SPECTRUM",
+      "keys": "← → 프리즘　↑ ↓ 슬릿　스페이스 기록",
+      "win": "여섯 개의 선을 모두 읽었어요",
+      "tip": "램프가 흔들려 목표 위치가 조금씩 변합니다. 틈을 너무 넓히거나 좁히지 말고 기록 신호가 뜰 때 짧게 탭하세요.",
+      "brief": "여섯 개의 스펙트럼 선을 차례로 기록하세요.",
+      "instruction": "좌우로 끌어 흰 눈금을 목표 빛에 겹치고, 위아래로 슬릿을 조절해 초록 구간에 넣으세요. 선이 또렷해지면 기록하세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

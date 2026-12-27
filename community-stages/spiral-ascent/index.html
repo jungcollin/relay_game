@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>나선 계단</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#aefbe3;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="나선 계단">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 탭해 점프 · 좌우로 끌어 위치 조정. ← → 위치 조정　스페이스 점프. 나선 계단 14개 건너기. 추락 · 칼날 접촉 · 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="나선 계단" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"흰 선이 초록 칸 안일 때 뛰어요"],[12,"초록 칸에 다시 오면 한 번 눌러요"],[24,"착지하면 다음 신호에 또 뛰어요"]],"end":36,"moves":[[16,0.48,0.55],[16],[27,0.48,0.55],[27]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/clockwork/leap.js"></script>
+  <script src="../sdk/v2/builder/masonry.js"></script>
+  <script src="../sdk/v2/atelier/gears.js"></script>
+  <script src="../sdk/v2/scenes/nave.js"></script>
+  <script src="../sdk/v2/scenes/limestone.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "spiral-ascent",
+      "title": "나선 계단",
+      "description": "성당의 나선형 회랑이 회전합니다. 다음 발판이 돌아오는 박자를 읽고, 칼날이 휩쓰는 층을 건너 빛의 문에 도달하세요.",
+      "creator": "collin",
+      "genre": "3D rotating stairs",
+      "clearCondition": "나선 계단 14개 건너기",
+      "failCondition": "추락 · 칼날 접촉 · 시간 초과",
+      "controls": "탭해 점프 · 좌우로 끌어 위치 조정",
+      "estimatedSeconds": 38,
+      "caption": "AETHER　/　THE ROTUNDA",
+      "keys": "← → 위치 조정　스페이스 점프",
+      "win": "첨탑 정상에 올랐어요",
+      "tip": "계기판의 흰 점은 뛰어내릴 때 두 발판이 벌어진 거리입니다. 점이 오른쪽에 있으면 오른쪽으로 몸을 옮기세요.",
+      "brief": "회전하는 나선 계단 14개를 건너세요.",
+      "instruction": "초록 구간에서 탭해 뛰세요. 좌우로 끌면 발판에서 자리를 옮깁니다. 붉은 칼날이 도는 층은 착지 신호에 맞춰 바로 떠나세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

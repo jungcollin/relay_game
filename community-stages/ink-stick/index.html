@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>먹갈기</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffc768;--title:10.00vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="먹갈기">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 원형 드래그 · 탭으로 물 · 점 따라 쓰기. → 길게 갈기 · 스페이스로 물 · ↓ 길게 한 획씩. 먹을 갈고 永 다섯 획 완성. 먹이 너무 묽거나 갈라짐 · 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="먹갈기" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"왼쪽 벼루 안에 작은 원을 그려요"],[17,"물이 부족하면 잠깐 손을 떼요"],[22,"한 번 눌러 물을 더한 뒤 계속 갈아요"],[42,"걸쭉해지면 손을 떼고 종이로 옮겨요"],[49,"종이 위에 표시된 점을 이어요"]],"end":61,"moves":[[5,0.3386,0.52658],[6,0.29251,0.54439],[7,0.23283,0.54752],[8,0.17928,0.53496],[9,0.14953,0.51085],[10,0.15343,0.48315],[11,0.18968,0.46102],[12,0.2463,0.45177],[13,0.3046,0.45845],[14,0.34531,0.47886],[15,0.35498,0.50625],[16,0.33041,0.53158],[17,0.27973,0.54647],[18,0.21968,0.54601],[19,0.17009,0.53035],[20,0.14735,0.50467],[21,0.15897,0.47744],[22,0.20111,0.45766],[23,0.25986,0.45187],[24],[24,0.28,0.5],[24],[25,0.3386,0.52658],[26,0.29251,0.54439],[27,0.23283,0.54752],[28,0.17928,0.53496],[29,0.14953,0.51085],[30,0.15343,0.48315],[31,0.18968,0.46102],[32,0.2463,0.45177],[33,0.3046,0.45845],[34,0.34531,0.47886],[35,0.35498,0.50625],[36,0.33041,0.53158],[37,0.27973,0.54647],[38,0.21968,0.54601],[39,0.17009,0.53035],[40,0.14735,0.50467],[41,0.15897,0.47744],[42,0.20111,0.45766],[43,0.25986,0.45187],[44,0.31579,0.46198],[45],[45,0.28,0.5],[45],[46,0.3386,0.52658],[47,0.29251,0.54439],[48,0.23283,0.54752],[49],[50,0.65314,0.41137],[53,0.68886,0.4175],[56,0.73269,0.4301],[59],[60,0.60227,0.45941]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/clockwork/dial.js"></script>
+  <script src="../sdk/v2/scenes/threadhouse.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "ink-stick",
+      "title": "먹갈기",
+      "description": "벼루 위에서 원을 그리며 먹을 갈고 물로 점도를 맞추세요. 진한 먹이 준비되면 다섯 획을 차례대로 따라 써서 글자를 완성합니다.",
+      "creator": "collin",
+      "genre": "3D ink grinding",
+      "clearCondition": "먹을 갈고 永 다섯 획 완성",
+      "failCondition": "먹이 너무 묽거나 갈라짐 · 시간 초과",
+      "controls": "원형 드래그 · 탭으로 물 · 점 따라 쓰기",
+      "estimatedSeconds": 46,
+      "caption": "INK & STONE　/　THE EIGHT PRINCIPLES",
+      "keys": "→ 길게 갈기 · 스페이스로 물 · ↓ 길게 한 획씩",
+      "win": "다섯 획이 모여 길 영(永)이 됐어요",
+      "tip": "벼루가 마르면 탭해 물을 넣으세요. 먹을 충분히 갈고 초록 띠에서 놓은 뒤 한 획마다 붓을 떼세요.",
+      "brief": "먹을 갈아 종이에 길 영(永) 자를 쓰세요.",
+      "instruction": "왼쪽 벼루에 원을 그리고 탭해 물을 보충하세요. 점도가 맞으면 손을 놓고 종이의 반짝이는 점을 차례로 이으세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

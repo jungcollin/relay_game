@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>에스프레소</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffc880;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="에스프레소">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 꾹 눌러 커피 가루 다지기, 탭해 추출 멈추기. 스페이스 길게 눌러 탬핑 · 짧게 눌러 추출 정지. 정상 압력에서 에스프레소 3잔 완성. 물길 쏠림, 과다 추출 또는 46초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="에스프레소" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"꾹 눌러 가루를 고르게 다져요"],[9,"바늘이 초록 칸에 닿으면 놓아요"],[20,"커피가 내려오는 동안 색을 봐요"],[43,"꿀빛이 될 때까지 기다려요"],[63,"색이 바뀌는 순간 탭해 멈춰요"]],"end":76,"moves":[[0,0.5,0.5],[14],[68,0.48,0.55],[68]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/clockwork/dial.js"></script>
+  <script src="../sdk/v2/lab/readout.js"></script>
+  <script src="../sdk/v2/scenes/roastery.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "espresso-puck",
+      "title": "에스프레소",
+      "description": "세 가지 원두를 꾹 눌러 다지고 압력계를 살피세요. 짙은 갈색에서 꿀빛으로 옅어지는 순간에 추출을 끊으세요.",
+      "creator": "collin",
+      "genre": "3D espresso shot",
+      "clearCondition": "정상 압력에서 에스프레소 3잔 완성",
+      "failCondition": "물길 쏠림, 과다 추출 또는 46초 초과",
+      "controls": "꾹 눌러 커피 가루 다지기, 탭해 추출 멈추기",
+      "estimatedSeconds": 46,
+      "caption": "CAFFÈ　/　NINE BAR",
+      "keys": "스페이스 길게 눌러 탬핑 · 짧게 눌러 추출 정지",
+      "win": "세 잔에 크레마가 피었어요",
+      "tip": "탬핑을 고르게 해야 압력이 안정돼요. 추출 중 하단 표시가 초록 구간에 들어가면 바로 탭하세요.",
+      "brief": "원두에 맞춰 에스프레소 세 잔을 추출하세요.",
+      "instruction": "꾹 눌러 원두를 다지고 초록 구간에서 놓으세요. 압력이 9 bar에 닿고 커피가 꿀빛이 되면 탭해서 멈추세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

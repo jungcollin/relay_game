@@ -1,0 +1,16 @@
+{
+  "id": "lily-hop",
+  "title": "연잎 도약",
+  "description": "청개구리로 연잎을 건너 사당에 가세요. 빛나는 반딧불을 쫓되, 발밑의 잎이 잠기기 전에 다음 잎으로 뛰어야 합니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D sinking pads",
+  "clearCondition": "연잎 길을 건너 사당에 도착",
+  "failCondition": "잠긴 잎에 착지하거나 발판 침수, 시간 초과",
+  "controls": "앞줄의 연잎을 직접 탭해 도약",
+  "estimatedSeconds": 36,
+  "supportsPortrait": true
+}

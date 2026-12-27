@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>실켜기</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffe08d;--title:10.00vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="실켜기">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 길게 눌러 가열 · 좌우로 끌어 속도 조절. 스페이스로 가열 · ← → 속도 조절. 고치를 이어 명주실 4타래 완성. 실 끊김 · 과열 엉킴 · 48초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="실켜기" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"한 자리에서 길게 눌러 물을 데워요"],[15,"온도가 맞으면 오른쪽으로 밀어 속도를 올려요"],[25,"실이 감기는 속도를 초록 칸에 맞춰요"],[39,"물이 식으면 움직이지 말고 다시 눌러요"],[54,"왼쪽으로 끌어 속도를 줄이면 고치가 이어져요"]],"end":73,"moves":[[5,0.5,0.5],[22],[22,0.5,0.5],[22,0.71739,0.5],[22],[47,0.71739,0.5],[59],[59,0.5,0.5],[59,0.25217,0.5],[59],[67,0.5,0.5],[67,0.74783,0.5],[67]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/loom/fabric.js"></script>
+  <script src="../sdk/v2/magma/geyser.js"></script>
+  <script src="../sdk/v2/lab/readout.js"></script>
+  <script src="../sdk/v2/clockwork/dial.js"></script>
+  <script src="../sdk/v2/scenes/distillery.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "silkworm-reel",
+      "title": "실켜기",
+      "description": "김이 오르는 탕에서 고치를 풀고 물레에 감으세요. 온도와 감는 속도를 함께 조절하고 실 끝이 보일 때마다 새 고치를 잇습니다.",
+      "creator": "collin",
+      "genre": "3D silk reeling",
+      "clearCondition": "고치를 이어 명주실 4타래 완성",
+      "failCondition": "실 끊김 · 과열 엉킴 · 48초 초과",
+      "controls": "길게 눌러 가열 · 좌우로 끌어 속도 조절",
+      "estimatedSeconds": 48,
+      "caption": "GOLDEN SILK　/　THE SWIFT",
+      "keys": "스페이스로 가열 · ← → 속도 조절",
+      "win": "끊김 없는 명주실 네 타래",
+      "tip": "온도계의 초록 띠를 유지하세요. 이음 신호가 켜지면 밑의 표시도 왼쪽으로 이동합니다. 감속해 실을 이은 뒤 다시 가속하세요.",
+      "brief": "고치를 따뜻하게 풀어 타래 네 개를 감으세요.",
+      "instruction": "가만히 누르면 물이 데워집니다. 좌우로 끌어 속도를 조절하고 고치를 이을 때는 잠시 낮추세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

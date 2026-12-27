@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>극성 크레인</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffdb52;--title:6.33vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="극성 크레인">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 끌어 크레인 이동 · 탭으로 극성 변경과 하역. 방향키 이동 · Space 극성 전환과 하역. N과 S 부두에 화물 5개 적재. 극성 불일치, 수면 낙하 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="극성 크레인" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"자석과 글자가 같은 화물에 맞춰요"],[8,"멈춰서 화물이 붙을 때까지 기다려요"],[14,"같은 글자가 있는 부두까지 끌어요"],[25,"흔들림이 멎으면 극성 변경을 눌러 놓아요"]],"end":36,"moves":[[0,0.5,0.5],[0,0.21975,0.67314],[13,0.28733,0.23264],[30],[30,0],[30],[33,0.5,0.5],[33,0.78025,0.67314]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/sea/port.js"></script>
+  <script src="../sdk/v2/scenes/breakwater.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "polar-crane",
+      "title": "극성 크레인",
+      "description": "야간 컨테이너 터미널에서 전자석 극성을 전환하세요. 줄에 매달린 화물의 흔들림이 잦아들 때 정확하게 적재하세요.",
+      "creator": "collin",
+      "genre": "3D magnetic crane",
+      "clearCondition": "N과 S 부두에 화물 5개 적재",
+      "failCondition": "극성 불일치, 수면 낙하 또는 시간 초과",
+      "controls": "끌어 크레인 이동 · 탭으로 극성 변경과 하역",
+      "estimatedSeconds": 48,
+      "caption": "NIGHT SHIFT　/　POLAR CRANE",
+      "keys": "방향키 이동 · Space 극성 전환과 하역",
+      "win": "야간 하역 완료",
+      "tip": "화물과 극성이 다르면 집기 전에 바꾸세요. 물 위에서는 자석을 풀지 말고, 부두에 초록 원이 나타난 뒤 놓으세요.",
+      "brief": "화물 다섯 개를 N과 S 표시가 같은 부두에 쌓으세요.",
+      "instruction": "끌어서 자석을 옮기세요. 같은 극성의 화물 위에서 멈추면 들어 올립니다. 도착하면 극성을 바꿔 놓으세요. 빈 자석도 버튼으로 바꿉니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>용광로 장입</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <style>:root{--accent:#ffbf7a;--title:6.33vw}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="용광로 장입">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 재료 탭, 위아래로 불 조절, 출선 길게 누르기. 1 · 2 · 3 재료　↑ ↓ 송풍　4 길게 출선. 선철을 네 번 뽑으면 클리어. 노가 식거나 과열되거나 시간 초과 시 실패.</p>
+    <canvas id="game" tabindex="0" aria-label="용광로 장입" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"위로 끌어 불을 키우고 광석을 눌러요"],[13,"숫자가 남아 있는 재료를 하나씩 넣어요"],[29,"온도가 낮으면 위로 밀어 불을 키워요"],[43,"남은 재료가 없도록 채워요"]],"end":54,"moves":[[0,0.5,0.5],[0,0.52,0.39242],[1],[2,1],[2],[17,0],[17],[26,0.5,0.5],[26,0.52,0.61763],[27],[32,1],[32],[38,0.5,0.5],[38,0.52,0.52258],[39],[41,0.5,0.5],[41,0.52,0.36861],[42],[47,2],[47]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/atelier/studio.js"></script>
+  <script src="../sdk/v2/scenes/foundry.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "blast-charge",
+      "title": "용광로 장입",
+      "description": "장입차로 재료를 조합하고 송풍량을 조절해 선철을 네 차례 뽑으세요.",
+      "creator": "collin",
+      "genre": "3D blast furnace",
+      "clearCondition": "선철을 네 번 뽑으면 클리어",
+      "failCondition": "노가 식거나 과열되거나 시간 초과 시 실패",
+      "controls": "재료 탭, 위아래로 불 조절, 출선 길게 누르기",
+      "estimatedSeconds": 51,
+      "caption": "Foundry  ·  04",
+      "keys": "1 · 2 · 3 재료　↑ ↓ 송풍　4 길게 출선",
+      "win": "선철 네 차 완성",
+      "tip": "코크스를 넣으면 노가 뜨거워지고 광석을 넣으면 식어요. 송풍으로 열기를 조절하세요.",
+      "brief": "세 재료를 남은 수만큼 넣고 선철을 네 번 뽑으세요.",
+      "instruction": "재료를 탭하고 위아래로 끌어 바람을 맞추세요. 열기가 맞으면 출선을 길게 누르세요."
+    };
+    const onPress = mountStage(game,meta,makeStudio);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

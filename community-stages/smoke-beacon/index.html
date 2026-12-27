@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>봉화</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffcb78;--title:10.00vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="봉화">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 누르면 연기를 막고 떼면 올리기. 스페이스 누르기 · 덮기 / 놓기 · 연기. 봉화 신호 6개를 정확히 전송. 신호 3회 오류 또는 48초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="봉화" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"건너편에서 피어오르는 연기를 기억해요"],[14,"연기가 보이는 길이와 간격을 살펴봐요"],[27,"화면을 꾹 눌러 연기를 덮어요"],[34,"손을 떼면 연기가 올라가요"],[40,"같은 박자로 다시 덮었다 떼요"],[52,"신호를 전했어요!"]],"end":57,"moves":[[28,0.5,0.5],[34],[40,0.5,0.5],[44],[49,0.5,0.5],[54]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/city/blaze.js"></script>
+  <script src="../sdk/v2/grove/beacon.js"></script>
+  <script src="../sdk/v2/scenes/pinecrest.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "smoke-beacon",
+      "title": "봉화",
+      "description": "해 질 녘 산 너머에서 피어오르는 봉화를 지켜보고, 덮개를 열고 닫아 짧고 긴 연기 신호를 돌려보내세요.",
+      "creator": "collin",
+      "genre": "3D smoke code",
+      "clearCondition": "봉화 신호 6개를 정확히 전송",
+      "failCondition": "신호 3회 오류 또는 48초 초과",
+      "controls": "누르면 연기를 막고 떼면 올리기",
+      "estimatedSeconds": 48,
+      "caption": "THE WATCH　/　MOUNTAIN SIGNAL",
+      "keys": "스페이스 누르기 · 덮기 / 놓기 · 연기",
+      "win": "여섯 신호가 산을 넘었어요",
+      "tip": "짧은 연기와 긴 연기 사이, 마지막 연기 뒤에는 꼭 덮으세요. 덮개가 움직이는 시간만큼 조금 일찍 눌러 보세요.",
+      "brief": "건너편 봉화의 신호 여섯 개를 따라 보내세요.",
+      "instruction": "연기 길이를 보고 송신 때 따라 하세요. 손을 떼면 연기가 나고 누르면 덮개가 닫힙니다. 끝에서도 꼭 막으세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

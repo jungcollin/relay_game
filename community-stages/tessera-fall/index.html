@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>테세라 낙하</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <link rel="stylesheet" href="../sdk/v2/festival/cabinet.css">
+  <style>:root{--accent:#ffc857;--title:6.33vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="테세라 낙하">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 드래그로 받침을 같은 색과 모양의 칸에 이동. 방향키로 받침을 한 칸씩 이동. 모자이크 12칸 완성. 잘못 받거나 놓친 조각 5개 또는 38초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="테세라 낙하" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"떨어지는 조각의 색과 모양을 함께 봐요"],[9,"같은 무늬 칸으로 받침을 끌어요"],[18,"조각을 받을 때까지 기다려요"],[24,"다음 조각과 같은 칸으로 다시 옮겨요"],[38,"두 조각을 연달아 받았어요"]],"end":47,"moves":[[5,0.5,0.5],[6,0.59873,0.43816],[20],[25,0.5,0.5],[26,0.7962,0.43816],[40],[44,0.5,0.5],[45,0.7962,0.6095]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/grove/glint.js"></script>
+  <script src="../sdk/v2/clockwork/dial.js"></script>
+  <script src="../sdk/v2/scenes/mosaichall.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "tessera-fall",
+      "title": "테세라 낙하",
+      "description": "금빛 공작새가 지키는 모자이크를 복원하세요. 색마다 다른 기둥, 모양마다 다른 높이에 받침을 옮겨 유리 조각을 끼워 넣으세요.",
+      "creator": "collin",
+      "genre": "3D mosaic catch",
+      "clearCondition": "모자이크 12칸 완성",
+      "failCondition": "잘못 받거나 놓친 조각 5개 또는 38초 초과",
+      "controls": "드래그로 받침을 같은 색과 모양의 칸에 이동",
+      "estimatedSeconds": 38,
+      "caption": "TESSERAE　/　TWELVE GEMS",
+      "keys": "방향키로 받침을 한 칸씩 이동",
+      "win": "열두 칸에 빛이 들었어요",
+      "tip": "밝게 빛나는 빈칸에 받침을 먼저 두세요. 다른 칸에서 받거나 바닥에 떨어뜨리면 실수가 됩니다.",
+      "brief": "열두 조각을 모아 모자이크를 완성하세요.",
+      "instruction": "화려한 유리 조각이 떨어지면 받침을 끌어 같은 모양과 색의 칸에 놓으세요. 흘린 조각은 다시 나옵니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>활선 작업</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffe041;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="활선 작업">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 끌어 스틱 이동 · 목표 위에서 꾹 눌러 고정. 방향키 이동 · Space 고정. 점퍼 세 가닥의 양쪽 단자 여섯 곳 체결. 접지부 접촉, 아크 발생 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="활선 작업" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"막대를 왼쪽 위 노란 원에 맞춰요"],[6,"움직임을 멈추고 길게 눌러 고정해요"],[18,"반대편 단자 쪽으로 끌어가요"],[29,"다시 꾹 눌러 양쪽을 연결해요"],[40,"전선 하나를 이었어요"]],"end":45,"moves":[[0,0.5,0.5],[0,0.28686,0.49227],[0],[4,0.5,0.5],[4,0.5,0.31672],[4],[6,0],[19],[19,0.5,0.5],[19,0.5,0.68328],[19],[22,0.5,0.5],[22,0.62077,0.5],[22],[25,0.5,0.5],[25,0.5,0.31672],[25],[28,0],[41],[41,0.5,0.5],[41,0.5,0.68328],[41],[44,0.5,0.5],[44,0.62644,0.5],[44]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/city/arc.js"></script>
+  <script src="../sdk/v2/scenes/harbour.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "hot-stick",
+      "title": "활선 작업",
+      "description": "작업대에서 흔들리는 절연 스틱을 조종하세요. 접지부와 주변 단자를 피해 점퍼 양 끝을 연결합니다.",
+      "creator": "collin",
+      "genre": "3D live-line work",
+      "clearCondition": "점퍼 세 가닥의 양쪽 단자 여섯 곳 체결",
+      "failCondition": "접지부 접촉, 아크 발생 또는 시간 초과",
+      "controls": "끌어 스틱 이동 · 목표 위에서 꾹 눌러 고정",
+      "estimatedSeconds": 48,
+      "caption": "LINE CREW　/　JUMPER 06",
+      "keys": "방향키 이동 · Space 고정",
+      "win": "점퍼 세 가닥 연결",
+      "tip": "접지부를 곧장 가로지르면 실패합니다. 단자 아래의 빈 공간으로 스틱을 옮겼다가 목표를 향해 올리세요.",
+      "brief": "공중 작업대에서 여섯 단자를 짝지어 전선 세 가닥을 이으세요.",
+      "instruction": "스틱을 끌어 빛나는 원 안에서 꾹 누르세요. 빨간 접지부는 돌아가고, 아크 경고가 뜨면 표시 없는 단자에서 멀어지세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

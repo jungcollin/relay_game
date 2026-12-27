@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>쇠똥구리</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffdd6b;--title:9.50vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="쇠똥구리">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 위로 밀어 가속 · 좌우로 밀어 방향 조절. ↑ 밀기 · ← → 방향 조절 · 스페이스 힘주기. 구슬을 언덕 위 둥지에 넣기. 구슬 추락 · 38초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="쇠똥구리" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"오른쪽 위로 끌어 공을 굴려요"],[12,"손을 뗐다가 다시 위로 밀어 속도를 내요"],[24,"두 깃발 사이로 지나가요"],[38,"길이 꺾이면 왼쪽 위로 밀어요"]],"end":53,"moves":[[0,0.5,0.67],[0,0.68,0.443],[0],[2,0.5,0.67],[2,0.6254,0.443],[2],[5,0.5,0.67],[5,0.60059,0.668],[5],[6,0.5,0.67],[6,0.54242,0.443],[6],[10,0.5,0.67],[10,0.53403,0.443],[10],[15,0.5,0.67],[15,0.47199,0.443],[15],[21,0.5,0.67],[21,0.40817,0.443],[21],[27,0.5,0.67],[27,0.4103,0.443],[27],[33,0.5,0.67],[33,0.42318,0.443],[33],[38,0.5,0.67],[38,0.4021,0.443],[38],[41,0.5,0.67],[41,0.38789,0.668],[41],[43,0.5,0.67],[43,0.42251,0.443],[43],[45,0.5,0.67],[45,0.40373,0.668],[45],[48,0.5,0.67],[48,0.39863,0.443],[48]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/builder/palm.js"></script>
+  <script src="../sdk/v2/grove/legs.js"></script>
+  <script src="../sdk/v2/scenes/scarabsun.js"></script>
+  <script src="../sdk/v2/scenes/sand.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "scarab-roll",
+      "title": "쇠똥구리",
+      "description": "금빛 모래 위 쇠똥구리가 뒷발로 구슬을 밉니다. 언덕의 경사와 굽이를 읽고 꼭대기 둥지에 안착시키세요.",
+      "creator": "collin",
+      "genre": "3D uphill roll",
+      "clearCondition": "구슬을 언덕 위 둥지에 넣기",
+      "failCondition": "구슬 추락 · 38초 초과",
+      "controls": "위로 밀어 가속 · 좌우로 밀어 방향 조절",
+      "estimatedSeconds": 38,
+      "caption": "SUN SCARAB　/　THE DUNE",
+      "keys": "↑ 밀기 · ← → 방향 조절 · 스페이스 힘주기",
+      "win": "언덕 꼭대기 둥지에 구슬을 숨겼어요",
+      "tip": "경사가 가팔라지면 자주 밀고, 꼭대기에서는 양옆으로 짧게 밀어 둥지에 넣으세요. 절벽 끝과 뒤로 구르는 구슬에 주의하세요.",
+      "brief": "구슬을 모래 고갯길 너머의 둥지로 굴리세요.",
+      "instruction": "화면을 위로 여러 번 밀어 구슬에 힘을 주세요. 비스듬히 밀면 방향이 바뀝니다. 깃발 사이로 오르세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

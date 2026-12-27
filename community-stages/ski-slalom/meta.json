@@ -1,0 +1,16 @@
+{
+  "id": "ski-slalom",
+  "title": "스키 슬라롬",
+  "description": "깃발 사이를 연속으로 통과하고 직선 구간에서 가속하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "Slalom steering",
+  "clearCondition": "17개 중 15개 이상 통과하고 완주",
+  "failCondition": "게이트 3회 누락 시 실패",
+  "controls": "화면 좌우 터치로 조향, 길게 눌러 가속",
+  "estimatedSeconds": 42,
+  "supportsPortrait": true
+}

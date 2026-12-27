@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>포자 금고</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#e3f675;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="포자 금고">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 드래그로 이동 · 탭으로 짧게 돌진. WASD 또는 방향키로 이동 · 스페이스 돌진. 온실에서 난초 6송이 수집. 포자에 3번 닿음 · 38초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="포자 금고" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"꽃이 핀 화분 쪽으로 끌어요"],[8,"가까이에서 멈춰 난초를 구해요"],[17,"확보하면 한 번 눌러 빠져나와요"],[24,"다음 화분을 찾아요"]],"end":34,"moves":[[5,0.5,0.5],[5,0.23634,0.49381],[6,0.23634,0.49381],[7,0.23634,0.49381],[8,0.23634,0.49381],[9,0.23634,0.49381],[10],[18,0.5,0.5],[18,0.32461,0.40881],[19],[19,0.48,0.55],[19],[30,0.5,0.5],[30,0.65309,0.40061],[31],[31,0.48,0.55],[31]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/grove/glint.js"></script>
+  <script src="../sdk/v2/scenes/winterglass.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "spore-vault",
+      "title": "포자 금고",
+      "description": "격리 온실에서 퍼져 나가는 포자를 뚫고 난초 여섯 송이를 구하세요. 포자가 번지는 곳을 읽고 안전한 길과 돌진을 조합하세요.",
+      "creator": "collin",
+      "genre": "3D greenhouse dodge",
+      "clearCondition": "온실에서 난초 6송이 수집",
+      "failCondition": "포자에 3번 닿음 · 38초 초과",
+      "controls": "드래그로 이동 · 탭으로 짧게 돌진",
+      "estimatedSeconds": 38,
+      "caption": "ORCHID VAULT　/　QUARANTINE",
+      "keys": "WASD 또는 방향키로 이동 · 스페이스 돌진",
+      "win": "난초 여섯 송이를 구출했어요",
+      "tip": "점선 고리가 부풀고 나면 포자가 번집니다. 돌진 중에는 포자를 통과할 수 있어요. 다음 돌진까지는 약 1초가 필요합니다.",
+      "brief": "포자 구름을 피하며 난초 여섯 송이를 구하세요.",
+      "instruction": "끌어서 화분 옆에 잠시 머무르세요. 포자가 번지면 손을 떼고 탭해 달리던 방향으로 돌진하세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

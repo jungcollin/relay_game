@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>케이블카 기사</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffce51;--title:5.43vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="케이블카 기사">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 길게 눌러 출발, 손을 떼어 멈추기. 스페이스로 가속 · 놓아서 제동. 산악역 세 곳에 모두 정차. 정차 실패 3회, 탈선 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="케이블카 기사" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"꾹 눌러 케이블카를 출발시켜요"],[16,"속도가 높으면 잠깐 손을 떼요"],[37,"기둥을 지나면 역까지 거리를 봐요"],[52,"정차 신호에 맞춰 놓으면 천천히 멈춰요"],[80,"승객이 탈 때까지 기다려요"]],"end":90,"moves":[[0,0.5,0.5],[20],[24,0.5,0.5],[29],[33,0.5,0.5],[42],[44,0.5,0.5],[53],[57,0.5,0.5],[59]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/frost/alpine.js"></script>
+  <script src="../sdk/v2/frost/hut.js"></script>
+  <script src="../sdk/v2/frost/ice.js"></script>
+  <script src="../sdk/v2/frost/cabin.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/scenes/wintervillage.js"></script>
+  <script src="../sdk/v2/scenes/drift.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="../sdk/v2/scenes/pine.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "cable-car",
+      "title": "케이블카 기사",
+      "description": "야간 산악 노선을 운전하세요. 내리막과 바람에 흔들리는 객차를 달래고, 제동 거리를 읽어 세 승강장에 정확히 멈춥니다.",
+      "creator": "Anonymous Creator",
+      "genre": "Speed control",
+      "clearCondition": "산악역 세 곳에 모두 정차",
+      "failCondition": "정차 실패 3회, 탈선 또는 시간 초과",
+      "controls": "길게 눌러 출발, 손을 떼어 멈추기",
+      "estimatedSeconds": 59,
+      "caption": "NIGHT LINE　/　SKY CABIN",
+      "keys": "스페이스로 가속 · 놓아서 제동",
+      "win": "막차 종점 도착",
+      "tip": "흔들림이 크면 다음 지주에 닿기 전에 속도를 줄이세요. 역에 조금 못 미쳤다면 살짝 눌렀다 놓으세요.",
+      "brief": "겨울밤의 마지막 케이블카를 몰고 세 역에 정차하세요.",
+      "instruction": "눌러 가속하고 놓아 감속하세요. 예상 정지점이 초록 구간에 오면 손을 떼세요. 지주 앞에서는 속도를 줄이세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>그물 수선</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffcc52;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="그물 수선">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 고리에서 고리로 드래그, 탭으로 매듭. 방향키로 화살표 따라가기　스페이스로 매듭. 찢어진 그물코 10곳 수선. 그물 3회 손상 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="그물 수선" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"노란 고리에서 다음 고리로 끌어요"],[8,"손을 떼고 초록 고리를 눌러 묶어요"],[15,"다시 노란 고리를 찾고 화살표대로 이어요"],[31,"마지막 고리를 눌러 매듭을 지어요"]],"end":40,"moves":[[0,0.17029,0.5],[3,0.34574,0.49461],[6,0.34156,0.41651],[9,0.18147,0.42623],[10],[12,0.18527,0.4314],[12],[24,0.51474,0.43312],[27,0.48905,0.5],[30,0.64459,0.49774],[33,0.63163,0.56595],[34],[36,0.63893,0.56359],[36]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/sea/ship.js"></script>
+  <script src="../sdk/v2/scenes/estuary.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "net-mend",
+      "title": "그물 수선",
+      "description": "출렁이는 갑판에서 수선용 북을 잇달아 꿰고 마지막 코에 매듭을 지으세요.",
+      "creator": "collin",
+      "genre": "3D net mending",
+      "clearCondition": "찢어진 그물코 10곳 수선",
+      "failCondition": "그물 3회 손상 또는 시간 초과",
+      "controls": "고리에서 고리로 드래그, 탭으로 매듭",
+      "estimatedSeconds": 43,
+      "caption": "Deck　/　Mending",
+      "keys": "방향키로 화살표 따라가기　스페이스로 매듭",
+      "win": "그물 수선 완료",
+      "tip": "노란 고리에서 시작하세요. 그물과 함께 손을 움직이고 초록 고리가 뜨면 탭으로 조이세요.",
+      "brief": "흔들리는 배에서 찢어진 그물코 열 개를 메우세요.",
+      "instruction": "노란 고리를 눌러 화살표 순서로 이어 그리세요. 초록 고리가 뜨면 놓고 한 번 더 탭해 매듭지으세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

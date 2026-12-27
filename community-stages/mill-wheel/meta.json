@@ -1,0 +1,16 @@
+{
+  "id": "mill-wheel",
+  "title": "물레방아",
+  "description": "계곡의 물레방아로 밀을 실어 나르세요. 흐름에 따라 달라지는 속도를 읽고, 여덟 통에 중복 없이 밀을 넣으세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D mill timing",
+  "clearCondition": "여덟 통에 한 번씩 밀 투입",
+  "failCondition": "빗맞힘·중복 합계 3회 또는 시간 초과",
+  "controls": "투입구 아래 빈 통이 올 때 탭 또는 Space",
+  "estimatedSeconds": 36,
+  "supportsPortrait": true
+}

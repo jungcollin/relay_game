@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>불씨 길</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffe448;--title:9.50vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="불씨 길">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 좌우로 끌어 줄 이동 · 탭해 점프. ← → 한 칸 이동 · Space 점프. 숯길 끝까지 도착. 재에 추락, 발 과열 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="불씨 길" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"가운데 금빛 발판을 그대로 밟아요"],[23,"빨간 숯과 회색 재는 피하세요"],[38,"앞쪽의 왼쪽 금빛 칸으로 끌어요"],[51,"다음 금빛 칸은 오른쪽이에요"],[62,"건널 땅이 없을 땐 한 번 탭해 뛰어요"]],"end":73,"moves":[[48,0.5,0.5],[48,0.228,0.64],[57,0.554,0.64],[67,0.88,0.64]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/magma/lava.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/scenes/foundry.js"></script>
+  <script src="../sdk/v2/scenes/melt.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "ember-walk",
+      "title": "불씨 길",
+      "description": "숯이 식는 색과 표식을 읽고 금빛 길로 달리세요. 재가 길을 막으면 뛰어넘고 발이 뜨거워지면 금빛 숯에서 식히세요.",
+      "creator": "collin",
+      "genre": "3D ember path",
+      "clearCondition": "숯길 끝까지 도착",
+      "failCondition": "재에 추락, 발 과열 또는 시간 초과",
+      "controls": "좌우로 끌어 줄 이동 · 탭해 점프",
+      "estimatedSeconds": 38,
+      "caption": "FIREWALK　/　THE COAL FURNACE",
+      "keys": "← → 한 칸 이동 · Space 점프",
+      "win": "화로 횡단",
+      "tip": "점프는 이륙 후 약 4m를 갑니다. 재 한 줄을 건너기 전에 바닥의 화살표를 밟으며 탭하세요.",
+      "brief": "식어가는 숯길을 따라 화로 끝까지 달리세요.",
+      "instruction": "좌우로 끌어 금빛 발판에 발을 디디세요. 빨간 숯은 발을 데우고 회색 재는 푹 꺼집니다. 세 칸이 전부 재라면 탭해 뛰어넘으세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

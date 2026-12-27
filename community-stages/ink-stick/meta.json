@@ -1,0 +1,16 @@
+{
+  "id": "ink-stick",
+  "title": "먹갈기",
+  "description": "벼루 위에서 원을 그리며 먹을 갈고 물로 점도를 맞추세요. 진한 먹이 준비되면 다섯 획을 차례대로 따라 써서 글자를 완성합니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D ink grinding",
+  "clearCondition": "먹을 갈고 永 다섯 획 완성",
+  "failCondition": "먹이 너무 묽거나 갈라짐 · 시간 초과",
+  "controls": "원형 드래그 · 탭으로 물 · 점 따라 쓰기",
+  "estimatedSeconds": 46,
+  "supportsPortrait": true
+}

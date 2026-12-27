@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>만조 종</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <link rel="stylesheet" href="../sdk/v2/space/lock.css">
+  <style>:root{--accent:#ffb43f;--title:9.50vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="만조 종">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 파도가 도착할 때 해당 종이나 아래 버튼 누르기. 1·2·3 또는 A·S·D 타종　스페이스 추천 종. 파도에 맞춰 8번 타종. 빗맞음 3회 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="만조 종" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"어느 종으로 파도가 오는지 봐요"],[15,"물마루가 가운데 종에 가까워져요"],[24,"종에 닿을 때 가운데 버튼을 눌러요"],[34,"다음 물결은 왼쪽이에요"]],"end":43,"moves":[[28,1],[28]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/sea/spray.js"></script>
+  <script src="../sdk/v2/scenes/mistbay.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "tide-bell",
+      "title": "만조 종",
+      "description": "안개가 감도는 목조 부두에 높이가 다른 세 종이 걸려 있습니다. 거품의 움직임과 물마루를 읽고 종을 울리세요.",
+      "creator": "collin",
+      "genre": "3D wave timing",
+      "clearCondition": "파도에 맞춰 8번 타종",
+      "failCondition": "빗맞음 3회 또는 시간 초과",
+      "controls": "파도가 도착할 때 해당 종이나 아래 버튼 누르기",
+      "estimatedSeconds": 38,
+      "caption": "BREAKWATER　/　TIDAL CHIMES",
+      "keys": "1·2·3 또는 A·S·D 타종　스페이스 추천 종",
+      "win": "만조의 여덟 울림",
+      "tip": "물결이 지나간 뒤에도 잠깐 타종할 수 있습니다. 일찍 누르면 한 번을 잃어요.",
+      "brief": "밀려오는 파도의 물마루에 맞춰 종을 여덟 번 울리세요.",
+      "instruction": "흰 포말이 다가오는 종을 찾으세요. 파도가 술에 닿아 금빛 띠가 켜질 때 그 종을 탭하세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

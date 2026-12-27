@@ -1,0 +1,16 @@
+{
+  "id": "flood-bag",
+  "title": "모래주머니",
+  "description": "강물이 오르기 전에 포대를 쌓고 물이 새는 곳은 눌러 막으세요. 가장 약한 곳을 보강하며 마지막 큰 파도까지 견디세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D flood fight",
+  "clearCondition": "수위 정점을 넘겨 43초 버티기",
+  "failCondition": "강물 범람 또는 누수로 둑 붕괴",
+  "controls": "끌기·길게 눌러 포대 쌓기 · 탭으로 누수 막기",
+  "estimatedSeconds": 44,
+  "supportsPortrait": true
+}

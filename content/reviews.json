@@ -1,0 +1,797 @@
+{
+  "version": 1,
+  "notes": "릴레이 편성 판정이다. officialEligible이 true이고 status가 preliminary-eligible인 게임만 오늘의 릴레이에 들어간다.",
+  "stages": {
+    "orbit-ringer": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-rail-flight",
+      "input": "keyboard-touch"
+    },
+    "tilt-marble": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-tilt-physics",
+      "input": "keyboard-touch"
+    },
+    "neon-rail": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-rhythm",
+      "input": "keyboard-touch"
+    },
+    "amber-press": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-resin-pressing",
+      "input": "keyboard-touch"
+    },
+    "ash-ridge": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-rooftop-run",
+      "input": "keyboard-touch"
+    },
+    "atlas-sphere": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-marble-ruins",
+      "input": "keyboard-touch"
+    },
+    "aurora-harpoon": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-lead-shot-hunt",
+      "input": "keyboard-touch"
+    },
+    "avalanche-sled": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-sled-dodge",
+      "input": "keyboard-touch"
+    },
+    "barrel-roll": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-barrel-guiding",
+      "input": "keyboard-touch"
+    },
+    "bellows-heart": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-bellows-rhythm",
+      "input": "keyboard-touch"
+    },
+    "boiler-band": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-pressure-valves",
+      "input": "keyboard-touch"
+    },
+    "canal-lock": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-canal-locks",
+      "input": "keyboard-touch"
+    },
+    "chimney-brush": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-chimney-climb",
+      "input": "keyboard-touch"
+    },
+    "clock-ride": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-clock-riding",
+      "input": "keyboard-touch"
+    },
+    "cloud-scoop": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-cloud-herding",
+      "input": "keyboard-touch"
+    },
+    "comet-net": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-falling-catch",
+      "input": "keyboard-touch"
+    },
+    "constellation-herd": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-star-herding",
+      "input": "keyboard-touch"
+    },
+    "copper-helix": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-coil-winding",
+      "input": "keyboard-touch"
+    },
+    "coral-choir": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-harmonic-swim",
+      "input": "keyboard-touch"
+    },
+    "crane-lift": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-origami-climb",
+      "input": "keyboard-touch"
+    },
+    "crystal-chime": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-crystal-chimes",
+      "input": "keyboard-touch"
+    },
+    "drum-geyser": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-geyser-drums",
+      "input": "keyboard-touch"
+    },
+    "drum-skin": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-drum-tuning",
+      "input": "keyboard-touch"
+    },
+    "dune-skimmer": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-dune-hover",
+      "input": "keyboard-touch"
+    },
+    "echo-sonar": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-sonar-flight",
+      "input": "keyboard-touch"
+    },
+    "echo-span": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-echo-bridging",
+      "input": "keyboard-touch"
+    },
+    "ember-raft": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-lava-rafting",
+      "input": "keyboard-touch"
+    },
+    "ember-walk": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-ember-path",
+      "input": "keyboard-touch"
+    },
+    "falcon-dive": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-stoop-hunting",
+      "input": "keyboard-touch"
+    },
+    "firefly-well": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-firefly-herding",
+      "input": "keyboard-touch"
+    },
+    "fog-buoy": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-fog-horn",
+      "input": "keyboard-touch"
+    },
+    "forge-strike": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-heat-timing",
+      "input": "keyboard-touch"
+    },
+    "frost-pane": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-frost-drawing",
+      "input": "keyboard-touch"
+    },
+    "frost-skiff": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-ice-sailing",
+      "input": "keyboard-touch"
+    },
+    "gear-mesh": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-gear-assembly",
+      "input": "keyboard-touch"
+    },
+    "glacier-wire": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-heated-cutting",
+      "input": "keyboard-touch"
+    },
+    "glass-arrow": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-wind-archery",
+      "input": "keyboard-touch"
+    },
+    "goat-ledge": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-ledge-herding",
+      "input": "keyboard-touch"
+    },
+    "gyro-keep": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-gyroscope-walk",
+      "input": "keyboard-touch"
+    },
+    "harp-gale": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-wind-harp",
+      "input": "keyboard-touch"
+    },
+    "hive-comb": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-hive-harvest",
+      "input": "keyboard-touch"
+    },
+    "hourglass-climb": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-hourglass-climb",
+      "input": "keyboard-touch"
+    },
+    "ice-core-drill": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-ice-drilling",
+      "input": "keyboard-touch"
+    },
+    "ice-flute": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-ice-flute",
+      "input": "keyboard-touch"
+    },
+    "incense-coil": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-smoke-guiding",
+      "input": "keyboard-touch"
+    },
+    "ion-sling": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-gravity-slingshot",
+      "input": "keyboard-touch"
+    },
+    "iron-quench": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-quench-timing",
+      "input": "keyboard-touch"
+    },
+    "kelp-gate": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-kelp-swim",
+      "input": "keyboard-touch"
+    },
+    "kiln-orbit": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-kiln-balance",
+      "input": "keyboard-touch"
+    },
+    "koi-gate": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-current-herding",
+      "input": "keyboard-touch"
+    },
+    "kraken-well": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-well-descent",
+      "input": "keyboard-touch"
+    },
+    "lantern-drift": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-lantern-current",
+      "input": "keyboard-touch"
+    },
+    "lantern-oil": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-pouring-on-a-swell",
+      "input": "keyboard-touch"
+    },
+    "ley-compass": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-ring-alignment",
+      "input": "keyboard-touch"
+    },
+    "lily-hop": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-sinking-pads",
+      "input": "keyboard-touch"
+    },
+    "loom-shuttle": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-weaving-timing",
+      "input": "keyboard-touch"
+    },
+    "magma-gondola": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-gondola-cut",
+      "input": "keyboard-touch"
+    },
+    "magma-skip": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-cooling-stones",
+      "input": "keyboard-touch"
+    },
+    "meteor-anvil": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-catch-and-forge",
+      "input": "keyboard-touch"
+    },
+    "mill-stone": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-millstone-feed",
+      "input": "keyboard-touch"
+    },
+    "mill-wheel": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-mill-timing",
+      "input": "keyboard-touch"
+    },
+    "moon-pool": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-ripple-alignment",
+      "input": "keyboard-touch"
+    },
+    "moss-climb": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-wet-climb",
+      "input": "keyboard-touch"
+    },
+    "moth-lamp": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-moth-lure",
+      "input": "keyboard-touch"
+    },
+    "mushroom-cap": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-cap-bouncing",
+      "input": "keyboard-touch"
+    },
+    "needle-canyon": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-umbrella-descent",
+      "input": "keyboard-touch"
+    },
+    "nest-twig": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-nest-building",
+      "input": "keyboard-touch"
+    },
+    "orchard-shake": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-tree-shaking",
+      "input": "keyboard-touch"
+    },
+    "organ-flight": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-pipe-flight",
+      "input": "keyboard-touch"
+    },
+    "owl-silent": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-silent-flight",
+      "input": "keyboard-touch"
+    },
+    "ox-cart": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-load-balance",
+      "input": "keyboard-touch"
+    },
+    "pearl-lung": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-breath-dive",
+      "input": "keyboard-touch"
+    },
+    "pendulum-spire": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-clocktower-rappel",
+      "input": "keyboard-touch"
+    },
+    "polar-crane": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-magnetic-crane",
+      "input": "keyboard-touch"
+    },
+    "pollen-lane": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-pollen-gather",
+      "input": "keyboard-touch"
+    },
+    "prism-bounce": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-laser-prism",
+      "input": "keyboard-touch"
+    },
+    "pulley-cliff": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-pulley-haul",
+      "input": "keyboard-touch"
+    },
+    "quarry-block": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-block-lowering",
+      "input": "keyboard-touch"
+    },
+    "quartz-tram": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-minecart-switch",
+      "input": "keyboard-touch"
+    },
+    "rain-cistern": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-rain-catching",
+      "input": "keyboard-touch"
+    },
+    "raven-mail": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-aerial-toss",
+      "input": "keyboard-touch"
+    },
+    "reef-sub": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-ballast-submarine",
+      "input": "keyboard-touch"
+    },
+    "resin-catch": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-drip-catch",
+      "input": "keyboard-touch"
+    },
+    "ribbon-kite": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-kite-ribbons",
+      "input": "keyboard-touch"
+    },
+    "rift-skater": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-ice-rift-skate",
+      "input": "keyboard-touch"
+    },
+    "rune-stamp": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-rune-stamping",
+      "input": "keyboard-touch"
+    },
+    "salt-grow": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-crystal-growing",
+      "input": "keyboard-touch"
+    },
+    "scarab-roll": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-uphill-roll",
+      "input": "keyboard-touch"
+    },
+    "seed-cannon": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-ballistic-planting",
+      "input": "keyboard-touch"
+    },
+    "sieve-gem": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-sieving",
+      "input": "keyboard-touch"
+    },
+    "silk-span": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-wind-weaving",
+      "input": "keyboard-touch"
+    },
+    "smoke-beacon": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-smoke-code",
+      "input": "keyboard-touch"
+    },
+    "solstice-glider": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-hang-glider",
+      "input": "keyboard-touch"
+    },
+    "spark-fuse": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-fuse-routing",
+      "input": "keyboard-touch"
+    },
+    "spider-silk": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-web-walking",
+      "input": "keyboard-touch"
+    },
+    "spiral-ascent": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-rotating-stairs",
+      "input": "keyboard-touch"
+    },
+    "spore-vault": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-greenhouse-dodge",
+      "input": "keyboard-touch"
+    },
+    "stair-tide": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-rising-tide-climb",
+      "input": "keyboard-touch"
+    },
+    "star-mold": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-star-casting",
+      "input": "keyboard-touch"
+    },
+    "storm-anchor": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-ship-anchoring",
+      "input": "keyboard-touch"
+    },
+    "sun-mirrors": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-mirror-temple",
+      "input": "keyboard-touch"
+    },
+    "tessera-fall": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-mosaic-catch",
+      "input": "keyboard-touch"
+    },
+    "thunder-rod": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-lightning-intercept",
+      "input": "keyboard-touch"
+    },
+    "tide-bell": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-wave-timing",
+      "input": "keyboard-touch"
+    },
+    "tomb-seal": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-seal-alignment",
+      "input": "keyboard-touch"
+    },
+    "torch-relay": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-torch-run",
+      "input": "keyboard-touch"
+    },
+    "vine-switch": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-zipline-switch",
+      "input": "keyboard-touch"
+    },
+    "void-ring": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-ring-threading",
+      "input": "keyboard-touch"
+    },
+    "well-bucket": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-well-lowering",
+      "input": "keyboard-touch"
+    },
+    "whale-blow": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-whale-updraft",
+      "input": "keyboard-touch"
+    },
+    "wheel-barrow": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-wheelbarrow",
+      "input": "keyboard-touch"
+    },
+    "wind-lantern": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-lantern-escort",
+      "input": "keyboard-touch"
+    },
+    "windmill-set": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-sail-angle",
+      "input": "keyboard-touch"
+    }
+  }
+}

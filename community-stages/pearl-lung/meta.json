@@ -1,0 +1,16 @@
+{
+  "id": "pearl-lung",
+  "title": "진주 숨",
+  "description": "얕은 바다의 조개밭을 헤엄치며 진주를 한 알씩 수확하세요. 깊은 곳일수록 수면으로 돌아갈 숨을 남겨야 합니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D breath dive",
+  "clearCondition": "진주 5개를 수면에 올리기",
+  "failCondition": "숨이 다하거나 시간 초과",
+  "controls": "드래그로 헤엄치기, 조개 가까이서 탭",
+  "estimatedSeconds": 40,
+  "supportsPortrait": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "moss-climb",
+  "title": "이끼 등반",
+  "description": "빗물이 흐르는 바위에서 잠시 드러나는 턱을 잡으세요. 악력이 다하기 전에 이끼 절벽의 정상을 밟습니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D wet climb",
+  "clearCondition": "바위 턱 8개를 올라 정상에 도착",
+  "failCondition": "악력 소진 · 38초 초과",
+  "controls": "고리가 겹칠 때 탭으로 바위 턱 잡기",
+  "estimatedSeconds": 38,
+  "supportsPortrait": true
+}

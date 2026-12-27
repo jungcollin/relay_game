@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>마그마 곤돌라</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffb239;--title:5.43vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="마그마 곤돌라">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 좌우로 끌어 균형 잡기 · 짧게 탭해 줄 자르기. ← → 무게 옮기기 · Space 줄 자르기. 걸림줄 6개를 잘라 선착장까지 이동. 곤돌라 전복, 걸림줄 충돌 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="마그마 곤돌라" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"곤돌라가 어느 쪽으로 기우는지 봐요"],[18,"처음에는 중앙을 유지해요"],[34,"분출 방향을 미리 확인해요"],[46,"반대쪽으로 기울면 옆으로 끌어 균형을 잡아요"],[54,"신호가 뜰 때 탭해 줄을 잘라요"]],"end":65,"moves":[[49,0.5,0.5],[49,0.139,0.551],[53,0.28114,0.551],[54],[55,0.704,0.419],[55],[56,0.5,0.5],[56,0.63109,0.551],[61]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/magma/lava.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/scenes/caldera.js"></script>
+  <script src="../sdk/v2/scenes/melt.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "magma-gondola",
+      "title": "마그마 곤돌라",
+      "description": "마그마 분출로 흔들리는 곤돌라에서 몸을 기울여 균형을 잡으세요. 다가오는 장애물은 제때 줄을 잘라 떨어뜨리세요.",
+      "creator": "collin",
+      "genre": "3D gondola cut",
+      "clearCondition": "걸림줄 6개를 잘라 선착장까지 이동",
+      "failCondition": "곤돌라 전복, 걸림줄 충돌 또는 시간 초과",
+      "controls": "좌우로 끌어 균형 잡기 · 짧게 탭해 줄 자르기",
+      "estimatedSeconds": 38,
+      "caption": "CABLE RESCUE　/　LAVA LAKE",
+      "keys": "← → 무게 옮기기 · Space 줄 자르기",
+      "win": "선착장 도착",
+      "tip": "가위 표시가 뜨기 전에는 줄이 멉니다. 열기둥이 솟은 직후 짧게 균형을 잡고 손을 떼세요.",
+      "brief": "열기둥을 버티며 걸림줄을 끊고 화산 호수를 건너세요.",
+      "instruction": "곤돌라가 쏠리는 반대쪽으로 끌어 무게를 옮기세요. 앞에 매달린 줄에 가위 표시가 뜨면 짧게 탭해 끊으세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

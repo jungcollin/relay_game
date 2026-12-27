@@ -1,0 +1,16 @@
+{
+  "id": "grill-master",
+  "title": "꼬치 구이",
+  "description": "항구 숯불집에서 세 꼬치를 동시에 구우세요. 굵기마다 익는 시간이 다릅니다. 불을 조절하며 양쪽이 노릇해질 때 꺼내세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "Cooking timing",
+  "clearCondition": "양면을 골고루 익힌 꼬치 6개 서빙",
+  "failCondition": "꼬치 3개를 태우거나 60초 초과",
+  "controls": "꼬치 탭으로 뒤집기·서빙, 좌우 드래그로 불 조절",
+  "estimatedSeconds": 60,
+  "supportsPortrait": true
+}

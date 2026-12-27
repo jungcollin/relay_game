@@ -1,0 +1,16 @@
+{
+  "id": "rune-stamp",
+  "title": "룬 인장",
+  "description": "한밤중 마법 공방에서 흐릿한 룬을 보고 석판에 인장을 찍으세요. 늦게 도착한 석판일수록 빠르게 지나갑니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D rune stamping",
+  "clearCondition": "석판 6장에 정확하게 날인",
+  "failCondition": "오류·놓침 총 3회 또는 34초 초과",
+  "controls": "석판이 중앙에 올 때 같은 룬 버튼 탭",
+  "estimatedSeconds": 34,
+  "supportsPortrait": true
+}

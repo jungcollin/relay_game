@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>태양 거울</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <link rel="stylesheet" href="../sdk/v2/space/lock.css">
+  <style>:root{--accent:#ffdf74;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="태양 거울">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 거울 선택 후 좌우로 드래그. 1~4 선택 · ← → 회전. 아침·정오·노을에 네 빛 동시 정렬. 거울 과열 또는 40초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="태양 거울" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"옆으로 끌어 첫 보석에 빛을 맞춰요"],[11,"2번 거울을 누르고 오른쪽으로 끌어요"],[23,"3번은 반대로 왼쪽으로 끌어요"],[36,"4번 거울로 마지막 보석을 비춰요"],[50,"네 보석에 모두 빛이 닿았어요"]],"end":60,"moves":[[5,0.5,0.5],[7,0.31819,0.441],[8],[13,1],[14],[17,0.5,0.5],[19,0.64424,0.441],[20],[25,2],[26],[29,0.5,0.5],[31,0.31949,0.441],[32],[38,3],[39],[42,0.5,0.5],[44,0.70378,0.441],[45]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/builder/masonry.js"></script>
+  <script src="../sdk/v2/clockwork/dial.js"></script>
+  <script src="../sdk/v2/lab/ray.js"></script>
+  <script src="../sdk/v2/scenes/elysium.js"></script>
+  <script src="../sdk/v2/scenes/limestone.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "sun-mirrors",
+      "title": "태양 거울",
+      "description": "구름 위 신전의 거울 네 개로 보석을 밝히세요. 해가 질수록 연결되는 거울이 늘어납니다. 열을 식히며 네 광선을 동시에 유지하세요.",
+      "creator": "collin",
+      "genre": "3D mirror temple",
+      "clearCondition": "아침·정오·노을에 네 빛 동시 정렬",
+      "failCondition": "거울 과열 또는 40초 초과",
+      "controls": "거울 선택 후 좌우로 드래그",
+      "estimatedSeconds": 40,
+      "caption": "TEMPLE OF LIGHT　/　HELIOS",
+      "keys": "1~4 선택 · ← → 회전",
+      "win": "태양의 성소가 열렸어요",
+      "tip": "왼쪽부터 맞춰 보세요. 맞춘 거울은 테두리가 초록으로 변합니다. 네 빛을 잠시 유지하면 해가 움직여요.",
+      "brief": "아침부터 해질녘까지 네 거울의 빛을 맞추세요.",
+      "instruction": "거울을 고르고 좌우로 끌어 바로 앞 보석을 비추세요. 정오부터는 옆 거울도 따라 움직입니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

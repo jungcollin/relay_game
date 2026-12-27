@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>덩굴 전환</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffdf59;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="덩굴 전환">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 갈림길에서 탭으로 덩굴 전환. 스페이스로 덩굴 바꿔 타기. 여섯 번 전환해 118 m 망루 도착. 갈림길 추락 · 36초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="덩굴 전환" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"다음 덩굴의 고리를 찾아요"],[18,"고리까지 남은 거리가 줄어들어요"],[38,"두 덩굴이 만날 때까지 기다려요"],[48,"겹치는 순간 탭해 갈아타요"],[56,"가운데를 지나면 빨라져요"]],"end":63,"moves":[[55,0.48,0.55],[55]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/builder/palm.js"></script>
+  <script src="../sdk/v2/air/birds.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/scenes/jungle.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "vine-switch",
+      "title": "덩굴 전환",
+      "description": "활강 도르래로 열대우림의 덩굴 사이를 달리세요. 갈림길마다 끊기기 전에 새 덩굴을 잡고 반대편까지 건넙니다.",
+      "creator": "collin",
+      "genre": "3D zipline switch",
+      "clearCondition": "여섯 번 전환해 118 m 망루 도착",
+      "failCondition": "갈림길 추락 · 36초 초과",
+      "controls": "갈림길에서 탭으로 덩굴 전환",
+      "estimatedSeconds": 36,
+      "caption": "CANOPY CROSSING　/　118 METRES",
+      "keys": "스페이스로 덩굴 바꿔 타기",
+      "win": "여섯 갈림길을 넘어 망루에 닿았어요",
+      "tip": "발아래 숲과 황금 고리가 다가오는 속도를 보세요. 고리 앞에서 ‘갈아타기’가 뜨면 탭하세요.",
+      "brief": "밀림 꼭대기에서 여섯 번 갈아타고 강을 건너세요.",
+      "instruction": "덩굴이 겹치는 곳에서 문이 열리면 탭하세요. 고리 한가운데서 갈아탈수록 가속이 붙습니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

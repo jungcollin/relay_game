@@ -1,0 +1,16 @@
+{
+  "id": "lava-tube",
+  "title": "용암 동굴",
+  "description": "여섯 바퀴로 뜨거운 굴곡을 넘어 지상으로 나가세요. 기울기가 심할 땐 방향을 천천히 바꾸고 열이 오르면 방열판을 펼치세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D lava-tube rover",
+  "clearCondition": "로버로 92m 용암 동굴 탈출",
+  "failCondition": "전복, 과열 또는 시간 초과",
+  "controls": "좌우로 끌어 이동, 위로 가속, 아래로 열 식히기",
+  "estimatedSeconds": 50,
+  "supportsPortrait": true
+}

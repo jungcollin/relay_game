@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>당구 한 큐</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/arena/track.css">
+  <style>:root{--accent:#ffe897;--title:6.33vw;--ink:#081327;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="당구 한 큐">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 아래로 당기고 좌우로 조준 후 놓기. ← → 조준　↑ ↓ 세기　스페이스로 샷. 쿠션 조건을 지켜 번호 공 5개 포켓. 7회 실패 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="당구 한 큐" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"아래로 당기며 보낼 방향을 정해요"],[6,"점선을 보고 손을 떼어 쳐요"],[17,"번호가 적힌 공을 구멍으로 보내요"],[28,"하나 성공! 검은 공은 피하세요"]],"end":36,"moves":[[0,0.5,0.5],[0,0.515,0.57],[1,0.673,0.649],[7]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/scenes/lounge.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "pool-bank",
+      "title": "당구 한 큐",
+      "description": "샹들리에 아래서 얇은 커트와 뱅크 샷으로 다섯 개의 테이블을 해결하세요.",
+      "creator": "Anonymous Creator",
+      "genre": "Bank shot puzzle",
+      "clearCondition": "쿠션 조건을 지켜 번호 공 5개 포켓",
+      "failCondition": "7회 실패 또는 시간 초과",
+      "controls": "아래로 당기고 좌우로 조준 후 놓기",
+      "estimatedSeconds": 43,
+      "caption": "Five　/　Cushions",
+      "keys": "← → 조준　↑ ↓ 세기　스페이스로 샷",
+      "win": "다섯 개의 포켓",
+      "tip": "점선이 쿠션에서 꺾이는 각도를 보세요. 흰 공이나 검은 공이 들어가면 파울입니다.",
+      "brief": "흰 공으로 번호 공 다섯 개를 포켓에 넣으세요.",
+      "instruction": "아래로 당겨 세기를 정하고 좌우로 조준해 놓으세요. 후반에는 쿠션을 맞혀야 합니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

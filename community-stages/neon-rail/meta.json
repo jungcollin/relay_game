@@ -1,0 +1,16 @@
+{
+  "id": "neon-rail",
+  "title": "네온 레일",
+  "description": "전용곡 Night Current의 132 BPM에 맞춰 네 레인을 연주하세요. 엇박과 긴 노트를 이어 콤보를 쌓으세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D rhythm",
+  "clearCondition": "곡이 끝날 때 정확도 70% 이상",
+  "failCondition": "미스 12회 또는 정확도 70% 미만",
+  "controls": "레인 터치 또는 D·F·J·K · 긴 노트는 유지",
+  "estimatedSeconds": 42,
+  "supportsPortrait": true
+}

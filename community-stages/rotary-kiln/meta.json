@@ -1,0 +1,16 @@
+{
+  "id": "rotary-kiln",
+  "title": "회전 가마",
+  "description": "회전통을 기울여 돌을 불길 한가운데에서 충분히 익힌 다음 식히세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D cement kiln",
+  "clearCondition": "클링커 4톤을 완성하면 클리어",
+  "failCondition": "덜 익은 돌이 나오거나 가마가 녹으면 실패",
+  "controls": "좌우로 기울이고 길게 눌러 연료 공급",
+  "estimatedSeconds": 47,
+  "supportsPortrait": true
+}

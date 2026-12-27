@@ -1,0 +1,16 @@
+{
+  "id": "echo-sonar",
+  "title": "박쥐 음파",
+  "description": "반사파로 동굴 지형을 알아내고 불빛을 따라 나방을 사냥하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D sonar flight",
+  "clearCondition": "나방 6마리를 잡으면 클리어",
+  "failCondition": "벽 충돌 또는 나방 3마리 누락 시 실패",
+  "controls": "드래그로 비행, 탭으로 음파",
+  "estimatedSeconds": 39,
+  "supportsPortrait": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "needle-canyon",
+  "title": "수정 바늘골",
+  "description": "우산으로 수정 바늘비를 막고 협곡의 가시 사이를 빠져나가 호수까지 내려가세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D umbrella descent",
+  "clearCondition": "협곡 바닥에 도착하면 클리어",
+  "failCondition": "피격 3회 또는 제한 시간 초과 시 실패",
+  "controls": "좌우 드래그로 이동, 길게 눌러 우산 전개",
+  "estimatedSeconds": 40,
+  "supportsPortrait": true
+}

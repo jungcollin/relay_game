@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>장대높이뛰기</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/arena/track.css">
+  <style>:root{--accent:#ffcc43;--title:6.33vw;--ink:#081327;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="장대높이뛰기">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 꾹 눌러 달리고 놓아 장대 꽂기, 위아래로 몸 돌리기. 스페이스 홀드·해제로 꽂기　↑ ↓ 회전 조절. 3.72m, 4.38m, 5.08m 차례로 통과. 박스 이탈, 바 접촉 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="장대높이뛰기" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"길게 눌러 장대를 들고 달려요"],[25,"아래 눈금의 흰 선을 봐요"],[33,"초록에 맞춰 놓으면 장대를 꽂아요"],[40,"위로 끌어 다리를 끌어올려요"],[53,"높아진 몸이 바를 넘어요"],[87,"바를 건드리지 않고 넘었어요"]],"end":91,"moves":[[0,0.5,0.5],[37],[41,0.5,0.5],[41,0.5,0.47193],[42,0.5,0.43605],[43,0.5,0.40018],[44,0.5,0.36431],[45,0.5,0.32844],[46,0.5,0.29257],[47,0.5,0.2567],[48,0.5,0.22083],[51]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/arena/field.js"></script>
+  <script src="../sdk/v2/scenes/stadium.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "pole-vault",
+      "title": "장대높이뛰기",
+      "description": "질주와 장대의 반발력을 이용해 몸을 뒤집고 5.08m까지 세 개의 바에 도전하세요.",
+      "creator": "collin",
+      "genre": "3D pole vault",
+      "clearCondition": "3.72m, 4.38m, 5.08m 차례로 통과",
+      "failCondition": "박스 이탈, 바 접촉 또는 시간 초과",
+      "controls": "꾹 눌러 달리고 놓아 장대 꽂기, 위아래로 몸 돌리기",
+      "estimatedSeconds": 33,
+      "caption": "Jump　/　Vault",
+      "keys": "스페이스 홀드·해제로 꽂기　↑ ↓ 회전 조절",
+      "win": "최종 높이 통과",
+      "tip": "선 앞에서 손을 떼고, 위로 끌어 막대를 채우세요. 너무 많이 회전하면 아래로 조금 내리세요.",
+      "brief": "장대를 휘어 세 높이의 바를 차례로 넘으세요.",
+      "instruction": "누르고 달리다 초록 구간에서 손을 떼세요. 다시 위로 끌어 회전 막대를 초록 구간에 맞추세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

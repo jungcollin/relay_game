@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>불뗏목</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffbd40;--title:10.00vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="불뗏목">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 좌우로 끌거나 방향키로 뗏목 움직이기. ← → 뗏목 조타. 돌문 6개 통과. 강변, 불기둥 충돌 또는 돌문 이탈.</p>
+    <canvas id="game" tabindex="0" aria-label="불뗏목" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"왼쪽으로 끌어 분출구를 피해요"],[14,"검은 바닥 위로 불이 솟아요"],[23,"광석을 지나 돌문 중앙에 맞춰요"],[43,"돌문 사이로 지나면 첫 구간 성공!"]],"end":55,"moves":[[0,0.5,0.5],[0,0.31529,0.627],[25,0.33177,0.627],[49,0.52453,0.627]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/magma/lava.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/magma/geyser.js"></script>
+  <script src="../sdk/v2/scenes/caldera.js"></script>
+  <script src="../sdk/v2/scenes/melt.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "ember-raft",
+      "title": "불뗏목",
+      "description": "용암 강에서 뗏목의 키를 돌려 돌문을 통과하세요. 불기둥을 아슬아슬하게 비껴 파란 광석을 모으세요.",
+      "creator": "collin",
+      "genre": "3D lava rafting",
+      "clearCondition": "돌문 6개 통과",
+      "failCondition": "강변, 불기둥 충돌 또는 돌문 이탈",
+      "controls": "좌우로 끌거나 방향키로 뗏목 움직이기",
+      "estimatedSeconds": 38,
+      "caption": "BASALT RUN　/　MOLTEN RIVER",
+      "keys": "← → 뗏목 조타",
+      "win": "마지막 돌문 통과",
+      "tip": "분출구는 가장자리에 검은 돌이 둘러져 있어요. 원이 번쩍이기 전에 뗏목 한 대 너비만큼 비켜 가세요.",
+      "brief": "불기둥을 피해 뗏목으로 돌문 여섯 개를 통과하세요.",
+      "instruction": "좌우로 끌면 그쪽으로 키가 돌아갑니다. 하얀 원에서 불기둥이 솟기 전에 벗어나세요. 파란 광석을 모으면 추가 점수를 얻어요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "id": "carding-mill",
+  "title": "소모 기계",
+  "description": "뭉친 양모를 회전 빗으로 풀어 여섯 줄의 슬라이버를 만드세요. 원모의 양과 굵기에 따라 드럼 회전수를 바꾸세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D carding engine",
+  "clearCondition": "슬라이버 6줄 완성",
+  "failCondition": "원모 엉킴 · 섬유 끊김 · 48초 초과",
+  "controls": "탭해 양털 넣기, 위아래로 끌어 속도 조절",
+  "estimatedSeconds": 48,
+  "supportsPortrait": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "amber-press",
+  "title": "호박 압착",
+  "description": "잎과 꽃, 곤충을 따뜻한 송진에 가두세요. 굳어 가는 모양에 따라 달라지는 압력을 읽고, 적당한 시점에 틀을 들어 올립니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D resin pressing",
+  "clearCondition": "호박 네 알 굳히고 틀 열기",
+  "failCondition": "균열 · 송진 냉각 · 36초 초과",
+  "controls": "길게 눌러 호박 다지기, 손을 떼어 틀 열기",
+  "estimatedSeconds": 36,
+  "supportsPortrait": true
+}

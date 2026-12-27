@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>전서구</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <style>:root{--accent:#f9da39;--title:10.00vw;--ink:#101c29;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="전서구">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 드래그로 유인, 탭으로 출입구. 방향키로 먹이 이동 · Space로 문 열기. 전서구 6마리를 들이면 클리어. 매에게 잡히거나 길을 잃으면 실패.</p>
+    <canvas id="game" tabindex="0" aria-label="전서구" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"먹이를 새에게 끌고 가요"],[13,"새가 따라오면 아래 지붕으로 끌어요"],[27,"지붕에서 손을 떼고 한 번 눌러 문을 열어요"],[41,"한 마리가 돌아왔어요"]],"end":46,"moves":[[0,0.5,0.5],[0,0.22222,0.23333],[1,0.5,0.71889],[33],[33,0.5,0.72],[33],[42,0.5,0.5],[42,0.22105,0.2329],[43,0.5,0.71889]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/air/town.js"></script>
+  <script src="../sdk/v2/air/birds.js"></script>
+  <script src="../sdk/v2/scenes/hamlet.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="../sdk/v2/scenes/terracotta.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "pigeon-loft",
+      "title": "전서구",
+      "description": "지붕 위로 전서구를 유인하고 매가 달려들기 전에 나무 문을 열어 주세요.",
+      "creator": "collin",
+      "genre": "3D homing pigeons",
+      "clearCondition": "전서구 6마리를 들이면 클리어",
+      "failCondition": "매에게 잡히거나 길을 잃으면 실패",
+      "controls": "드래그로 유인, 탭으로 출입구",
+      "estimatedSeconds": 39,
+      "caption": "Homeward　/　Rooftops",
+      "keys": "방향키로 먹이 이동 · Space로 문 열기",
+      "win": "모두 집으로",
+      "tip": "새의 원이 하늘색이면 먹이를 따라와요. 매가 노리는 붉은 원 안에서는 멈추지 마세요.",
+      "brief": "매를 피해 전서구 여섯 마리를 지붕으로 데려오세요.",
+      "instruction": "노란 먹이를 새에게 끈 뒤 아래쪽 지붕까지 옮기세요. 새가 도착하면 짧게 탭해 문을 여세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

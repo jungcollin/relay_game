@@ -1,0 +1,16 @@
+{
+  "id": "cloud-chamber",
+  "title": "안개상자",
+  "description": "유리 안개상자의 압력과 냉각을 조절하세요. 선명한 궤적이 피어오르는 짧은 순간을 포착해 다섯 장의 관측 사진을 남깁니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D cloud chamber",
+  "clearCondition": "서로 다른 궤적 5개 촬영",
+  "failCondition": "과팽창 · 결빙 · 시간 초과",
+  "controls": "꾹 눌러 팽창, 좌우로 온도 조절, 탭해 촬영",
+  "estimatedSeconds": 46,
+  "supportsPortrait": true
+}

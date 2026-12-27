@@ -1,0 +1,16 @@
+{
+  "id": "spectro-slit",
+  "title": "분광 슬릿",
+  "description": "램프에서 나온 빛을 프리즘으로 가르고 분광기의 슬릿을 조절하세요. 흔들리는 빛을 따라가며 여섯 선을 초점에 담으세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D spectrograph",
+  "clearCondition": "스펙트럼 선 6개 기록",
+  "failCondition": "램프 소진 · 초점 상실 · 시간 초과",
+  "controls": "좌우로 각도 조절, 위아래로 틈 조절, 탭해 기록",
+  "estimatedSeconds": 48,
+  "supportsPortrait": true
+}

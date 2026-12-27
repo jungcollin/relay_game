@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>간헐 얼음</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#92fff8;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="간헐 얼음">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 눌러 충전, 떼어 도약, 공중에서 좌우로 끌기. 스페이스 충전·도약　← → 공중 이동. 얼음 능선 5개를 건너면 성공. 고온 분출, 추락 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="간헐 얼음" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"길게 눌러 도약할 힘을 모아요"],[10,"손을 떼지 말고 분출을 기다려요"],[22,"신호가 켜지면 손을 떼요"],[29,"날아갈 때 좌우로 끌어 착지점을 맞춰요"],[47,"목표 한가운데 착지!"]],"end":54,"moves":[[0,0.5,0.512],[27],[28,0.5,0.5],[28,0.691,0.5],[32,0.62805,0.5],[34,0.54596,0.5],[39,0.49411,0.5],[45,0.54495,0.5],[48],[49,0.5,0.512]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/frost/ice.js"></script>
+  <script src="../sdk/v2/sea/pack.js"></script>
+  <script src="../sdk/v2/space/suit.js"></script>
+  <script src="../sdk/v2/scenes/europa.js"></script>
+  <script src="../sdk/v2/scenes/glacier.js"></script>
+  <script src="../sdk/v2/scenes/floe.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "ice-geyser",
+      "title": "간헐 얼음",
+      "description": "목성이 뜬 얼음 위성에서 간헐천의 힘으로 균열을 건너세요. 분출 시점과 공중 자세를 조절해 움직이는 빙판에 착지합니다.",
+      "creator": "collin",
+      "genre": "3D cryovolcano",
+      "clearCondition": "얼음 능선 5개를 건너면 성공",
+      "failCondition": "고온 분출, 추락 또는 시간 초과",
+      "controls": "눌러 충전, 떼어 도약, 공중에서 좌우로 끌기",
+      "estimatedSeconds": 48,
+      "caption": "EUROPA　/　CRYO JET",
+      "keys": "스페이스 충전·도약　← → 공중 이동",
+      "win": "다섯 능선 횡단",
+      "tip": "붉게 변한 분출은 위험해요. 파란 분출 신호에 맞추고 공중에서 좌우로 궤도를 바꾸세요.",
+      "brief": "유로파의 얼음 분출을 타고 다섯 능선을 건너세요.",
+      "instruction": "꾹 눌러 충전하고 ‘지금 도약’이 뜨면 놓으세요. 공중에서 다시 좌우로 끌어 얼음 위에 착지하세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

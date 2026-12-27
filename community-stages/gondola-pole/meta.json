@@ -1,0 +1,16 @@
+{
+  "id": "gondola-pole",
+  "title": "삿대 곤돌라",
+  "description": "해 질 녘 돌다리 사이를 비집고 지나는 곤돌라. 삿대의 힘과 무게 중심을 조절하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D Venetian poling",
+  "clearCondition": "다리 5개 통과",
+  "failCondition": "벽·배와 충돌, 균형 상실 또는 시간 초과",
+  "controls": "좌우 드래그로 삿대 방향, 누르고 밀다 놓기",
+  "estimatedSeconds": 43,
+  "supportsPortrait": true
+}

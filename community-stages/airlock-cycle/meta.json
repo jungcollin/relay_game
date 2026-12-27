@@ -1,0 +1,16 @@
+{
+  "id": "airlock-cycle",
+  "title": "에어록",
+  "description": "기압계를 읽고 두 해치를 번갈아 열어 승무원을 귀환시키세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D airlock",
+  "clearCondition": "승무원 3명을 안으로 들이면 클리어",
+  "failCondition": "해치가 동시에 열리거나 폭발 감압되면 실패",
+  "controls": "버튼으로 문 열기, 펌프 꾹 누르기, 잔해 끌어내기",
+  "estimatedSeconds": 40,
+  "supportsPortrait": true
+}

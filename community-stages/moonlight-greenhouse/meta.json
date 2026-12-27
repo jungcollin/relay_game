@@ -1,0 +1,16 @@
+{
+  "id": "moonlight-greenhouse",
+  "title": "달빛 온실",
+  "description": "유리 온실의 황동 거울 여섯 개를 돌려 달빛의 길을 이으세요. 꽃봉오리마다 빛을 머물게 해 다섯 송이를 피웁니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "Mirror reflection puzzle",
+  "clearCondition": "달빛으로 꽃 5송이 피우기",
+  "failCondition": "90초 안에 모두 피우지 못하면 실패",
+  "controls": "거울 탭으로 회전 · 거울에서 드래그해 광선 조준",
+  "estimatedSeconds": 90,
+  "supportsPortrait": true
+}

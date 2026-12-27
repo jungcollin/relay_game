@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>꿀벌 정원</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffcf38;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="꿀벌 정원">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 벌에서 출발하는 선을 그리고 놓아 비행. Space 누른 채 방향키로 그리기 · 떼면 비행. 꽃 6송이 모두 수분. 장애물에 3회 충돌 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="꿀벌 정원" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"벌을 누르고 꽃까지 선을 그려요"],[4,"손을 떼면 벌이 그 길로 날아가요"],[18,"첫 꽃에 닿으면 벌에서 다시 시작해요"],[24,"다음 꽃으로 선을 그어 보내요"]],"end":42,"moves":[[0,0.17959,0.72617],[1,0.22166,0.58532],[2],[23,0.22166,0.58533],[24,0.14332,0.45739],[25,0.20974,0.31989],[26]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/farm/bee.js"></script>
+  <script src="../sdk/v2/farm/bloom.js"></script>
+  <script src="../sdk/v2/scenes/tulips.js"></script>
+  <script src="../sdk/v2/scenes/pasture.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "bee-garden",
+      "title": "꿀벌 정원",
+      "description": "꽃 여섯 송이를 잇는 비행 경로를 그리세요. 한 번에 그릴 수 있는 거리를 살피고 바람에 흔들리는 거미줄을 피하세요.",
+      "creator": "Anonymous Creator",
+      "genre": "Path drawing",
+      "clearCondition": "꽃 6송이 모두 수분",
+      "failCondition": "장애물에 3회 충돌 또는 시간 초과",
+      "controls": "벌에서 출발하는 선을 그리고 놓아 비행",
+      "estimatedSeconds": 46,
+      "caption": "GARDEN FLIGHT　/　SIX BLOOMS",
+      "keys": "Space 누른 채 방향키로 그리기 · 떼면 비행",
+      "win": "정원 한 바퀴",
+      "tip": "짧은 선을 여러 번 이어도 됩니다. 꿀벌이 멈추면 그 자리부터 다음 꽃까지 새 경로를 그리세요.",
+      "brief": "돌과 거미줄 사이로 꿀벌을 안내해 꽃 여섯 송이를 수분하세요.",
+      "instruction": "벌에서 시작해 날아갈 길을 그리고 손을 놓으세요. 흰 선이 끝나는 곳에서 다시 이어 그립니다. 거미줄은 바람에 따라 움직여요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

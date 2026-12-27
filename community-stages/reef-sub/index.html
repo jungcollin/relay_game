@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>산호 잠수정</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffdc49;--title:6.33vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="산호 잠수정">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 위아래로 끌어 깊이 조절, 좌우로 방향 바꾸기. ↑ ↓ 부력 조절　← → 선회. 산호 고리 7개 통과. 산호 충돌, 고리 놓침 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="산호 잠수정" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"위로 살짝 밀어 잠수함을 띄워요"],[12,"높이가 맞으면 손을 떼요"],[35,"중앙을 지나도록 깊이를 유지해요"],[55,"내려갈 때는 아래로 끌어요"]],"end":71,"moves":[[0,0.5,0.5],[0,0.6723,0.32],[1,0.64127,0.32],[2,0.61729,0.34105],[3,0.59818,0.37337],[4,0.5825,0.39958],[5,0.56937,0.42088],[7,0.54671,0.4557],[9,0.5307,0.47757],[11],[22,0.5,0.5],[22,0.49223,0.52441],[30,0.47577,0.50798],[33],[34,0.5,0.5],[34,0.47752,0.51103],[36],[37,0.5,0.5],[37,0.47917,0.51065],[38],[39,0.5,0.5],[39,0.47989,0.5102],[40],[56,0.5,0.5],[56,0.40135,0.68],[57,0.42596,0.68],[59,0.4635,0.68],[61,0.48521,0.63862],[62,0.49159,0.61211],[63,0.49662,0.59097],[65,0.50422,0.55753],[68,0.50932,0.52836]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/rigid.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/reef/blue.js"></script>
+  <script src="../sdk/v2/sea/deep.js"></script>
+  <script src="../sdk/v2/scenes/coralsea.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "reef-sub",
+      "title": "산호 잠수정",
+      "description": "조류에 흔들리는 산호 고리 일곱 개를 따라가세요. 물탱크의 부력과 선회 반경을 조절해 암초 사이로 잠수하세요.",
+      "creator": "collin",
+      "genre": "3D ballast submarine",
+      "clearCondition": "산호 고리 7개 통과",
+      "failCondition": "산호 충돌, 고리 놓침 또는 시간 초과",
+      "controls": "위아래로 끌어 깊이 조절, 좌우로 방향 바꾸기",
+      "estimatedSeconds": 40,
+      "caption": "Reef　/　Nautilus",
+      "keys": "↑ ↓ 부력 조절　← → 선회",
+      "win": "산호 협곡 완주",
+      "tip": "잠수정은 손을 떼고도 잠시 움직여요. 고리와 같은 높이가 되기 조금 전에 힘을 빼세요.",
+      "brief": "부력을 조절해 산호 고리 일곱 개를 통과하세요.",
+      "instruction": "가려는 방향으로 끌어 선회하고 잠수하세요. 고리 높이에 가까워지면 손을 떼 관성을 줄이세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

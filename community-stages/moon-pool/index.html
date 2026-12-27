@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>달 웅덩이</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffdb8d;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="달 웅덩이">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 달 양쪽을 차례로 탭해 물결 보내기. 방향키로 조준　스페이스로 물방울 떨어뜨리기. 달빛 안에서 두 물결이 4번 만나면 성공. 물결 범람 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="달 웅덩이" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"달빛 왼쪽 바깥을 한 번 눌러요"],[5,"이번엔 오른쪽 바깥을 눌러요"],[12,"두 물결이 달에서 만나도록 거리를 잡아요"],[20,"물결이 겹쳐 달빛을 모았어요"]],"end":31,"moves":[[0,0.38883,0.45693],[0],[6,0.79489,0.45693],[6]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/rigid.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/reef/pond.js"></script>
+  <script src="../sdk/v2/scenes/moonwood.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "moon-pool",
+      "title": "달 웅덩이",
+      "description": "잉어가 노니는 밤 연못에 물방울을 떨어뜨려 움직이는 달그림자 안에서 두 물결을 만나게 하세요.",
+      "creator": "collin",
+      "genre": "3D ripple alignment",
+      "clearCondition": "달빛 안에서 두 물결이 4번 만나면 성공",
+      "failCondition": "물결 범람 또는 시간 초과",
+      "controls": "달 양쪽을 차례로 탭해 물결 보내기",
+      "estimatedSeconds": 36,
+      "caption": "NIGHT GARDEN　/　RIPPLES",
+      "keys": "방향키로 조준　스페이스로 물방울 떨어뜨리기",
+      "win": "네 번의 만월",
+      "tip": "달의 왼쪽과 오른쪽에 한 번씩 살짝 시간차를 두고 탭하세요. 지나간 파문이 사라지면 다시 시도하세요.",
+      "brief": "연못에 달이 뜨면 양쪽 물결을 달빛 안에서 만나게 하세요.",
+      "instruction": "달에서 먼 쪽을 먼저, 반대편 가까운 곳을 이어서 탭하세요. 물결 네 개가 겹치면 연못이 넘칩니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

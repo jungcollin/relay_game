@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>까마귀 우편</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <style>:root{--accent:#ffd484;--title:6.33vw;--ink:#101c29;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="까마귀 우편">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 드래그로 조준, 놓으면 투척. 방향키로 조준 · Space를 놓아 투척. 서찰 6통을 전달하면 클리어. 빗나감 5회면 실패.</p>
+    <canvas id="game" tabindex="0" aria-label="까마귀 우편" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"새가 오른쪽으로 얼마나 빠르게 가는지 봐요"],[12,"가방이 올 곳을 미리 겨눠요"],[20,"손을 떼면 편지가 날아가요"],[28,"가방에 넣으면 한 통 전달!"]],"end":38,"moves":[[16,0.31558,0.44432],[20]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/air/birds.js"></script>
+  <script src="../sdk/v2/scenes/hamlet.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "raven-mail",
+      "title": "까마귀 우편",
+      "description": "성벽 위에서 바람과 까마귀의 속도를 읽고 움직이는 가방에 서찰을 던지세요.",
+      "creator": "collin",
+      "genre": "3D aerial toss",
+      "clearCondition": "서찰 6통을 전달하면 클리어",
+      "failCondition": "빗나감 5회면 실패",
+      "controls": "드래그로 조준, 놓으면 투척",
+      "estimatedSeconds": 34,
+      "caption": "Castle post　/　Messenger",
+      "keys": "방향키로 조준 · Space를 놓아 투척",
+      "win": "성벽의 우체부",
+      "tip": "가방까지 날아가는 시간 동안 새가 움직여요. 서찰의 점선 끝을 가방보다 앞에 두세요.",
+      "brief": "성벽 위에서 까마귀의 가방에 서찰 여섯 통을 던지세요.",
+      "instruction": "새가 날아가는 쪽으로 미리 겨누세요. 끌면 바람을 반영한 경로가 보이고 손을 놓으면 던집니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

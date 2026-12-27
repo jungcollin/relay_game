@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>우유 멍에</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#f9c93f;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="우유 멍에">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 누른 채 좌우로 소 따라가기 · 걷기 시작하면 좌우 박자 맞추기. Space 착유 · ← → 통 위치와 보폭 맞추기. 두 통을 각각 78% 이상 채워 창고에 도착. 한쪽 통이 넘치거나 떨어지거나 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="우유 멍에" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"길게 누른 채 소를 따라가요"],[17,"소가 움직이면 옆으로 따라 끌어요"],[38,"두 통을 눈금까지 채워요"],[58,"멍에를 메면 발걸음에 맞춰 좌우로 움직여요"]],"end":76,"moves":[[0,0.5,0.5],[0,0.5,0.525],[1,0.55954,0.525],[2,0.61499,0.525],[4,0.69948,0.525],[11,0.62236,0.525],[13,0.55088,0.525],[15,0.49439,0.525],[19,0.4395,0.525],[24,0.38244,0.525],[28,0.32514,0.525],[32,0.37738,0.525],[34,0.46401,0.525],[35,0.51741,0.525],[36,0.57322,0.525],[37,0.62759,0.525],[39,0.71655,0.525],[46,0.62516,0.525],[47,0.57405,0.525],[48,0.52288,0.525],[50,0.43357,0.525],[52,0.37619,0.525],[65,0.292,0.525]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/farm/cattle.js"></script>
+  <script src="../sdk/v2/farm/pasture.js"></script>
+  <script src="../sdk/v2/farm/pail.js"></script>
+  <script src="../sdk/v2/farm/barn.js"></script>
+  <script src="../sdk/v2/scenes/meadow.js"></script>
+  <script src="../sdk/v2/scenes/pasture.js"></script>
+  <script src="../sdk/v2/scenes/oak.js"></script>
+  <script src="../sdk/v2/scenes/sand.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "dairy-yoke",
+      "title": "우유 멍에",
+      "description": "두 통을 채운 뒤 목장 길을 걸으세요. 양쪽 무게 차이와 웅덩이에서 튀는 발걸음이 우유를 흔듭니다.",
+      "creator": "collin",
+      "genre": "3D milk yoke",
+      "clearCondition": "두 통을 각각 78% 이상 채워 창고에 도착",
+      "failCondition": "한쪽 통이 넘치거나 떨어지거나 시간 초과",
+      "controls": "누른 채 좌우로 소 따라가기 · 걷기 시작하면 좌우 박자 맞추기",
+      "estimatedSeconds": 48,
+      "caption": "MILK RUN　/　MORNING SHIFT",
+      "keys": "Space 착유 · ← → 통 위치와 보폭 맞추기",
+      "win": "우유 두 통 배달",
+      "tip": "통 하나만 불어나면 소의 반대편으로 쏠린 상태입니다. 웅덩이에서는 발자국과 화살표에 맞춰 좌우로 움직이세요.",
+      "brief": "우유 두 통을 고르게 채우고 어깨에 메고 창고까지 가세요.",
+      "instruction": "누른 채 좌우로 끌어 소가 움직이는 방향을 따라가세요. 멍에를 메면 발이 땅에 닿을 때 화살표 쪽으로 무게를 실어 주세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

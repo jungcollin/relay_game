@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>탁구 랠리</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/arena/track.css">
+  <style>:root{--accent:#ffe54e;--title:7.60vw;--ink:#081327;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="탁구 랠리">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 좌우 드래그로 라켓 이동. ← → 라켓 이동. 20회 연속 리턴. 세 번 놓치거나 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="탁구 랠리" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"라켓을 공이 날아올 자리로 끌어요"],[12,"닿을 때까지 라켓을 그 자리에 둬요"],[24,"공을 돌려보낸 뒤 다시 좌우로 움직여요"],[42,"라켓 가장자리에 맞히면 더 휘어요"]],"end":55,"moves":[[0,0.5,0.5],[0,0.23728,0.739],[30,0.62084,0.739],[47,0.79452,0.739]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/arena/field.js"></script>
+  <script src="../sdk/v2/scenes/coliseum.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "ping-pong",
+      "title": "탁구 랠리",
+      "description": "스핀이 걸린 탁구공의 궤적을 읽고 스무 번의 랠리를 이어 가세요.",
+      "creator": "Anonymous Creator",
+      "genre": "Paddle rally",
+      "clearCondition": "20회 연속 리턴",
+      "failCondition": "세 번 놓치거나 시간 초과",
+      "controls": "좌우 드래그로 라켓 이동",
+      "estimatedSeconds": 37,
+      "caption": "Table 01　/　Rally",
+      "keys": "← → 라켓 이동",
+      "win": "20연속 랠리",
+      "tip": "황금색 표시는 공이 올 자리입니다. 공이 네트를 넘기 전에 라켓을 미리 움직여 보세요.",
+      "brief": "세 번 놓치기 전에 랠리 스무 번을 이어 가세요.",
+      "instruction": "라켓을 좌우로 끌어 공을 받으세요. 바깥쪽에 맞으면 공이 더 휘고 랠리가 길어질수록 빨라집니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

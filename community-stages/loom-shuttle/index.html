@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>베틀 북</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffcd7f;--title:9.50vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="베틀 북">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 날실이 열릴 때 탭으로 북 발사. 스페이스로 북 발사. 비단 무늬 5줄 완성. 날실 걸림 3회 또는 36초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="베틀 북" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"첫 불이 들어올 때까지 기다려요"],[11,"실 사이가 벌어지면 한 번 눌러요"],[20,"북이 실 사이를 지날 때는 기다려요"],[31,"정확하게 한 줄이 짜였어요"]],"end":42,"moves":[[18,0.48,0.55],[18]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/loom/fabric.js"></script>
+  <script src="../sdk/v2/clockwork/dial.js"></script>
+  <script src="../sdk/v2/scenes/threadhouse.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "loom-shuttle",
+      "title": "베틀 북",
+      "description": "세 구간의 날실 사이로 북을 던져 한 줄씩 직조하세요. 갈수록 빨라지는 종광의 박자에 맞춰 양쪽에서 번갈아 북을 보냅니다.",
+      "creator": "collin",
+      "genre": "3D weaving timing",
+      "clearCondition": "비단 무늬 5줄 완성",
+      "failCondition": "날실 걸림 3회 또는 36초 초과",
+      "controls": "날실이 열릴 때 탭으로 북 발사",
+      "estimatedSeconds": 36,
+      "caption": "SILK ROAD　/　THE SHUTTLE",
+      "keys": "스페이스로 북 발사",
+      "win": "오색 비단이 완성됐어요",
+      "tip": "바늘이 초록 띠 안에 오면 발사하세요. 들어갈 때와 나갈 때 모두 틈이 열려 있어야 합니다.",
+      "brief": "북을 다섯 번 통과시켜 비단 무늬를 짜세요.",
+      "instruction": "세 구간의 날실이 차례로 열립니다. 출발 쪽 불이 켜지면 탭해 북을 보내세요. 한 줄마다 방향이 바뀝니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

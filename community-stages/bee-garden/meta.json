@@ -1,0 +1,16 @@
+{
+  "id": "bee-garden",
+  "title": "꿀벌 정원",
+  "description": "꽃 여섯 송이를 잇는 비행 경로를 그리세요. 한 번에 그릴 수 있는 거리를 살피고 바람에 흔들리는 거미줄을 피하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "Path drawing",
+  "clearCondition": "꽃 6송이 모두 수분",
+  "failCondition": "장애물에 3회 충돌 또는 시간 초과",
+  "controls": "벌에서 출발하는 선을 그리고 놓아 비행",
+  "estimatedSeconds": 46,
+  "supportsPortrait": true
+}

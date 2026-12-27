@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>세단뛰기</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/arena/track.css">
+  <style>:root{--accent:#6effe1;--title:9.50vw;--ink:#081327;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="세단뛰기">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 꾹 눌러 달리고 놓아 첫 점프, 두 번 탭해 연결. 스페이스 홀드로 가속　놓아서 홉　다시 눌러 발구름. 홉·스텝·점프를 이어 유효 기록 세 번. 발구름판 침범, 착지 타이밍 실패 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="세단뛰기" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"길게 눌러 발구름판까지 달려요"],[29,"초록 칸이 가까워지면 놓을 준비를 해요"],[35,"발구름판에서 손을 떼요"],[45,"첫 착지 직전에 한 번 눌러요"],[57,"두 번째 착지 직전에 한 번 더 눌러요"]],"end":72,"moves":[[0,0.5,0.5],[37],[51,0.48,0.55],[51],[62,0.48,0.55],[62]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/arena/field.js"></script>
+  <script src="../sdk/v2/scenes/stadium.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "triple-jump",
+      "title": "세단뛰기",
+      "description": "달리는 힘을 오른발 홉과 스텝으로 이어 가고 모래 위로 몸을 날리세요.",
+      "creator": "collin",
+      "genre": "3D triple jump",
+      "clearCondition": "홉·스텝·점프를 이어 유효 기록 세 번",
+      "failCondition": "발구름판 침범, 착지 타이밍 실패 또는 시간 초과",
+      "controls": "꾹 눌러 달리고 놓아 첫 점프, 두 번 탭해 연결",
+      "estimatedSeconds": 32,
+      "caption": "Jump　/　Triple",
+      "keys": "스페이스 홀드로 가속　놓아서 홉　다시 눌러 발구름",
+      "win": "세 번의 도약 완성",
+      "tip": "힘껏 달리다 발구름판 앞에서 손을 떼고, 표시가 초록 구간에 올 때마다 한 번씩 탭하세요.",
+      "brief": "홉, 스텝, 점프를 연결해 기록 세 개를 남기세요.",
+      "instruction": "눌러서 달리다 초록 구간에 손을 떼세요. 두 번의 착지마다 발이 닿기 직전에 탭하세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

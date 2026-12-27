@@ -1,0 +1,16 @@
+{
+  "id": "mill-stone",
+  "title": "맷돌",
+  "description": "돌아가는 맷돌에 맞춰 한 줌씩 부으세요. 남은 곡식의 무게가 다음 바퀴의 속도를 바꿉니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D millstone feed",
+  "clearCondition": "곡식을 갈아 가루 8줌 완성",
+  "failCondition": "과다 투입으로 막힘, 빈 맷돌 정지 또는 시간 초과",
+  "controls": "구멍과 금빛 호가 겹칠 때 한 번 탭",
+  "estimatedSeconds": 34,
+  "supportsPortrait": true
+}

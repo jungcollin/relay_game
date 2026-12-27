@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>핀볼</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <link rel="stylesheet" href="../sdk/v2/festival/cabinet.css">
+  <style>:root{--accent:#57edff;--title:10.00vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="핀볼">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 화면 왼쪽과 오른쪽을 따로 눌러 튕기기. ← → 또는 Z M · 스페이스는 양쪽. 목표 점수 5,000점 달성. 공 3개를 놓치거나 95초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="핀볼" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"공은 자동으로 발사돼요"],[13,"아래로 내려오는 공의 방향을 봐요"],[26,"왼쪽 막대까지 오면 화면 왼쪽을 눌러요"],[43,"반대편으로 튀면 오른쪽을 준비해요"],[55,"오른쪽 막대에 닿을 때 오른쪽을 눌러요"]],"end":66,"moves":[[33,0.22,0.78],[33],[61,0.78,0.78],[61]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/grove/glint.js"></script>
+  <script src="../sdk/v2/clockwork/dial.js"></script>
+  <script src="../sdk/v2/scenes/neonvault.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "pinball-flipper",
+      "title": "핀볼",
+      "description": "보랏빛 토성의 궤도를 따라 강철 구슬을 쏘아 올리세요. 별 다섯 개를 모두 밝히면 보너스가 터집니다.",
+      "creator": "Anonymous Creator",
+      "genre": "Pinball",
+      "clearCondition": "목표 점수 5,000점 달성",
+      "failCondition": "공 3개를 놓치거나 95초 초과",
+      "controls": "화면 왼쪽과 오른쪽을 따로 눌러 튕기기",
+      "estimatedSeconds": 95,
+      "caption": "SATURN　/　ORBITAL ARCADE",
+      "keys": "← → 또는 Z M · 스페이스는 양쪽",
+      "win": "토성의 별을 깨웠어요",
+      "tip": "공이 내려올 때 플리퍼 끝으로 튕겨 보세요. 일찍 누르고 있으면 힘이 실리지 않아요.",
+      "brief": "공 세 개로 범퍼와 별을 맞혀 5,000점을 모으세요.",
+      "instruction": "화면 왼쪽과 오른쪽을 눌러 플리퍼를 튕기세요. 상단의 별 다섯 개를 밝히면 보너스!"
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

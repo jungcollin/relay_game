@@ -1,0 +1,16 @@
+{
+  "id": "pontoon-span",
+  "title": "부교",
+  "description": "강물에 떠밀리는 부함을 하나씩 연결하세요. 급류가 잦아들 때 짐수레를 밀어 맞은편 둑까지 운반하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D pontoon bridge",
+  "clearCondition": "부함 4개 연결 후 짐수레 도강",
+  "failCondition": "부함 유실, 핀 파손 또는 시간 초과",
+  "controls": "끌어 이동하고 탭으로 고정 · 길게 눌러 수레 밀기",
+  "estimatedSeconds": 50,
+  "supportsPortrait": true
+}

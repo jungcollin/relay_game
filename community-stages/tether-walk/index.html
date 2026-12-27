@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>계류 보행</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/space/suit.css">
+  <style>:root{--accent:#ffdd53;--title:7.60vw;--ink:#090f1d;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="계류 보행">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 끌어 이동, 탭해 고리 연결, 꾹 눌러 작업. 방향키로 이동 · Space를 짧게 눌러 연결, 길게 눌러 교체. 패널 3장을 갈면 클리어. 줄이 끊어지거나 안테나에 감기면 실패.</p>
+    <canvas id="game" tabindex="0" aria-label="계류 보행" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"노란 고리로 끌어서 다가가요"],[24,"손을 떼고 한 번 탭해 안전줄을 걸어요"],[36,"하늘색 패널로 이동해요"],[60,"길게 눌러 패널을 교체해요"]],"end":91,"moves":[[0,0.5,0.5],[0,0.3937,0.35598],[31],[32,0.48,0.55],[32],[33,0.5,0.5],[33,0.48051,0.32206],[65],[66,0.56,0.71],[89],[90,0.5,0.5],[90,0.66346,0.42705]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/rigid.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/space/outer.js"></script>
+  <script src="../sdk/v2/space/station.js"></script>
+  <script src="../sdk/v2/space/suit.js"></script>
+  <script src="../sdk/v2/scenes/orbital.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "tether-walk",
+      "title": "계류 보행",
+      "description": "안테나에 안전줄이 감기지 않도록 고리를 옮기며 손상된 패널을 교체하세요.",
+      "creator": "collin",
+      "genre": "3D EVA tether",
+      "clearCondition": "패널 3장을 갈면 클리어",
+      "failCondition": "줄이 끊어지거나 안테나에 감기면 실패",
+      "controls": "끌어 이동, 탭해 고리 연결, 꾹 눌러 작업",
+      "estimatedSeconds": 39,
+      "caption": "Spacewalk　/　EVA",
+      "keys": "방향키로 이동 · Space를 짧게 눌러 연결, 길게 눌러 교체",
+      "win": "전력 복구",
+      "tip": "빨간 안테나를 돌아가세요. 줄이 감기기 시작하면 반대쪽으로 움직여 바로 풀 수 있어요.",
+      "brief": "안전줄을 옮겨 가며 태양광 패널 세 장을 교체하세요.",
+      "instruction": "끌어서 이동하고 노란 고리에서 탭하세요. 하늘색 패널 위에서 길게 누르면 손잡이를 잡고 교체합니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

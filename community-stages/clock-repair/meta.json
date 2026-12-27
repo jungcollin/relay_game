@@ -1,0 +1,16 @@
+{
+  "id": "clock-repair",
+  "title": "시계 수리공",
+  "description": "회중시계 세 대를 정밀 수리하세요. 림에 각인된 숫자로 알맞은 톱니를 골라 넣고 손끝으로 태엽의 장력을 맞춥니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "Gear puzzle",
+  "clearCondition": "회중시계 3대 가동",
+  "failCondition": "90초 초과",
+  "controls": "끌어 톱니 배치 · 길게 눌러 태엽 감기",
+  "estimatedSeconds": 90,
+  "supportsPortrait": true
+}

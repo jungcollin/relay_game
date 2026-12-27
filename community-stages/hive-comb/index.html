@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>벌집 채밀</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffb53b;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="벌집 채밀">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 꿀방 안을 좌우로 문질러 자르기 · 바라볼 때 멈추기. ← → 꿀방 옮기기 · Space 누르고 썰기. 밀랍을 벗겨 꿀방 6칸 채밀. 벌에 세 번 쏘이거나 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="벌집 채밀" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"꿀방 안을 좌우로 문질러 잘라요"],[13,"한 칸이 잘리면 옆 꿀방으로 옮겨요"],[22,"벌이 돌아보기 전에는 손을 멈춰요"],[33,"벌이 다른 쪽을 볼 때 다시 잘라요"]],"end":40,"moves":[[0,0.5,0.5],[0,0.45644,0.38791],[1,0.54356,0.38791],[2,0.45644,0.38791],[3,0.54356,0.38791],[4,0.45644,0.38791],[5,0.54356,0.38791],[6,0.45644,0.38791],[7,0.54356,0.38791],[8,0.45644,0.38791],[9,0.54356,0.38791],[10,0.45644,0.38791],[11,0.54356,0.38791],[12,0.45644,0.38791],[13,0.54356,0.38791],[14,0.45644,0.38791],[15,0.75375,0.44392],[16,0.66662,0.44392],[17,0.75375,0.44392],[18,0.66662,0.44392],[19,0.75375,0.44392],[20,0.66662,0.44392],[21,0.75375,0.44392],[22,0.66662,0.44392],[23,0.75375,0.44392],[24,0.66662,0.44392],[25]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/farm/bee.js"></script>
+  <script src="../sdk/v2/scenes/stable.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "hive-comb",
+      "title": "벌집 채밀",
+      "description": "나무틀 위의 봉한 꿀방을 골라 밀랍을 잘라 내세요. 경비벌이 돌아보는 순간 손을 멈춰야 합니다.",
+      "creator": "collin",
+      "genre": "3D hive harvest",
+      "clearCondition": "밀랍을 벗겨 꿀방 6칸 채밀",
+      "failCondition": "벌에 세 번 쏘이거나 시간 초과",
+      "controls": "꿀방 안을 좌우로 문질러 자르기 · 바라볼 때 멈추기",
+      "estimatedSeconds": 38,
+      "caption": "APIARY　/　WAX & HONEY",
+      "keys": "← → 꿀방 옮기기 · Space 누르고 썰기",
+      "win": "채밀 완료",
+      "tip": "벌이 몸을 돌리면 미리 멈추세요. 잠깐 손을 떼어도 벗긴 밀랍은 그대로입니다.",
+      "brief": "경비벌의 눈을 피해 봉한 꿀방 여섯 칸을 따세요.",
+      "instruction": "흰 테두리 안을 좌우로 여러 번 문질러 밀랍을 벗기세요. 벌이 이쪽을 보고 붉은 빛을 비출 때는 칼을 멈추세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

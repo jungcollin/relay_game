@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>낙하 투하</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <style>:root{--accent:#ffe258;--title:7.60vw;--ink:#101c29;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="낙하 투하">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 탭해 내려보내고 좌우로 끌어 낙하산 조종. Space 투하 · ← → 낙하산 조종. 짐 5개를 목표 안에 떨구면 클리어. 3개를 빗나가면 실패.</p>
+    <canvas id="game" tabindex="0" aria-label="낙하 투하" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"바람이 부는 쪽으로 밀릴 거리를 봐요"],[21,"착륙점에 닿기 전에 탭해 떨어뜨려요"],[37,"낙하산이 펴지면 좌우로 조금씩 끌어요"],[53,"바람을 이기며 착륙점 중앙에 맞춰요"],[71,"중앙에 내리면 추가 점수!"]],"end":79,"moves":[[31,0.48,0.55],[31],[37,0.5,0.5],[37,0.58797,0.55],[40,0.50945,0.55],[49,0.42791,0.55],[73]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/air/nature.js"></script>
+  <script src="../sdk/v2/air/town.js"></script>
+  <script src="../sdk/v2/scenes/hamlet.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="../sdk/v2/scenes/pasture.js"></script>
+  <script src="../sdk/v2/scenes/pine.js"></script>
+  <script src="../sdk/v2/scenes/terracotta.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "parachute-drop",
+      "title": "낙하 투하",
+      "description": "마을 상공을 오가는 복엽기에서 보급품을 떨어뜨려 바람을 타고 표적에 착륙시키세요.",
+      "creator": "Anonymous Creator",
+      "genre": "Drop timing",
+      "clearCondition": "짐 5개를 목표 안에 떨구면 클리어",
+      "failCondition": "3개를 빗나가면 실패",
+      "controls": "탭해 내려보내고 좌우로 끌어 낙하산 조종",
+      "estimatedSeconds": 43,
+      "caption": "Airfield　/　Supply run",
+      "keys": "Space 투하 · ← → 낙하산 조종",
+      "win": "보급 작전 성공",
+      "tip": "짐이 비행기의 속도를 이어받아요. 표적에 닿기 전에 투하하고 바람 반대쪽으로 끌어 보세요.",
+      "brief": "짐 다섯 상자를 붉은 표적에 착륙시키세요.",
+      "instruction": "바람을 보고 미리 탭해서 투하하세요. 낙하산이 펴지면 좌우로 끌어 조종할 수 있어요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

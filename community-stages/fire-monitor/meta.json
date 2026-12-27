@@ -1,0 +1,16 @@
+{
+  "id": "fire-monitor",
+  "title": "소방정",
+  "description": "소방정의 두 물대포로 항만 창고를 지키세요. 압력을 조절하며 확산이 임박한 불길부터 진압하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D fireboat monitors",
+  "clearCondition": "네 구역 모두 화재 진압",
+  "failCondition": "호스 파열, 화재 확산 또는 시간 초과",
+  "controls": "불길을 눌러 물 뿌리기, 손을 떼어 압력 낮추기",
+  "estimatedSeconds": 42,
+  "supportsPortrait": true
+}

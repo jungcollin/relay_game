@@ -1,0 +1,16 @@
+{
+  "id": "stair-tide",
+  "title": "밀물 계단",
+  "description": "바다 위로 끊어진 현무암 계단을 건너세요. 물결이 계단을 삼키기 전에 방향과 도약 거리를 골라 등대까지 올라갑니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D rising tide climb",
+  "clearCondition": "13개 돌계단을 건너 등대에 도착",
+  "failCondition": "바다에 빠지거나 36초 초과",
+  "controls": "도착할 쪽 탭 · 두 줄은 길게 점프",
+  "estimatedSeconds": 36,
+  "supportsPortrait": true
+}

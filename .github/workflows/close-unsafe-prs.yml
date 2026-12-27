@@ -1,0 +1,34 @@
+name: Close unsafe PRs
+# main의 코드만 실행하고 PR에서는 파일 이름만 읽는다. 실행 허용, 승인, 병합은 하지 않는다.
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: close-unsafe-prs
+
+jobs:
+  close:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout: |
+            /relay-tools/scripts/close_unsafe_prs.js
+            /community-stages/*/meta.json
+            /community-stages/sdk/
+            /community-stages/vendor/
+          sparse-checkout-cone-mode: false
+      - name: Close pull requests that touch files outside a game folder
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node relay-tools/scripts/close_unsafe_prs.js

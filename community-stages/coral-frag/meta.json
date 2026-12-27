@@ -1,0 +1,16 @@
+{
+  "id": "coral-frag",
+  "title": "산호 이식",
+  "description": "조류에 밀려나는 산호를 옮겨 심고 그늘을 펼쳐 햇살을 조절하세요. 밝을 때는 백화를 막고 옅은 빛에서 뿌리를 키웁니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D coral planting",
+  "clearCondition": "산호 6조각 활착",
+  "failCondition": "조각 유실, 백화 또는 시간 초과",
+  "controls": "끌다 놓아 고정, 길게 눌러 차광",
+  "estimatedSeconds": 50,
+  "supportsPortrait": true
+}

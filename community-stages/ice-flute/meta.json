@@ -1,0 +1,16 @@
+{
+  "id": "ice-flute",
+  "title": "얼음 피리",
+  "description": "바람이 지나는 여섯 구멍 중 하나를 막고, 울림이 가장 맑을 때 손을 떼세요. 휘파람마다 얼음 피리가 빛납니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D ice flute",
+  "clearCondition": "정확한 음 7회",
+  "failCondition": "구멍 또는 타이밍 실수 3회, 시간 초과",
+  "controls": "구멍을 눌러 막고 금테에 맞춰 놓기",
+  "estimatedSeconds": 34,
+  "supportsPortrait": true
+}

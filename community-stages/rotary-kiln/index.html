@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>회전 가마</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <style>:root{--accent:#ffce98;--title:7.60vw}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="회전 가마">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 좌우로 기울이고 길게 눌러 연료 공급. ← → 기울기　SPACE 연료. 클링커 4톤을 완성하면 클리어. 덜 익은 돌이 나오거나 가마가 녹으면 실패.</p>
+    <canvas id="game" tabindex="0" aria-label="회전 가마" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"꾹 눌러 연료를 넣어요"],[13,"뜨거워지면 잠깐 손을 떼요"],[18,"왼쪽으로 밀면 천천히 굴러요"],[31,"식기 전에 다시 눌러 가열해요"],[52,"초록 칸을 유지해 안쪽까지 익혀요"],[71,"오른쪽으로 밀어 구운 돌을 빼요"],[102,"첫 1톤을 내보냈어요"]],"end":107,"moves":[[0,0.5,0.5],[15],[18,0.5,0.5],[18,0.254,0.484],[20],[36,0.254,0.484],[49],[66,0.254,0.484],[74,0.74,0.484],[79],[96,0.74,0.484]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/atelier/studio.js"></script>
+  <script src="../sdk/v2/scenes/foundry.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "rotary-kiln",
+      "title": "회전 가마",
+      "description": "회전통을 기울여 돌을 불길 한가운데에서 충분히 익힌 다음 식히세요.",
+      "creator": "collin",
+      "genre": "3D cement kiln",
+      "clearCondition": "클링커 4톤을 완성하면 클리어",
+      "failCondition": "덜 익은 돌이 나오거나 가마가 녹으면 실패",
+      "controls": "좌우로 기울이고 길게 눌러 연료 공급",
+      "estimatedSeconds": 47,
+      "caption": "Clinker  ·  04",
+      "keys": "← → 기울기　SPACE 연료",
+      "win": "네 톤 소성 완료",
+      "tip": "돌이 중앙에 있으면 왼쪽으로 끌어 천천히 익히세요. 다 익은 뒤 오른쪽으로 기울이세요.",
+      "brief": "가마 한가운데에서 돌을 충분히 익혀 네 톤을 배출하세요.",
+      "instruction": "왼쪽으로 끌면 천천히, 오른쪽으로 끌면 빨리 굴러갑니다. 누르면 연료가 들어갑니다."
+    };
+    const onPress = mountStage(game,meta,makeStudio);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

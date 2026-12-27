@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>켄다마</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffca62;--title:10.00vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="켄다마">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 탭해서 던지고 내려올 때 다시 탭. 스페이스로 던지기 · 다시 눌러 받기. 켄다마 7회 연속 성공. 공을 3회 놓치거나 52초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="켄다마" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"한 번 탭해 공을 띄워요"],[8,"내려오는 공의 고리를 봐요"],[13,"고리가 겹칠 때 다시 눌러 받아요"],[20,"다음 공도 높이 던져요"],[28,"떨어지는 순간에 탭해요"]],"end":35,"moves":[[0,0.48,0.55],[0],[14,0.48,0.55],[14],[20,0.48,0.55],[20],[31,0.48,0.55],[31]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/grove/glint.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/festival/lacquer.js"></script>
+  <script src="../sdk/v2/scenes/maplehouse.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "kendama-master",
+      "title": "켄다마",
+      "description": "가을빛 다실, 큰 컵에서 작은 컵으로 공을 건네다 마지막에는 나무 꼬챙이로 받으세요.",
+      "creator": "Anonymous Creator",
+      "genre": "Catch timing",
+      "clearCondition": "켄다마 7회 연속 성공",
+      "failCondition": "공을 3회 놓치거나 52초 초과",
+      "controls": "탭해서 던지고 내려올 때 다시 탭",
+      "estimatedSeconds": 52,
+      "caption": "AUTUMN　/　SEVEN CATCHES",
+      "keys": "스페이스로 던지기 · 다시 눌러 받기",
+      "win": "일곱 번째 공이 딱 꽂혔어요",
+      "tip": "공이 꼭대기를 지난 뒤에 누르세요. 작은 컵과 꼬챙이에서는 받는 타이밍이 더 짧아집니다.",
+      "brief": "두 컵을 오가며 일곱 번 연속 공을 받으세요.",
+      "instruction": "탭해서 던지고, 공이 내려오며 금빛 고리를 지날 때 다시 탭하세요. 마지막엔 꼬챙이에 꽂아 보세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

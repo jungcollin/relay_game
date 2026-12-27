@@ -1,0 +1,16 @@
+{
+  "id": "loom-shuttle",
+  "title": "베틀 북",
+  "description": "세 구간의 날실 사이로 북을 던져 한 줄씩 직조하세요. 갈수록 빨라지는 종광의 박자에 맞춰 양쪽에서 번갈아 북을 보냅니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D weaving timing",
+  "clearCondition": "비단 무늬 5줄 완성",
+  "failCondition": "날실 걸림 3회 또는 36초 초과",
+  "controls": "날실이 열릴 때 탭으로 북 발사",
+  "estimatedSeconds": 36,
+  "supportsPortrait": true
+}

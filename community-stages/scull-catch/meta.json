@@ -1,0 +1,16 @@
+{
+  "id": "scull-catch",
+  "title": "스컬 캐치",
+  "description": "남해의 잔물결 위에서 당기고, 노를 눕히고, 다시 뻗어 여섯 물길을 지나는 싱글 스컬.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D rowing scull",
+  "clearCondition": "여섯 쌍의 부표 사이 통과",
+  "failCondition": "노가 물에 걸리거나 부표 이탈, 시간 초과",
+  "controls": "아래로 끌어 노 젓기, 놓고 바로 탭해 노 눕히기",
+  "estimatedSeconds": 43,
+  "supportsPortrait": true
+}

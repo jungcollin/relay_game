@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>진주 숨</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffe28e;--title:9.50vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="진주 숨">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 드래그로 헤엄치기, 조개 가까이서 탭. 방향키로 잠수와 상승　스페이스로 줍기. 진주 5개를 수면에 올리기. 숨이 다하거나 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="진주 숨" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"왼쪽 아래 조개를 향해 끌어요"],[13,"조개 곁에서 손을 떼고 한 번 눌러요"],[21,"진주를 얻으면 위로 밀어 올라가요"],[34,"수면에 닿아야 한 개로 인정돼요"]],"end":44,"moves":[[0,0.5,0.5],[0,0.43365,0.66947],[16,0.40799,0.65703],[19],[20,0.523,0.621],[20],[21,0.5,0.5],[21,0.5,0.318],[41]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/rigid.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/reef/blue.js"></script>
+  <script src="../sdk/v2/sea/diver.js"></script>
+  <script src="../sdk/v2/sea/shell.js"></script>
+  <script src="../sdk/v2/sea/deep.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/scenes/coralsea.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "pearl-lung",
+      "title": "진주 숨",
+      "description": "얕은 바다의 조개밭을 헤엄치며 진주를 한 알씩 수확하세요. 깊은 곳일수록 수면으로 돌아갈 숨을 남겨야 합니다.",
+      "creator": "collin",
+      "genre": "3D breath dive",
+      "clearCondition": "진주 5개를 수면에 올리기",
+      "failCondition": "숨이 다하거나 시간 초과",
+      "controls": "드래그로 헤엄치기, 조개 가까이서 탭",
+      "estimatedSeconds": 40,
+      "caption": "Freedive　/　Pearls",
+      "keys": "방향키로 잠수와 상승　스페이스로 줍기",
+      "win": "진주 다섯 알 회수",
+      "tip": "진주를 들면 숨이 더 빨리 닳아요. 수면에서 숨이 차오른 뒤에 다음 조개로 향하세요.",
+      "brief": "숨을 아껴 다섯 진주를 한 알씩 수면으로 가져오세요.",
+      "instruction": "아래로 끌어 잠수하고 조개에 가까워지면 놓고 탭하세요. 위로 끌어 숨을 채운 뒤 다시 내려가세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

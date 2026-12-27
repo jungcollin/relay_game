@@ -1,0 +1,16 @@
+{
+  "id": "elephant-haul",
+  "title": "코끼리 견재",
+  "description": "야자수 숲의 굽은 임도를 따라 원목을 옮기세요. 통나무 뒷부분의 움직임까지 살피며 적재장 정지선에 맞춰 속도를 줄이세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D elephant logging",
+  "clearCondition": "세 적재장에 통나무 한 개씩 내려놓기",
+  "failCondition": "시설물 충돌, 적재장 통과 또는 시간 초과",
+  "controls": "좌우로 끌어 이동, 꾹 눌러 멈추고 짐 내리기",
+  "estimatedSeconds": 50,
+  "supportsPortrait": true
+}

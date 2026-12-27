@@ -1,0 +1,16 @@
+{
+  "id": "tempo-conductor",
+  "title": "박자 지휘",
+  "description": "112 BPM의 전용곡 Clockwork Curtain에 맞춰 오케스트라를 이끄세요. 짧은 지휘와 길게 끄는 지휘를 이어 마지막 화음까지 완성하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "Rhythm timing",
+  "clearCondition": "곡이 끝날 때 정확도 75% 이상",
+  "failCondition": "5연속 미스 또는 정확도 75% 미만",
+  "controls": "음표가 고리에 닿으면 탭, 긴 음은 끝까지 누르기",
+  "estimatedSeconds": 31,
+  "supportsPortrait": true
+}

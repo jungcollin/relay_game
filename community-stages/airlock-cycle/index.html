@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>에어록</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/space/suit.css">
+  <link rel="stylesheet" href="../sdk/v2/space/lock.css">
+  <style>:root{--accent:#90f3ff;--title:10.00vw;--ink:#090f1d;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="에어록">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 버튼으로 문 열기, 펌프 꾹 누르기, 잔해 끌어내기. Q 외부 · E 내부 · Space 펌프 · 좌우 키로 잔해 제거. 승무원 3명을 안으로 들이면 클리어. 해치가 동시에 열리거나 폭발 감압되면 실패.</p>
+    <canvas id="game" tabindex="0" aria-label="에어록" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"펌프를 길게 눌러 압력을 내려요"],[13,"초록 칸에서 놓고 바깥문을 열어요"],[27,"승무원이 들어올 때까지 기다려요"],[40,"바깥문을 닫고 펌프를 다시 눌러요"],[55,"잔해가 끼면 옆으로 밀어내요"],[70,"압력이 맞으면 안쪽 문을 열어요"]],"end":82,"moves":[[0,1],[18],[19,0],[19],[41,0],[41],[45,1],[56],[57,0.5,0.5],[57,0.79,0.5],[58],[59,1],[75],[76,2],[76]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/rigid.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/space/outer.js"></script>
+  <script src="../sdk/v2/space/station.js"></script>
+  <script src="../sdk/v2/space/suit.js"></script>
+  <script src="../sdk/v2/scenes/orbital.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "airlock-cycle",
+      "title": "에어록",
+      "description": "기압계를 읽고 두 해치를 번갈아 열어 승무원을 귀환시키세요.",
+      "creator": "collin",
+      "genre": "3D airlock",
+      "clearCondition": "승무원 3명을 안으로 들이면 클리어",
+      "failCondition": "해치가 동시에 열리거나 폭발 감압되면 실패",
+      "controls": "버튼으로 문 열기, 펌프 꾹 누르기, 잔해 끌어내기",
+      "estimatedSeconds": 40,
+      "caption": "Rescue　/　Airlock",
+      "keys": "Q 외부 · E 내부 · Space 펌프 · 좌우 키로 잔해 제거",
+      "win": "구조 완료",
+      "tip": "승무원이 통과하면 먼저 문을 닫으세요. 바깥문은 압력이 낮을 때, 안쪽 문은 높을 때 열립니다.",
+      "brief": "두 해치의 압력을 맞춰 승무원 세 명을 구조하세요.",
+      "instruction": "펌프를 꾹 눌러 압력을 초록 칸에 맞춘 뒤 외부 문을 여세요. 문을 닫고 펌프를 다시 누르세요. 잔해는 옆으로 미세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

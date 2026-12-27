@@ -1,0 +1,16 @@
+{
+  "id": "timber-bent",
+  "title": "목구조 기립",
+  "description": "건초밭에서 헛간의 나무 골조를 일으키세요. 두 줄의 장력과 돌풍을 읽고 수직이 되는 순간 핀을 꽂으세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D timber raising",
+  "clearCondition": "골조 3개를 수직에 맞춰 핀으로 고정",
+  "failCondition": "뒤틀림, 수직 초과로 전도 또는 시간 초과",
+  "controls": "위로 당겨 세우기, 좌우로 균형 잡고 탭해 핀 고정",
+  "estimatedSeconds": 50,
+  "supportsPortrait": true
+}

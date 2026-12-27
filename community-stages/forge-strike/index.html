@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>담금질</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <style>:root{--accent:#ffbf68;--title:10.00vw}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="담금질">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 탭으로 타격, 길게 눌러 냉각. ← → 망치 이동　SPACE 타격 · 담그기. 타격 6회 후 물에 식히면 클리어. 세 번 실수하거나 시간이 다 되면 실패.</p>
+    <canvas id="game" tabindex="0" aria-label="담금질" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"쇠 위에서 밝게 빛나는 자리를 찾아요"],[10,"고리가 맞는 순간 그 자리를 탭해요"],[23,"옮겨 간 빛을 따라 다음 자리를 봐요"],[33,"다시 한 번 정확하게 눌러요"]],"end":46,"moves":[[14,0.46716,0.475],[14],[36,0.39123,0.475],[36]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/atelier/studio.js"></script>
+  <script src="../sdk/v2/atelier/quench.js"></script>
+  <script src="../sdk/v2/scenes/forge.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "forge-strike",
+      "title": "담금질",
+      "description": "쇠를 펴서 칼날을 만들고 물에 담그는 깊이를 조절해 식히세요.",
+      "creator": "collin",
+      "genre": "3D heat timing",
+      "clearCondition": "타격 6회 후 물에 식히면 클리어",
+      "failCondition": "세 번 실수하거나 시간이 다 되면 실패",
+      "controls": "탭으로 타격, 길게 눌러 냉각",
+      "estimatedSeconds": 44,
+      "caption": "Iron  ·  01",
+      "keys": "← → 망치 이동　SPACE 타격 · 담그기",
+      "win": "칼날 완성",
+      "tip": "칸 안에 흰 눈금을 맞추세요. 수조에선 짧게 눌렀다 떼며 깊이를 조절하세요.",
+      "brief": "달군 쇠를 여섯 번 두드려 칼날을 펴고 물에 식히세요.",
+      "instruction": "빛나는 곳을 탭하세요. 수조가 나오면 길게 눌러 담급니다."
+    };
+    const onPress = mountStage(game,meta,makeStudio);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

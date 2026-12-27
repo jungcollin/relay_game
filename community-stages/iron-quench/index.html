@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>수조 담금</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <style>:root{--accent:#8ddefd;--title:7.60vw}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="수조 담금">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 김이 오를 때 누르고 눈금에 맞춰 떼기. SPACE 누르기 · 놓기. 담금 6회면 클리어. 톱니가 세 번 휘거나 시간 초과 시 실패.</p>
+    <canvas id="game" tabindex="0" aria-label="수조 담금" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"쇠에서 김이 나기 전에는 기다려요"],[24,"김이 나면 길게 눌러 물에 담가요"],[41,"아래 눈금으로 깊이를 확인해요"],[51,"초록 칸에서 놓으면 한 번 성공!"]],"end":64,"moves":[[33,0.5,0.5],[56]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/atelier/studio.js"></script>
+  <script src="../sdk/v2/atelier/quench.js"></script>
+  <script src="../sdk/v2/scenes/forge.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "iron-quench",
+      "title": "수조 담금",
+      "description": "달군 톱니를 물에 담그고 두께에 맞게 식혀 기계에 장착하세요.",
+      "creator": "collin",
+      "genre": "3D quench timing",
+      "clearCondition": "담금 6회면 클리어",
+      "failCondition": "톱니가 세 번 휘거나 시간 초과 시 실패",
+      "controls": "김이 오를 때 누르고 눈금에 맞춰 떼기",
+      "estimatedSeconds": 39,
+      "caption": "Iron  ·  02",
+      "keys": "SPACE 누르기 · 놓기",
+      "win": "톱니 여섯 개 완성",
+      "tip": "김이 오르면 누르세요. 물에 잠기면 눈금이 바뀌니 칸에 맞춰 떼세요.",
+      "brief": "수증기가 피어오를 때 톱니바퀴 여섯 개를 담금질하세요.",
+      "instruction": "표시에 맞춰 누르고 담금 눈금에 닿으면 놓으세요. 세 번 휘면 실패합니다."
+    };
+    const onPress = mountStage(game,meta,makeStudio);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

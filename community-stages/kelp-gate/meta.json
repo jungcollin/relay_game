@@ -1,0 +1,16 @@
+{
+  "id": "kelp-gate",
+  "title": "다시마 문",
+  "description": "물살에 맞춰 좁아졌다 넓어지는 다시마 사이로 잠수하세요. 멈춰 기다릴 순간과 힘껏 헤엄칠 순간을 고르세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D kelp swim",
+  "clearCondition": "다시마 문 7개 통과",
+  "failCondition": "문에 얽히거나 제한 시간 초과",
+  "controls": "꾹 눌러 전진, 끌어 방향 바꾸기, 손 떼어 감속",
+  "estimatedSeconds": 38,
+  "supportsPortrait": true
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>굴 집게</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffe363;--title:9.50vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="굴 집게">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 상하로 굴 집기와 인양, 좌우로 균형 잡기. ↑ ↓ 집게 깊이　← → 배 균형. 굴 12개를 바구니에 담기. 전복, 집게 이탈 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="굴 집게" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"굴이 있는 쪽으로 집게를 내려요"],[7,"집게가 닫힐 때까지 거기서 멈춰요"],[13,"잡히면 위로 끌어 올려요"],[21,"한 개 수확! 다음 굴을 향해 내려요"]],"end":30,"moves":[[0,0.5,0.5],[0,0.45315,0.61471],[3,0.35601,0.61471],[13,0.31887,0.26244],[17,0.4041,0.26244],[22,0.57147,0.67153],[29,0.49415,0.67153]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/sea/boat.js"></script>
+  <script src="../sdk/v2/sea/shell.js"></script>
+  <script src="../sdk/v2/scenes/lagoon.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "oyster-tong",
+      "title": "굴 집게",
+      "description": "바닥의 굴을 집게로 집어 올리세요. 깊이가 달라지고 물살이 배를 기울일 때마다 무게중심을 옮겨야 합니다.",
+      "creator": "collin",
+      "genre": "3D oyster tongs",
+      "clearCondition": "굴 12개를 바구니에 담기",
+      "failCondition": "전복, 집게 이탈 또는 시간 초과",
+      "controls": "상하로 굴 집기와 인양, 좌우로 균형 잡기",
+      "estimatedSeconds": 46,
+      "caption": "Estuary　/　Shells",
+      "keys": "↑ ↓ 집게 깊이　← → 배 균형",
+      "win": "한 다스 수확",
+      "tip": "집게가 닫히면 위로 끌어올리세요. 굴이 무거울수록 배가 더 기우니 반대쪽으로 균형을 잡으세요.",
+      "brief": "긴 집게로 굴 열두 개를 건져 바구니에 담으세요.",
+      "instruction": "아래로 끌어 표시된 깊이에서 굴을 집고 위로 올리세요. 기울기 바늘은 좌우로 끌어 가운데에 맞추세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

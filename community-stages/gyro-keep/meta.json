@@ -1,0 +1,16 @@
+{
+  "id": "gyro-keep",
+  "title": "자이로 성채",
+  "description": "구름 위 성벽을 따라 걸으며 황동 팽이를 운반하세요. 돌출된 발판마다 다른 방향으로 충격이 전해집니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D gyroscope walk",
+  "clearCondition": "황동 팽이를 들고 36m 걷기",
+  "failCondition": "팽이가 기울어 떨어지거나 시간 초과",
+  "controls": "팽이가 기운 반대쪽으로 드래그 또는 방향키",
+  "estimatedSeconds": 36,
+  "supportsPortrait": true
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>탐침 수색</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffcd52;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="탐침 수색">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 드래그로 이동, 탭으로 탐침, 꾹 눌러 표시. 방향키로 이동　스페이스로 탐침·표시. 매몰 위치에 깃발 꽂기. 공기 소진, 탐침 6회 빗나감 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="탐침 수색" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"화살표 방향으로 밀어서 이동해요"],[21,"바위가 앞을 막으면 옆으로 돌아가요"],[51,"숫자가 작아질수록 가까워져요"],[90,"화살표가 꺾이면 방향을 바꿔요"],[122,"격자가 보이면 속도를 늦춰요"],[147,"신호가 강한 칸에서 놓고 탭해요"],[163,"찾았어요! 길게 눌러 깃발을 꽂아요"]],"end":173,"moves":[[0,0.5,0.5],[0,0.55569,0.31104],[54,0.54138,0.35961],[55,0.32298,0.41356],[74,0.44943,0.3096],[105,0.47437,0.30467],[107,0.48256,0.33324],[108,0.60298,0.33206],[151,0.61665,0.35653],[153,0.59184,0.3911],[155,0.5684,0.42011],[157,0.54976,0.44227],[158],[158,0.54976,0.44227],[158],[163,0.54976,0.44227]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/frost/alpine.js"></script>
+  <script src="../sdk/v2/frost/ice.js"></script>
+  <script src="../sdk/v2/frost/camp.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/frost/guide.js"></script>
+  <script src="../sdk/v2/scenes/alpine.js"></script>
+  <script src="../sdk/v2/scenes/drift.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="../sdk/v2/scenes/pine.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "avalanche-probe",
+      "title": "탐침 수색",
+      "description": "눈사태 현장 깊숙이 들어가 비콘 신호를 추적하세요. 눈 아래 단서를 따라 탐침으로 위치를 찾고 구조 깃발을 꽂습니다.",
+      "creator": "collin",
+      "genre": "3D avalanche search",
+      "clearCondition": "매몰 위치에 깃발 꽂기",
+      "failCondition": "공기 소진, 탐침 6회 빗나감 또는 시간 초과",
+      "controls": "드래그로 이동, 탭으로 탐침, 꾹 눌러 표시",
+      "estimatedSeconds": 48,
+      "caption": "SEARCH　/　BEACON",
+      "keys": "방향키로 이동　스페이스로 탐침·표시",
+      "win": "구조 지점 표시",
+      "tip": "바위 앞에서는 옆으로 돌아가세요. 신호가 강해지면 한 칸씩 옮기고 탐침이 가리키는 곳을 다시 확인하세요.",
+      "brief": "숨 쉴 공기가 남아 있을 때 눈사태 현장에서 신호를 찾으세요.",
+      "instruction": "끌어서 바위를 돌아 신호를 따라가세요. 4m 안에선 격자 위에 멈춰 탭하고, 반응이 있으면 길게 눌러 깃발을 꽂으세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

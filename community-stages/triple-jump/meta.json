@@ -1,0 +1,16 @@
+{
+  "id": "triple-jump",
+  "title": "세단뛰기",
+  "description": "달리는 힘을 오른발 홉과 스텝으로 이어 가고 모래 위로 몸을 날리세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D triple jump",
+  "clearCondition": "홉·스텝·점프를 이어 유효 기록 세 번",
+  "failCondition": "발구름판 침범, 착지 타이밍 실패 또는 시간 초과",
+  "controls": "꾹 눌러 달리고 놓아 첫 점프, 두 번 탭해 연결",
+  "estimatedSeconds": 32,
+  "supportsPortrait": true
+}

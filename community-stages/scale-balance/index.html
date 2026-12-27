@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>저울 달인</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <link rel="stylesheet" href="../sdk/v2/space/lock.css">
+  <link rel="stylesheet" href="../sdk/v2/lab/weights.css">
+  <style>:root{--accent:#ffd57a;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="저울 달인">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 추 탭 또는 숫자 1~6으로 올리기 · 빼기. 1 – 6번 추 올리기 · 빼기. 목표 무게 5개 맞추기. 90초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="저울 달인" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"목표 33g에 맞게 추를 골라요"],[10,"1g과 2g을 올리면 30g이 부족해요"],[18,"10g과 20g을 더 올려요"],[31,"저울이 수평이 될 때까지 기다려요"],[36,"첫 문제 성공! 다시 누르면 추를 뺄 수 있어요"]],"end":41,"moves":[[6,0],[6],[13,1],[13],[20,3],[20],[27,4],[27]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/clockwork/dial.js"></script>
+  <script src="../sdk/v2/lab/readout.js"></script>
+  <script src="../sdk/v2/scenes/studio.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "scale-balance",
+      "title": "저울 달인",
+      "description": "황동으로 만든 양팔저울과 여섯 개의 추가 있습니다. 매번 바뀌는 목표 무게를 맞춰 다섯 건의 조제를 완료하세요.",
+      "creator": "Anonymous Creator",
+      "genre": "Weight puzzle",
+      "clearCondition": "목표 무게 5개 맞추기",
+      "failCondition": "90초 초과",
+      "controls": "추 탭 또는 숫자 1~6으로 올리기 · 빼기",
+      "estimatedSeconds": 90,
+      "caption": "APOTHECARY　/　BRASS SCALES",
+      "keys": "1 – 6번 추 올리기 · 빼기",
+      "win": "다섯 저울 모두 수평",
+      "tip": "무거운 추부터 골라 보고 남은 차이를 확인하세요. 딱 맞는 조합을 찾으면 잠깐 저울이 멈추기를 기다리세요.",
+      "brief": "왼쪽 분동과 무게를 똑같이 맞추세요.",
+      "instruction": "추를 탭해 오른쪽 접시에 올리세요. 같은 추를 다시 탭하면 뺄 수 있습니다. 주어진 추만 써서 다섯 번 균형을 맞추세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

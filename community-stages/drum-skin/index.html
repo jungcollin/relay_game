@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>북가죽</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffbf56;--title:10.00vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="북가죽">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 고리를 안팎으로 끌기, 탭해 소리 확인. ← → 고리 선택 · ↑ ↓ 조율 · 스페이스 시험타. 네 고리 모두 기준 음에 맞춰 시험타. 북가죽 찢김 · 34초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="북가죽" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"맨 위 고리를 잡고 바깥으로 당겨요"],[11,"눈금이 맞으면 손을 떼요"],[19,"한 번 탭해 소리를 확인해요"],[24,"맞으면 다음 고리로 옮겨요"]],"end":31,"moves":[[7,0.5,0.378],[8,0.5,0.34928],[9,0.5,0.34814],[10,0.5,0.347],[11,0.5,0.34586],[12,0.5,0.34472],[13,0.5,0.34357],[14,0.5,0.34243],[15,0.5,0.34129],[16,0.5,0.34015],[17,0.5,0.33901],[18,0.5,0.33787],[19,0.5,0.33673],[20],[23,0.5,0.3729],[23]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/clockwork/dial.js"></script>
+  <script src="../sdk/v2/scenes/indigoyard.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "drum-skin",
+      "title": "북가죽",
+      "description": "네 개의 고리를 각각 당긴 뒤 채로 두드려 북을 조율합니다. 옆 고리와 이어진 가죽이 풀리기 전에 음을 맞추세요.",
+      "creator": "collin",
+      "genre": "3D drum tuning",
+      "clearCondition": "네 고리 모두 기준 음에 맞춰 시험타",
+      "failCondition": "북가죽 찢김 · 34초 초과",
+      "controls": "고리를 안팎으로 끌기, 탭해 소리 확인",
+      "estimatedSeconds": 34,
+      "caption": "THE TANNER　/　FOUR VOICES",
+      "keys": "← → 고리 선택 · ↑ ↓ 조율 · 스페이스 시험타",
+      "win": "북의 네 음이 모두 맞았어요",
+      "tip": "시험타 뒤에 기준 음이 들립니다. 가죽은 조금씩 풀리고 옆 고리를 조이면 같이 당겨집니다. 붉은 끝까지 당기지 마세요.",
+      "brief": "네 군데의 가죽을 당겨 북을 조율하세요.",
+      "instruction": "번호를 바깥으로 끌면 높아지고 안으로 당기면 낮아집니다. 초록 띠에 맞춰 같은 번호를 탭해 시험타를 치세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

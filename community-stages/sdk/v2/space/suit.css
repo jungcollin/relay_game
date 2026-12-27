@@ -1,0 +1,21 @@
+:root{--safe:#66f8ce}
+#open{background:linear-gradient(90deg,#02050ed9,transparent 68%)}
+h1,h2,#counter,#time{transform:none;font-style:normal;letter-spacing:-.045em}
+.caption{font:700 .91em/1.1 ui-monospace,"SFMono-Regular",monospace;letter-spacing:.149em}
+.caption:before,.caption:after{height:.834em;width:.335em;transform:skew(-19deg);box-shadow:.52em 0 var(--accent)}
+.caption:before{margin-right:.63em}
+#begin,#retry{border-radius:4px;padding-inline:1.4em}
+#cue{background:#020913d6;border-radius:4px;letter-spacing:-.026em}
+#bar{height:7px;transform:none;border-radius:0}
+#data{font-variant-numeric:tabular-nums}
+#clock,#tally{font-variant-numeric:tabular-nums}
+#actions button{border-radius:4px}
+#course-marker{background:#080a1dc9;border-radius:3px;font:700 14px/1.1 Barlow,system-ui}
+@media(orientation:portrait){
+ #open{background:linear-gradient(180deg,#07112391,transparent 34%,transparent 56%,#030817e0 89%)}
+ #result{background:#050919aa}
+ #cue{font-size:.94em}
+ #statement{top:15%}
+ .caption{font-size:.852em}
+}
+@media(max-width:364px) and (orientation:portrait){.caption{letter-spacing:.085em;font-size:.77em}}

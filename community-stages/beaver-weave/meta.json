@@ -1,0 +1,16 @@
+{
+  "id": "beaver-weave",
+  "title": "비버 댐",
+  "description": "비버가 강물에 떠밀리기 전에 가지를 기둥 사이에 끼워 주세요. 진흙으로 물이 새는 곳을 막아 저수지를 채웁니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D beaver dam",
+  "clearCondition": "가지를 엮어 저수율 88% 달성",
+  "failCondition": "댐 붕괴 또는 시간 초과",
+  "controls": "드래그로 가지 끼우기, 탭으로 진흙 메우기",
+  "estimatedSeconds": 48,
+  "supportsPortrait": true
+}

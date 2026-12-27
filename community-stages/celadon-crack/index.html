@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>청자 빙렬</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <style>:root{--accent:#b7f6cd;--title:7.60vw}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="청자 빙렬">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 상하 드래그로 통풍, 길게 눌러 꺼내기. ↑ ↓ 통풍구 조절　SPACE 꺼내기. 빙렬을 낸 청자 두 점을 꺼내면 클리어. 유약이 뜨거나 청자가 깨지거나 시간 초과 시 실패.</p>
+    <canvas id="game" tabindex="0" aria-label="청자 빙렬" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"위아래로 끌어 냉각 속도를 맞춰요"],[12,"초록 칸이 올라가면 위로 밀어요"],[35,"눈금이 내려오면 아래로 조금 내려요"],[49,"초록 칸 안에서 무늬가 번져요"],[76,"눈금이 옮겨 가면 계속 따라가요"],[109,"무늬가 끝까지 번지도록 속도를 맞춰요"],[146,"다 채우면 떼고 다시 꾹 누르세요"],[171,"첫 그릇 완성!"]],"end":176,"moves":[[0,0.5,0.5],[0,0.49,0.52891],[7,0.49,0.49349],[11,0.49,0.46421],[16,0.49,0.43381],[42,0.49,0.46591],[46,0.49,0.49649],[50,0.49,0.52963],[54,0.49,0.56302],[58,0.49,0.5943],[63,0.49,0.62706],[71,0.49,0.65657],[85,0.49,0.62346],[90,0.49,0.58846],[94,0.49,0.55505],[98,0.49,0.51929],[102,0.49,0.48367],[106,0.49,0.4507],[111,0.49,0.41676],[119,0.49,0.38775],[132,0.49,0.42147],[137,0.49,0.45806],[141,0.49,0.49335],[145,0.49,0.5314],[149,0.49,0.56953],[152],[153,0.49,0.56953],[172]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/atelier/studio.js"></script>
+  <script src="../sdk/v2/atelier/porcelain.js"></script>
+  <script src="../sdk/v2/scenes/forge.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "celadon-crack",
+      "title": "청자 빙렬",
+      "description": "가마의 열기와 바람을 맞춰 매병과 주병에 잔잔한 얼음무늬를 빚으세요.",
+      "creator": "collin",
+      "genre": "3D celadon kiln",
+      "clearCondition": "빙렬을 낸 청자 두 점을 꺼내면 클리어",
+      "failCondition": "유약이 뜨거나 청자가 깨지거나 시간 초과 시 실패",
+      "controls": "상하 드래그로 통풍, 길게 눌러 꺼내기",
+      "estimatedSeconds": 48,
+      "caption": "Porcelain  ·  02",
+      "keys": "↑ ↓ 통풍구 조절　SPACE 꺼내기",
+      "win": "비취색 빙렬",
+      "tip": "냉각 속도를 칸 안에 맞춰 주세요. 작은 불씨가 남았을 때 손을 떼고 다시 길게 누르세요.",
+      "brief": "가마를 서서히 식혀 두 청자에 가는 얼음무늬를 만드세요.",
+      "instruction": "위로 끌면 빨리 식고 아래로 끌면 느려집니다. 무늬가 차면 길게 눌러 꺼내세요."
+    };
+    const onPress = mountStage(game,meta,makeStudio);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

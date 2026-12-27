@@ -1,0 +1,16 @@
+{
+  "id": "hammer-spin",
+  "title": "해머던지기",
+  "description": "해머의 무게에 맞춰 중심을 지키며 회전을 쌓고, 투척 구역이 열린 순간 손을 놓으세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D hammer throw",
+  "clearCondition": "2·3·4회 회전해 투척 구역 안에 세 번 착지",
+  "failCondition": "구역 밖 투척, 중심 상실 또는 시간 초과",
+  "controls": "원형 드래그로 회전, 탭으로 투척",
+  "estimatedSeconds": 36,
+  "supportsPortrait": true
+}

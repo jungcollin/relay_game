@@ -1,0 +1,16 @@
+{
+  "id": "pole-vault",
+  "title": "장대높이뛰기",
+  "description": "질주와 장대의 반발력을 이용해 몸을 뒤집고 5.08m까지 세 개의 바에 도전하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D pole vault",
+  "clearCondition": "3.72m, 4.38m, 5.08m 차례로 통과",
+  "failCondition": "박스 이탈, 바 접촉 또는 시간 초과",
+  "controls": "꾹 눌러 달리고 놓아 장대 꽂기, 위아래로 몸 돌리기",
+  "estimatedSeconds": 33,
+  "supportsPortrait": true
+}

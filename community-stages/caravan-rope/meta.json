@@ -1,0 +1,16 @@
+{
+  "id": "caravan-rope",
+  "title": "대상 밧줄",
+  "description": "낙타 다섯 마리를 한 줄로 묶어 사막을 건너세요. 뒤에서 따라오는 낙타까지 모래 구덩이를 피하고 오아시스에서 물을 먹이세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D camel caravan",
+  "clearCondition": "오아시스 세 곳에서 급수",
+  "failCondition": "밧줄 파단, 모래 구덩이, 탈수 또는 급수 실패",
+  "controls": "좌우로 끌어 낙타 이끌기, 물가에서 탭해 물 먹이기",
+  "estimatedSeconds": 52,
+  "supportsPortrait": true
+}

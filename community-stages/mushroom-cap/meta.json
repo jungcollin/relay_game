@@ -1,0 +1,16 @@
+{
+  "id": "mushroom-cap",
+  "title": "버섯 구름",
+  "description": "거대한 버섯을 발판 삼아 숲을 건너세요. 보라색 독버섯을 피하고 금빛 버섯과 공중 고리에서 포자를 모읍니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D cap bouncing",
+  "clearCondition": "금빛 포자 7개 모으기",
+  "failCondition": "독버섯 착지 · 추락 · 38초 초과",
+  "controls": "좌우 드래그로 착지 · 탭으로 높이 뛰기",
+  "estimatedSeconds": 38,
+  "supportsPortrait": true
+}

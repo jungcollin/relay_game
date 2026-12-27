@@ -1,0 +1,16 @@
+{
+  "id": "trawler-haul",
+  "title": "저인망",
+  "description": "해저 지형을 따라 그물의 입구를 조정하고 조류에 실려 오는 물고기를 잡으세요. 만선 후에는 줄의 장력을 보며 감아야 합니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D bottom trawl",
+  "clearCondition": "어군 7무리 포획 후 양망",
+  "failCondition": "바닥 걸림, 그물 파손, 어획 부족 또는 시간 초과",
+  "controls": "위아래로 그물 이동, 만선 후 길게 눌러 감기",
+  "estimatedSeconds": 49,
+  "supportsPortrait": true
+}

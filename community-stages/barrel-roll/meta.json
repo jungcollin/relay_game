@@ -1,0 +1,16 @@
+{
+  "id": "barrel-roll",
+  "title": "통 구르기",
+  "description": "알프스 농장의 내리막 247m를 달리세요. 구르는 나무통의 관성을 잡고 급커브, 돌무더기, 과속 방지턱을 넘어갑니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D barrel guiding",
+  "clearCondition": "36초 안에 247m 아래 창고 도착",
+  "failCondition": "도랑 추락 · 균열 3회 · 시간 초과",
+  "controls": "좌우로 끌어 방향 바꾸기, 아래로 당겨 감속",
+  "estimatedSeconds": 36,
+  "supportsPortrait": true
+}

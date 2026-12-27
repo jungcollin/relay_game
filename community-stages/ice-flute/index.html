@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>얼음 피리</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#69ffde;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="얼음 피리">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 구멍을 눌러 막고 금테에 맞춰 놓기. 1~6번 키로 막고 놓기. 정확한 음 7회. 구멍 또는 타이밍 실수 3회, 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="얼음 피리" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"표시된 3번 구멍을 눌러 막아요"],[13,"금테가 맞을 때까지 계속 누르고 있어요"],[24,"테가 겹치는 순간 손을 떼요"],[30,"맑은 소리가 나면 한 음 성공!"]],"end":36,"moves":[[4,0.5,0.4545],[30]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/frost/ice.js"></script>
+  <script src="../sdk/v2/scenes/aurora.js"></script>
+  <script src="../sdk/v2/scenes/glacier.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "ice-flute",
+      "title": "얼음 피리",
+      "description": "바람이 지나는 여섯 구멍 중 하나를 막고, 울림이 가장 맑을 때 손을 떼세요. 휘파람마다 얼음 피리가 빛납니다.",
+      "creator": "collin",
+      "genre": "3D ice flute",
+      "clearCondition": "정확한 음 7회",
+      "failCondition": "구멍 또는 타이밍 실수 3회, 시간 초과",
+      "controls": "구멍을 눌러 막고 금테에 맞춰 놓기",
+      "estimatedSeconds": 34,
+      "caption": "AURORA　/　WINDPIPE",
+      "keys": "1~6번 키로 막고 놓기",
+      "win": "일곱 음의 메아리",
+      "tip": "반짝이는 테가 청록색으로 변할 때 놓으세요. 다른 구멍을 막으면 금이 갑니다.",
+      "brief": "오로라 아래 얼음 피리로 일곱 번 바람을 받아내세요.",
+      "instruction": "빛나는 구멍을 누르고, 줄어드는 고리가 금테에 닿으면 놓으세요. 바람마다 세기가 달라집니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

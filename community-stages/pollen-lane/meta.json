@@ -1,0 +1,16 @@
+{
+  "id": "pollen-lane",
+  "title": "꽃가루 길",
+  "description": "거대한 꽃길을 달려 금빛 꽃가루를 바구니에 담으세요. 꽃마다 순찰하던 벌이 낌새를 알아채면 뒤를 쫓습니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D pollen gather",
+  "clearCondition": "꽃가루 여덟 뭉치 채집",
+  "failCondition": "벌에 3번 쏘이거나 시간 초과",
+  "controls": "화면 중앙 기준 드래그로 앞뒤와 좌우 이동",
+  "estimatedSeconds": 36,
+  "supportsPortrait": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "storm-anchor",
+  "title": "폭풍 닻",
+  "description": "파도에 요동치는 뱃머리에서 바람을 읽고 황동 닻을 던져 표류를 막으세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D ship anchoring",
+  "clearCondition": "암초 고리 네 곳에 닻 고정",
+  "failCondition": "계속 표류하거나 암초 충돌, 시간 초과",
+  "controls": "던질 곳을 향해 끌고 손을 놓아 닻 내리기",
+  "estimatedSeconds": 37,
+  "supportsPortrait": true
+}

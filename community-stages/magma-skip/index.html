@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>용암석 징검</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffca50;--title:6.33vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="용암석 징검">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 왼쪽 또는 오른쪽을 탭해 다음 줄로 점프. ← → 왼쪽 또는 오른쪽 돌로 점프. 13번째 점프로 구조 깃발에 도착. 용암 추락, 발밑 붕괴 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="용암석 징검" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"발판 고리에 불이 들어올 때까지 기다려요"],[9,"첫 신호가 왼쪽이면 화면 왼쪽을 눌러요"],[20,"착지하면 다음 돌을 찾아요"],[28,"다음엔 오른쪽을 한 번 눌러요"]],"end":39,"moves":[[12,0.32,0.49],[12],[31,0.68,0.49],[31]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/magma/lava.js"></script>
+  <script src="../sdk/v2/scenes/caldera.js"></script>
+  <script src="../sdk/v2/scenes/melt.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "magma-skip",
+      "title": "용암석 징검",
+      "description": "식어 가는 용암석이 무너지기 전에 좌우로 뛰어 13개 구간을 건너세요. 황금빛 테두리가 켜지는 순간이 도약 시점입니다.",
+      "creator": "collin",
+      "genre": "3D cooling stones",
+      "clearCondition": "13번째 점프로 구조 깃발에 도착",
+      "failCondition": "용암 추락, 발밑 붕괴 또는 시간 초과",
+      "controls": "왼쪽 또는 오른쪽을 탭해 다음 줄로 점프",
+      "estimatedSeconds": 38,
+      "caption": "CALDERA　/　BASALT STEPS",
+      "keys": "← → 왼쪽 또는 오른쪽 돌로 점프",
+      "win": "칼데라 횡단",
+      "tip": "첫 돌은 다시 올라옵니다. 첫발을 떼면 다음 돌의 고리가 켜질 때 맞춰 건너세요.",
+      "brief": "용암 위로 떠오르는 돌을 밟고 맞은편 구조 깃발까지 건너세요.",
+      "instruction": "앞줄에서 금빛 고리가 켜진 돌 쪽을 탭해 뛰세요. 돌이 뜨기 전에 뛰거나 발밑 돌이 부서질 때까지 기다리면 빠집니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

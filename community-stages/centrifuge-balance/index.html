@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>원심분리</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <link rel="stylesheet" href="../sdk/v2/space/lock.css">
+  <style>:root{--accent:#7ff0dd;--title:9.50vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="원심분리">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 튜브를 끌어 배치 · 가속 버튼을 길게 누르기. ← → 튜브　↑ ↓ 홈　스페이스 배치　1 가속. 분리 100% 달성 후 완전 정지. 본체 이탈 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="원심분리" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"아래 튜브를 위쪽 빈 홈에 끼워요"],[17,"숫자가 같으면 서로 마주 보게 놓아요"],[33,"나머지 한 쌍도 반대편에 놓아요"],[57,"가속을 길게 눌러 뚜껑을 닫아요"],[77,"속도 바늘을 초록 칸에 유지해요"]],"end":92,"moves":[[6,0.1881,0.66008],[7,0.21929,0.62591],[8,0.25048,0.59175],[9,0.28167,0.55759],[10,0.31286,0.52342],[11,0.34405,0.48926],[12,0.37524,0.45509],[13,0.40643,0.42093],[14,0.43762,0.38676],[15,0.46881,0.3526],[16,0.5,0.31843],[17],[20,0.39603,0.66008],[21,0.40643,0.64618],[22,0.41683,0.63229],[23,0.42722,0.6184],[24,0.43762,0.6045],[25,0.44802,0.59061],[26,0.45841,0.57671],[27,0.46881,0.56282],[28,0.47921,0.54893],[29,0.4896,0.53503],[30,0.5,0.52114],[31],[34,0.60397,0.66008],[35,0.6155,0.63605],[36,0.62704,0.61202],[37,0.63858,0.58799],[38,0.65011,0.56396],[39,0.66165,0.53993],[40,0.67319,0.5159],[41,0.68473,0.49187],[42,0.69626,0.46784],[43,0.7078,0.44381],[44,0.71934,0.41978],[45],[48,0.8119,0.66008],[49,0.75877,0.63605],[50,0.70565,0.61202],[51,0.65253,0.58799],[52,0.5994,0.56396],[53,0.54628,0.53993],[54,0.49316,0.5159],[55,0.44003,0.49187],[56,0.38691,0.46784],[57,0.33379,0.44381],[58,0.28066,0.41978],[59],[62,0],[88]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/clockwork/dial.js"></script>
+  <script src="../sdk/v2/scenes/bench.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "centrifuge-balance",
+      "title": "원심분리",
+      "description": "대칭 배치로 장치의 균형을 잡고 뚜껑을 잠그세요. 두 번 바뀌는 속도 구간을 따라가며 흔들리는 기계를 멈추세요.",
+      "creator": "collin",
+      "genre": "3D centrifuge",
+      "clearCondition": "분리 100% 달성 후 완전 정지",
+      "failCondition": "본체 이탈 또는 시간 초과",
+      "controls": "튜브를 끌어 배치 · 가속 버튼을 길게 누르기",
+      "estimatedSeconds": 46,
+      "caption": "MUSEUM LAB　/　THE ROTOR",
+      "keys": "← → 튜브　↑ ↓ 홈　스페이스 배치　1 가속",
+      "win": "분리와 정지 완료",
+      "tip": "멈춰 있을 때 두 튜브를 맞바꿀 수 있어요. 균형이 안 맞으면 회전할수록 본체가 실험대 밖으로 밀려납니다.",
+      "brief": "네 튜브의 균형을 맞추고 회전을 조절하세요.",
+      "instruction": "같은 숫자끼리 마주 보게 튜브를 끌어 넣으세요. 가속 버튼을 눌렀다 떼며 속도를 초록 구간에 두세요. 분리가 끝나면 손을 떼세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

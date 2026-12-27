@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>룬 인장</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <link rel="stylesheet" href="../sdk/v2/space/lock.css">
+  <style>:root{--accent:#ffcd68;--title:9.50vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="룬 인장">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 석판이 중앙에 올 때 같은 룬 버튼 탭. 숫자 1 · 2 · 3으로 인장 선택. 석판 6장에 정확하게 날인. 오류·놓침 총 3회 또는 34초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="룬 인장" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"석판에 새길 문양을 살펴봐요"],[10,"석판이 중앙으로 다가오면 버튼을 찾아요"],[15,"중앙에서 같은 문양을 눌러 찍어요"],[23,"다음 문양을 확인해요"]],"end":33,"moves":[[19,1],[19]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/builder/masonry.js"></script>
+  <script src="../sdk/v2/lab/readout.js"></script>
+  <script src="../sdk/v2/grove/glint.js"></script>
+  <script src="../sdk/v2/clockwork/dial.js"></script>
+  <script src="../sdk/v2/scenes/apothecary.js"></script>
+  <script src="../sdk/v2/scenes/limestone.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "rune-stamp",
+      "title": "룬 인장",
+      "description": "한밤중 마법 공방에서 흐릿한 룬을 보고 석판에 인장을 찍으세요. 늦게 도착한 석판일수록 빠르게 지나갑니다.",
+      "creator": "collin",
+      "genre": "3D rune stamping",
+      "clearCondition": "석판 6장에 정확하게 날인",
+      "failCondition": "오류·놓침 총 3회 또는 34초 초과",
+      "controls": "석판이 중앙에 올 때 같은 룬 버튼 탭",
+      "estimatedSeconds": 34,
+      "caption": "RUNES　/　THE SCRIPTORIUM",
+      "keys": "숫자 1 · 2 · 3으로 인장 선택",
+      "win": "여섯 장에 마법을 새겼어요",
+      "tip": "석판이 중앙에 도착할 때까지 기다리세요. 룬이 맞아도 빈 모루를 치거나 석판을 놓치면 실수로 기록돼요.",
+      "brief": "석판 여섯 장에 정확한 룬을 새기세요.",
+      "instruction": "석판의 룬과 같은 인장을 찾으세요. 석판이 중앙의 금빛 선 사이에 오면 해당 버튼을 누르세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

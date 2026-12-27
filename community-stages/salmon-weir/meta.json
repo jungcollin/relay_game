@@ -1,0 +1,16 @@
+{
+  "id": "salmon-weir",
+  "title": "연어 어도",
+  "description": "계단식 어도에서 연어가 도약할 물살을 만드세요. 떠내려온 가지를 걷어내고 세 수문의 흐름을 조절합니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D fish ladder",
+  "clearCondition": "연어 8마리 상류 도착",
+  "failCondition": "어도 막힘, 급류에 추락 또는 시간 초과",
+  "controls": "수문 탭, 길게 눌러 가지 제거",
+  "estimatedSeconds": 50,
+  "supportsPortrait": true
+}

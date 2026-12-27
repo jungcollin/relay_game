@@ -1,0 +1,16 @@
+{
+  "id": "reef-sub",
+  "title": "산호 잠수정",
+  "description": "조류에 흔들리는 산호 고리 일곱 개를 따라가세요. 물탱크의 부력과 선회 반경을 조절해 암초 사이로 잠수하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D ballast submarine",
+  "clearCondition": "산호 고리 7개 통과",
+  "failCondition": "산호 충돌, 고리 놓침 또는 시간 초과",
+  "controls": "위아래로 끌어 깊이 조절, 좌우로 방향 바꾸기",
+  "estimatedSeconds": 40,
+  "supportsPortrait": true
+}

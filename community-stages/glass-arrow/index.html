@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>유리 화살</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffd275;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="유리 화살">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 드래그로 조준하고 손을 놓아 발사. 방향키로 조준하고 스페이스를 놓아 발사. 화살로 장미창 중심 5개 통과. 색유리를 깨뜨리거나 36초 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="유리 화살" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"손가락을 끌어 활을 겨눠요"],[9,"움직이는 표적보다 조금 앞에 맞춰요"],[15,"손을 떼면 화살이 날아가요"],[23,"중앙을 맞히면 다음 문이 열려요"]],"end":32,"moves":[[4,0.5,0.618],[5,0.476,0.587],[6,0.458,0.576],[7,0.466,0.591],[8,0.48,0.602],[9,0.496,0.607],[10,0.503,0.61],[12,0.50796,0.61165],[16]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/clockwork/dial.js"></script>
+  <script src="../sdk/v2/grove/glint.js"></script>
+  <script src="../sdk/v2/scenes/nave.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "glass-arrow",
+      "title": "유리 화살",
+      "description": "대성당의 장미창 다섯 개를 지나는 화살. 공중에 매달린 색유리가 흔들리는 방향과 횡풍을 읽어 비어 있는 중심을 통과하세요.",
+      "creator": "collin",
+      "genre": "3D wind archery",
+      "clearCondition": "화살로 장미창 중심 5개 통과",
+      "failCondition": "색유리를 깨뜨리거나 36초 초과",
+      "controls": "드래그로 조준하고 손을 놓아 발사",
+      "estimatedSeconds": 36,
+      "caption": "THE ROSE WINDOW　/　CROSSWIND",
+      "keys": "방향키로 조준하고 스페이스를 놓아 발사",
+      "win": "다섯 송이의 빛을 통과했어요",
+      "tip": "빛점은 바람을 반영한 화살의 예상 경로입니다. 창이 움직이니 중심이 조금 뒤에 도착할 자리를 겨누세요.",
+      "brief": "움직이는 색유리창 다섯 개의 빈 중심으로 화살을 쏘세요.",
+      "instruction": "드래그로 활을 겨누고 놓아 쏘세요. 바람에 휘는 빛점의 끝이 창의 중심과 만날 길을 노리세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

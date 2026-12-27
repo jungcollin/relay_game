@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>낙뢰 막대</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#98eaff;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="낙뢰 막대">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 경고 원을 터치하거나 방향키와 Space로 설치. 방향키 선택 · Space 설치 · 숫자 1–9. 번개 여섯 번을 피뢰침으로 받기. 낙뢰 세 번을 놓치거나 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="낙뢰 막대" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"번개가 칠 곳에 뜨는 경고 원을 찾아요"],[16,"원이 보이면 그 안을 한 번 눌러요"],[23,"피뢰침이 서면 번개를 기다려요"],[35,"전하를 모았어요. 다음 원을 찾아요"]],"end":41,"moves":[[20,0.16667,0.5],[20]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/city/arc.js"></script>
+  <script src="../sdk/v2/scenes/thundermap.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "thunder-rod",
+      "title": "낙뢰 막대",
+      "description": "폭풍 한가운데 절벽에서 번개가 닿을 곳을 예측하세요. 세 막대를 옮겨 연속 낙뢰까지 받아냅니다.",
+      "creator": "collin",
+      "genre": "3D lightning intercept",
+      "clearCondition": "번개 여섯 번을 피뢰침으로 받기",
+      "failCondition": "낙뢰 세 번을 놓치거나 시간 초과",
+      "controls": "경고 원을 터치하거나 방향키와 Space로 설치",
+      "estimatedSeconds": 34,
+      "caption": "STORM RIDGE　/　LIGHTNING",
+      "keys": "방향키 선택 · Space 설치 · 숫자 1–9",
+      "win": "전하 6개 수집",
+      "tip": "설치한 피뢰침이 완전히 올라오면 원이 파랗게 빛납니다. 두 원이 함께 뜨면 망설이지 말고 차례로 누르세요.",
+      "brief": "고원에 남은 피뢰침 세 개로 낙뢰 여섯 번을 받으세요.",
+      "instruction": "노란 경고 원이 줄어들기 전에 그 자리를 터치하세요. 세 개를 다 쓰면 가장 오래된 막대가 옮겨집니다. 후반에는 두 곳을 연달아 노립니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

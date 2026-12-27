@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>네온 레일</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <link rel="stylesheet" href="../sdk/v2/space/lock.css">
+  <link rel="stylesheet" href="../sdk/v2/city/pulse.css">
+  <style>:root{--accent:#8cf4ff;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="네온 레일">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 레인 터치 또는 D·F·J·K · 긴 노트는 유지. D · F · J · K 또는 숫자 1–4. 곡이 끝날 때 정확도 70% 이상. 미스 12회 또는 정확도 70% 미만.</p>
+    <canvas id="game" tabindex="0" aria-label="네온 레일" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"흰 선으로 내려오는 음표를 봐요"],[13,"음표가 닿을 때 같은 줄의 버튼을 눌러요"],[31,"한 음에 한 번씩 박자를 맞춰요"],[49,"꼬리가 긴 음표는 끝까지 눌러요"],[59,"꼬리가 지나면 손을 떼요"]],"end":65,"moves":[[18,0.125,0.783,0],[18],[23,0.375,0.783,1],[23],[27,0.625,0.783,2],[27],[32,0.875,0.783,3],[32],[36,0.875,0.783,3],[36],[43,0.625,0.783,2],[43],[45,0.375,0.783,1],[45],[50,0.125,0.783,0],[50],[55,0.125,0.783,0],[60],[64,0.625,0.783,2]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/soundtrack.js"></script>
+  <script src="../sdk/v2/scenes/metro.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "neon-rail",
+      "title": "네온 레일",
+      "description": "전용곡 Night Current의 132 BPM에 맞춰 네 레인을 연주하세요. 엇박과 긴 노트를 이어 콤보를 쌓으세요.",
+      "creator": "jungcollin",
+      "genre": "3D rhythm",
+      "clearCondition": "곡이 끝날 때 정확도 70% 이상",
+      "failCondition": "미스 12회 또는 정확도 70% 미만",
+      "controls": "레인 터치 또는 D·F·J·K · 긴 노트는 유지",
+      "estimatedSeconds": 42,
+      "caption": "NIGHT CURRENT　·　132 BPM",
+      "keys": "D · F · J · K 또는 숫자 1–4",
+      "win": "종점 도착",
+      "tip": "앞쪽의 흰 판정선만 보세요. 판정선에 겹칠 때 정확히 누르고 긴 노트는 끝까지 기다리세요.",
+      "brief": "네 갈래 레일을 타고 마지막 박자까지 달리세요.",
+      "instruction": "노트가 흰 판정선에 닿을 때 해당 레인이나 아래 버튼을 누르세요. 꼬리가 긴 노트는 끝까지 유지하세요. 70% 이상이면 통과합니다."
+    };
+    const onPress = mountStage(game,meta,musicStage);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

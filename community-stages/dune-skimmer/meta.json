@@ -1,0 +1,16 @@
+{
+  "id": "dune-skimmer",
+  "title": "사구 스키머",
+  "description": "모래고래가 솟구치는 사막을 스키머로 달려 오아시스 결정을 운반하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D dune hover",
+  "clearCondition": "오아시스 결정 4개를 모으면 클리어",
+  "failCondition": "사구·고래 충돌 또는 결정 2개 누락 시 실패",
+  "controls": "좌우로 끌어 방향 바꾸기, 위로 가속, 아래로 감속",
+  "estimatedSeconds": 48,
+  "supportsPortrait": true
+}

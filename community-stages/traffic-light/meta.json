@@ -1,0 +1,16 @@
+{
+  "id": "traffic-light",
+  "title": "신호 지휘관",
+  "description": "러시아워 항구의 교차로를 맡으세요. 진입한 차가 빠져나갈 때까지 두 신호를 멈춰 충돌을 막으세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "Traffic control",
+  "clearCondition": "제한 시간 안에 차량 20대 통과",
+  "failCondition": "충돌 3회, 대기 10대 초과 또는 시간 초과",
+  "controls": "누르면 양쪽 정지 · 놓으면 반대 방향으로 전환",
+  "estimatedSeconds": 46,
+  "supportsPortrait": true
+}

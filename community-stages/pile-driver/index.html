@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>말뚝 박기</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffca51;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="말뚝 박기">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 드래그로 바지선 이동 · 탭으로 해머 낙하. 방향키 이동 · 스페이스 낙하. 말뚝 5본을 끝까지 박기. 빗맞힘, 선체 기울기 12도 초과 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="말뚝 박기" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"위로 끌어 말뚝 바로 위로 옮겨요"],[6,"정렬되면 놓고 한 번 눌러 내리쳐요"],[14,"해머가 다시 올라올 때까지 기다려요"],[22,"한 번 더 쳐서 말뚝을 고정해요"]],"end":37,"moves":[[0,0.5,0.5],[0,0.578,0.367],[1,0.578,0.367],[2,0.578,0.367],[3,0.578,0.367],[4,0.57058,0.367],[5,0.54508,0.367],[6,0.52635,0.367],[7,0.51292,0.39885],[8,0.50356,0.43886],[9],[9,0.48,0.55],[9],[15,0.5,0.5],[15,0.47017,0.44958],[16,0.47447,0.46269],[17,0.47805,0.47202],[18,0.48091,0.47851],[19,0.48315,0.48296],[20,0.48487,0.48598],[21,0.48618,0.48803],[22,0.48717,0.48946],[23,0.48795,0.49049],[24,0.48857,0.49127],[25],[25,0.48,0.55],[25],[31,0.5,0.5],[31,0.578,0.367],[32,0.578,0.367],[33,0.578,0.367],[34,0.578,0.367],[35,0.578,0.367],[36,0.578,0.367]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/sea/boat.js"></script>
+  <script src="../sdk/v2/sea/ship.js"></script>
+  <script src="../sdk/v2/sea/spray.js"></script>
+  <script src="../sdk/v2/scenes/dockworks.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "pile-driver",
+      "title": "말뚝 박기",
+      "description": "수상 바지선에서 조류와 쾌속정의 물결을 견디며 해머의 낙하지점을 조준해 다섯 말뚝을 박으세요.",
+      "creator": "collin",
+      "genre": "3D pile driving",
+      "clearCondition": "말뚝 5본을 끝까지 박기",
+      "failCondition": "빗맞힘, 선체 기울기 12도 초과 또는 시간 초과",
+      "controls": "드래그로 바지선 이동 · 탭으로 해머 낙하",
+      "estimatedSeconds": 48,
+      "caption": "RIVER WORKS　/　BARGE 05",
+      "keys": "방향키 이동 · 스페이스 낙하",
+      "win": "교각 기초 완성",
+      "tip": "조준점은 손을 뗀 뒤 망치가 떨어질 위치입니다. 배를 천천히 돌려 기울기는 12도 아래로 유지하세요.",
+      "brief": "물살을 거슬러 바지선을 옮기고 말뚝을 박으세요.",
+      "instruction": "끌어서 배를 움직이세요. 하얀 조준점이 말뚝의 노란 원 안에 들어오면 탭해 해머를 내리세요. 한 본에 두세 번 내립니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

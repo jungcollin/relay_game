@@ -1,0 +1,16 @@
+{
+  "id": "pool-bank",
+  "title": "당구 한 큐",
+  "description": "샹들리에 아래서 얇은 커트와 뱅크 샷으로 다섯 개의 테이블을 해결하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "Bank shot puzzle",
+  "clearCondition": "쿠션 조건을 지켜 번호 공 5개 포켓",
+  "failCondition": "7회 실패 또는 시간 초과",
+  "controls": "아래로 당기고 좌우로 조준 후 놓기",
+  "estimatedSeconds": 43,
+  "supportsPortrait": true
+}

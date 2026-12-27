@@ -1,0 +1,16 @@
+{
+  "id": "salt-grow",
+  "title": "소금 결정",
+  "description": "흔들리는 유리관으로 세 결정에 염수를 공급하세요. 한쪽이 마르는 동안 다른 결정을 돌보며 녹지 않게 키웁니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D crystal growing",
+  "clearCondition": "세 결정 모두 4단계로 성장",
+  "failCondition": "과습 또는 빗나감 3회, 34초 초과",
+  "controls": "관이 마른 결정 위에 올 때 탭",
+  "estimatedSeconds": 34,
+  "supportsPortrait": true
+}

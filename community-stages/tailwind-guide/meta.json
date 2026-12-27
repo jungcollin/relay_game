@@ -1,0 +1,16 @@
+{
+  "id": "tailwind-guide",
+  "title": "바람 길잡이",
+  "description": "하늘 위 풍향판을 돌려 종이비행기의 길을 냅니다. 바위산을 피하고 별을 모으며 비행 중에도 새 길을 열 수 있어요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "Path rotation puzzle",
+  "clearCondition": "종이비행기를 금빛 고리에 3번 배달",
+  "failCondition": "바위나 경계에 3회 충돌 · 105초 초과",
+  "controls": "타일을 눌러 회전 · 출발 후 눌러 감속",
+  "estimatedSeconds": 105,
+  "supportsPortrait": true
+}

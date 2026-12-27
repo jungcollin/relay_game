@@ -1,0 +1,16 @@
+{
+  "id": "quarry-block",
+  "title": "채석 블록",
+  "description": "채석장 위에서 움직이는 크레인입니다. 작업자가 지나갈 때는 멈추고 출렁임이 가라앉으면 부드럽게 내려놓으세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D block lowering",
+  "clearCondition": "빈 받침에 석재 4개 안착",
+  "failCondition": "석재 파손, 일꾼 충돌 또는 시간 초과",
+  "controls": "끌어 조준 · 손을 떼고 꾹 눌러 하강 · 떼어 감속",
+  "estimatedSeconds": 38,
+  "supportsPortrait": true
+}

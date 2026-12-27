@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>굴뚝 청소</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <link rel="stylesheet" href="../sdk/v2/space/lock.css">
+  <style>:root{--accent:#ffce4f;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="굴뚝 청소">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 좌우 점프를 눌러 거리 조절 · 솔질을 길게 눌러 준비. ← → 점프 · Space 솔질. 발판 15곳을 따라 굴뚝 끝까지 도달. 추락, 그을음 세 번 흡입 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="굴뚝 청소" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"왼쪽 점프를 잠깐 눌러 건너가요"],[8,"검은 그을음 앞에서 솔질을 길게 눌러요"],[15,"솔질을 놓자마자 오른쪽으로 뛰어요"],[22,"깨끗해지면 다음 지붕으로 가요"]],"end":35,"moves":[[0,0],[4],[11,1],[16],[16,2],[20],[27,2],[31]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/scenes/oldtown.js"></script>
+  <script src="../sdk/v2/scenes/sootbrick.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "chimney-brush",
+      "title": "굴뚝 청소",
+      "description": "벽돌 굴뚝의 흔들리는 발판을 딛고, 움직이는 그을음을 솔로 흩어 길을 내세요.",
+      "creator": "collin",
+      "genre": "3D chimney climb",
+      "clearCondition": "발판 15곳을 따라 굴뚝 끝까지 도달",
+      "failCondition": "추락, 그을음 세 번 흡입 또는 시간 초과",
+      "controls": "좌우 점프를 눌러 거리 조절 · 솔질을 길게 눌러 준비",
+      "estimatedSeconds": 46,
+      "caption": "THE FLUE　/　CHIMNEY SWEEP",
+      "keys": "← → 점프 · Space 솔질",
+      "win": "굴뚝 꼭대기 도착",
+      "tip": "다음 발판 끝을 보며 점프 도중 손을 떼세요. 솔 게이지가 가득 차면 한 번의 점프 동안 그을음을 걷어낼 수 있어요.",
+      "brief": "그을음을 털어 가며 굴뚝 안 발판 열다섯 곳을 오르세요.",
+      "instruction": "좌우 점프 버튼을 길게 누를수록 멀리 뜁니다. 검은 구름이 있는 곳은 솔질을 꾹 눌러 준비한 뒤 재빨리 점프하세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

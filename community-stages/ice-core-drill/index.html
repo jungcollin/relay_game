@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>빙핵 시추</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffbf30;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="빙핵 시추">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 눌러 얼음 뚫기, 좌우로 중심 맞추기, 손 떼어 식히기. ← → 정렬　스페이스 누르면 시추·떼면 냉각. 깊이 100% 시추 후 빙핵 인출. 균열, 시추 날 과열 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="빙핵 시추" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"꾹 눌러 드릴을 돌려요"],[9,"좌우로 조금씩 움직여 중심을 맞춰요"],[37,"단단한 얼음층에서는 열을 확인해요"],[49,"뜨거워지면 잠시 손을 떼어 식혀요"]],"end":64,"moves":[[0,0.5,0.584],[2,0.5465,0.584],[4,0.59559,0.584],[6,0.63728,0.584],[8,0.66704,0.584],[18,0.6388,0.584],[21,0.6104,0.584],[26,0.58004,0.584],[31,0.55188,0.584],[34,0.51752,0.584],[36,0.48396,0.584],[38,0.44276,0.584],[40,0.39695,0.584],[42,0.35069,0.584],[44,0.3115,0.584],[46,0.2815,0.584],[52],[63,0.5,0.584]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/frost/ice.js"></script>
+  <script src="../sdk/v2/frost/camp.js"></script>
+  <script src="../sdk/v2/sea/pack.js"></script>
+  <script src="../sdk/v2/scenes/polar.js"></script>
+  <script src="../sdk/v2/scenes/glacier.js"></script>
+  <script src="../sdk/v2/scenes/floe.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "ice-core-drill",
+      "title": "빙핵 시추",
+      "description": "회전하는 시추 날을 움직이는 얼음층에 맞추세요. 깊이마다 달라지는 저항과 날의 열을 살피며 빙핵을 꺼냅니다.",
+      "creator": "collin",
+      "genre": "3D ice drilling",
+      "clearCondition": "깊이 100% 시추 후 빙핵 인출",
+      "failCondition": "균열, 시추 날 과열 또는 시간 초과",
+      "controls": "눌러 얼음 뚫기, 좌우로 중심 맞추기, 손 떼어 식히기",
+      "estimatedSeconds": 36,
+      "caption": "COLD LAB　/　CORE 32",
+      "keys": "← → 정렬　스페이스 누르면 시추·떼면 냉각",
+      "win": "빙핵 표본 추출",
+      "tip": "목표를 놓쳤을 때는 손을 떼세요. 날이 멈추면 열이 식고 균열도 더 커지지 않습니다.",
+      "brief": "얼음 속 푸른 빙핵을 따라 드릴을 내리고 표본을 꺼내세요.",
+      "instruction": "누른 채 좌우로 끌어 녹색 구간을 따라가세요. 단단한 층에서 날이 뜨거워지면 잠깐 놓아 식히세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

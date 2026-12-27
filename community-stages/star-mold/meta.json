@@ -1,0 +1,16 @@
+{
+  "id": "star-mold",
+  "title": "별 주형",
+  "description": "도가니를 기울여 녹은 별빛을 다섯 갈래에 고르게 나누고 식히세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D star casting",
+  "clearCondition": "주형을 완성하면 클리어",
+  "failCondition": "흘리거나 굳어버리면 실패",
+  "controls": "드래그로 도가니 기울기",
+  "estimatedSeconds": 42,
+  "supportsPortrait": true
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>유정 굴착</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffcf45;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="유정 굴착">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 위아래로 끌어 드릴 힘 조절, 펌프를 눌러 압력 올리기. ↑ ↓ 하중 조절 · Space 펌프. 4개 지층을 뚫고 목표 심도 도달. 드릴 걸림, 유정 분출 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="유정 굴착" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"아래 눈금이 초록 안에 있으면 그대로 둬요"],[15,"펌프 신호가 오면 버튼을 눌러요"],[25,"압력이 돌아오면 손을 떼요"],[43,"다음 신호에도 잠깐만 펌프를 눌러요"],[60,"암석이 바뀌면 위아래로 하중을 맞춰요"]],"end":67,"moves":[[20,0],[28],[51,0],[59],[64,0.5,0.5],[64,0.413,0.55459],[64]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/scenes/pumpjack.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "oil-derrick",
+      "title": "유정 굴착",
+      "description": "드릴의 힘을 맞춰 네 지층을 뚫으세요. 너무 세게 누르면 드릴이 걸리고 압력이 낮으면 기름이 솟구칩니다.",
+      "creator": "collin",
+      "genre": "3D rotary drilling",
+      "clearCondition": "4개 지층을 뚫고 목표 심도 도달",
+      "failCondition": "드릴 걸림, 유정 분출 또는 시간 초과",
+      "controls": "위아래로 끌어 드릴 힘 조절, 펌프를 눌러 압력 올리기",
+      "estimatedSeconds": 52,
+      "caption": "ROTARY DRILL　/　THE OIL FIELD",
+      "keys": "↑ ↓ 하중 조절 · Space 펌프",
+      "win": "목표 심도 도달",
+      "tip": "아래로 끌면 드릴을 더 세게 누릅니다. 펌프를 짧게 눌렀다 떼며 압력을 60% 가까이 유지하세요.",
+      "brief": "드릴의 힘과 펌프 압력을 조절해 기름이 있는 층까지 뚫으세요.",
+      "instruction": "위아래로 끌어 흰 바늘을 초록 칸에 두세요. 압력이 떨어지면 펌프를 눌러 60% 근처까지 올리세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

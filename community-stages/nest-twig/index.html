@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>새둥지</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffcd5a;--title:10.00vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="새둥지">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 드래그로 부리를 이동해 길이에 맞는 가지 잡기. 방향키로 부리 옮기기. 알맞은 나뭇가지 8개로 둥지 짓기. 다른 길이 선택과 놓침 합계 5회 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="새둥지" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"열매 한 알이 달린 짧은 가지를 찾아요"],[13,"부리를 그쪽으로 끌어 가까이 대요"],[25,"다음에는 열매 세 알짜리 긴 가지예요"],[43,"가지가 닿도록 부리를 움직여요"]],"end":58,"moves":[[7,0.5,0.5],[7,0.544,0.36526],[12,0.544,0.37747],[20,0.544,0.36066],[24,0.544,0.34807],[34,0.456,0.37234],[37,0.456,0.35615],[46,0.456,0.37141]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/air/birds.js"></script>
+  <script src="../sdk/v2/scenes/highland.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="../sdk/v2/scenes/pine.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "nest-twig",
+      "title": "새둥지",
+      "description": "절벽 위에서 바람에 실려 오는 나뭇가지를 낚아채세요. 알맞은 길이의 가지를 하나씩 엮을수록 둥지 벽이 올라갑니다.",
+      "creator": "collin",
+      "genre": "3D nest building",
+      "clearCondition": "알맞은 나뭇가지 8개로 둥지 짓기",
+      "failCondition": "다른 길이 선택과 놓침 합계 5회 또는 시간 초과",
+      "controls": "드래그로 부리를 이동해 길이에 맞는 가지 잡기",
+      "estimatedSeconds": 36,
+      "caption": "CLIFFSIDE　/　WEAVING A NEST",
+      "keys": "방향키로 부리 옮기기",
+      "win": "둥지 완성",
+      "tip": "부리의 고리로 가지 가운데를 잡으세요. 바람에 흔들리니 열매 수를 보고 미리 높이를 옮겨 두세요.",
+      "brief": "바람을 타고 오는 가지 중 알맞은 길이를 골라 둥지를 엮으세요.",
+      "instruction": "끌어서 새 부리의 고리를 옮기세요. 짧은 가지는 열매 한 알, 중간은 두 알, 긴 가지는 세 알입니다. 한 무리에서 한 개만 잡습니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "id": "nest-twig",
+  "title": "새둥지",
+  "description": "절벽 위에서 바람에 실려 오는 나뭇가지를 낚아채세요. 알맞은 길이의 가지를 하나씩 엮을수록 둥지 벽이 올라갑니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D nest building",
+  "clearCondition": "알맞은 나뭇가지 8개로 둥지 짓기",
+  "failCondition": "다른 길이 선택과 놓침 합계 5회 또는 시간 초과",
+  "controls": "드래그로 부리를 이동해 길이에 맞는 가지 잡기",
+  "estimatedSeconds": 36,
+  "supportsPortrait": true
+}

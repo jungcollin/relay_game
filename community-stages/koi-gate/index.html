@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>잉어 물길</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <link rel="stylesheet" href="../sdk/v2/space/lock.css">
+  <style>:root{--accent:#ffcc5a;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="잉어 물길">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 수문 탭으로 왼쪽·직진·오른쪽 물길 전환. 1 왼쪽　2 직진　3 오른쪽. 5마리를 연못 문으로 돌려보내기. 잉어 3마리 유실 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="잉어 물길" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"오른쪽을 눌러 첫 소용돌이를 피해요"],[4,"아래 눈금이 초록 칸에 오면 직진을 눌러요"],[14,"손을 뗀 채 두 소용돌이 사이를 지나가요"],[36,"물살에 밀리면 반대쪽 버튼으로 방향을 바꿔요"],[58,"첫 잉어가 연못에 도착했어요"]],"end":65,"moves":[[0,2],[1],[8,1],[9]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/rigid.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/reef/pond.js"></script>
+  <script src="../sdk/v2/river/court.js"></script>
+  <script src="../sdk/v2/scenes/garden.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="../sdk/v2/scenes/blossom.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "koi-gate",
+      "title": "잉어 물길",
+      "description": "물이 도는 연못의 수문을 열어 잉어를 이끄세요. 옆으로 흐르는 물살을 타고 소용돌이를 피한 뒤 금빛 문으로 돌아옵니다.",
+      "creator": "collin",
+      "genre": "3D current herding",
+      "clearCondition": "5마리를 연못 문으로 돌려보내기",
+      "failCondition": "잉어 3마리 유실 또는 시간 초과",
+      "controls": "수문 탭으로 왼쪽·직진·오른쪽 물길 전환",
+      "estimatedSeconds": 43,
+      "caption": "GARDEN　/　RETURN TIDE",
+      "keys": "1 왼쪽　2 직진　3 오른쪽",
+      "win": "비단잉어의 귀향",
+      "tip": "물길을 바꿔도 잉어는 조금 더 밀려납니다. 아래 눈금이 초록 칸에 들어오면 바로 ‘직진’을 누르세요.",
+      "brief": "소용돌이를 지나 다섯 마리의 비단잉어를 연못으로 돌려보내세요.",
+      "instruction": "왼쪽이나 오른쪽을 눌러 잉어를 가운데로 보내세요. 아래 눈금이 초록 칸에 들어오면 ‘직진’을 눌러 금빛 문을 통과하세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

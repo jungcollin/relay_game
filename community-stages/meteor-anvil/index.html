@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>운석 모루</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <style>:root{--accent:#a1e8ff;--title:7.60vw}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="운석 모루">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 드래그로 모루 이동, 탭으로 타격. 방향키로 이동　SPACE 타격. 담금질 6회면 클리어. 네 번 놓치거나 운석이 식으면 실패.</p>
+    <canvas id="game" tabindex="0" aria-label="운석 모루" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"모루를 빛나는 원 안으로 끌어요"],[14,"원에서 벗어나지 않게 따라가요"],[40,"돌을 받으면 손을 떼고 기다려요"],[49,"금빛으로 바뀌면 한 번 탭해요"]],"end":61,"moves":[[0,0.5,0.5],[0,0.68775,0.38502],[1,0.69241,0.41798],[7,0.71718,0.41175],[16,0.72815,0.38929],[23,0.70949,0.36911],[29,0.68261,0.35644],[36,0.65492,0.35209],[45],[55,0.48,0.55],[55]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/atelier/studio.js"></script>
+  <script src="../sdk/v2/scenes/observatory.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "meteor-anvil",
+      "title": "운석 모루",
+      "description": "낙하지점을 따라 움직이며 운석을 받아 금빛으로 식을 때 쳐내세요.",
+      "creator": "collin",
+      "genre": "3D catch-and-forge",
+      "clearCondition": "담금질 6회면 클리어",
+      "failCondition": "네 번 놓치거나 운석이 식으면 실패",
+      "controls": "드래그로 모루 이동, 탭으로 타격",
+      "estimatedSeconds": 44,
+      "caption": "Astral  ·  06",
+      "keys": "방향키로 이동　SPACE 타격",
+      "win": "별의 핵 여섯 개",
+      "tip": "운석이 닿기 전에 모루를 놓아두고, 열기 눈금이 가운데로 오면 탭하세요.",
+      "brief": "밤하늘에서 내려온 운석 여섯 개를 모루로 받아 다듬으세요.",
+      "instruction": "빛나는 원을 따라 끌고 손을 떼세요. 금빛에 맞춰 다시 탭하면 핵이 나옵니다."
+    };
+    const onPress = mountStage(game,meta,makeStudio);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

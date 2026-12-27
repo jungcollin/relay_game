@@ -1,0 +1,29 @@
+{
+  "name": "relay_game",
+  "version": "1.0.0",
+  "description": "One Life Relay — 목숨 하나로 오늘의 다섯 게임을 이어 달리는 웹게임",
+  "scripts": {
+    "start": "python3 -m http.server 4173",
+    "test": "node --test relay-tools/tests/*.test.js",
+    "sync": "node relay-tools/scripts/sync_registry.js && node relay-tools/scripts/build_catalog.js",
+    "build": "node relay-tools/scripts/build_pages_site.js --out _site",
+    "check:site": "node relay-tools/scripts/check_host_flow.js --base-url http://127.0.0.1:4173 --mobile"
+  },
+  "keywords": [
+    "web-game",
+    "html5-game",
+    "arcade-game",
+    "threejs",
+    "community-game"
+  ],
+  "author": "Collin Jung",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "playwright": "^1.58.2"
+  },
+  "private": true
+}

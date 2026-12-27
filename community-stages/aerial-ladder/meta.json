@@ -1,0 +1,16 @@
+{
+  "id": "aerial-ladder",
+  "title": "고가사다리",
+  "description": "불타는 아파트 창틀에 사다리차의 바구니를 대세요. 사다리를 길게 뻗을수록 바람에 더 많이 밀립니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D aerial ladder",
+  "clearCondition": "창가의 세 사람을 태워 지상까지 구조",
+  "failCondition": "외벽 충돌, 강풍 속 과도한 연장 또는 시간 초과",
+  "controls": "드래그로 조준 · 계속 눌러 사다리 연장",
+  "estimatedSeconds": 50,
+  "supportsPortrait": true
+}

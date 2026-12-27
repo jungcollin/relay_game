@@ -1,0 +1,16 @@
+{
+  "id": "clock-ride",
+  "title": "시계 바늘",
+  "description": "한밤의 시계탑에서 돌아가는 바늘에 매달리세요. 악력을 아껴 가며 올라 시침으로 건너가고, 마지막 도약으로 12시 종을 울립니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D clock riding",
+  "clearCondition": "시침을 거쳐 12시 종 울리기",
+  "failCondition": "추락 · 중앙 톱니 접촉 · 시간 초과",
+  "controls": "길게 눌러 매달리기 · 짧게 탭해 점프",
+  "estimatedSeconds": 36,
+  "supportsPortrait": true
+}

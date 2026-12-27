@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>안개상자</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <link rel="stylesheet" href="../sdk/v2/space/lock.css">
+  <style>:root{--accent:#65eeff;--title:9.50vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="안개상자">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 꾹 눌러 팽창, 좌우로 온도 조절, 탭해 촬영. 스페이스 팽창　← → 냉각　1 촬영. 서로 다른 궤적 5개 촬영. 과팽창 · 결빙 · 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="안개상자" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"누른 채 오른쪽으로 밀어 눈금을 맞춰요"],[13,"계속 누르면 압력도 올라요"],[22,"하얀 선이 보이면 촬영을 눌러요"],[28,"선 한 장을 찍었어요"]],"end":35,"moves":[[6,0.5,0.491],[6,0.55343,0.491],[7,0.60584,0.491],[8,0.6554,0.491],[9,0.69816,0.491],[10,0.72889,0.491],[11,0.74636,0.491],[12,0.75477,0.491],[27],[27,0],[27]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/clockwork/dial.js"></script>
+  <script src="../sdk/v2/lab/readout.js"></script>
+  <script src="../sdk/v2/scenes/optics.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "cloud-chamber",
+      "title": "안개상자",
+      "description": "유리 안개상자의 압력과 냉각을 조절하세요. 선명한 궤적이 피어오르는 짧은 순간을 포착해 다섯 장의 관측 사진을 남깁니다.",
+      "creator": "collin",
+      "genre": "3D cloud chamber",
+      "clearCondition": "서로 다른 궤적 5개 촬영",
+      "failCondition": "과팽창 · 결빙 · 시간 초과",
+      "controls": "꾹 눌러 팽창, 좌우로 온도 조절, 탭해 촬영",
+      "estimatedSeconds": 46,
+      "caption": "MUSEUM LAB　/　CLOUD CHAMBER",
+      "keys": "스페이스 팽창　← → 냉각　1 촬영",
+      "win": "관측 사진 다섯 장 완성",
+      "tip": "팽창은 손을 떼면 줄어들어요. 냉각 눈금과 팽창 눈금을 초록 구간에 두고 빛나는 궤적이 나타나면 짧게 탭하세요.",
+      "brief": "안개 속에 나타나는 궤적 다섯 장을 촬영하세요.",
+      "instruction": "누르면 팽창합니다. 누른 채 좌우로 끌어 냉각 눈금을 맞추세요. 두 눈금이 모두 초록일 때 나타나는 궤적을 탭해 찍으세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

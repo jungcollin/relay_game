@@ -1,0 +1,16 @@
+{
+  "id": "smoke-crawl",
+  "title": "연기 크롤",
+  "description": "연기가 내려앉은 두 방을 수색하며 벽을 따라 이동하고, 구조한 사람을 출입문까지 옮기세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D fire search",
+  "clearCondition": "두 사람을 찾아 한 명씩 출구로 이송",
+  "failCondition": "열기 노출, 방향 상실 또는 시간 초과",
+  "controls": "끌어 이동 · 길게 눌러 수색과 엎드리기",
+  "estimatedSeconds": 58,
+  "supportsPortrait": true
+}

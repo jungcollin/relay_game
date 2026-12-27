@@ -1,0 +1,16 @@
+{
+  "id": "forge-strike",
+  "title": "담금질",
+  "description": "쇠를 펴서 칼날을 만들고 물에 담그는 깊이를 조절해 식히세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D heat timing",
+  "clearCondition": "타격 6회 후 물에 식히면 클리어",
+  "failCondition": "세 번 실수하거나 시간이 다 되면 실패",
+  "controls": "탭으로 타격, 길게 눌러 냉각",
+  "estimatedSeconds": 44,
+  "supportsPortrait": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "koi-gate",
+  "title": "잉어 물길",
+  "description": "물이 도는 연못의 수문을 열어 잉어를 이끄세요. 옆으로 흐르는 물살을 타고 소용돌이를 피한 뒤 금빛 문으로 돌아옵니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D current herding",
+  "clearCondition": "5마리를 연못 문으로 돌려보내기",
+  "failCondition": "잉어 3마리 유실 또는 시간 초과",
+  "controls": "수문 탭으로 왼쪽·직진·오른쪽 물길 전환",
+  "estimatedSeconds": 43,
+  "supportsPortrait": true
+}

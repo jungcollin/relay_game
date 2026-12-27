@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>간헐천 북</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffdd4b;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="간헐천 북">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 분출하는 북을 탭 · 키보드 1~4. 1 · 2 윗줄　3 · 4 아랫줄. 분출에 맞춰 10회 타격. 헛치거나 놓친 횟수 3회 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="간헐천 북" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"수증기가 올라오는 북을 찾아요"],[16,"3번 북 위로 물기둥이 올라와요"],[24,"가장 높아질 때 그 북을 눌러요"],[34,"다음에 김이 나는 북을 찾아요"],[44,"또 한 번 꼭대기에서 눌러요"]],"end":54,"moves":[[29,0.283,0.588],[29],[49,0.717,0.588],[49]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/magma/geyser.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/scenes/fumarole.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "drum-geyser",
+      "title": "간헐천 북",
+      "description": "온천에 잠긴 돌북 네 개가 번갈아 김을 내뿜습니다. 분출의 정점에 맞춰 연속 타격을 노리세요.",
+      "creator": "collin",
+      "genre": "3D geyser drums",
+      "clearCondition": "분출에 맞춰 10회 타격",
+      "failCondition": "헛치거나 놓친 횟수 3회 또는 시간 초과",
+      "controls": "분출하는 북을 탭 · 키보드 1~4",
+      "estimatedSeconds": 36,
+      "caption": "THERMAL RHYTHM　/　SPRING POOLS",
+      "keys": "1 · 2 윗줄　3 · 4 아랫줄",
+      "win": "열 번의 울림",
+      "tip": "가는 수증기는 예고입니다. 물기둥이 솟고 북 테두리가 빛나는 순간을 노리세요.",
+      "brief": "수증기를 따라 물기둥이 솟는 북을 열 번 치세요.",
+      "instruction": "가느다란 김이 나면 기다렸다가, 테두리가 크게 퍼질 때 그 북을 탭하세요. 물기둥이 가장 높을 때 치면 점수가 더 큽니다."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

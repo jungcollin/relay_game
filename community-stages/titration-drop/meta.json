@@ -1,0 +1,16 @@
+{
+  "id": "titration-drop",
+  "title": "적정",
+  "description": "뷰렛에 맺힌 방울의 양과 플라스크의 색을 살피세요. 세 시료를 번갈아 섞고 종말점 근처에서 미세 주입으로 전환합니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D titration",
+  "clearCondition": "종말점 3개 오차 ±0.3 mL 이내",
+  "failCondition": "과다 주입 · 시료 넘침 · 46초 초과",
+  "controls": "탭으로 한 방울 · 길게 눌러 섞기",
+  "estimatedSeconds": 46,
+  "supportsPortrait": true
+}

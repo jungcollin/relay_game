@@ -1,0 +1,16 @@
+{
+  "id": "diving-bell",
+  "title": "잠수종",
+  "description": "황동 잠수종으로 난파선의 유물을 건지세요. 갈고리와 호스 장력을 살피며 한 점씩 끌어올립니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D diving bell",
+  "clearCondition": "유물 3점을 수면까지 인양하면 성공",
+  "failCondition": "호스가 끊어지거나 침수되면 실패",
+  "controls": "끌어서 이동, 유물 위에서 길게 눌러 집기",
+  "estimatedSeconds": 50,
+  "supportsPortrait": true
+}

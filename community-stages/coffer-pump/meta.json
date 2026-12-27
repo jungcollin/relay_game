@@ -1,0 +1,16 @@
+{
+  "id": "coffer-pump",
+  "title": "코퍼댐",
+  "description": "강바닥 공사장에 구멍이 생겼습니다. 펌프가 과열되지 않도록 식히며 벽을 수리하고 세 배수구를 봉인하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D cofferdam pumps",
+  "clearCondition": "바닥 3곳 봉인 후 수위 10% 이하",
+  "failCondition": "수위 94% 이상 또는 시간 초과",
+  "controls": "길게 눌러 펌프 · 탭으로 누수 수리와 봉인",
+  "estimatedSeconds": 48,
+  "supportsPortrait": true
+}

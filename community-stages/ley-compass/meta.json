@@ -1,0 +1,16 @@
+{
+  "id": "ley-compass",
+  "title": "지맥 나침반",
+  "description": "달빛이 스민 거석 제단에서 나침반의 세 고리를 돌리세요. 과부하가 차기 전에 사방의 지맥을 중심으로 잇습니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D ring alignment",
+  "clearCondition": "별빛을 따라 지맥 네 줄 연결",
+  "failCondition": "과부하 또는 38초 초과",
+  "controls": "세 고리 각각 회전 드래그 · 방향키",
+  "estimatedSeconds": 38,
+  "supportsPortrait": true
+}

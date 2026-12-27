@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>맷돌</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffcc63;--title:10.00vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="맷돌">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 구멍과 금빛 호가 겹칠 때 한 번 탭. Space 곡식 한 줌 넣기. 곡식을 갈아 가루 8줌 완성. 과다 투입으로 막힘, 빈 맷돌 정지 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="맷돌" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"맷돌의 구멍과 금빛 띠를 봐요"],[8,"겹치는 순간 한 번만 탭해요"],[16,"한 바퀴가 돌 때까지 기다려요"],[39,"다음에 겹칠 때 또 한 번 눌러요"]],"end":51,"moves":[[13,0.48,0.55],[13],[46,0.48,0.55],[46]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/scenes/stable.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "mill-stone",
+      "title": "맷돌",
+      "description": "돌아가는 맷돌에 맞춰 한 줌씩 부으세요. 남은 곡식의 무게가 다음 바퀴의 속도를 바꿉니다.",
+      "creator": "collin",
+      "genre": "3D millstone feed",
+      "clearCondition": "곡식을 갈아 가루 8줌 완성",
+      "failCondition": "과다 투입으로 막힘, 빈 맷돌 정지 또는 시간 초과",
+      "controls": "구멍과 금빛 호가 겹칠 때 한 번 탭",
+      "estimatedSeconds": 34,
+      "caption": "MILLSTONE　/　FIRST FLOUR",
+      "keys": "Space 곡식 한 줌 넣기",
+      "win": "가루 여덟 줌",
+      "tip": "넣은 곡식이 갈리기까지 시간이 걸립니다. 속도가 빨라지면 구멍이 돌아오기 직전에 준비하세요.",
+      "brief": "맷돌의 아가리에 곡식을 넣어 가루 여덟 줌을 모으세요.",
+      "instruction": "둥근 구멍이 금빛 호 안에 오면 한 번 탭하세요. 매 바퀴 한 줌씩 넣고, 맷돌에 남은 곡식을 살피세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

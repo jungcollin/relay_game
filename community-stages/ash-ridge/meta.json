@@ -1,0 +1,16 @@
+{
+  "id": "ash-ridge",
+  "title": "화산재 능선",
+  "description": "솟아오르는 화산재를 피해 무너지는 지붕 위를 달리세요. 골목을 뛰어넘으며 다섯 굴뚝의 불씨를 하나씩 챙기세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D rooftop run",
+  "clearCondition": "불씨 5개 모두 지키기",
+  "failCondition": "추락, 재기둥 충돌, 불씨 유실 또는 시간 초과",
+  "controls": "좌우로 끌어 이동 · 짧게 탭해 점프",
+  "estimatedSeconds": 38,
+  "supportsPortrait": true
+}

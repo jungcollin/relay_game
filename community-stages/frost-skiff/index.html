@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>서리 스키프</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffdc31;--title:6.33vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="서리 스키프">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 상하 드래그로 돛 조절, 탭으로 방향 전환. ↑ ↓ 돛 각도　스페이스로 방향 전환. 유빙 부표 다섯 쌍 사이 통과. 빙릉 충돌, 부표 이탈 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="서리 스키프" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"위로 밀어 돛을 펴요"],[13,"속도를 유지하며 부표를 향해요"],[33,"부표를 지나면 한 번 탭해 방향을 바꿔요"],[42,"새 방향으로 다음 부표를 찾아요"]],"end":51,"moves":[[0,0.5,0.5],[0,0.5,0.38555],[1],[5,0.5,0.5],[5,0.5,0.47907],[6],[9,0.5,0.5],[9,0.5,0.47862],[10],[14,0.5,0.5],[14,0.5,0.47641],[15],[36,0.5,0.5],[36,0.5,0.52155],[37],[39,0.48,0.55],[39]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/sea/boat.js"></script>
+  <script src="../sdk/v2/sport/body.js"></script>
+  <script src="../sdk/v2/arena/athlete.js"></script>
+  <script src="../sdk/v2/sea/pack.js"></script>
+  <script src="../sdk/v2/sea/spray.js"></script>
+  <script src="../sdk/v2/scenes/polar.js"></script>
+  <script src="../sdk/v2/scenes/glacier.js"></script>
+  <script src="../sdk/v2/scenes/floe.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "frost-skiff",
+      "title": "서리 스키프",
+      "description": "바람을 읽어 돛을 조절하고 은빛 러너로 얼음 위를 지그재그로 활주하세요.",
+      "creator": "collin",
+      "genre": "3D ice sailing",
+      "clearCondition": "유빙 부표 다섯 쌍 사이 통과",
+      "failCondition": "빙릉 충돌, 부표 이탈 또는 시간 초과",
+      "controls": "상하 드래그로 돛 조절, 탭으로 방향 전환",
+      "estimatedSeconds": 42,
+      "caption": "Ice　/　Regatta",
+      "keys": "↑ ↓ 돛 각도　스페이스로 방향 전환",
+      "win": "빙하 위의 돛",
+      "tip": "돛을 초록 구간에 두어야 속도가 붙습니다. 탭 직후엔 관성으로 조금 더 밀립니다.",
+      "brief": "맞바람을 비껴 달려 다섯 쌍의 부표를 통과하세요.",
+      "instruction": "위아래로 끌어 돛의 각도를 초록 구간에 맞추고, 부표를 지나면 탭해 방향을 바꾸세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

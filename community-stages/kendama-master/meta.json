@@ -1,0 +1,16 @@
+{
+  "id": "kendama-master",
+  "title": "켄다마",
+  "description": "가을빛 다실, 큰 컵에서 작은 컵으로 공을 건네다 마지막에는 나무 꼬챙이로 받으세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "Catch timing",
+  "clearCondition": "켄다마 7회 연속 성공",
+  "failCondition": "공을 3회 놓치거나 52초 초과",
+  "controls": "탭해서 던지고 내려올 때 다시 탭",
+  "estimatedSeconds": 52,
+  "supportsPortrait": true
+}

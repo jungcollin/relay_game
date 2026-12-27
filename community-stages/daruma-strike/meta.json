@@ -1,0 +1,16 @@
+{
+  "id": "daruma-strike",
+  "title": "달마 떨구기",
+  "description": "옻칠한 다섯 토막 위의 달마를 무사히 내려놓으세요. 망치의 높이와 탑의 흔들림을 함께 살펴야 합니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "Strike timing",
+  "clearCondition": "달마를 세운 채 다섯 단 쳐내기",
+  "failCondition": "달마가 3회 넘어지거나 42초 초과",
+  "controls": "망치가 금띠 높이에 올 때 탭",
+  "estimatedSeconds": 42,
+  "supportsPortrait": true
+}

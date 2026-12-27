@@ -1,0 +1,16 @@
+{
+  "id": "smoke-beacon",
+  "title": "봉화",
+  "description": "해 질 녘 산 너머에서 피어오르는 봉화를 지켜보고, 덮개를 열고 닫아 짧고 긴 연기 신호를 돌려보내세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D smoke code",
+  "clearCondition": "봉화 신호 6개를 정확히 전송",
+  "failCondition": "신호 3회 오류 또는 48초 초과",
+  "controls": "누르면 연기를 막고 떼면 올리기",
+  "estimatedSeconds": 48,
+  "supportsPortrait": true
+}

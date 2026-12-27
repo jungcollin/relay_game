@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>부교</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffcc59;--title:10.00vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="부교">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 끌어 이동하고 탭으로 고정 · 길게 눌러 수레 밀기. 방향키 이동 · Space 고정 / 수레 밀기. 부함 4개 연결 후 짐수레 도강. 부함 유실, 핀 파손 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="부교" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"오른쪽으로 끌어 발판을 제자리에 맞춰요"],[6,"멈췄다가 손을 떼고 탭해 고정해요"],[17,"다음 발판으로 이동해요"],[26,"정렬되면 같은 방법으로 고정해요"]],"end":39,"moves":[[0,0.5,0.5],[0,0.79116,0.46916],[8],[8,0.48,0.55],[8],[19,0.5,0.5],[19,0.24743,0.57261],[26],[26,0.48,0.55],[26],[37,0.5,0.5],[37,0.80354,0.43098]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/river/cart.js"></script>
+  <script src="../sdk/v2/scenes/meadow.js"></script>
+  <script src="../sdk/v2/scenes/pasture.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="../sdk/v2/scenes/pine.js"></script>
+  <script src="../sdk/v2/scenes/sand.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "pontoon-span",
+      "title": "부교",
+      "description": "강물에 떠밀리는 부함을 하나씩 연결하세요. 급류가 잦아들 때 짐수레를 밀어 맞은편 둑까지 운반하세요.",
+      "creator": "collin",
+      "genre": "3D pontoon bridge",
+      "clearCondition": "부함 4개 연결 후 짐수레 도강",
+      "failCondition": "부함 유실, 핀 파손 또는 시간 초과",
+      "controls": "끌어 이동하고 탭으로 고정 · 길게 눌러 수레 밀기",
+      "estimatedSeconds": 50,
+      "caption": "RIVER CORPS　/　FIELD BRIDGE",
+      "keys": "방향키 이동 · Space 고정 / 수레 밀기",
+      "win": "짐수레 도강 완료",
+      "tip": "고리 근처에서 잠깐 멈춰 흔들림을 잡으세요. 수레를 밀 때는 급류에 앞서 손을 떼어 핀을 보호하세요.",
+      "brief": "부함 넷을 이어 짐수레를 강 건너로 보내세요.",
+      "instruction": "부함을 끌어 고리 안에서 속도를 줄이고, 손을 뗀 뒤 탭으로 핀을 박으세요. 다리가 이어지면 길게 눌러 수레를 밀고 급류에선 놓으세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

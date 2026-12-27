@@ -1,0 +1,4 @@
+{
+  "notes": "홈의 게임 벽에서 크게 보여 줄 운영자 추천 게임이다. 외부 만든이의 게임은 자동으로 이보다 앞에 놓인다.",
+  "stageIds": ["rift-skater", "ferris-wheel", "treasure-dive", "fencing-lunge", "windmill-set", "void-ring", "keirin-draft", "luge-line", "claw-machine", "gondola-pole", "weather-sonde", "slalom-canoe"]
+}

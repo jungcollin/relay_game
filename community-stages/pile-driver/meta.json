@@ -1,0 +1,16 @@
+{
+  "id": "pile-driver",
+  "title": "말뚝 박기",
+  "description": "수상 바지선에서 조류와 쾌속정의 물결을 견디며 해머의 낙하지점을 조준해 다섯 말뚝을 박으세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D pile driving",
+  "clearCondition": "말뚝 5본을 끝까지 박기",
+  "failCondition": "빗맞힘, 선체 기울기 12도 초과 또는 시간 초과",
+  "controls": "드래그로 바지선 이동 · 탭으로 해머 낙하",
+  "estimatedSeconds": 48,
+  "supportsPortrait": true
+}

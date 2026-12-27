@@ -1,0 +1,16 @@
+{
+  "id": "spiral-ascent",
+  "title": "나선 계단",
+  "description": "성당의 나선형 회랑이 회전합니다. 다음 발판이 돌아오는 박자를 읽고, 칼날이 휩쓰는 층을 건너 빛의 문에 도달하세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D rotating stairs",
+  "clearCondition": "나선 계단 14개 건너기",
+  "failCondition": "추락 · 칼날 접촉 · 시간 초과",
+  "controls": "탭해 점프 · 좌우로 끌어 위치 조정",
+  "estimatedSeconds": 38,
+  "supportsPortrait": true
+}

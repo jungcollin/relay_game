@@ -1,0 +1,16 @@
+{
+  "id": "glacier-wire",
+  "title": "빙하 열선",
+  "description": "얼음벽 속 결마다 열선을 대고 당기세요. 줄의 처짐과 남은 열을 보며 네 층의 표본을 잘라 냅니다.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D heated cutting",
+  "clearCondition": "결을 따라 빙하 4층 절단",
+  "failCondition": "열선 파손, 과열 또는 시간 초과",
+  "controls": "상하 높이, 좌우 장력, 길게 눌러 가열",
+  "estimatedSeconds": 38,
+  "supportsPortrait": true
+}

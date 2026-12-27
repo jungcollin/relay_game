@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>판축</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <link rel="stylesheet" href="../sdk/v2/space/lock.css">
+  <style>:root{--accent:#ffd561;--title:10.00vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="판축">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 흙을 골라 넣고 꾹 눌러 다지기, 위로 밀어 틀 빼기. 1 · 2 흙 넣기　스페이스 다지기　↑ 탈형. 수분과 다짐을 맞춰 성벽 4켜 완성. 과습으로 무너짐, 건조 균열 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="판축" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"진흙과 마른 흙을 번갈아 눌러요"],[10,"수분을 보며 다섯 번 채워요"],[20,"꾹 눌러 흙을 단단히 다져요"],[44,"수분이 초록 안에 있는지 확인해요"],[59,"위로 밀어 거푸집을 빼요"]],"end":69,"moves":[[0,1],[0],[5,0],[5],[10,1],[10],[15,0],[15],[20,1],[20],[25,0.5,0.5],[63],[63,0.5,0.5],[63,0.5,0.203],[63]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/builder/masonry.js"></script>
+  <script src="../sdk/v2/scenes/aqueduct.js"></script>
+  <script src="../sdk/v2/scenes/limestone.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "rammed-earth",
+      "title": "판축",
+      "description": "두 흙을 배합하고 공이로 내리쳐 판축 성벽을 올리세요. 높은 곳일수록 햇살에 수분이 빨리 마릅니다.",
+      "creator": "collin",
+      "genre": "3D rammed earth",
+      "clearCondition": "수분과 다짐을 맞춰 성벽 4켜 완성",
+      "failCondition": "과습으로 무너짐, 건조 균열 또는 시간 초과",
+      "controls": "흙을 골라 넣고 꾹 눌러 다지기, 위로 밀어 틀 빼기",
+      "estimatedSeconds": 50,
+      "caption": "LOESS　/　LAYER BY LAYER",
+      "keys": "1 · 2 흙 넣기　스페이스 다지기　↑ 탈형",
+      "win": "성벽 완공",
+      "tip": "다지는 동안 흙이 마릅니다. 수분이 높으면 기다리거나 마른 흙을 넣고, 낮으면 진흙을 더하세요. 다짐이 끝나면 손을 떼세요.",
+      "brief": "마른 흙과 진흙을 섞어 성벽 네 켜를 쌓으세요.",
+      "instruction": "흙을 다섯 번 넣고 화면을 꾹 눌러 다지세요. 수분이 초록 구간에 있을 때 다짐을 마치고 위로 밀어 거푸집을 빼세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

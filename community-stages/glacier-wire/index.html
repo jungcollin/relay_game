@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>빙하 열선</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffcd48;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="빙하 열선">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 상하 높이, 좌우 장력, 길게 눌러 가열. 방향키 높이·장력　스페이스 가열. 결을 따라 빙하 4층 절단. 열선 파손, 과열 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="빙하 열선" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"오른쪽 위로 당겨 열선을 팽팽하게 맞춰요"],[9,"누른 채로 열을 올려요"],[24,"과열되기 전에 손을 떼요"],[34,"남은 열로 얼음을 자르는 중이에요"],[44,"잘리면 다음 결로 옮겨요"]],"end":49,"moves":[[0,0.5,0.5],[1,0.60799,0.46769],[29],[45,0.5,0.5],[46,0.72449,0.71583]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/frost/ice.js"></script>
+  <script src="../sdk/v2/sea/pack.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/frost/camp.js"></script>
+  <script src="../sdk/v2/scenes/dusk.js"></script>
+  <script src="../sdk/v2/scenes/glacier.js"></script>
+  <script src="../sdk/v2/scenes/floe.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "glacier-wire",
+      "title": "빙하 열선",
+      "description": "얼음벽 속 결마다 열선을 대고 당기세요. 줄의 처짐과 남은 열을 보며 네 층의 표본을 잘라 냅니다.",
+      "creator": "collin",
+      "genre": "3D heated cutting",
+      "clearCondition": "결을 따라 빙하 4층 절단",
+      "failCondition": "열선 파손, 과열 또는 시간 초과",
+      "controls": "상하 높이, 좌우 장력, 길게 눌러 가열",
+      "estimatedSeconds": 38,
+      "caption": "SURVEY　/　THERMAL WIRE",
+      "keys": "방향키 높이·장력　스페이스 가열",
+      "win": "빙하 표본 절단",
+      "tip": "열선 가운데가 처지는 만큼 손잡이를 올려 주세요. 팽팽해질수록 줄이 덜 처집니다.",
+      "brief": "얼음 속 네 줄의 결을 따라 열선으로 표본을 자르세요.",
+      "instruction": "위아래로 끌어 높이를, 좌우로 끌어 팽팽한 정도를 맞추세요. 눌러 달구고 뜨거워지면 놓아 식히세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

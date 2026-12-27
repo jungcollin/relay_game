@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>모스 등대</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#ffcf71;--title:7.60vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="모스 등대">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 짧게 탭하면 점, 0.3초 이상 누르면 선. 스페이스를 짧게 또는 길게. 다섯 단계의 등대 신호를 그대로 답신. 답신 3회 오류 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="모스 등대" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"먼저 등대의 짧고 긴 불빛을 기억해요"],[15,"짧으면 한 번, 길면 꾹 누를 준비를 해요"],[28,"답신 표시가 뜨면 같은 순서로 눌러요"],[42,"한 묶음을 맞혔어요"]],"end":49,"moves":[[32,0.48,0.55],[32],[35,0.48,0.55],[35],[38,0.48,0.55],[43]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/sea/ship.js"></script>
+  <script src="../sdk/v2/scenes/mistbay.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "morse-lighthouse",
+      "title": "모스 등대",
+      "description": "해무가 깔린 곶의 등대에서 불빛을 읽고 짧고 긴 섬광으로 답하세요. 매번 다른 점과 선을 기억해야 합니다.",
+      "creator": "Anonymous Creator",
+      "genre": "Memory signal",
+      "clearCondition": "다섯 단계의 등대 신호를 그대로 답신",
+      "failCondition": "답신 3회 오류 또는 시간 초과",
+      "controls": "짧게 탭하면 점, 0.3초 이상 누르면 선",
+      "estimatedSeconds": 53,
+      "caption": "Coast　/　Beacon",
+      "keys": "스페이스를 짧게 또는 길게",
+      "win": "무사 귀항 신호 수신",
+      "tip": "등대의 신호가 끝난 뒤 같은 순서로 입력하세요. 꾹 눌러 바늘이 선 구간에 들어가면 길게 켜집니다.",
+      "brief": "건너편 등대의 짧고 긴 신호를 기억해 다섯 번 답하세요.",
+      "instruction": "답신 표시가 뜨면 짧게 탭해 점을, 0.3초 이상 눌러 선을 보내세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

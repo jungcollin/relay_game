@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>우물 두레박</title>
+  <link rel="stylesheet" href="../sdk/v2/play.css">
+  <link rel="stylesheet" href="../sdk/v2/sport/number.css">
+  <link rel="stylesheet" href="../sdk/v2/air/flight.css">
+  <link rel="stylesheet" href="../sdk/v2/sea/log.css">
+  <style>:root{--accent:#64eab8;--title:6.33vw;--ink:#061633;--font:Barlow,-apple-system,BlinkMacSystemFont,sans-serif}</style>
+  <link rel="stylesheet" href="../sdk/v2/lesson.css">
+</head>
+<body>
+  <a class="skip" href="#game">게임 화면으로 건너뛰기</a>
+  <main id="stage" data-mode="menu" aria-label="우물 두레박">
+    <p class="sr" id="help">화면 터치 또는 Enter로 시작합니다. 눌러 내리기 · 좌우로 끌어 줄 조절. Space 내리기 · ← → 줄 움직이기. 물을 담아 네 차례 끌어 올리기. 우물 벽에 3회 충돌 또는 시간 초과.</p>
+    <canvas id="game" tabindex="0" aria-label="우물 두레박" aria-describedby="help"></canvas>
+  </main>
+  <script type="application/json" id="lesson-data">{"steps":[[0,"누른 채로 두레박을 아래로 내려요"],[10,"벽에 부딪치지 않도록 옆으로 움직여요"],[29,"물을 담으면 두레박이 올라와요"],[43,"계속 좌우로 끌어 물이 쏟아지지 않게 해요"],[61,"우물 위로 한 통 올렸어요"]],"end":70,"moves":[[0,0.5,0.5],[0,0.64455,0.53],[7,0.3366,0.53],[16,0.62465,0.53],[25,0.5,0.53],[31,0.62465,0.53],[40,0.3366,0.53],[50,0.64455,0.53],[59,0.5,0.53],[67,0.64455,0.53]]}</script>
+  <script src="../sdk/v2/lesson.js"></script>
+  <script src="../relay-runtime.js"></script>
+  <script src="../vendor/three/three.min.js"></script>
+  <script src="../sdk/v2/play.js"></script>
+  <script src="../sdk/v2/model.js"></script>
+  <script src="../sdk/v2/air/world.js"></script>
+  <script src="../sdk/v2/farm/pail.js"></script>
+  <script src="../sdk/v2/sea/water.js"></script>
+  <script src="../sdk/v2/scenes/garden.js"></script>
+  <script src="../sdk/v2/scenes/granite.js"></script>
+  <script src="game.js"></script>
+  <script>
+    const meta = {
+      "id": "well-bucket",
+      "title": "우물 두레박",
+      "description": "네 차례 두레박을 내려 샘물을 길어 올리세요. 젖은 돌턱을 피해 줄의 흔들림을 다스리고 돌아올 때는 무거워진 통을 이끄세요.",
+      "creator": "collin",
+      "genre": "3D well lowering",
+      "clearCondition": "물을 담아 네 차례 끌어 올리기",
+      "failCondition": "우물 벽에 3회 충돌 또는 시간 초과",
+      "controls": "눌러 내리기 · 좌우로 끌어 줄 조절",
+      "estimatedSeconds": 36,
+      "caption": "SPRINGHOUSE　/　DEEP WELL",
+      "keys": "Space 내리기 · ← → 줄 움직이기",
+      "win": "물독 가득",
+      "tip": "줄이 길어지면 움직임이 늦게 따라옵니다. 다음 고리를 미리 보고 방향을 바꾸세요.",
+      "brief": "우물 벽에 닿지 않게 두레박으로 물을 네 번 길어 올리세요.",
+      "instruction": "누르면 줄을 풉니다. 좌우로 끌어 돌턱 사이의 초록 고리를 통과하세요. 물을 담으면 줄이 자동으로 감기니 올라올 때도 방향을 잡으세요."
+    };
+    const onPress = mountStage(game,meta,makeSky);
+    document.getElementById("game").addEventListener("pointerdown",onPress);
+  </script>
+</body>
+</html>

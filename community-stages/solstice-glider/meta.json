@@ -1,0 +1,16 @@
+{
+  "id": "solstice-glider",
+  "title": "하지 활강",
+  "description": "초록 능선을 따라 활강하며 상승기류를 타고 태양 조각을 모으세요.",
+  "creator": {
+    "name": "collin",
+    "avatar": null,
+    "github": "jungcollin"
+  },
+  "genre": "3D hang glider",
+  "clearCondition": "태양 조각 8개를 모으면 클리어",
+  "failCondition": "지면·능선 충돌 또는 조각 3개 누락 시 실패",
+  "controls": "상하좌우 드래그 또는 방향키로 활강",
+  "estimatedSeconds": 48,
+  "supportsPortrait": true
+}
