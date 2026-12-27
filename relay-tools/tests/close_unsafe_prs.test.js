@@ -54,9 +54,13 @@ test("no workflow can approve runs, approve reviews or merge", () => {
   for (const name of fs.readdirSync(dir)) {
     const text = fs.readFileSync(path.join(dir, name), "utf8");
     assert.doesNotMatch(text, /actions: write|contents: write|write-all|\/approve|--approve|pr merge|enableAutoMerge/i, name);
-    assert.doesNotMatch(text, /^\s*(pull_request_target|workflow_run|issue_comment):/m, name);
+    assert.doesNotMatch(text, /^\s*(pull_request_target|issue_comment):/m, name);
+    if (name !== "close-unsafe-prs.yml") assert.doesNotMatch(text, /workflow_run/, name);
     if (/pull-requests: write/.test(text)) {
       assert.equal(name, "close-unsafe-prs.yml");
+      // workflow_run은 쓰기 권한으로 돈다. PR이 정한 값이나 결과물을 읽으면 안 된다.
+      assert.deepEqual(text.match(/github\.event\.[\w.]+/g), ["github.event.workflow_run.event"]);
+      assert.doesNotMatch(text, /download-artifact|gh run download/);
       assert.doesNotMatch(text, /^\s*pull_request:|pull_request\.head|refs\/pull|\n\s*ref:/m, name);
     }
   }

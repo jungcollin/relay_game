@@ -1,6 +1,11 @@
 name: Close unsafe PRs
 # main의 코드만 실행하고 PR에서는 파일 이름만 읽는다. 실행 허용, 승인, 병합은 하지 않는다.
 on:
+  # PR의 검사가 허용을 기다리기 시작하면 바로 돈다. 이벤트에 담긴 PR 내용은 쓰지 않는다.
+  workflow_run:
+    workflows: [Verify, Relay PR Review, Relay submission policy]
+    types: [requested, completed]
+  # 위 신호를 놓쳤을 때를 위한 예비다. GitHub 사정으로 늦거나 건너뛸 수 있다.
   schedule:
     - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
@@ -14,7 +19,7 @@ concurrency:
 
 jobs:
   close:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.event == 'pull_request')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
