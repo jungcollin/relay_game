@@ -327,7 +327,7 @@ async function verifyStage(mode, { moves }) {
       runStageTitleEl.textContent = uncertain ? "저장된 기록 확인 중…" : "기록 확인 중…";
       try {
         result = await window.RelayApi.request("/v3/results", {
-          method: "POST", auth: true, body, timeoutMs: 5000,
+          method: "POST", auth: true, body,
         });
         if (matchesResult(result, body)) break;
       } catch (error) {
