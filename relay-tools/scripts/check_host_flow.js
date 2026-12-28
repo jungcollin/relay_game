@@ -106,9 +106,19 @@ async function checkLocalRanking(browser, baseUrl, tracesPath, outputDir) {
   if (new URL(baseUrl).hostname !== "127.0.0.1") throw Error("랭킹 검사는 로컬에서만 실행하세요.");
   const traces = JSON.parse(fs.readFileSync(tracesPath,"utf8"));
   const page = await browser.newPage({ viewport:{width:390,height:844} });
+  const replies = {cleared:[],failed:[],progress:[]};
   await page.route("https://relay-api.collinworks.dev/**", async route => {
     const url = new URL(route.request().url());
     const response = await route.fetch({url:"http://127.0.0.1:18798"+url.pathname+url.search});
+    // 서버가 저장을 마친 뒤에만 응답을 끊는다. 탈락 때는 재시도 응답도 잃는다.
+    if (url.pathname === "/v3/results" && route.request().method() === "POST") {
+      const {mode} = route.request().postDataJSON();
+      replies[mode].push(response.status());
+      if (mode === "failed" || replies[mode].length === 1) return route.abort("connectionreset");
+    }
+    if (url.pathname.startsWith("/v3/runs/") && route.request().method() === "GET") {
+      replies.progress.push(response.status());
+    }
     await route.fulfill({response});
   });
   await page.goto(baseUrl + "/rank.html");
@@ -142,6 +152,9 @@ async function checkLocalRanking(browser, baseUrl, tracesPath, outputDir) {
   await page.waitForSelector('#relay-overlay[data-outcome="failed"]:not([hidden])',{timeout:120000});
   const status = await page.textContent("#result-record");
   if (!status.includes("랭킹 등록 완료")) throw Error(status);
+  if (replies.cleared.join() !== "200,200" || replies.failed.join() !== "200,200" || replies.progress.join() !== "200") {
+    throw Error("저장 응답 유실 복구 실패 " + JSON.stringify(replies));
+  }
   await page.screenshot({path:path.join(outputDir,"ranked-result.png"),fullPage:true});
   await page.click('#relay-overlay a[href="./rank.html"]');
   await page.waitForSelector("#leaderboard-list li");
@@ -176,6 +189,53 @@ async function waitForStageReady(page) {
 
 async function waitForOutcome(page, outcome) {
   await page.waitForSelector(`#relay-overlay[data-outcome="${outcome}"]:not([hidden])`, { timeout: 8000 });
+}
+
+async function checkRankingRecovery(page, outputDir) {
+  await startSurvivalRun(page);
+  await waitForStageReady(page);
+  await page.evaluate(() => {
+    const request = window.RelayApi.request;
+    window.reconnected = false;
+    window.RelayApi.request = async (path, options) => {
+      if (path === "/v3/results" || path.startsWith("/v3/runs/")) {
+        if (!window.reconnected) throw new TypeError("offline");
+        return {score:1, stage:"storm-anchor", finished:false};
+      }
+      return request(path, options);
+    };
+    void window.__relayHostDebug.handleStageCleared({moves:[]});
+  });
+  await waitForOutcome(page, "rank-pending");
+  if (await page.locator("#result-legs li").count() !== 1 ||
+      await page.locator("#result-legs .cleared").count() !== 1) throw Error("통과 기록 중복 또는 누락");
+  await page.screenshot({path:path.join(outputDir,"rank-pending-clear.png"), fullPage:true});
+  await page.evaluate(() => { window.reconnected = true; });
+  await page.click("#relay-restart");
+  await page.waitForSelector('#relay-frame[src*="/storm-anchor/"]');
+  await waitForStageReady(page);
+  if (await page.textContent("#run-record") !== "랭킹 도전" ||
+      await page.textContent("#run-clear-count") !== "1개 통과") throw Error("랭킹 재개 실패");
+  const before = await page.evaluate(() => {
+    window.reconnected = false;
+    void window.__relayHostDebug.handleStageFailed({moves:[]});
+    return JSON.stringify(window.RelayLocalStore.readRuns());
+  });
+  await waitForOutcome(page,"rank-pending");
+  await page.screenshot({path:path.join(outputDir,"rank-pending-fail.png"), fullPage:true});
+  await page.click("#relay-secondary-action");
+  await waitForOutcome(page,"failed");
+  if (!(await page.textContent("#result-record")).includes("등록 여부를 확인하지 못했습니다") ||
+      await page.evaluate(() => JSON.stringify(window.RelayLocalStore.readRuns())) !== before) {
+    throw Error("등록 여부 오안내 또는 최근 기록 중복");
+  }
+  await page.click("#relay-restart");
+  await waitForStageReady(page);
+  await page.evaluate(() => { void window.__relayHostDebug.handleStageFailed({moves:[]}); });
+  await waitForOutcome(page,"failed");
+  if (!(await page.textContent("#result-record")).includes("1개 이상 통과")) {
+    throw Error("0개 통과 기록을 등록 대기로 표시했습니다.");
+  }
 }
 
 async function readViewportMetrics(page) {
@@ -670,6 +730,9 @@ async function main() {
     if (await page.textContent("#run-clear-count") !== "0개 통과" ||
         await page.textContent("#run-record") !== "목표 7개") throw Error("로딩 실패 후 점수나 목표가 바뀌었습니다.");
     currentStep = "ranking-start";
+    await page.goto(baseUrl + "/?ranked=1");
+    currentStep = "ranking-recovery";
+    await checkRankingRecovery(page, outputDir);
     await page.goto(baseUrl + "/?ranked=1");
     await startSurvivalRun(page);
     const rankedFrame = await waitForStageReady(page);

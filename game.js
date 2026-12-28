@@ -18,6 +18,7 @@ const relaySecondaryActionBtn = byId("relay-secondary-action");
 const relayShareActionBtn = byId("relay-share-action");
 const rankedMode = new URLSearchParams(location.search).get("ranked") === "1";
 let rankedRun = null;
+let rankDecision = null;
 let rankStatus = "";
 const startRelayBtn = byId("start-relay");
 const STAGE_READY_TIMEOUT_MS = 20000;
@@ -78,7 +79,7 @@ function showResult({
   relayShareActionBtn.hidden = !shareVisible;
   home.renderResultLegs(
     COMMUNITY_STAGE_REGISTRY,
-    state,
+    state.status === "await-advance" ? { ...state, currentStage: null } : state,
     window.LikesClient?.getCachedVotes() || {},
   );
   showView("result");
@@ -246,6 +247,8 @@ function loadStage(stage) {
 }
 
 function resetRun() {
+  rankDecision?.(false);
+  rankDecision = null;
   clearTransitionTimer();
   clearReadyTimer();
   state.stageMessageToken = "";
@@ -306,29 +309,71 @@ function makeRunId() {
   return `run-${Date.now()}-${Math.floor(Math.random() * 1e6)}`;
 }
 
-async function verifyStage(mode, payload) {
+function matchesResult(result, body) {
+  const finished = body.mode === "failed";
+  return result?.finished === finished && result.score === body.score + (finished ? 0 : 1) &&
+    (finished ? result.stage === null : state.pool.some(item => item.id === result.stage));
+}
+
+async function verifyStage(mode, { moves }) {
   const current = rankedRun;
-  const stage = state.currentStage.id;
-  runStageTitleEl.textContent = "기록 확인 중…";
-  try {
-    if (!Array.isArray(payload.moves) || payload.moves.length > 6000) throw Error();
-    const result = await window.RelayApi.request("/v3/results", {
-      method: "POST", auth: true,
-      body: { id: current.id, stage, score: current.score, mode, moves: payload.moves },
-    });
-    if (rankedRun !== current) return;
-    if (result.score !== state.clearCount) throw Error();
-    if (mode === "failed") {
-      rankStatus = result.score ? "랭킹 등록 완료 · #" + current.tag : "1개 이상 통과하면 랭킹에 등록됩니다";
-    } else {
-      if (!state.pool.some(item => item.id === result.stage)) throw Error();
-      rankedRun = { ...current, stage: result.stage, score: result.score };
+  const body = { id: current.id, stage: state.currentStage.id, score: current.score, mode, moves };
+  const noScore = mode === "failed" && current.score === 0;
+  let uncertain = false;
+  while (rankedRun === current && Array.isArray(moves) && moves.length <= 6000) {
+    let result;
+    // 같은 조작으로만 재전송한다. 일반 POST 요청에는 재시도를 적용하지 않는다.
+    for (let attempt = 0; attempt < 2; attempt++) {
+      runStageTitleEl.textContent = uncertain ? "저장된 기록 확인 중…" : "기록 확인 중…";
+      try {
+        result = await window.RelayApi.request("/v3/results", {
+          method: "POST", auth: true, body, timeoutMs: 5000,
+        });
+        if (matchesResult(result, body)) break;
+      } catch (error) {
+        if (error?.status >= 400 && error.status < 500 && error.status !== 408) break;
+      }
+      if (rankedRun !== current || noScore) break;
+      uncertain = true;
     }
-  } catch {
     if (rankedRun !== current) return;
-    rankedRun = null;
-    rankStatus = "검증을 마치지 못해 개인 기록만 남겼습니다";
+    if (noScore) {
+      rankStatus = "1개 이상 통과하면 랭킹에 등록됩니다";
+      return;
+    }
+    if (!matchesResult(result, body) && uncertain) {
+      try {
+        result = await window.RelayApi.request("/v3/runs/" + current.id, { auth: true, timeoutMs: 4000 });
+      } catch { /* 저장 여부를 단정할 수 없다. */ }
+      if (rankedRun !== current) return;
+    }
+    if (matchesResult(result, body)) {
+      if (result.finished) {
+        rankStatus = "랭킹 등록 완료 · #" + current.tag;
+      } else {
+        rankedRun = { ...current, stage: result.stage, score: result.score };
+      }
+      return;
+    }
+    if (!uncertain) break;
+    const failed = mode === "failed";
+    showResult({
+      outcome: "rank-pending",
+      title: state.clearCount + "개 연속 통과",
+      copy: failed ? "랭킹 등록 여부를 확인하지 못했습니다. 연결되면 다시 확인하세요."
+        : "통과 기록이 저장됐는지 확인하지 못했습니다. 일반 도전으로 계속하면 랭킹에서 제외됩니다.",
+      buttonLabel: "랭킹 다시 확인",
+      buttonAction: "retry-rank",
+      secondaryButtonLabel: failed ? "결과 보기" : "일반 도전으로 계속",
+      secondaryButtonAction: "leave-rank",
+    });
+    const retry = await new Promise(resolve => { rankDecision = resolve; });
+    if (rankedRun !== current) return;
+    if (!retry) break;
+    showView("play");
   }
+  rankedRun = null;
+  rankStatus = uncertain ? "랭킹 등록 여부를 확인하지 못했습니다" : "검증을 마치지 못해 개인 기록만 남겼습니다";
 }
 
 async function handleStageCleared(payload = {}) {
@@ -361,6 +406,7 @@ async function handleStageCleared(payload = {}) {
   clearTransitionTimer();
   const fallback = verifying && !rankedRun;
   if (fallback) {
+    showView("play");
     runStageTitleEl.textContent = "검증 중단 · 일반 도전으로 계속합니다";
     rankStatus = "검증 중단 · 개인 기록만 저장";
   }
@@ -412,6 +458,11 @@ async function shareChallengeLink() {
 }
 
 function performResultAction(action) {
+  if (action === "retry-rank" || action === "leave-rank") {
+    rankDecision?.(action === "retry-rank");
+    rankDecision = null;
+    return;
+  }
   if (action === "skip-stage") {
     continueCurrentRun();
     return;

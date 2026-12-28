@@ -90,6 +90,13 @@ test("API client times out writes and does not retry them", async () => {
   assert.equal(calls, 1);
 });
 
+test("랭킹 저장 응답의 헤더만 오고 본문이 멈춰도 시간 제한이 적용된다", async () => {
+  await assert.rejects(ApiClient.request("/v3/results", {
+    method: "POST", timeoutMs: 20,
+    fetch: async () => ({ok:true, status:200, text: () => new Promise(resolve => setTimeout(resolve, 100, "{}"))}),
+  }), {code:"timeout"});
+});
+
 test("API client retries idempotent GET timeouts once", async () => {
   let calls = 0;
   const fetchImpl = () => {
