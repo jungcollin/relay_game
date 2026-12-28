@@ -600,12 +600,14 @@ async function main() {
 
   fs.mkdirSync(outputDir, { recursive: true });
 
+  // CI의 호스트 흐름은 게임 내장 2D 모드로 검사한다. 개별 게임의 WebGL 검사는 check_stage.js가 맡는다.
+  const graphics = process.platform === "darwin" && process.env.CHROME_PATH
+    ? ["--enable-gpu", "--use-angle=metal"]
+    : ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"];
   const browser = await chromium.launch({
     headless: true,
     executablePath: process.env.CHROME_PATH || undefined,
-    args: process.platform === "darwin" && process.env.CHROME_PATH
-      ? ["--mute-audio", "--enable-gpu", "--use-angle=metal"]
-      : ["--mute-audio", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
+    args: ["--mute-audio", ...(process.env.CI === "true" ? ["--disable-webgl"] : graphics)],
   });
   if (args["rank-traces"]) {
     try {
