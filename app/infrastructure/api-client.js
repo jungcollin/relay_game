@@ -68,7 +68,9 @@
 
     var fetchPromise = fetchImpl(url, Object.assign({}, init, {
       signal: controller ? controller.signal : init.signal,
-    }));
+    })).then(async function (response) {
+      return { response: response, text: await response.text() };
+    });
 
     var timeoutPromise = new Promise(function (_, reject) {
       if (!timeoutMs || timeoutMs <= 0) return;
@@ -111,19 +113,13 @@
     };
 
     function once() {
-      return requestWithTimeout(fetchImpl, url, init, timeoutMs, options.signal).then(function (response) {
-        return response.text().then(function (text) {
-          var payload = parseBody(text);
-          if (!response.ok) {
-            throw createHttpError(response.status, payload, "API " + response.status);
-          }
-          return {
-            ok: true,
-            status: response.status,
-            headers: response.headers,
-            body: payload,
-          };
-        });
+      return requestWithTimeout(fetchImpl, url, init, timeoutMs, options.signal).then(function (result) {
+        var response = result.response;
+        var payload = parseBody(result.text);
+        if (!response.ok) {
+          throw createHttpError(response.status, payload, "API " + response.status);
+        }
+        return { ok: true, status: response.status, headers: response.headers, body: payload };
       });
     }
 
