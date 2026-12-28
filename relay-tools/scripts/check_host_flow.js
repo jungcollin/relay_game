@@ -658,12 +658,11 @@ async function main() {
         await waitForOutcome(page, "failed");
         break;
       }
-      await simulateResult(frame, true);
-      await page.waitForFunction(
-        (id) => document.querySelector("#stage-frame")?.dataset.loading === "true" ||
-          !document.querySelector("#relay-frame")?.src.includes(`/${id}/`),
-        stageId,
-      );
+      // 소프트웨어 렌더링에서도 다음 화면 갱신을 기다리지 않고 이전 게임의 교체를 확인한다.
+      await Promise.all([
+        page.waitForEvent("framedetached", { predicate: detached => detached === frame, timeout: 30000 }),
+        simulateResult(frame, true),
+      ]);
     }
 
     const streakCount = await page.locator("#run-clear-count").textContent();
