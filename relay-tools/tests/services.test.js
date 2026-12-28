@@ -17,6 +17,59 @@ const {
 
 const repoRoot = path.resolve(__dirname, "../..");
 
+test("첫 방문과 세션 만료 때 동시 요청이 같은 참가 번호를 쓴다", async () => {
+  const source = fs.readFileSync(path.join(repoRoot, "community-stages/relay-api.js"), "utf8");
+  for (const blocked of [false, true]) {
+    let stored, issued = 0;
+    const window = {
+      location: { origin: "http://localhost" },
+      localStorage: {
+        getItem: () => stored,
+        setItem(key, value) { if (blocked) throw Error("blocked"); stored = value; },
+        removeItem() { stored = null; },
+      },
+      RelayApiClient: { async request(url, options) {
+        if (url.endsWith("/v1/session")) return { body: { token: "test-" + ++issued } };
+        const owner = options.headers.Authorization;
+        if (url.endsWith("/expired") && owner === "Bearer test-1") throw { status: 401 };
+        return { body: owner };
+      } },
+    };
+    require("node:vm").runInNewContext(source, { window });
+    const post = path => window.RelayApi.request(path, { method: "POST", auth: true });
+    const [view, run] = await Promise.all([post("/v1/events"), post("/v3/runs")]);
+    assert.equal(issued, 1);
+    assert.equal(view, run);
+    assert.equal(await post("/v3/results"), run);
+    const renewed = await Promise.all([post("/expired"), post("/expired")]);
+    assert.equal(issued, 2);
+    assert.deepEqual(renewed, ["Bearer test-2", "Bearer test-2"]);
+    await window.RelayApi.revokeSession();
+    assert.equal(await post("/v3/runs"), "Bearer test-3");
+  }
+});
+
+test("통계 조회 실패 후 다시 시도하면 기존 게임과 더 펼친 게임을 함께 갱신한다", async () => {
+  let calls = 0;
+  const window = { RelayApi: { async request() {
+    if (++calls === 1) throw Error("503");
+    return { games: [{ stage_id: "first", attempts: 40, clears: 30, likes: 8 }] };
+  } } };
+  const document = { createElement: () => ({}) };
+  require("node:vm").runInNewContext(fs.readFileSync(path.join(repoRoot, "app/ui/stats.js"), "utf8"), { window, document });
+  const status = { replaceChildren(text, button) { this.textContent = text; this.retry = button; } };
+  const cards = [{ dataset: { stageStats: "first" } }];
+  const container = { querySelector: () => status, querySelectorAll: () => cards };
+  await window.RelayStats.fill(container);
+  assert.match(status.textContent, /못했습니다/);
+  cards.push({ dataset: { stageStats: "second" } });
+  await Promise.all([status.retry.onclick(), window.RelayStats.fill(container)]);
+  assert.equal(calls, 2);
+  assert.equal(status.textContent, "");
+  assert.match(cards[0].textContent, /통과 75%/);
+  assert.equal(cards[1].textContent, "집계된 기록 없음");
+});
+
 test("API client times out writes and does not retry them", async () => {
   let calls = 0;
   const fetchImpl = () => {
@@ -287,6 +340,23 @@ test("game frames stay sandboxed without same-origin access", () => {
   assert.doesNotMatch(home, /allow-same-origin/);
 });
 
+test("홍보 채널과 방문별 첫 도전을 집계한다", () => {
+  assert.equal(Analytics.sourceFrom("?utm_source=Threads&utm_content=ignored"), "threads");
+  assert.equal(Analytics.sourceFrom("?utm_source=someone%40example.com"), "other");
+  assert.equal(Analytics.sourceFrom(""), "untagged");
+  const visits = [
+    { name: "home_view", visit_id: "a" },
+    { name: "run_start", visit_id: "a" },
+    { name: "run_retry", visit_id: "a" },
+    { name: "run_start", visit_id: "a" },
+    { name: "run_start", visit_id: "b" },
+    { name: "home_view", visit_id: "b" },
+    { name: "home_view", visit_id: "qa", internalTest: true },
+  ];
+  assert.deepEqual(Analytics.compute("start_rate", visits), { numerator: 1, denominator: 2, value: 0.5 });
+  assert.equal(Analytics.compute("start_rate", []).value, null);
+});
+
 test("analytics excludes technical failures from difficulty rates", () => {
   const events = [
     { name: "stage_ready" },
@@ -299,9 +369,9 @@ test("analytics excludes technical failures from difficulty rates", () => {
   const clear = Analytics.compute("clear_rate", events);
   const invalid = Analytics.compute("invalid_rate", events);
   assert.equal(fail.numerator, 1);
-  assert.equal(fail.denominator, 1);
+  assert.equal(fail.denominator, 2);
   assert.equal(clear.numerator, 1);
-  assert.equal(clear.denominator, 1);
+  assert.equal(clear.denominator, 2);
   assert.equal(invalid.numerator, 1);
   assert.equal(
     Analytics.shouldSend({ name: "stage_fail" }, { optOut: true }),
@@ -415,6 +485,71 @@ test("eligibleFrom keeps today's course fixed and debuts the game first", () => 
   assert.equal(ids([...house, veteran, debut], "2027-01-05")[0], "guest-new");
 });
 
+test("외부 신작은 합격 순서대로 하루 5개씩 밀린 분량까지 한 번씩 소개한다", (t) => {
+  const { make, house, rules } = communityFixture();
+  const start = "2027-01-01";
+  rules.cycleStart = start;
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "relay-debuts-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(root, "content"));
+  fs.writeFileSync(path.join(root, "content/daily-rules.json"), JSON.stringify(rules));
+  const guests = Array.from({ length: 48 }, (_, i) => make(`guest-${47-i}`, `maker-${i}`, "dodge", {
+    approvedAt: new Date(Date.parse("2026-12-31T14:59:17Z") + i * 1000).toISOString(),
+  }));
+  const stages = {};
+  for (const {id, title, creator, review} of guests.slice().reverse()) {
+    stages[id] = review;
+    const dir = path.join(root, "community-stages", id);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, "index.html"), "");
+    fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify({
+      id, title, creator, genre: "Test", description: "test", clearCondition: "x", failCondition: "y", controls: "z",
+    }));
+  }
+  const catalog = () => {
+    fs.writeFileSync(path.join(root, "content/reviews.json"), JSON.stringify({ stages }));
+    return buildCatalog(root).entries;
+  };
+  const entries = [...house, ...catalog()];
+  assert.equal(DailyV2.eligiblePool(entries, rules, "2026-12-31").length, house.length);
+  assert.equal(DailyV2.eligiblePool(entries, rules, start).length, house.length + 43);
+  const days = DailyV2.simulateRange(entries, start, 10, rules);
+  for (const [i, day] of days.entries()) {
+    const expected = guests.slice(i * 5, i * 5 + 5).map((game) => game.id);
+    assert.deepEqual(day.stages.slice(0, expected.length).map((s) => s.id), expected, day.dateKey);
+  }
+  const key = days[9].dateKey;
+  const history = DailyV2.historyBefore(entries, key, rules);
+  assert.deepEqual(DailyV2.buildChallenge(entries, key, rules, history), days[9]);
+  assert.deepEqual(DailyV2.simulateRange(entries, key, 1, rules)[0], days[9]);
+  assert.equal(new Set(days[9].stages.map((s) => s.mechanic)).size, 3);
+  const seen = days.slice(-rules.cooldownDays).flatMap(day => day.stages.map(stage => stage.id));
+  const next = DailyV2.buildChallenge(entries, "2027-01-11", rules, DailyV2.historyBefore(entries, "2027-01-11", rules));
+  assert.equal(next.stages.filter(stage => stage.id.startsWith("guest-")).length, 2);
+  assert.ok(next.stages.every(stage => !seen.includes(stage.id)));
+  // 앞선 5개만 배포를 놓쳤더라도 6번째부터도 합격 순서대로 함께 미룬다.
+  const firstReview = stages[guests[0].id];
+  firstReview.debutNotBefore = "2027-01-03";
+  const delayed = [...house, ...catalog()];
+  const shifted = DailyV2.simulateRange(delayed, start, 4, rules);
+  assert.ok(shifted.slice(0, 2).every(day => day.stages.every(s => s.id.startsWith("house-"))));
+  assert.deepEqual(shifted.slice(2).flatMap(day => day.stages.map(s => s.id)), guests.slice(0, 10).map(g => g.id));
+  assert.equal(DailyV2.eligiblePool(delayed, rules, start).length, house.length + 43);
+  firstReview.debutNotBefore = "2027-02-30";
+  assert.throws(catalog, /debutNotBefore/);
+  delete firstReview.debutNotBefore;
+  stages[guests[0].id].officialEligible = false;
+  const withdrawn = catalog();
+  assert.equal(withdrawn.find(s => s.id === guests[5].id).review.debutOn, "2027-01-02");
+  const first = DailyV2.buildChallenge([...house, ...withdrawn], start, rules);
+  assert.deepEqual(first.stages.slice(0, 4).map(s => s.id), guests.slice(1, 5).map(s => s.id));
+  assert.match(first.stages[4].id, /^house-/);
+  stages[guests[1].id].approvedAt = "2026-12-31";
+  assert.throws(catalog, /UTC ISO/);
+  delete stages[guests[1].id].approvedAt;
+  assert.throws(catalog, /approvedAt/);
+});
+
 test("a game rests for the whole cooldown on the published course", () => {
   const { entries } = buildCatalog(repoRoot);
   const rules = JSON.parse(
@@ -429,4 +564,43 @@ test("a game rests for the whole cooldown on the published course", () => {
     assert.deepEqual(ids.filter((id) => recent.includes(id)), [], key);
     days.push(ids);
   }
+});
+
+test("최고 기록은 높은 값만 저장하고 기존 즐겨찾기를 보존한다", () => {
+  const data = new Map([[LocalStore.FAVORITES_KEY, '["rift-skater"]']]);
+  const storage = { getItem: (key) => data.get(key), setItem: (key, value) => data.set(key, value) };
+  assert.equal(LocalStore.readBest(storage), 0);
+  assert.equal(LocalStore.saveBest(7, storage), true);
+  LocalStore.saveBest(2, storage);
+  assert.equal(LocalStore.readBest(storage), 7);
+  assert.deepEqual(LocalStore.readFavorites(storage), ["rift-skater"]);
+  assert.equal(LocalStore.saveBest(9, { setItem() { throw Error("blocked"); } }), false);
+});
+
+test("검수 상태만으로 조작 방식이 빠진 게임을 편성하지 않는다", () => {
+  const review = { status: "preliminary-eligible", officialEligible: true };
+  assert.deepEqual(DailyV2.eligiblePool([{review}], null, "2026-12-28"), []);
+});
+
+test("최근 도전은 최고 기록과 별개로 마지막 열 건을 보관한다", () => {
+  const data = new Map();
+  const storage = {getItem:k=>data.get(k), setItem:(k,v)=>data.set(k,v)};
+  LocalStore.saveBest(20,storage);
+  for(let n=0;n<12;n++) LocalStore.recordRun(n, "마지막 게임", storage);
+  assert.deepEqual(LocalStore.readRuns(storage).map(row=>row.score), [11,10,9,8,7,6,5,4,3,2]);
+  assert.equal(LocalStore.readBest(storage),20);
+  assert.equal(Analytics.normalizeEvent({name:"stage_fail",streak:12}).streak,12);
+});
+
+test("오늘의 외부 만든이는 추천 순서대로 한 계정당 한 번씩 소개한다", () => {
+  const vm = require("node:vm");
+  const section = {};
+  const ui = {creatorOf:g=>g.creator,escapeHtml:s=>s,playVideos(){},mediaHtml:()=>"",hasClip:()=>false,
+    playUrl:g=>g.id,initial:n=>n[0],creatorUrl:c=>c.github};
+  const window = { RelayUI:ui,RelayDailyV2:DailyV2,matchMedia:()=>({}) };
+  vm.runInNewContext(fs.readFileSync(path.join(repoRoot,"app/ui/home.js"),"utf8"),
+    {window,document:{getElementById:()=>section}});
+  const stages = ["house","ann","ben","ann"].map((name,i)=>({id:String(i),title:"게임",creator:{name,github:name}}));
+  window.RelayHome.renderMaker(stages,stages,{houseCreators:["house"]});
+  assert.deepEqual(section.innerHTML.match(/오늘의 만든이 \w+/g),["오늘의 만든이 ann","오늘의 만든이 ben"]);
 });

@@ -3,19 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>One Life Relay — 목숨 하나로 다섯 게임</title>
-    <meta name="description" content="목숨 하나로 오늘의 다섯 게임을 이어 달리는 무료 웹게임입니다. 매일 모두에게 같은 코스가 주어집니다." />
+    <title>One Life Relay — 목숨은 단 하나</title>
+    <meta name="description" content="무작위로 이어지는 무료 웹게임에 도전하세요. 한 목숨으로 몇 게임까지 살아남을 수 있나요?" />
     <link rel="canonical" href="https://relay.collinworks.dev/" />
     <meta name="theme-color" content="#0c0c0d" />
     <meta property="og:title" content="One Life Relay" />
-    <meta property="og:description" content="목숨 하나로 오늘의 다섯 게임을 이어 달리세요." />
+    <meta property="og:description" content="목숨은 단 하나. 무작위 게임을 몇 개까지 연속으로 통과할 수 있나요?" />
     <meta property="og:url" content="https://relay.collinworks.dev/" />
     <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://relay.collinworks.dev/assets/media/one-life-relay.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="여러 게임 장면과 주황색 하트 위에 쓰인 One Life Relay" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://relay.collinworks.dev/assets/media/one-life-relay.jpg" />
     <link rel="icon" href="./favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=20260908" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=20260908" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
-    <link rel="stylesheet" href="./styles.css?v=20261228b" />
+    <link rel="stylesheet" href="./styles.css?v=20261228g" />
   </head>
   <body class="page-home">
     <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
@@ -24,24 +30,36 @@
     <header class="site-header">
       <a class="site-mark" href="./index.html" aria-label="One Life Relay 홈">One Life Relay</a>
       <nav class="site-nav" aria-label="주 메뉴">
-        <a href="./community-stages/gallery.html">스테이지</a>
-        <a href="./rank.html">랭킹</a>
+        <a href="#today">오늘의 게임</a>
+        <a href="./community-stages/gallery.html">전체 게임</a>
         <a href="./make.html">게임 만들기</a>
       </nav>
     </header>
 
       <main id="main-content" tabindex="-1">
         <section class="first" aria-labelledby="home-title">
-          <ol id="daily-route-list" class="course" aria-label="오늘의 다섯 게임"></ol>
+          <div id="relay-scenes" aria-hidden="true"></div>
           <div class="deck">
-            <div class="baton" aria-hidden="true"><i id="baton"></i></div>
-            <h1 id="home-title">목숨 하나로 다섯 게임</h1>
-            <p id="course-copy">오늘은 누구나 이 다섯 게임을 이 순서로 달립니다. 한 번 실패하면 처음부터 다시 시작합니다.</p>
+            <span id="rank-label" hidden>랭킹 도전 · 오늘의 공통 순서</span>
+            <span class="life" aria-hidden="true"></span>
+            <h1 id="home-title">ONE LIFE RELAY</h1>
+            <p id="course-copy">목숨은 단 하나. 무작위 게임을 몇&nbsp;개까지 연속으로 통과할 수 있나요?</p>
             <button id="start-relay" class="cta" type="button" disabled>도전 시작 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button>
+            <a href="./" id="normal-run" class="text-link" hidden>무작위 도전으로 돌아가기</a>
+            <a class="cta" id="reload-relay" href="" hidden>새로고침</a>
+            <a href="./rank.html" class="record-link"><span id="personal-best"></span> · 기록과 랭킹 →</a>
           </div>
         </section>
 
-        <section id="maker-section" class="maker" aria-labelledby="maker-title" hidden></section>
+        <section id="today" aria-labelledby="today-title" hidden>
+          <div class="section-head">
+            <h2 id="today-title">오늘의 게임</h2>
+            <p>매일 바뀌는 다섯 게임을 자유롭게 연습하세요.</p>
+          </div>
+          <ol id="daily-route-list" class="course"></ol>
+        </section>
+
+        <section id="maker-section" aria-label="오늘의 만든이" hidden></section>
 
         <section id="event-section" aria-labelledby="event-title" hidden>
           <div class="section-head">
@@ -57,7 +75,7 @@
 
         <section aria-labelledby="wall-title">
           <div class="section-head">
-            <h2 id="wall-title">골라서 하기</h2>
+            <h2 id="wall-title">전체 게임</h2>
             <a id="all-stages" href="./community-stages/gallery.html">모두 보기 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></a>
           </div>
           <div id="game-wall" class="wall"></div>
@@ -66,7 +84,7 @@
         <section class="join" aria-labelledby="join-title">
           <div>
             <h2 id="join-title">내 게임을 여기에 걸어 보세요</h2>
-            <p>검수에 합격하면 오늘의 릴레이에 가장 먼저 들어갑니다.</p>
+            <p>릴레이 검수에 합격하면 ‘오늘의 게임’에 최소 한 번 소개됩니다.</p>
           </div>
           <a class="ghost" href="./make.html">만들면 받는 것 보기</a>
         </section>
@@ -74,6 +92,7 @@
     <footer class="site-footer">
       <span>© 2026 One Life Relay</span>
       <nav aria-label="사이트">
+        <a href="./rank.html">랭킹</a>
         <a href="./about.html">서비스 소개</a>
         <a href="./community-stages/creators.html">만든이</a>
         <a href="https://jungcollin.github.io/collin-portfolio" target="_blank" rel="noopener noreferrer">포트폴리오</a>
@@ -91,8 +110,10 @@
           <strong id="run-stage-title"></strong>
           <p id="run-stage-copy"></p>
         </div>
-        <ol id="run-legs" class="legs" aria-label="진행"></ol>
-        <span id="run-clear-count" class="sr-only">0 / 5</span>
+        <div class="streak" aria-live="polite">
+          <strong id="run-clear-count">0개 통과</strong>
+          <span id="run-record"></span>
+        </div>
       </div>
       <div id="stage-frame" class="stage-frame" data-loading="true">
         <div id="stage-cover" class="stage-cover"></div>
@@ -108,12 +129,15 @@
       <h2 id="relay-overlay-title"></h2>
       <p id="relay-overlay-copy" class="result-copy"></p>
       <ol id="result-legs" class="result-legs"></ol>
+      <details id="earlier-games" hidden><summary></summary><ol></ol></details>
+      <p id="result-record" class="result-status"></p>
       <p id="relay-overlay-status" class="result-status" aria-live="polite"></p>
       <div class="result-actions">
-        <button id="relay-restart" class="cta" type="button">처음부터 다시</button>
+        <button id="relay-restart" class="cta" type="button">다시 도전</button>
         <button id="relay-secondary-action" class="ghost" type="button" hidden></button>
-        <button id="relay-share-action" class="ghost" type="button" hidden>코스 링크 복사</button>
-        <a class="ghost" href="./community-stages/gallery.html">스테이지 둘러보기</a>
+        <button id="relay-share-action" class="ghost" type="button" hidden>도전장 공유</button>
+        <a class="ghost" href="./rank.html">기록과 랭킹</a>
+        <a class="ghost" href="./community-stages/gallery.html">전체 게임</a>
         <button id="relay-home" class="ghost" type="button">홈으로</button>
       </div>
     </section>
@@ -123,15 +147,14 @@
     <script src="./assets/media/index.js?v=20261228"></script>
     <script src="./app/ui/site.js?v=20261228"></script>
     <script src="./app/infrastructure/api-client.js?v=20261228"></script>
-    <script src="./community-stages/relay-api.js?v=20261228"></script>
+    <script src="./community-stages/relay-api.js?v=20261228f"></script>
     <script src="./community-stages/likes-client.js?v=20261228"></script>
-    <script src="./app/domain/run-state.js?v=20261228"></script>
-    <script src="./app/domain/result-policy.js?v=20261228"></script>
-    <script src="./app/domain/daily-v2.js?v=20261228"></script>
+    <script src="./app/domain/run-state.js?v=20261228e"></script>
+    <script src="./app/domain/daily-v2.js?v=20261228e"></script>
     <script src="./app/domain/events.js?v=20261228"></script>
-    <script src="./app/infrastructure/analytics.js?v=20261228"></script>
-    <script src="./app/infrastructure/local-storage.js?v=20261228"></script>
-    <script src="./app/ui/home.js?v=20261228"></script>
-    <script src="./game.js?v=20261228"></script>
+    <script src="./app/infrastructure/analytics.js?v=20261228e"></script>
+    <script src="./app/infrastructure/local-storage.js?v=20261228e"></script>
+    <script src="./app/ui/home.js?v=20261228e"></script>
+    <script src="./game.js?v=20261228f"></script>
   </body>
 </html>

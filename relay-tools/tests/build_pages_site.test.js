@@ -96,6 +96,13 @@ test("production host and game assets have separate outputs", t => {
   buildPagesSite(repoRoot, games, { gamesOnly: true });
   assertPagesArtifact(host);
   assertPagesArtifact(games, true);
+  for (const dir of [host, games]) assert.ok(!fs.existsSync(path.join(dir, "ads.txt")));
+  const image = "https://relay.collinworks.dev/assets/media/one-life-relay.jpg";
+  for (const page of ["index.html", "make.html"]) {
+    const html = fs.readFileSync(path.join(host, page), "utf8");
+    assert.ok(html.includes('property="og:image" content="' + image + '"'));
+    assert.ok(html.includes('name="twitter:card" content="summary_large_image"'));
+  }
   assert.ok(fs.readFileSync(path.join(host, "community-stages/registry.js"), "utf8").includes(gameOrigin));
   assert.doesNotMatch(fs.readFileSync(path.join(games, "_headers"), "utf8"), /allow-same-origin/);
   assert.match(fs.readFileSync(path.join(games, "_headers"), "utf8"), /sandbox allow-scripts.*connect-src 'none'/);

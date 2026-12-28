@@ -18,9 +18,10 @@
     };
   }
 
-  function emptyRun(dailyRoute) {
+  function emptyRun(pool) {
     return {
-      dailyRoute: (dailyRoute || []).map(cloneStage),
+      pool: pool || [],
+      remaining: [],
       runId: "",
       status: "idle",
       clearCount: 0,
@@ -29,19 +30,7 @@
       currentStage: null,
       runDurationSec: 0,
       outcome: null,
-      failedStageTitle: "",
     };
-  }
-
-  function pickNextStage(state) {
-    var route = state.dailyRoute || [];
-    for (var i = 0; i < route.length; i += 1) {
-      var entry = route[i];
-      if (!state.history.includes(entry.id) && !state.unavailableStageIds.includes(entry.id)) {
-        return cloneStage(entry);
-      }
-    }
-    return null;
   }
 
   function addDuration(state, durationSec) {
@@ -50,49 +39,31 @@
     return Number((state.runDurationSec + value).toFixed(1));
   }
 
-  function markUnavailable(state, stageId) {
-    if (!stageId || state.history.includes(stageId) || state.unavailableStageIds.includes(stageId)) {
-      return state.unavailableStageIds;
+  function continueRun(state, previousId, assignedId) {
+    var remaining = state.remaining;
+    if (!remaining.length) {
+      remaining = state.pool.filter((stage) => !state.unavailableStageIds.includes(stage.id));
     }
-    return state.unavailableStageIds.concat([stageId]);
-  }
-
-  function finishIncomplete(state) {
+    if (!remaining.length) {
+      return Object.assign({}, state, { currentStage: null, status: "incomplete", outcome: "incomplete" });
+    }
+    // 새 바퀴의 첫 게임과 직전 게임이 겹치지 않게 한다.
+    var last = previousId || state.history.at(-1);
+    var choices = remaining.length > 1 ? remaining.filter((stage) => stage.id !== last) : remaining;
+    var next = assignedId
+      ? state.pool.find((stage) => stage.id === assignedId)
+      : choices[Math.floor(Math.random() * choices.length)];
     return Object.assign({}, state, {
-      currentStage: null,
-      status: "incomplete",
-      outcome: "incomplete",
+      remaining: remaining.filter((stage) => stage.id !== next.id),
+      currentStage: cloneStage(next),
+      status: "loading",
     });
   }
 
-  function finishAllClear(state) {
-    return Object.assign({}, state, {
-      currentStage: null,
-      status: "complete",
-      outcome: "all-clear",
-    });
-  }
-
-  function continueRun(state) {
-    var next = pickNextStage(state);
-    if (next) {
-      return Object.assign({}, state, {
-        currentStage: next,
-        status: "loading",
-        outcome: null,
-        failedStageTitle: "",
-      });
-    }
-    if (state.history.length === state.dailyRoute.length && state.dailyRoute.length > 0) {
-      return finishAllClear(state);
-    }
-    return finishIncomplete(state);
-  }
-
-  function beginRun(state, runId) {
-    var next = emptyRun(state.dailyRoute);
+  function beginRun(state, runId, previousId, assignedId) {
+    var next = emptyRun(state.pool);
     next.runId = runId;
-    return continueRun(next);
+    return continueRun(next, previousId, assignedId);
   }
 
   function reduce(state, event) {
@@ -101,7 +72,7 @@
     var stageId = event.stageId;
 
     if (type === "begin-run") {
-      return beginRun(state, event.runId || "");
+      return beginRun(state, event.runId || "", event.previousId, event.assignedId);
     }
 
     if (type === "stage-ready") {
@@ -118,10 +89,10 @@
       if (state.status !== "playing" || !state.currentStage || stageId !== state.currentStage.id) {
         return state;
       }
-      var history = state.history.includes(stageId) ? state.history : state.history.concat([stageId]);
+      var history = state.history.concat(stageId);
       return Object.assign({}, state, {
         history: history,
-        clearCount: history.length,
+        clearCount: state.clearCount + 1,
         runDurationSec: addDuration(state, event.durationSec),
         status: "await-advance",
       });
@@ -135,7 +106,6 @@
         runDurationSec: addDuration(state, event.durationSec),
         status: "gameover",
         outcome: "failed",
-        failedStageTitle: event.stageTitle || state.currentStage.title || "",
       });
     }
 
@@ -145,7 +115,7 @@
       }
       return Object.assign({}, state, {
         status: "load-error",
-        unavailableStageIds: markUnavailable(state, stageId),
+        unavailableStageIds: state.unavailableStageIds.concat(stageId),
       });
     }
 
@@ -153,7 +123,7 @@
       if (state.status !== "await-advance" && state.status !== "load-error") {
         return state;
       }
-      return continueRun(state);
+      return continueRun(state, null, event.assignedId);
     }
 
     return state;
@@ -205,7 +175,6 @@
 
   return {
     emptyRun: emptyRun,
-    pickNextStage: pickNextStage,
     beginRun: beginRun,
     reduce: reduce,
     isCurrentStageMessage: isCurrentStageMessage,

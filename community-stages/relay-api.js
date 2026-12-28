@@ -3,15 +3,20 @@
   var SESSION_KEY = "one-life-relay-session-v1";
   var WRITE_METHODS = { POST: true, PUT: true, PATCH: true, DELETE: true };
 
+  var pendingSession = null;
+  var tabToken = "";
+
   function loadSessionToken() {
+    if (tabToken) return tabToken;
     try { return window.localStorage.getItem(SESSION_KEY) || ""; } catch (error) { return ""; }
   }
 
   function saveSessionToken(token) {
-    try { window.localStorage.setItem(SESSION_KEY, token); } catch (error) {}
+    try { window.localStorage.setItem(SESSION_KEY, token); } catch (error) { tabToken = token; }
   }
 
   function clearSessionToken() {
+    tabToken = "";
     try { window.localStorage.removeItem(SESSION_KEY); } catch (error) {}
   }
 
@@ -22,12 +27,17 @@
   function ensureSession() {
     var existing = loadSessionToken();
     if (existing) return Promise.resolve(existing);
-    return request("/v1/session", { method: "POST" }).then(function (payload) {
+    // 홈 분석과 랭킹이 동시에 시작해도 세션은 한 번만 발급한다.
+    if (pendingSession) return pendingSession;
+    pendingSession = request("/v1/session", { method: "POST" }).then(function (payload) {
       var token = payload && payload.token;
       if (!token) throw new Error("인증 세션을 만들지 못했습니다.");
       saveSessionToken(token);
       return token;
+    }).finally(function () {
+      pendingSession = null;
     });
+    return pendingSession;
   }
 
   function revokeSession() {
@@ -48,7 +58,8 @@
         authenticated.headers = Object.assign({}, options.headers || {}, { Authorization: "Bearer " + token });
         return request(path, authenticated).catch(function (error) {
           if (error.status !== 401) throw error;
-          clearSessionToken();
+          // 뒤늦게 도착한 401로 이미 갱신된 세션을 지우지 않는다.
+          if (loadSessionToken() === token) clearSessionToken();
           return ensureSession().then(function (freshToken) {
             authenticated.headers.Authorization = "Bearer " + freshToken;
             return request(path, authenticated);
@@ -96,7 +107,7 @@
 
   window.RelayApi = {
     baseUrl: BASE_URL,
-    features: { events: false },
+    features: { events: window.location.origin === "https://relay.collinworks.dev" && !navigator.webdriver },
     ensureSession: ensureSession,
     revokeSession: revokeSession,
     request: request,

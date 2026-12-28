@@ -57,6 +57,10 @@
       }).join("") + "</ul>";
   }
 
+  function stats(stage) {
+    return '<p data-stage-stats="' + esc(stage.id) + '"></p>';
+  }
+
   function renderMaker(stages) {
     if (!stages.length) {
       main.innerHTML = '<div class="prose"><h1>만든이를 찾을 수 없습니다</h1><p>주소가 바뀌었거나 공개된 게임이 없습니다.</p><a class="cta" href="./creators.html">만든이 모두 보기</a></div>';
@@ -65,18 +69,19 @@
     var creator = mainCreator(stages);
     var limit = PAGE_SIZE;
     document.title = creator.name + " — One Life Relay";
-    main.innerHTML = '<div class="maker-head"><span class="avatar" aria-hidden="true">' + ui.initial(creator.name) + "</span><div><h1>" + esc(creator.name) + "</h1><p>게임 " + stages.length.toLocaleString("ko-KR") + "개</p></div>" +
+    main.innerHTML = '<div class="maker-head"><span class="avatar" aria-hidden="true">' + ui.initial(creator.name) + "</span><div><h1>" + esc(creator.name) + "</h1><p>게임 " + stages.length.toLocaleString("ko-KR") + '개</p><p role="status" data-stats-status></p></div>' +
       (creator.github ? '<a class="ghost" href="https://github.com/' + encodeURIComponent(creator.github) + '" target="_blank" rel="noopener noreferrer">GitHub 보기</a>' : "") +
       '</div><div class="maker-works">' + stages.slice(0, LEAD).map(function (stage) {
-        return '<article><a href="' + esc(ui.playUrl(stage)) + '"><div class="work-picture">' + ui.mediaHtml(stage, { clip: true }) + "</div><h2>" + esc(stage.title) + "</h2></a><p>" + esc(stage.clearCondition) + "</p></article>";
+        return '<article><a href="' + esc(ui.playUrl(stage)) + '"><div class="work-picture">' + ui.mediaHtml(stage, { clip: true }) + "</div><h2>" + esc(stage.title) + "</h2></a><p>" + esc(stage.clearCondition) + "</p>" + stats(stage) + "</article>";
       }).join("") + '</div><ul id="maker-rest" class="card-grid"></ul><button id="maker-more" class="more-button" type="button">더 보기</button>';
     ui.playVideos(main);
     var rest = stages.slice(LEAD);
     var more = document.getElementById("maker-more");
     function renderRest() {
       document.getElementById("maker-rest").innerHTML = rest.slice(0, limit).map(function (stage) {
-        return '<li class="card"><a class="card-link" href="' + esc(ui.playUrl(stage)) + '"><div class="card-picture">' + ui.mediaHtml(stage) + '</div><div class="card-text"><b>' + esc(stage.title) + "</b><p>" + esc(stage.clearCondition) + "</p></div></a></li>";
+        return '<li class="card"><a class="card-link" href="' + esc(ui.playUrl(stage)) + '"><div class="card-picture">' + ui.mediaHtml(stage) + '</div><div class="card-text"><b>' + esc(stage.title) + "</b><p>" + esc(stage.clearCondition) + "</p>" + stats(stage) + "</div></a></li>";
       }).join("");
+      window.RelayStats.fill(main);
       more.hidden = rest.length <= limit;
     }
     more.addEventListener("click", function () { limit += PAGE_SIZE; renderRest(); });

@@ -70,14 +70,84 @@ async function getRelayFrame(page) {
   if (!frame) {
     throw new Error("Could not resolve relay iframe.");
   }
-  await frame.waitForFunction(
-    () => !!window.relayStageDebug && !!window.relayStageMeta,
-    null,
-    {
-      timeout: 8000,
-    },
-  );
   return frame;
+}
+
+function stageName(frame) {
+  return new URL(frame.url()).pathname.split("/").at(-2);
+}
+
+// 외부 게임은 디버그 기능 없이도 준비·성공·실패 메시지만 보내면 된다.
+async function simulateResult(frame, passed) {
+  await frame.evaluate(({stageId, passed}) => {
+    const action = passed ? "forceClear" : "forceFail";
+    if (typeof window.relayStageDebug?.[action] === "function") {
+      window.relayStageDebug[action]();
+      return;
+    }
+    const report = passed ? window.RelayStageHost.onStageCleared : window.RelayStageHost.onStageFailed;
+    report({stageId, durationSec: 12});
+  }, {stageId: stageName(frame), passed});
+}
+
+async function isolateApi(page) {
+  await page.route("https://relay-api.collinworks.dev/**", route => {
+    const path = new URL(route.request().url()).pathname;
+    const payload = path === "/v3/ranking" ? {enabled: true, entries: []} :
+      path === "/v3/games" ? {games: []} :
+      path === "/v1/session" ? {token:"test-only"} :
+      path === "/v3/runs" ? {id:"test",stage:"amber-press",score:0} : {};
+    return route.fulfill({json: payload, headers: {"access-control-allow-origin":"*"}});
+  });
+}
+
+// 선택 검사. 격리된 로컬 API에서 입력 재생부터 최종 순위 표시까지 확인한다.
+async function checkLocalRanking(browser, baseUrl, tracesPath, outputDir) {
+  if (new URL(baseUrl).hostname !== "127.0.0.1") throw Error("랭킹 검사는 로컬에서만 실행하세요.");
+  const traces = JSON.parse(fs.readFileSync(tracesPath,"utf8"));
+  const page = await browser.newPage({ viewport:{width:390,height:844} });
+  await page.route("https://relay-api.collinworks.dev/**", async route => {
+    const url = new URL(route.request().url());
+    const response = await route.fetch({url:"http://127.0.0.1:18798"+url.pathname+url.search});
+    await route.fulfill({response});
+  });
+  await page.goto(baseUrl + "/rank.html");
+  await page.click("#rank-start");
+  await startSurvivalRun(page);
+  const first = await waitForStageReady(page);
+  const id = stageName(first);
+  const moves = traces[id];
+  if (!moves) throw Error("입력 예시 누락 " + id);
+  // 서버 경과 시간 검사를 유지한 채 고정 시간 간격으로 포인터 입력을 재생한다.
+  await page.waitForTimeout((moves.at(-1)[0]/120+6)*1000);
+  await first.evaluate(trace => {
+    document.querySelector("#begin").click();
+    const canvas = document.querySelector("#game");
+    const rect = canvas.getBoundingClientRect();
+    let tick = 0;
+    for(const [at,type,x,y,choice] of trace){
+      if(at!==tick) window.advanceTime((at-tick)/120*1000+(tick===0?0.1:0));
+      tick=at;
+      const target = choice>=0 ? document.querySelector('[data-choice="'+choice+'"]') : canvas;
+      target.dispatchEvent(new PointerEvent("pointer"+type,{bubbles:true,pointerId:7,
+        clientX:rect.x+rect.width*x,clientY:rect.y+rect.height*y}));
+    }
+    window.advanceTime(90000);
+  },moves);
+  await page.waitForFunction(() => document.querySelector("#run-clear-count").textContent==="1개 통과");
+  await page.waitForFunction(old => !document.querySelector("#relay-frame").src.includes("/"+old+"/"),id);
+  const next = await waitForStageReady(page);
+  if (await page.textContent("#run-record") !== "랭킹 도전") throw Error("성공 재현 실패 " + id);
+  await next.locator("#begin").click();
+  await page.waitForSelector('#relay-overlay[data-outcome="failed"]:not([hidden])',{timeout:120000});
+  const status = await page.textContent("#result-record");
+  if (!status.includes("랭킹 등록 완료")) throw Error(status);
+  await page.screenshot({path:path.join(outputDir,"ranked-result.png"),fullPage:true});
+  await page.click('#relay-overlay a[href="./rank.html"]');
+  await page.waitForSelector("#leaderboard-list li");
+  if (!(await page.textContent("#leaderboard-list")).includes(status.match(/#[a-f0-9]+/)[0])) throw Error("등록한 기록 누락");
+  await page.screenshot({path:path.join(outputDir,"ranked-board.png"),fullPage:true});
+  await page.close();
 }
 
 async function waitForRelayIdle(page) {
@@ -94,7 +164,7 @@ async function waitForRelayIdle(page) {
   }
 }
 
-async function startDailyRun(page) {
+async function startSurvivalRun(page) {
   await waitForRelayIdle(page);
   await page.click("#start-relay");
 }
@@ -116,8 +186,8 @@ async function readViewportMetrics(page) {
     };
     const elements = Array.from(document.querySelectorAll("body *"))
       .filter((element) => {
-        // 가로로 넘겨 보는 줄은 화면 밖으로 이어지는 것이 정상이다.
-        if (element.closest(".chips > *, .event-list > *, .sr-only")) {
+        // 가로 스크롤 목록과 홈에서 잘라 보여 주는 장식 배경은 화면 밖으로 이어진다.
+        if (element.closest(".chips > *, .event-list > *, .sr-only, #relay-scenes[aria-hidden=true]")) {
           return false;
         }
         const style = window.getComputedStyle(element);
@@ -289,6 +359,7 @@ async function runMobileChecks(browser, baseUrl, outputDir, consoleErrors) {
     isMobile: true,
     hasTouch: true,
   });
+  await isolateApi(page);
   page.on("console", (msg) => {
     if (msg.type() === "error" && !isExpectedLocalApiError(msg.text())) {
       consoleErrors.push(msg.text());
@@ -318,15 +389,34 @@ async function runMobileChecks(browser, baseUrl, outputDir, consoleErrors) {
     await page.screenshot({ path: screenshot, fullPage: false });
     screenshots.push(screenshot);
     if (label === "make") await checkGuideCopy(page);
+    if (label === "rank") await page.evaluate(async () => {
+      const week = document.querySelector('[data-period="week"]');
+      const pending = [];
+      window.RelayApi.request = () => new Promise(resolve => pending.push(resolve));
+      week.click();
+      week.click();
+      if (week.getAttribute("aria-pressed") !== "true" ||
+          !getComputedStyle(week).textDecorationLine.includes("underline")) {
+        throw Error("선택한 랭킹 기간의 밑줄이나 선택 상태가 없습니다.");
+      }
+      for (const score of [3, 1]) {
+        pending.pop()({enabled: true, entries: [{rank: 1, tag: "test", score}]});
+        await Promise.resolve();
+      }
+      const rows = document.querySelectorAll("#leaderboard-list li");
+      if (rows.length !== 1 || !rows[0].textContent.includes("3개 통과")) {
+        throw Error("늦은 응답으로 같은 순위가 중복되거나 이전 기록으로 바뀌었습니다.");
+      }
+    });
     if (label === "gallery") await checkGallery(page);
   }
 
   await page.goto(`${baseUrl}/`, { waitUntil: "networkidle" });
   await waitForRelayIdle(page);
 
-  await startDailyRun(page);
+  await startSurvivalRun(page);
   const frame = await waitForStageReady(page);
-  const currentId = await frame.evaluate(() => window.relayStageMeta.id);
+  const currentId = stageName(frame);
   const portrait = await page.evaluate(id =>
     window.COMMUNITY_STAGE_REGISTRY.some(stage => stage.id === id && stage.supportsPortrait), currentId);
   if (portrait) {
@@ -338,9 +428,7 @@ async function runMobileChecks(browser, baseUrl, outputDir, consoleErrors) {
   const gameFrame = await readContainerMetrics(page, "#relay-frame");
   const playingScreenshot = path.join(outputDir, "main-host-mobile-stage.png");
   await page.screenshot({ path: playingScreenshot });
-  await frame.evaluate(() => {
-    window.relayStageDebug.forceFail();
-  });
+  await simulateResult(frame, false);
   await waitForOutcome(page, "failed");
   const gameOver = await assertMobilePageFits(page, "result");
   const gameOverScreenshot = path.join(
@@ -425,6 +513,8 @@ async function runMobileChecks(browser, baseUrl, outputDir, consoleErrors) {
   const copperScreenshot = path.join(outputDir, "main-host-mobile-copper.png");
   await page.screenshot({ path: copperScreenshot });
 
+  await page.click(".play-bar a[href='../index.html']");
+  await waitForRelayIdle(page);
   await page.close();
 
   return {
@@ -457,6 +547,13 @@ async function main() {
       ? ["--mute-audio", "--enable-gpu", "--use-angle=metal"]
       : ["--mute-audio", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
   });
+  if (args["rank-traces"]) {
+    try {
+      await checkLocalRanking(browser,baseUrl,args["rank-traces"],outputDir);
+      console.log("랭킹 입력 재현과 등록 PASS");
+    } finally { await browser.close(); }
+    return;
+  }
   const page = await browser.newPage({
     viewport: { width: 1440, height: 1400 },
   });
@@ -465,6 +562,7 @@ async function main() {
   page.on("pageerror", (error) => {
     pageErrors.push(String(error && error.message ? error.message : error));
   });
+  await isolateApi(page);
   page.on("console", (msg) => {
     if (msg.type() === "error" && !isExpectedLocalApiError(msg.text())) {
       consoleErrors.push(msg.text());
@@ -478,27 +576,29 @@ async function main() {
     await page.goto(`${baseUrl}/make.html`, { waitUntil: "networkidle" });
     await checkGuideCopy(page);
     await page.goto(`${baseUrl}/`, { waitUntil: "networkidle" });
-    currentStep = "start-daily-run";
-    await startDailyRun(page);
+    currentStep = "start-survival-run";
+    await startSurvivalRun(page);
 
     const visitedStageIds = [];
     currentStep = "stage-loop";
     for (;;) {
       const frame = await waitForStageReady(page);
-      const stageId = await frame.evaluate(() => window.relayStageMeta.id);
+      const stageId = stageName(frame);
       if (visitedStageIds.includes(stageId)) {
-        throw new Error(`Relay repeated a stage before all-clear: ${stageId}`);
+        throw new Error(`Relay repeated a stage before exhausting the pool: ${stageId}`);
       }
 
       visitedStageIds.push(stageId);
-      await frame.evaluate(() => {
-        window.relayStageDebug.forceClear();
-      });
-
-      if (visitedStageIds.length === 5) {
-        await waitForOutcome(page, "all-clear");
+      if (visitedStageIds.length === 1) {
+        await frame.evaluate(() => { delete window.relayStageDebug; delete window.relayStageMeta; });
+      }
+      if (visitedStageIds.length === 7) {
+        if (await page.textContent("#run-clear-count") !== "6개 통과") throw Error("연속 통과 수가 다릅니다.");
+        await simulateResult(frame, false);
+        await waitForOutcome(page, "failed");
         break;
       }
+      await simulateResult(frame, true);
       await page.waitForFunction(
         (id) => document.querySelector("#stage-frame")?.dataset.loading === "true" ||
           !document.querySelector("#relay-frame")?.src.includes(`/${id}/`),
@@ -506,30 +606,45 @@ async function main() {
       );
     }
 
-    const allClearCount = await page.locator("#run-clear-count").textContent();
-    const allClearCopy = await page
+    const streakCount = await page.locator("#run-clear-count").textContent();
+    const streakCopy = await page
       .locator("#relay-overlay-copy")
       .textContent();
-    const allClearScreenshot = path.join(
+    const streakScreenshot = path.join(
       outputDir,
-      "main-host-flow-all-clear.png",
+      "main-host-flow-streak.png",
     );
-    currentStep = "all-clear-screenshot";
-    await page.screenshot({ path: allClearScreenshot, fullPage: true });
+    currentStep = "streak-screenshot";
+    await page.screenshot({ path: streakScreenshot, fullPage: true });
+
+    if (await page.textContent("#relay-overlay-title") !== "6개 연속 통과" ||
+        await page.locator("#result-legs li").count() !== 5) throw Error("연속 기록과 최근 게임이 다릅니다.");
+    await page.evaluate(() => {
+      Object.defineProperty(navigator, "share", { value: undefined });
+      Object.defineProperty(navigator, "clipboard", { value: {
+        writeText(text) { window.challengeText = text; },
+      } });
+    });
+    await page.click("#earlier-games summary");
+    await page.waitForSelector("#earlier-games [data-like]");
+    if (await page.locator("#relay-overlay [data-like]").count() !== 7) throw Error("초반 게임이 이력에서 누락됐습니다.");
+    await page.click("#relay-share-action");
+    const invite = await page.evaluate(() => window.challengeText.split(" ").at(-1));
+    if (new URL(invite).search !== "?beat=6") throw Error("도전장에 점수가 없습니다.");
+    if (!(await page.textContent("#result-record")).includes("내 최고 6개")) throw Error("공유 후 기록이 사라졌습니다.");
 
     currentStep = "restart-flow";
     await page.click("#relay-restart");
     const restartFrame = await waitForStageReady(page);
-    const restartedStageId = await restartFrame.evaluate(
-      () => window.relayStageMeta.id,
-    );
+    const restartedStageId = stageName(restartFrame);
     const restartedClearCount = await page
       .locator("#run-clear-count")
       .textContent();
 
-    await restartFrame.evaluate(() => {
-      window.relayStageDebug.forceFail();
-    });
+    if (restartedClearCount !== "0개 통과" || restartedStageId === visitedStageIds[0]) {
+      throw Error("재시작 시 점수 또는 첫 게임이 바뀌지 않았습니다.");
+    }
+    await simulateResult(restartFrame, false);
     await waitForOutcome(page, "failed");
     const gameOverCopy = await page
       .locator("#relay-overlay-copy")
@@ -540,6 +655,54 @@ async function main() {
     );
     await page.screenshot({ path: gameOverScreenshot, fullPage: true });
 
+    await page.goto(invite);
+    await waitForRelayIdle(page);
+    if (!((await page.textContent("#course-copy")).includes("7개") &&
+        (await page.textContent("#personal-best")).includes("6개"))) throw Error("도전 목표 또는 개인 최고 기록이 다릅니다.");
+    currentStep = "challenge-load-error";
+    await page.evaluate(() => {
+      document.querySelector("#start-relay").click();
+      window.__relayHostDebug.handleStageLoadTimeout();
+    });
+    await waitForOutcome(page, "load-failed");
+    await page.click("#relay-restart");
+    await waitForStageReady(page);
+    if (await page.textContent("#run-clear-count") !== "0개 통과" ||
+        await page.textContent("#run-record") !== "목표 7개") throw Error("로딩 실패 후 점수나 목표가 바뀌었습니다.");
+    currentStep = "ranking-start";
+    await page.goto(baseUrl + "/?ranked=1");
+    await startSurvivalRun(page);
+    const rankedFrame = await waitForStageReady(page);
+    if (stageName(rankedFrame) !== "amber-press") throw Error("서버가 정한 게임을 열지 않았습니다.");
+    currentStep = "ranking-leave-during-verification";
+    const failedTitle = await page.textContent("#run-stage-title");
+    const previousRuns = await page.evaluate(() => {
+      const request = window.RelayApi.request;
+      window.RelayApi.request = (path, options) => {
+        if (path !== "/v3/results") return request(path, options);
+        return new Promise(resolve => { window.finishVerification = resolve; });
+      };
+      return window.RelayLocalStore.readRuns().length;
+    });
+    await simulateResult(rankedFrame, false);
+    await page.waitForFunction(() => typeof window.finishVerification === "function");
+    await page.click("#leave-relay");
+    await waitForRelayIdle(page);
+    await page.evaluate(() => window.finishVerification({score: 0, finished: true}));
+    const runs = await page.evaluate(() => window.RelayLocalStore.readRuns());
+    if (runs.length !== previousRuns + 1 || runs[0].score !== 0 || runs[0].title !== failedTitle) {
+      throw Error("검증 중 나간 도전이 최근 기록에 한 번만 저장되지 않았습니다.");
+    }
+    currentStep = "ranking-skip";
+    await page.route("**/amber-press/index.html?*", route => route.fulfill({contentType:"text/html",body:""}));
+    await page.click("#start-relay");
+    await page.waitForSelector('#play-view:not([hidden]) #stage-frame[data-loading="true"]');
+    await page.evaluate(() => window.__relayHostDebug.handleStageLoadTimeout());
+    await waitForOutcome(page,"load-failed");
+    await page.click("#relay-restart");
+    const skipped = await waitForStageReady(page);
+    if (new URL(skipped.url()).searchParams.has("ranked") ||
+        await page.textContent("#run-record") !== "일반 도전") throw Error("건너뛴 게임이 랭킹에 남았습니다.");
     await page.close();
 
     currentStep = "mobile-checks";
@@ -567,13 +730,13 @@ async function main() {
             clearCount: restartedClearCount,
           },
           overlays: {
-            allClearCount,
-            allClearCopy,
+            streakCount,
+            streakCopy,
             gameOverCopy,
           },
           mobile,
           screenshots: [
-            path.relative(repoRoot, allClearScreenshot),
+            path.relative(repoRoot, streakScreenshot),
             path.relative(repoRoot, gameOverScreenshot),
             ...(mobile
               ? mobile.screenshots.map((screenshotPath) =>

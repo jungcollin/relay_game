@@ -67,6 +67,14 @@ function mountStage(game,meta,makeScene) {
   const format=new Intl.NumberFormat("ko-KR");
   const seconds=new Intl.NumberFormat("ko-KR",{minimumFractionDigits:1,maximumFractionDigits:1});
   const context=RelayRuntime.readContext(meta.id);
+  // 랭킹 모드에서만 시뮬레이션에 쓰인 입력을 기록한다. 글자나 화면 좌표는 수집하지 않는다.
+  const ranked=new URLSearchParams(location.search).get("ranked")==="1";
+  let moves=null;
+  function record(type){
+    if(!moves||s.mode!=="running"||moves.length>6000)return;
+    moves.push([Math.round(s.elapsed/dt),type,i.x,i.y,i.choice,i.ax,i.ay,Number(i.drag),
+      i.key==="Space"?1:i.key==="Enter"?2:i.key?3:0]);
+  }
   const keys=new Set();
   const choices=[];
   let s=create(game),i=input(),pointer=null;
@@ -155,6 +163,7 @@ function mountStage(game,meta,makeScene) {
     osc.start(now);osc.stop(now+d);
   }
   function reset(){
+    record("reset");
     pointer=null;keys.clear();
     i=input();
     for(const b of choices)b.classList.remove("held");
@@ -164,6 +173,7 @@ function mountStage(game,meta,makeScene) {
     lesson.open(kind);
     // Repeat the example's layout in practice, then draw a fresh round for the relay.
     reset();s=create(game,kind==="play"?undefined:2976);s.mode="running";
+    moves=ranked&&kind==="play"?[]:null;
     ending=last=debt=0;
     main.dataset.mode=s.mode;
     main.classList.toggle("pointer",!!(e?.detail||e?.pointerType));
@@ -189,12 +199,13 @@ function mountStage(game,meta,makeScene) {
     reset();
     if(lesson.mode!=="play")return;
     const info={stageId:meta.id,stageTitle:meta.title,durationSec:+s.elapsed.toFixed(2),hasResultScreen:true};
+    if(moves)info.moves=moves;
     if(win)RelayStageHost.onStageCleared({...info,clearCountAfter:context.clearCount+1});
     else RelayStageHost.onStageFailed({...info,reason:s.reason,tip:meta.tip});
   }
   function send(type) {
     if(s.mode!=="running")return;
-    event(game,s,i,type);feedback();
+    record(type);event(game,s,i,type);feedback();
     if(s.mode!=="running"){result();draw();}
   }
   function demonstrate(move){
@@ -328,8 +339,10 @@ function mountStage(game,meta,makeScene) {
     }
     if(pressed)keys.add(code);else keys.delete(code);
     const has=(...codes)=>codes.some(c=>keys.has(c));
+    const oldX=i.ax,oldY=i.ay;
     i.ax=has("KeyD","ArrowRight")-has("KeyA","ArrowLeft");
     i.ay=has("KeyS","ArrowDown")-has("KeyW","ArrowUp");
+    if(oldX!==i.ax||oldY!==i.ay)record("axis");
     if(game.sideKeys?.[code]!=null){
       e.preventDefault();
       i.keys=keys;

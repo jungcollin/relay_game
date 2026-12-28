@@ -16,82 +16,21 @@ const relayOverlayStatusEl = byId("relay-overlay-status");
 const relayRestartBtn = byId("relay-restart");
 const relaySecondaryActionBtn = byId("relay-secondary-action");
 const relayShareActionBtn = byId("relay-share-action");
-const resultLegsEl = byId("result-legs");
+const rankedMode = new URLSearchParams(location.search).get("ranked") === "1";
+let rankedRun = null;
+let rankStatus = "";
 const startRelayBtn = byId("start-relay");
-const courseCopyEl = byId("course-copy");
-
 const STAGE_READY_TIMEOUT_MS = 20000;
+const state = window.RelayRunState.emptyRun([]);
+const targetParam = new URLSearchParams(location.search).get("beat");
+const target = !rankedMode && /^(0|[1-9][0-9]{0,8})$/.test(targetParam) ? Number(targetParam) : null;
+let firstStageId;
+let best = window.RelayLocalStore.readBest();
+let initialBest = best;
+let saved = true;
 
-const state = {
-  runId: "",
-  clearCount: 0,
-  history: [],
-  unavailableStageIds: [],
-  currentStage: null,
-  status: "idle",
-  transitionTimer: 0,
-  readyTimer: 0,
-  overlayPrimaryAction: "restart",
-  overlaySecondaryAction: "",
-  runDurationSec: 0,
-  stageMessageToken: "",
-  dailyDateKey: "",
-  dailyRoute: [],
-  challengeId: "",
-  todayChallengeId: "",
-  rulesRevision: 1,
-  courseReady: false,
-  rankedWrites: false,
-  outcome: null,
-  failedStageTitle: "",
-};
-
-function prepareDailyRoute(catalog, rules) {
-  const kstToday =
-    window.RelayDailyV2?.getKstDateKey() ||
-    "";
-  const params = new URLSearchParams(window.location.search);
-  const requested = window.RelayResultPolicy?.parseChallengeId(
-    params.get("challenge") || "",
-  );
-  const publishedRevision = (rules && rules.revision) || 1;
-  const revision = requested ? requested.revision : publishedRevision;
-  const dateKey = requested ? requested.dateKey : kstToday;
-  state.dailyDateKey = dateKey || kstToday;
-  state.rulesRevision = publishedRevision;
-  state.todayChallengeId =
-    window.RelayResultPolicy?.buildChallengeId(kstToday, publishedRevision) ||
-    "";
-  if (catalog && window.RelayDailyV2) {
-    try {
-      const entries = catalog.entries || catalog;
-      const effectiveRules = Object.assign({}, rules || {}, { revision });
-      const recentByDay = window.RelayDailyV2.historyBefore(
-        entries,
-        dateKey,
-        effectiveRules,
-      );
-      const challenge = window.RelayDailyV2.buildChallenge(
-        entries,
-        dateKey,
-        effectiveRules,
-        recentByDay,
-      );
-      state.challengeId = challenge.id;
-      state.dailyRoute = challenge.stages.map(
-        (stage) =>
-          COMMUNITY_STAGE_REGISTRY.find((entry) => entry.id === stage.id) ||
-          stage,
-      );
-      state.rankedWrites = false;
-      return;
-    } catch (error) {
-      console.warn("daily_v2_fallback", error);
-    }
-  }
-  state.challengeId = state.todayChallengeId || "";
-  state.dailyRoute =
-    COMMUNITY_STAGE_REGISTRY.slice(0, 5);
+function displayBest() {
+  byId("personal-best").textContent = "내 최고 " + best + "개" + (saved ? "" : " · 이 탭에서만");
 }
 
 function formatDurationLabel(durationSec) {
@@ -115,33 +54,11 @@ function showView(name) {
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 
-// 첫 게임의 그림이 그대로 커져 플레이 화면이 된다.
-function transitionToPlay(update) {
-  const source = homeViewEl.hidden
-    ? null
-    : byId("daily-route-list").querySelector(".media");
-  if (!source || !document.startViewTransition || window.RelayUI.reduced) {
-    update();
-    return;
-  }
-  source.style.viewTransitionName = "stage";
-  const transition = document.startViewTransition(() => {
-    source.style.viewTransitionName = "";
-    update();
-    stageCoverEl.style.viewTransitionName = "stage";
-  });
-  transition.finished
-    .catch(() => {})
-    .finally(() => {
-      stageCoverEl.style.viewTransitionName = "";
-    });
-}
-
 function showResult({
   outcome,
   title,
   copy,
-  buttonLabel = "처음부터 다시",
+  buttonLabel = "다시 도전",
   buttonAction = "restart",
   secondaryButtonLabel = "",
   secondaryButtonAction = "",
@@ -153,13 +70,14 @@ function showResult({
   relayOverlayEl.dataset.outcome = outcome;
   relayOverlayTitleEl.textContent = title;
   relayOverlayCopyEl.textContent = copy;
-  relayOverlayStatusEl.textContent = status;
+  byId("result-record").textContent = status;
+  relayOverlayStatusEl.textContent = "";
   relayRestartBtn.textContent = buttonLabel;
   relaySecondaryActionBtn.textContent = secondaryButtonLabel;
   relaySecondaryActionBtn.hidden = !secondaryButtonLabel;
   relayShareActionBtn.hidden = !shareVisible;
   home.renderResultLegs(
-    state.dailyRoute,
+    COMMUNITY_STAGE_REGISTRY,
     state,
     window.LikesClient?.getCachedVotes() || {},
   );
@@ -168,8 +86,10 @@ function showResult({
 }
 
 function updateRunHeader() {
-  runClearCountEl.textContent = `${state.clearCount} / ${state.dailyRoute.length || 5}`;
-  home.renderRunLegs(state.dailyRoute, state);
+  runClearCountEl.textContent = state.clearCount + "개 통과";
+  byId("run-record").textContent = target !== null && state.clearCount <= target
+    ? "목표 " + (target + 1) + "개" : "내 최고 " + best + "개";
+  if (rankedMode) byId("run-record").textContent = rankedRun ? "랭킹 도전" : "일반 도전";
   if (!state.currentStage) return;
   const creator = window.RelayUI.bylineHtml(state.currentStage, state.rules)
     ? `만든이 ${window.RelayUI.creatorOf(state.currentStage).name} · `
@@ -189,54 +109,11 @@ function clearReadyTimer() {
 }
 
 function applyRunEvent(event) {
-  const next = window.RelayRunState.reduce(
-    {
-      dailyRoute: state.dailyRoute,
-      runId: state.runId,
-      status: state.status,
-      clearCount: state.clearCount,
-      history: state.history,
-      unavailableStageIds: state.unavailableStageIds,
-      currentStage: state.currentStage,
-      runDurationSec: state.runDurationSec,
-      outcome: state.outcome,
-      failedStageTitle: state.failedStageTitle,
-    },
-    event,
-  );
-  state.runId = next.runId;
-  state.status = next.status;
-  state.clearCount = next.clearCount;
-  state.history = next.history;
-  state.unavailableStageIds = next.unavailableStageIds;
-  state.currentStage = next.currentStage;
-  state.runDurationSec = next.runDurationSec;
-  state.outcome = next.outcome;
-  state.failedStageTitle = next.failedStageTitle;
-  return next;
+  Object.assign(state, window.RelayRunState.reduce(state, event));
 }
 
-function currentTodayChallengeId() {
-  return (
-    state.todayChallengeId ||
-    window.RelayResultPolicy?.buildChallengeId(
-      window.RelayDailyV2?.getKstDateKey() || state.dailyDateKey,
-      state.rulesRevision || 1,
-    ) ||
-    ""
-  );
-}
-
-function resultStatusLine(outcome, extra = {}) {
-  if (!window.RelayResultPolicy) return "";
-  return window.RelayResultPolicy.resultCopy({
-    challengeId: state.challengeId,
-    todayChallengeId: currentTodayChallengeId(),
-    outcome,
-    rankedWritesEnabled: state.rankedWrites,
-    technical: extra.technical === true || outcome === "incomplete",
-  });
-}
+let visitId;
+let pendingAnalytics = Promise.resolve();
 
 function trackEvent(name, payload) {
   if (
@@ -246,71 +123,54 @@ function trackEvent(name, payload) {
     !window.RelayApi.features.events
   )
     return;
-  if (window.RelayLocalStore?.isAnalyticsOptedOut()) return;
+  if (!window.crypto?.randomUUID || window.RelayLocalStore?.isAnalyticsOptedOut()) return;
+  visitId ||= window.crypto.randomUUID();
   const event = window.RelayAnalytics.normalizeEvent(
     Object.assign(
       {
+        visit_id: visitId,
+        source: window.RelayAnalytics.sourceFrom(window.location.search),
         name,
-        challenge_id: state.challengeId,
       },
       payload || {},
     ),
   );
   if (!window.RelayAnalytics.shouldSend(event, { optOut: false })) return;
-  window.RelayApi.request("/v1/events", {
-    method: "POST",
-    auth: true,
-    body: event,
+  // 첫 방문의 세션 발급을 한 번만 하고, 도전 순서대로 보낸다.
+  pendingAnalytics = pendingAnalytics.then(() => {
+    if (window.RelayLocalStore?.isAnalyticsOptedOut()) return;
+    return window.RelayApi.request("/v1/events", {
+      method: "POST",
+      auth: true,
+      body: event,
+    });
   }).catch(() => {});
 }
 
 function showTerminalResult(failure) {
-  const total = state.dailyRoute.length || 5;
-  const played = `누적 플레이 시간은 ${formatDurationLabel(state.runDurationSec)}입니다.`;
-  if (state.status === "complete") {
-    showResult({
-      outcome: "all-clear",
-      title: "다섯 게임을 모두 통과했습니다",
-      copy: `목숨 하나로 오늘의 릴레이를 완주했습니다. ${played}`,
-      shareVisible: true,
-      status: resultStatusLine("all-clear"),
-    });
-    return;
-  }
-
-  if (state.status === "incomplete") {
-    showResult({
-      outcome: "incomplete",
-      title: "여기까지 달렸습니다",
-      copy: `${total}게임 중 ${state.clearCount}게임을 통과했습니다. 열리지 않은 게임이 있어 완주로 치지 않습니다. ${played}`,
-      shareVisible: true,
-      status: resultStatusLine("incomplete", { technical: true }),
-    });
-    return;
-  }
-
-  if (state.status === "gameover") {
-    const reason =
-      typeof failure?.reason === "string"
-        ? failure.reason.trim().slice(0, 55)
-        : "";
-    const hint =
-      typeof failure?.tip === "string" ? failure.tip.trim().slice(0, 90) : "";
-    const cause = reason && hint ? `${reason}. ${hint} ` : "";
-    showResult({
-      outcome: "failed",
-      title: `${state.failedStageTitle || "이번 게임"}에서 멈췄습니다`,
-      copy: `${cause}${total}게임 중 ${state.clearCount}게임을 통과했습니다. 목숨은 하나라서 이번 도전은 여기까지입니다. ${played}`,
-      secondaryButtonLabel: "이 게임 연습하기",
-      secondaryButtonAction: "practice-failed",
-      shareVisible: true,
-      status: resultStatusLine("failed"),
-    });
-  }
+  const score = state.clearCount;
+  const record = score > initialBest ? "개인 신기록!" : "";
+  const challenge = target === null ? "" : score > target
+    ? "친구의 기록을 넘었습니다!" : "친구의 기록은 " + target + "개입니다.";
+  const status = [rankStatus, challenge, record, "내 최고 " + best + "개", saved ? "" : "이 탭에서만 유지됩니다."].filter(Boolean).join(" · ");
+  const failed = state.status === "gameover";
+  const reason = [failure?.reason, failure?.tip]
+    .filter((value) => typeof value === "string" && value.trim())
+    .map((value) => value.trim().slice(0, 140)).join(" · ");
+  const title = failed ? state.currentStage.title + "에서 멈췄습니다." : "더 열 수 있는 게임이 없습니다.";
+  showResult({
+    outcome: state.outcome,
+    title: score + "개 연속 통과",
+    copy: [title, reason, "플레이 시간 " + formatDurationLabel(state.runDurationSec)].filter(Boolean).join(" "),
+    secondaryButtonLabel: failed ? "이 게임 연습하기" : "",
+    secondaryButtonAction: failed ? "practice-failed" : "",
+    shareVisible: true,
+    status,
+  });
 }
 
 function continueCurrentRun() {
-  applyRunEvent({ type: "continue" });
+  applyRunEvent({ type: "continue", assignedId: rankedRun?.stage });
   updateRunHeader();
   if (state.status === "loading" && state.currentStage) {
     loadStage(state.currentStage);
@@ -327,10 +187,10 @@ function buildStageUrl(stage) {
   return window.RelayRuntime.buildStageUrl(basePath, {
     runId: state.runId,
     clearCount: state.clearCount,
-    history: state.history,
+    history: state.history.slice(-4),
     previousStageId: state.history[state.history.length - 1] || null,
     relayToken: state.stageMessageToken,
-  });
+  }) + (rankedRun ? "&ranked=1" : "");
 }
 
 // 새 iframe으로 바꿔 끼워 게임마다 방문 기록이 쌓이지 않게 한다.
@@ -350,15 +210,20 @@ function handleStageLoadTimeout() {
 
   clearReadyTimer();
   const { title } = state.currentStage;
+  if (rankedRun) {
+    rankedRun = null;
+    rankStatus = "로딩 오류로 랭킹 제외";
+  }
   applyRunEvent({ type: "load-failed", stageId: state.currentStage.id });
+  trackEvent("stage_invalid", { stage_id: state.currentStage.id, technical: true });
   updateRunHeader();
   showResult({
     outcome: "load-failed",
     title: `${title} 게임이 열리지 않습니다`,
-    copy: "이번 도전에서는 이 게임을 빼고 다음 게임으로 넘어갈 수 있습니다. 완주로는 치지 않습니다.",
+    copy: rankedMode ? "건너뛰면 기록을 유지한 채 일반 도전으로 계속합니다. 랭킹에 등록하려면 새로 도전하세요." : "목숨과 기록은 그대로입니다. 이 게임을 건너뛰고 계속할 수 있습니다.",
     buttonLabel: "다음 게임으로",
     buttonAction: "skip-stage",
-    secondaryButtonLabel: "처음부터 다시",
+    secondaryButtonLabel: "새로 도전",
     secondaryButtonAction: "restart",
   });
 }
@@ -385,6 +250,8 @@ function resetRun() {
   clearReadyTimer();
   state.stageMessageToken = "";
   state.status = "idle";
+  state.runId = "";
+  rankedRun = null;
   state.currentStage = null;
   state.history = [];
   state.clearCount = 0;
@@ -393,91 +260,159 @@ function resetRun() {
 
 function goHome() {
   resetRun();
+  best = Math.max(best, window.RelayLocalStore.readBest());
+  displayBest();
   showView("home");
   startRelayBtn.focus({ preventScroll: true });
 }
 
-function startNewRun() {
-  if (!state.courseReady || !state.dailyRoute.length) return;
+async function startNewRun() {
+  if (!state.pool.length || !["idle", "gameover", "incomplete", "load-error"].includes(state.status)) return;
   clearTransitionTimer();
   clearReadyTimer();
   state.stageMessageToken = "";
-  applyRunEvent({ type: "begin-run", runId: makeRunId() });
-  trackEvent("run_start", { challenge_id: state.challengeId });
-  // 휴대폰의 뒤로 가기는 사이트를 떠나지 않고 홈으로 돌아온다.
-  if (!window.history.state?.relay) window.history.pushState({ relay: true }, "");
-  if (state.status === "loading" && state.currentStage) {
-    transitionToPlay(() => loadStage(state.currentStage));
-    return;
+  initialBest = best = Math.max(best, window.RelayLocalStore.readBest());
+  const runId = makeRunId();
+  rankedRun = null;
+  rankStatus = "";
+  if (rankedMode) {
+    state.runId = runId;
+    state.status = "starting";
+    showView("home");
+    startRelayBtn.disabled = true;
+    byId("course-copy").textContent = "오늘의 순서를 확인하고 있습니다…";
+    try {
+      const run = await window.RelayApi.request("/v3/runs", {method:"POST", auth:true});
+      if (state.runId !== runId) return;
+      if (!state.pool.some(stage => stage.id === run.stage)) throw Error();
+      rankedRun = run;
+      byId("course-copy").textContent = rankedCopy;
+    } catch {
+      state.status = "idle";
+      byId("course-copy").textContent = "랭킹 도전을 시작하지 못했습니다. 다시 시도하거나 무작위 도전을 선택하세요.";
+      return;
+    } finally {
+      startRelayBtn.disabled = false;
+    }
   }
-  showTerminalResult();
+  applyRunEvent({ type: "begin-run", runId, previousId: firstStageId, assignedId: rankedRun?.stage });
+  firstStageId = state.currentStage.id;
+  trackEvent("run_start");
+  if (!window.history.state?.relay) window.history.pushState({ relay: true }, "");
+  loadStage(state.currentStage);
 }
 
 function makeRunId() {
   return `run-${Date.now()}-${Math.floor(Math.random() * 1e6)}`;
 }
 
-function handleStageCleared(payload = {}) {
+async function verifyStage(mode, payload) {
+  const current = rankedRun;
+  const stage = state.currentStage.id;
+  runStageTitleEl.textContent = "기록 확인 중…";
+  try {
+    if (!Array.isArray(payload.moves) || payload.moves.length > 6000) throw Error();
+    const result = await window.RelayApi.request("/v3/results", {
+      method: "POST", auth: true,
+      body: { id: current.id, stage, score: current.score, mode, moves: payload.moves },
+    });
+    if (rankedRun !== current) return;
+    if (result.score !== state.clearCount) throw Error();
+    if (mode === "failed") {
+      rankStatus = result.score ? "랭킹 등록 완료 · #" + current.tag : "1개 이상 통과하면 랭킹에 등록됩니다";
+    } else {
+      if (!state.pool.some(item => item.id === result.stage)) throw Error();
+      rankedRun = { ...current, stage: result.stage, score: result.score };
+    }
+  } catch {
+    if (rankedRun !== current) return;
+    rankedRun = null;
+    rankStatus = "검증을 마치지 못해 개인 기록만 남겼습니다";
+  }
+}
+
+async function handleStageCleared(payload = {}) {
+  if (state.status !== "playing") return;
   const stageId = state.currentStage?.id;
   applyRunEvent({
     type: "stage-cleared",
     stageId,
     durationSec: payload.durationSec,
-    stageTitle: payload.stageTitle,
   });
   if (state.status !== "await-advance") {
     return;
   }
+  if (state.clearCount > best) {
+    best = state.clearCount;
+    saved = window.RelayLocalStore.saveBest(best);
+    displayBest();
+  }
   trackEvent("stage_clear", { stage_id: stageId });
+  if (state.clearCount === 5) trackEvent("streak_five");
   clearReadyTimer();
+  const verifying = Boolean(rankedRun);
+  if (verifying) {
+    const runId = state.runId;
+    await verifyStage("cleared",payload);
+    if (state.runId !== runId) return;
+  }
   updateRunHeader();
   runStageTitleEl.textContent = `${state.currentStage.title} 통과`;
   clearTransitionTimer();
-  state.transitionTimer = window.setTimeout(continueCurrentRun, 260);
+  const fallback = verifying && !rankedRun;
+  if (fallback) {
+    runStageTitleEl.textContent = "검증 중단 · 일반 도전으로 계속합니다";
+    rankStatus = "검증 중단 · 개인 기록만 저장";
+  }
+  state.transitionTimer = window.setTimeout(continueCurrentRun, fallback ? 1800 : 260);
 }
 
-function handleStageFailed(payload = {}) {
+async function handleStageFailed(payload = {}) {
+  if (state.status !== "playing") return;
   applyRunEvent({
     type: "stage-failed",
     stageId: state.currentStage?.id,
     durationSec: payload.durationSec,
-    stageTitle: payload.stageTitle || state.currentStage?.title,
   });
   if (state.status !== "gameover") {
     return;
   }
-  trackEvent("stage_fail", { stage_id: state.currentStage?.id });
+  window.RelayLocalStore.recordRun(state.clearCount, state.currentStage.title);
+  trackEvent("stage_fail", { stage_id: state.currentStage?.id, streak: state.clearCount });
   clearTransitionTimer();
   clearReadyTimer();
+  if (rankedRun) {
+    const runId = state.runId;
+    await verifyStage("failed",payload);
+    if (state.runId !== runId) return;
+  }
   mountFrame("");
   showTerminalResult(payload);
 }
 
-function shareChallengeLink() {
-  const challengeId = state.challengeId;
-  if (!challengeId) return;
-  const url = `${window.location.origin}${window.location.pathname}?challenge=${encodeURIComponent(challengeId)}`;
-  const done = (ok) => {
-    relayOverlayStatusEl.textContent = ok
-      ? "코스 링크를 복사했습니다. 이 링크는 기록의 진위 증명이 아닙니다."
-      : url;
-  };
-  if (!navigator.clipboard?.writeText) {
-    done(false);
-    return;
+async function shareChallengeLink() {
+  const score = state.clearCount;
+  const url = new URL("./", location.href);
+  url.searchParams.set("beat", score);
+  const text = score ? "한 목숨으로 " + score + "개 연속 통과! 제 기록을 넘어 보세요." : "목숨은 단 하나. 몇 게임까지 살아남을 수 있나요?";
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: "One Life Relay", text, url: url.href });
+      return;
+    } catch (error) {
+      if (error.name === "AbortError") return;
+    }
   }
-  navigator.clipboard.writeText(url).then(
-    () => done(true),
-    () => done(false),
-  );
+  try {
+    await navigator.clipboard.writeText(text + " " + url.href);
+    relayOverlayStatusEl.textContent = "도전장과 링크를 복사했습니다.";
+  } catch {
+    relayOverlayStatusEl.textContent = text + " " + url.href;
+  }
 }
 
 function performResultAction(action) {
   if (action === "skip-stage") {
-    trackEvent("stage_invalid", {
-      stage_id: state.currentStage?.id,
-      technical: true,
-    });
     continueCurrentRun();
     return;
   }
@@ -490,7 +425,6 @@ function performResultAction(action) {
   }
 
   if (
-    state.status === "complete" ||
     state.status === "gameover" ||
     state.status === "incomplete"
   ) {
@@ -510,6 +444,7 @@ function makeStageMessageToken() {
 
 const stageMessageHandlers = {
   ready(meta = {}) {
+    if (state.status !== "loading") return;
     applyRunEvent({ type: "stage-ready", stageId: meta.id });
     if (state.status !== "playing") {
       return;
@@ -576,22 +511,26 @@ window.addEventListener("popstate", () => {
   else if (window.history.state?.relay) window.history.back();
 });
 
-resultLegsEl.addEventListener("click", (event) => {
+relayOverlayEl.addEventListener("click", (event) => {
   const button = event.target.closest("[data-like]");
   if (!button || button.disabled) return;
   const liked = button.getAttribute("aria-pressed") === "true";
-  button.disabled = true;
-  button.setAttribute("aria-pressed", String(!liked));
+  const id = button.dataset.like;
+  const update = (pressed, pending) => {
+    for (const copy of relayOverlayEl.querySelectorAll("[data-like]")) {
+      if (copy.dataset.like !== id) continue;
+      copy.disabled = pending;
+      copy.setAttribute("aria-pressed", String(pressed));
+    }
+  };
+  update(!liked, true);
   relayOverlayStatusEl.textContent = "";
-  window.LikesClient.castVote(button.dataset.like, 1)
-    .catch(() => {
-      button.setAttribute("aria-pressed", String(liked));
-      relayOverlayStatusEl.textContent =
-        "좋아요를 저장하지 못했습니다. 잠시 후 다시 눌러 주세요.";
-    })
-    .finally(() => {
-      button.disabled = false;
-    });
+  window.LikesClient.castVote(id, 1).then(() => {
+    update(!liked, false);
+  }).catch(() => {
+    update(liked, false);
+    relayOverlayStatusEl.textContent = "좋아요를 저장하지 못했습니다. 잠시 후 다시 눌러 주세요.";
+  });
 });
 
 window.addEventListener("keydown", (event) => {
@@ -620,33 +559,54 @@ function redirectOldLinks() {
   if (window.location.hash === "#leaderboard") window.location.replace("./rank.html");
 }
 
-async function bootDailyChallenge() {
-  const [catalog, rules, eventsData, featured] = await Promise.all(
-    ["catalog", "daily-rules", "events", "featured"].map(
-      window.RelayUI.loadJson,
-    ),
-  );
-  state.rules = rules;
-  prepareDailyRoute(catalog, rules);
-  const stages = COMMUNITY_STAGE_REGISTRY;
-  home.renderCourse(state.dailyRoute, rules);
-  home.renderMaker(state.dailyRoute, stages, rules);
-  home.renderEvent(eventsData, stages);
-  home.renderWall(
-    stages,
-    state.dailyRoute,
-    featured?.stageIds,
-    rules,
-    state.dailyDateKey,
-  );
-  if (state.challengeId !== state.todayChallengeId) {
-    courseCopyEl.textContent = `${state.dailyDateKey.replaceAll("-", ".")} 코스입니다. 한 번 실패하면 처음부터 다시 시작합니다.`;
+const rankedCopy = "같은 순서로 도전합니다. 게임 조작을 서버에서 재현하고 통과 수와 익명 번호를 공개합니다.";
+
+async function bootHome() {
+  home.renderScenes(COMMUNITY_STAGE_REGISTRY);
+  displayBest();
+  if (rankedMode) {
+    byId("rank-label").hidden = byId("normal-run").hidden = false;
+    byId("course-copy").textContent = rankedCopy;
+    startRelayBtn.firstChild.textContent = "랭킹 도전 시작 ";
+  } else if (target !== null) {
+    byId("course-copy").textContent = "친구의 기록 " + target + "개. 한 목숨으로 " + (target + 1) + "개에 도전하세요.";
   }
-  state.courseReady = Boolean(state.dailyRoute.length);
-  startRelayBtn.disabled = !state.courseReady;
+  const [catalog, rules, eventsData, featured] = await Promise.all(
+    ["catalog", "daily-rules", "events", "featured"].map(window.RelayUI.loadJson),
+  );
+  const stages = COMMUNITY_STAGE_REGISTRY;
+  const daily = window.RelayDailyV2;
+  const today = daily.getKstDateKey();
+  state.rules = rules;
+  const entries = catalog?.entries || [];
+  const eligible = new Set(daily.eligiblePool(entries, rules, today).map((entry) => entry.id));
+  state.pool = stages.filter((stage) => eligible.has(stage.id));
+  if (!state.pool.length) {
+    byId("course-copy").textContent = "릴레이 목록을 불러오지 못했습니다. 새로고침해 주세요.";
+    startRelayBtn.hidden = true;
+    byId("reload-relay").hidden = false;
+  } else {
+    startRelayBtn.disabled = false;
+    trackEvent("home_view");
+  }
+  let recommendations = [];
+  if (state.pool.length && rules) {
+    try {
+      const history = daily.historyBefore(entries, today, rules);
+      const course = daily.buildChallenge(entries, today, rules, history);
+      recommendations = course.stages.map((item) => stages.find((stage) => stage.id === item.id)).filter(Boolean);
+    } catch (error) {
+      console.warn("추천 게임을 편성하지 못했습니다.", error);
+    }
+  }
+  byId("today").hidden = !recommendations.length;
+  home.renderCourse(recommendations, rules);
+  home.renderMaker(recommendations, stages, rules);
+  home.renderEvent(eventsData, stages);
+  home.renderWall(stages, recommendations, featured?.stageIds, rules, today);
 }
 
 redirectOldLinks();
 if (window.history.state?.relay) window.history.replaceState(null, "");
 document.body.dataset.view = "home";
-bootDailyChallenge();
+bootHome();

@@ -10,7 +10,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png?v=20260908" />
     <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=20260908" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
-    <link rel="stylesheet" href="../styles.css?v=20261228b" />
+    <link rel="stylesheet" href="../styles.css?v=20261228g" />
   </head>
   <body class="page-play">
     <a class="skip-link" href="#play-frame">게임으로 건너뛰기</a>
@@ -32,9 +32,10 @@
     <script src="../assets/media/index.js?v=20261228"></script>
     <script src="../app/ui/site.js?v=20261228"></script>
     <script src="../app/infrastructure/api-client.js?v=20261228"></script>
-    <script src="../app/infrastructure/local-storage.js?v=20261228"></script>
-    <script src="./relay-api.js?v=20261228"></script>
+    <script src="../app/infrastructure/local-storage.js?v=20261228e"></script>
+    <script src="./relay-api.js?v=20261228f"></script>
     <script src="./likes-client.js?v=20261228"></script>
+    <script src="../app/ui/stats.js?v=20261228g"></script>
     <script src="./ranking-client.js?v=20261228"></script>
     <script>
       (function () {
@@ -96,6 +97,7 @@
               '<a class="icon-button" id="play-back" href="./gallery.html" aria-label="스테이지 목록으로">' + ui.icon("back") + "</a>" +
               '<div class="play-title"><h1 id="stage-title">' + escapeHtml(stage.title) + "</h1>" +
                 "<p>" + (playMode === "practice" ? "연습 · " : "") + escapeHtml(stage.clearCondition) + "</p></div>" +
+              (playMode === "practice" ? '<a class="text-link" href="../index.html">릴레이 도전</a>' : "") +
             "</div>" +
             '<div class="stage-frame" data-fit="' + (stage.supportsPortrait ? "full" : "wide") + '">' +
               '<iframe id="play-frame" sandbox="allow-scripts allow-pointer-lock" title="' + escapeHtml(stage.title) + ' 플레이 화면"></iframe>' +
@@ -128,6 +130,8 @@
             "</section>" +
             "<section>" +
               "<h2>게임 정보</h2>" +
+              '<p role="status" data-stats-status></p>' +
+              '<p data-stage-stats="' + escapeHtml(stage.id) + '"></p>' +
               '<dl class="play-facts">' +
                 "<dt>만든이</dt><dd>" + creatorLink + "</dd>" +
                 "<dt>성공</dt><dd>" + escapeHtml(stage.clearCondition) + "</dd>" +
@@ -152,6 +156,7 @@
               "</details></form>" +
             "</section>" +
           "</div>";
+        window.RelayStats.fill(shellEl);
         // 목록에서 왔으면 보던 자리로 돌아간다.
         document.getElementById("play-back").addEventListener("click", function (event) {
           if (/\/gallery\.html/.test(document.referrer) && window.history.length > 1) {

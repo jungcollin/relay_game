@@ -2,6 +2,9 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const RelayRunState = require("../../app/domain/run-state.js");
 
+// 첫 후보를 뽑아 각 상태 전이를 재현한다.
+test.beforeEach((t) => t.mock.method(Math, "random", () => 0));
+
 const route = [
   { id: "a", title: "A" },
   { id: "b", title: "B" },
@@ -61,7 +64,7 @@ test("old stage ids and ready/fail during the wrong status are ignored", () => {
   assert.equal(ignoredClear.clearCount, 0);
 });
 
-test("load failures never count as all-clear", () => {
+test("모든 게임이 열리지 않으면 점수 없이 중단한다", () => {
   let state = RelayRunState.reduce(RelayRunState.emptyRun(route), { type: "begin-run", runId: "run-1" });
   for (let i = 0; i < route.length; i += 1) {
     assert.equal(state.status, "loading");
@@ -75,27 +78,45 @@ test("load failures never count as all-clear", () => {
   assert.notEqual(state.status, "complete");
 });
 
-test("four clears plus one load failure is incomplete, not all-clear", () => {
-  let state = RelayRunState.reduce(RelayRunState.emptyRun(route), { type: "begin-run", runId: "run-1" });
-  state = playThrough(state, "a");
-  state = playThrough(state, "b");
-  state = playThrough(state, "c");
-  state = playThrough(state, "d");
+test("건너뛴 게임은 다음 바퀴에도 제외하고 직전 게임을 연달아 내지 않는다", () => {
+  let state = RelayRunState.beginRun(RelayRunState.emptyRun(route), "run-1");
+  for (const stage of route.slice(0, 4)) state = playThrough(state, stage.id);
   state = RelayRunState.reduce(state, { type: "load-failed", stageId: "e" });
   state = RelayRunState.reduce(state, { type: "continue" });
   assert.equal(state.clearCount, 4);
-  assert.equal(state.status, "incomplete");
-  assert.equal(state.outcome, "incomplete");
+  for (let i = 0; i < 10; i++) {
+    assert.notEqual(state.currentStage.id, "e");
+    assert.notEqual(state.currentStage.id, state.history.at(-1));
+    state = playThrough(state, state.currentStage.id);
+  }
+  assert.equal(state.clearCount, 14);
 });
 
-test("five clears is all-clear", () => {
-  let state = RelayRunState.reduce(RelayRunState.emptyRun(route), { type: "begin-run", runId: "run-1" });
-  for (const stage of route) {
-    state = playThrough(state, stage.id);
+test("검수된 게임을 중복 없이 모두 통과해도 도전과 기록이 이어진다", () => {
+  const daily = require("../../app/domain/daily-v2.js");
+  const rules = require("../../content/daily-rules.json");
+  const pool = daily.eligiblePool(require("../../content/catalog.json").entries, rules, daily.getKstDateKey());
+  assert.ok(pool.length > 5);
+  let state = RelayRunState.beginRun(RelayRunState.emptyRun(pool), "run-1");
+  const ids = new Set();
+  for (let i = 0; i < pool.length; i++) {
+    ids.add(state.currentStage.id);
+    state = playThrough(state, state.currentStage.id);
   }
-  assert.equal(state.status, "complete");
-  assert.equal(state.outcome, "all-clear");
-  assert.equal(state.clearCount, 5);
+  assert.equal(ids.size, pool.length);
+  assert.equal(state.status, "loading");
+  assert.equal(state.clearCount, pool.length);
+  assert.notEqual(state.currentStage.id, state.history.at(-1));
+  state = playThrough(state, state.currentStage.id);
+  assert.equal(state.clearCount, pool.length + 1);
+  assert.equal(state.history.length, pool.length + 1);
+});
+
+test("바로 재도전하면 첫 게임을 바꾸고 통과 기록을 초기화한다", () => {
+  const state = RelayRunState.beginRun(RelayRunState.emptyRun(route), "run-2", "a");
+  assert.equal(state.currentStage.id, "b");
+  assert.equal(state.clearCount, 0);
+  assert.ok(state.remaining.some((item) => item.id === "a"));
 });
 
 test("isCurrentStageMessage rejects other tokens and stage ids", () => {

@@ -14,7 +14,6 @@ test("keeps gameplay and community action screens ad-free", async () => {
   }
 });
 
-test("keeps seller authorization while ads are paused", async () => {
-  const ads = await readFile("ads.txt", "utf8");
-  assert.match(ads, /google\.com, pub-5530335738226445, DIRECT, f08c47fec0942fa0/);
+test("the game repository does not publish a seller ID", async () => {
+  await assert.rejects(readFile("ads.txt"), { code: "ENOENT" });
 });

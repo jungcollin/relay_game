@@ -76,17 +76,10 @@
       return Boolean(github) && house.length > 0 && !house.includes(github);
     }
 
-    function isDebut(entry, dateKey, rules) {
-      var from = entry && entry.review && entry.review.eligibleFrom;
-      return Boolean(
-        from && from <= dateKey && dateKey < addKstDays(from, rules.cooldownDays),
-      );
-    }
-
     function isEligible(entry, rules, dateKey) {
       var review = entry && entry.review;
       if (!review) return false;
-      if (review.officialEligible !== true) return false;
+      if (review.officialEligible !== true || typeof review.mechanic !== "string" || !review.mechanic.trim()) return false;
       if (dateKey && review.eligibleFrom && dateKey < review.eligibleFrom)
         return false;
       var statuses =
@@ -144,7 +137,9 @@
       if (available.length < config.slotCount) available = pool.slice();
       var ordered = shuffle(available, random);
       var community = ordered.filter((entry) => isCommunityEntry(entry, config));
-      var debuts = community.filter((entry) => isDebut(entry, dateKey, config));
+      var debuts = community
+        .filter((entry) => (entry.review.debutOn || entry.review.eligibleFrom) === dateKey)
+        .sort((a, b) => a.review.debutOrder - b.review.debutOrder);
       var selected = [];
       var mechanics = new Set();
 
@@ -165,9 +160,9 @@
         }
       }
 
-      // 하루 최소 메커닉 수를 지키는 선에서 커뮤니티 게임을 먼저 채운다.
-      var spareRepeats = config.slotCount - config.minMechanicsPerDay;
-      tryPick(debuts, spareRepeats);
+      // 첫 소개 순서를 지키고 남은 자리에서 조작 방식을 최대한 다양하게 채운다.
+      tryPick(debuts, Infinity);
+      var spareRepeats = Math.max(config.slotCount - config.minMechanicsPerDay, selected.length - mechanics.size);
       tryPick(community, spareRepeats);
       tryPick(ordered, 0);
       tryPick(ordered, Infinity);
@@ -180,10 +175,10 @@
             dateKey,
         );
       }
-      if (mechanics.size < config.minMechanicsPerDay) {
+      if (mechanics.size < config.slotCount - spareRepeats) {
         throw new Error(
           "eligible pool cannot provide " +
-            config.minMechanicsPerDay +
+            (config.slotCount - spareRepeats) +
             " mechanics on " +
             dateKey,
         );
@@ -208,7 +203,9 @@
         });
       }
       var route = pickRoute(
-        eligiblePool(catalog, config, key),
+        eligiblePool(catalog, config, key).filter((entry) =>
+          !entry.review.debutOn || entry.review.debutOn <= key,
+        ),
         key,
         config,
         recentIds,
@@ -233,7 +230,9 @@
     }
 
     function simulateRange(catalog, startDateKey, days, rules) {
-      var recentByDay = {};
+      var recentByDay = rules && rules.cycleStart && startDateKey > rules.cycleStart
+        ? historyBefore(catalog, startDateKey, rules)
+        : {};
       var challenges = [];
       for (var i = 0; i < days; i += 1) {
         var dateKey = addKstDays(startDateKey, i);
@@ -248,7 +247,7 @@
     function historyBefore(catalog, dateKey, rules) {
       var config = Object.assign(defaultRules(), rules || {});
       var day = addKstDays(dateKey, -config.cooldownDays);
-      if (config.cycleStart && config.cycleStart < day) day = config.cycleStart;
+      if (config.cycleStart && config.cycleStart <= dateKey) day = config.cycleStart;
       var recentByDay = {};
       for (; day < dateKey; day = addKstDays(day, 1)) {
         recentByDay[day] = buildChallenge(

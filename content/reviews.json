@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "notes": "릴레이 편성 판정이다. officialEligible이 true이고 status가 preliminary-eligible인 게임만 오늘의 릴레이에 들어간다.",
+  "notes": "릴레이 검수 합격 시 officialEligible, status, mechanic을 기록한다. 외부 게임은 approvedAt에 UTC 합격 시각을 넣고 철회한 뒤에도 보존한다.",
   "stages": {
     "orbit-ringer": {
       "status": "preliminary-eligible",

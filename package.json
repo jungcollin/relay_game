@@ -1,7 +1,7 @@
 {
   "name": "relay_game",
   "version": "1.0.0",
-  "description": "One Life Relay — 목숨 하나로 오늘의 다섯 게임을 이어 달리는 웹게임",
+  "description": "One Life Relay — 목숨 하나로 무작위 게임을 이어 달리는 웹게임",
   "scripts": {
     "start": "python3 -m http.server 4173",
     "test": "node --test relay-tools/tests/*.test.js",
