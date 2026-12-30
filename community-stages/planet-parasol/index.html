@@ -67,7 +67,11 @@
         alpha: true,
       });
       renderer.outputEncoding = T.sRGBEncoding;
-      renderer.shadowMap.enabled = true;
+      // 소프트웨어 렌더링에서는 첫 입력까지 한 장만 그리고 HUD 해상도는 유지한다.
+      const gl = renderer.getContext();
+      const info = gl.getExtension("WEBGL_debug_renderer_info");
+      const software = info && /SwiftShader|llvmpipe|softpipe|Software Rasterizer/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL));
+      renderer.shadowMap.enabled = !software;
       renderer.shadowMap.type = T.PCFSoftShadowMap;
       const world = new T.Scene(),
         camera = new T.OrthographicCamera(-200, 200, 350, -350, 1, 3500);
@@ -117,7 +121,7 @@
         }
         return t;
       }
-      world.environment = texture(false);
+      if (!software) world.environment = texture(false);
       const soft = texture(true),
         batches = new Map(),
         shapes = new Map(),
@@ -349,7 +353,7 @@
         leftEdge = 200 - viewW / 2;
         topEdge = 350 - viewH / 2;
         let ratio = Math.min(2, Math.max(1.4, devicePixelRatio), 1600 / Math.max(innerWidth, innerHeight));
-        renderer.setPixelRatio(ratio);
+        renderer.setPixelRatio(software ? Math.min(1, 800 / Math.max(innerWidth, innerHeight)) : ratio);
         renderer.setSize(innerWidth, innerHeight, false);
         Object.assign(camera, { left: -viewW / 2, right: viewW / 2, top: viewH / 2, bottom: -viewH / 2 });
         camera.updateProjectionMatrix();
@@ -614,7 +618,10 @@
         if (e.type === "pointerdown") {
           pointer = e.pointerId;
           canvas.setPointerCapture(pointer);
-          if (!active) last = performance.now();
+          if (!active) {
+            last = performance.now();
+            if (software) requestAnimationFrame(frame);
+          }
           active = true;
         }
         if (pointer !== e.pointerId) return;
@@ -656,11 +663,13 @@
         }
         bits = bits.filter((p) => p.life > 0);
         panel();
-        requestAnimationFrame(frame);
+        if (active || !software) requestAnimationFrame(frame);
       }
       resize();
       window.addEventListener("resize", () => {
-        if (!ended) resize();
+        if (ended) return;
+        resize();
+        if (software && !active) frame(last);
       });
       frame(last);
       RelayStageHost.onStageReady({ id });
