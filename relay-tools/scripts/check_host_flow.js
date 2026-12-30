@@ -191,6 +191,61 @@ async function waitForOutcome(page, outcome) {
   await page.waitForSelector(`#relay-overlay[data-outcome="${outcome}"]:not([hidden])`, { timeout: 8000 });
 }
 
+async function clearAndAdvance(page, frame) {
+  await Promise.all([
+    page.waitForEvent("framedetached", { predicate: detached => detached === frame, timeout: 30000 }),
+    simulateResult(frame, true),
+  ]);
+}
+
+async function checkWebGLRelay(browser, baseUrl) {
+  const order = ["koi-gate", "ox-cart", "barrel-roll", "storm-anchor"];
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await isolateApi(page);
+  await page.goto(baseUrl);
+  await waitForRelayIdle(page);
+  // 순서만 고정한다. 게임의 메시지, 점수 계산과 프레임 교체는 일반 도전 경로를 따른다.
+  await page.evaluate(ids => {
+    const reduce = window.RelayRunState.reduce;
+    window.RelayRunState.reduce = (state, event) => {
+      if (event.type === "begin-run" || event.type === "continue") {
+        event = { ...event, assignedId: ids.shift() };
+      }
+      return reduce(state, event);
+    };
+  }, order);
+  await page.click("#start-relay");
+  for (const [score, id] of order.entries()) {
+    const start = Date.now();
+    console.log(id, "준비 대기");
+    const frame = await waitForStageReady(page);
+    if (stageName(frame) !== id || await page.textContent("#run-clear-count") !== score + "개 통과") {
+      throw Error(`${id}에서 ${score}개 통과를 예상했지만 게임 또는 점수가 다릅니다.`);
+    }
+    const webgl = await frame.evaluate(() => {
+      const canvas = document.querySelector("#game");
+      const gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
+      return JSON.parse(window.render_game_to_text()).webgl && gl && !gl.isContextLost();
+    });
+    if (!webgl) throw Error(id + "에서 WebGL이 활성화되지 않았습니다.");
+    const ready = Date.now();
+    console.log(id, "WebGL 준비", ready - start, "ms", score, "개 통과");
+    if (score < order.length - 1) {
+      await clearAndAdvance(page, frame);
+      console.log(id, "프레임 교체", Date.now() - ready, "ms");
+    } else {
+      await simulateResult(frame, false);
+      await waitForOutcome(page, "failed");
+      if (await page.textContent("#relay-overlay-title") !== score + "개 연속 통과") {
+        throw Error("마지막 게임에서 연속 통과 기록이 달라졌습니다.");
+      }
+    }
+  }
+  if (errors.length) throw Error(errors.join("\n"));
+}
+
 async function checkRankingRecovery(page, outputDir) {
   await startSurvivalRun(page);
   await waitForStageReady(page);
@@ -600,15 +655,22 @@ async function main() {
 
   fs.mkdirSync(outputDir, { recursive: true });
 
-  // CI의 호스트 흐름은 게임 내장 2D 모드로 검사한다. 개별 게임의 WebGL 검사는 check_stage.js가 맡는다.
+  // CI에서는 일반 화면 검사와 WebGL 연속 전환 검사를 별도 프로세스로 실행한다.
+  const flat = process.env.CI === "true" && !args.webgl;
   const graphics = process.platform === "darwin" && process.env.CHROME_PATH
     ? ["--enable-gpu", "--use-angle=metal"]
     : ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"];
   const browser = await chromium.launch({
     headless: true,
     executablePath: process.env.CHROME_PATH || undefined,
-    args: ["--mute-audio", ...(process.env.CI === "true" ? ["--disable-webgl"] : graphics)],
+    args: ["--mute-audio", ...(flat ? ["--disable-webgl"] : graphics)],
   });
+  if (args.webgl) {
+    try {
+      await checkWebGLRelay(browser, baseUrl);
+    } finally { await browser.close(); }
+    return;
+  }
   if (args["rank-traces"]) {
     try {
       await checkLocalRanking(browser,baseUrl,args["rank-traces"],outputDir);
@@ -660,11 +722,7 @@ async function main() {
         await waitForOutcome(page, "failed");
         break;
       }
-      // 소프트웨어 렌더링에서도 다음 화면 갱신을 기다리지 않고 이전 게임의 교체를 확인한다.
-      await Promise.all([
-        page.waitForEvent("framedetached", { predicate: detached => detached === frame, timeout: 30000 }),
-        simulateResult(frame, true),
-      ]);
+      await clearAndAdvance(page, frame);
     }
 
     const streakCount = await page.locator("#run-clear-count").textContent();
