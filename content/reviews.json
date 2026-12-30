@@ -792,6 +792,166 @@
       "practiceEligible": true,
       "mechanic": "3d-sail-angle",
       "input": "keyboard-touch"
+    },
+    "berry-coil": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-snake-routing",
+      "input": "pointer-touch",
+      "eligibleFrom": "2027-01-01"
+    },
+    "bloom-wave": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-flower-chain",
+      "input": "pointer-touch",
+      "eligibleFrom": "2027-01-01"
+    },
+    "boo-lasso": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-loop-capture",
+      "input": "pointer-touch",
+      "eligibleFrom": "2027-01-01"
+    },
+    "ceiling-express": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-gravity-switch",
+      "input": "pointer-touch",
+      "eligibleFrom": "2027-01-01"
+    },
+    "chalk-rebound": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-draw-rebound",
+      "input": "pointer-touch",
+      "eligibleFrom": "2027-01-01"
+    },
+    "dice-promenade": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-dice-rolling",
+      "input": "pointer-touch",
+      "eligibleFrom": "2027-01-01"
+    },
+    "fox-undercover": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-cup-tracking",
+      "input": "pointer-touch",
+      "eligibleFrom": "2027-01-01"
+    },
+    "hotel-hush": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-lights-out",
+      "input": "pointer-touch",
+      "eligibleFrom": "2027-01-01"
+    },
+    "island-dye": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-flood-fill",
+      "input": "pointer-touch",
+      "eligibleFrom": "2027-01-01"
+    },
+    "jelly-storm": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-spike-dodge",
+      "input": "pointer-touch",
+      "eligibleFrom": "2027-01-01"
+    },
+    "kite-knots": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-line-untangling",
+      "input": "pointer-touch",
+      "eligibleFrom": "2027-01-01"
+    },
+    "melon-halves": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-fruit-bisection",
+      "input": "pointer-touch",
+      "eligibleFrom": "2027-01-01"
+    },
+    "midnight-pairs": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-memory-pairs",
+      "input": "pointer-touch",
+      "eligibleFrom": "2027-01-01"
+    },
+    "penguin-rollcall": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-odd-one-out",
+      "input": "pointer-touch",
+      "eligibleFrom": "2027-01-01"
+    },
+    "planet-parasol": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-orbital-defense",
+      "input": "pointer-touch",
+      "eligibleFrom": "2027-01-01"
+    },
+    "radish-watch": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-mole-tapping",
+      "input": "pointer-touch",
+      "eligibleFrom": "2027-01-01"
+    },
+    "raven-gambit": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-card-planning",
+      "input": "pointer-touch",
+      "eligibleFrom": "2027-01-01"
+    },
+    "snack-mosaic": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-shape-packing",
+      "input": "pointer-touch",
+      "eligibleFrom": "2027-01-01"
+    },
+    "syrup-stack": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-prefix-reversal",
+      "input": "pointer-touch",
+      "eligibleFrom": "2027-01-01"
+    },
+    "velvet-heist": {
+      "status": "preliminary-eligible",
+      "officialEligible": true,
+      "practiceEligible": true,
+      "mechanic": "3d-turn-based-stealth",
+      "input": "pointer-touch",
+      "eligibleFrom": "2027-01-01"
     }
   }
 }

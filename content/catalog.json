@@ -292,6 +292,32 @@
       }
     },
     {
+      "id": "berry-coil",
+      "title": "산딸기 뱀",
+      "description": "가장자리를 넘어 지름길을 찾으세요. 표시된 칸 수 안에 열매를 먹으면 뱀이 금빛으로 물들어요.",
+      "genre": "방향 전환",
+      "clearCondition": "자기 몸을 피해 산딸기 8개 먹기",
+      "failCondition": "몸에 부딪히거나 시간 초과",
+      "controls": "가려는 방향으로 쓸거나 해당 방향 탭",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 48,
+      "thumbnail": "./berry-coil/thumbnail.png",
+      "path": "./berry-coil/index.html",
+      "publishedAt": null,
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-snake-routing",
+        "input": "pointer-touch",
+        "eligibleFrom": "2027-01-01"
+      }
+    },
+    {
       "id": "blast-charge",
       "title": "용광로 장입",
       "description": "장입차로 재료를 조합하고 송풍량을 조절해 선철을 네 차례 뽑으세요.",
@@ -309,6 +335,32 @@
       "path": "./blast-charge/index.html",
       "publishedAt": "2026-09-12T11:37:45+09:00",
       "review": null
+    },
+    {
+      "id": "bloom-wave",
+      "title": "꽃의 파동",
+      "description": "줄기를 따라 세 칸 안에 모든 꽃을 피우세요. 두 번째 정원부터는 첫 한 칸만 미리 볼 수 있어요.",
+      "genre": "연쇄 퍼즐",
+      "clearCondition": "세 정원의 꽃을 한 번씩에 모두 피우기",
+      "failCondition": "남은 봉오리가 있거나 시간 초과",
+      "controls": "누른 채 옮겨 보기 · 떼면 개화",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 38,
+      "thumbnail": "./bloom-wave/thumbnail.png",
+      "path": "./bloom-wave/index.html",
+      "publishedAt": null,
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-flower-chain",
+        "input": "pointer-touch",
+        "eligibleFrom": "2027-01-01"
+      }
     },
     {
       "id": "boiler-band",
@@ -333,6 +385,32 @@
         "practiceEligible": true,
         "mechanic": "3d-pressure-valves",
         "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "boo-lasso",
+      "title": "유령 올가미",
+      "description": "촛불을 피해 회전하는 유령들을 한꺼번에 감싸세요. 올가미를 그리는 동안 움직임이 느려집니다.",
+      "genre": "그리기 액션",
+      "clearCondition": "다섯 번 안에 유령 8마리 봉인",
+      "failCondition": "올가미 소진, 촛불을 가두거나 시간 초과",
+      "controls": "촛불을 피해 유령끼리 감싼 뒤 놓기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 32,
+      "thumbnail": "./boo-lasso/thumbnail.png",
+      "path": "./boo-lasso/index.html",
+      "publishedAt": null,
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-loop-capture",
+        "input": "pointer-touch",
+        "eligibleFrom": "2027-01-01"
       }
     },
     {
@@ -494,6 +572,32 @@
       "review": null
     },
     {
+      "id": "ceiling-express",
+      "title": "거꾸로 특급",
+      "description": "천장과 바닥을 번갈아 달리는 배달 로봇입니다. 가시 구간보다 한발 앞서 중력을 바꾸세요.",
+      "genre": "중력 러너",
+      "clearCondition": "가시 구간 14개 돌파",
+      "failCondition": "가시에 닿거나 시간 초과",
+      "controls": "화면을 누를 때마다 위아래 뒤집기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 26,
+      "thumbnail": "./ceiling-express/thumbnail.png",
+      "path": "./ceiling-express/index.html",
+      "publishedAt": null,
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-gravity-switch",
+        "input": "pointer-touch",
+        "eligibleFrom": "2027-01-01"
+      }
+    },
+    {
       "id": "celadon-crack",
       "title": "청자 빙렬",
       "description": "가마의 열기와 바람을 맞춰 매병과 주병에 잔잔한 얼음무늬를 빚으세요.",
@@ -530,6 +634,32 @@
       "path": "./centrifuge-balance/index.html",
       "publishedAt": "2026-09-12T11:37:45+09:00",
       "review": null
+    },
+    {
+      "id": "chalk-rebound",
+      "title": "분필 농구",
+      "description": "분필로 튕김판을 그려 공을 넣으세요. 두 번째 슛부터 움직이는 골대의 도착 위치를 점선 타원으로 보여 줘요.",
+      "genre": "반사 슛",
+      "clearCondition": "세 골대에 한 번씩 골 넣기",
+      "failCondition": "골대를 놓치거나 시간 초과",
+      "controls": "예상 궤적을 골대에 맞추고 놓기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 43,
+      "thumbnail": "./chalk-rebound/thumbnail.png",
+      "path": "./chalk-rebound/index.html",
+      "publishedAt": null,
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-draw-rebound",
+        "input": "pointer-touch",
+        "eligibleFrom": "2027-01-01"
+      }
     },
     {
       "id": "chimney-brush",
@@ -1021,6 +1151,32 @@
       "path": "./desert-qanat/index.html",
       "publishedAt": "2026-09-12T11:37:45+09:00",
       "review": null
+    },
+    {
+      "id": "dice-promenade",
+      "title": "주사위 산책",
+      "description": "수정 사이로 주사위를 굴려 윗면을 깃발 숫자에 맞추세요. 첫 깃발에 도착하면 돌아가는 길이 바뀌어요.",
+      "genre": "입체 추론",
+      "clearCondition": "윗면을 맞춰 깃발 두 곳에 도착",
+      "failCondition": "이동 횟수 소진 또는 시간 초과",
+      "controls": "이웃 칸 탭 · 작은 숫자는 굴린 뒤의 눈",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 60,
+      "thumbnail": "./dice-promenade/thumbnail.png",
+      "path": "./dice-promenade/index.html",
+      "publishedAt": null,
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-dice-rolling",
+        "input": "pointer-touch",
+        "eligibleFrom": "2027-01-01"
+      }
     },
     {
       "id": "diving-bell",
@@ -1526,6 +1682,32 @@
       }
     },
     {
+      "id": "fox-undercover",
+      "title": "여우의 찻잔",
+      "description": "여우가 숨은 잔을 따라가세요. 섞는 동안 꾹 누르면 매 판 1.2초까지 움직임을 늦출 수 있어요.",
+      "genre": "동체 시력",
+      "clearCondition": "세 판 연속 여우 찾기",
+      "failCondition": "빈 찻잔 선택 또는 시간 초과",
+      "controls": "섞기가 끝나면 잔이나 아래 번호를 탭",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 35,
+      "thumbnail": "./fox-undercover/thumbnail.png",
+      "path": "./fox-undercover/index.html",
+      "publishedAt": null,
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-cup-tracking",
+        "input": "pointer-touch",
+        "eligibleFrom": "2027-01-01"
+      }
+    },
+    {
       "id": "frost-pane",
       "title": "성에 창",
       "description": "나무 창틀에 서린 얼음을 걷어 내고 산골 마을의 불빛을 찾으세요. 손이 빠르면 섬세한 유리에 금이 갑니다.",
@@ -1884,6 +2066,32 @@
       "review": null
     },
     {
+      "id": "hotel-hush",
+      "title": "별밤 소등",
+      "description": "창문을 누르면 그 방과 상하좌우의 불이 바뀝니다. 한 번 더 눌러 되돌릴 수 있어요.",
+      "genre": "논리 퍼즐",
+      "clearCondition": "호텔 두 곳의 불을 모두 끄기",
+      "failCondition": "시간 초과",
+      "controls": "창문 탭 · 자신과 상하좌우가 반전",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 55,
+      "thumbnail": "./hotel-hush/thumbnail.png",
+      "path": "./hotel-hush/index.html",
+      "publishedAt": null,
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-lights-out",
+        "input": "pointer-touch",
+        "eligibleFrom": "2027-01-01"
+      }
+    },
+    {
       "id": "hourglass-climb",
       "title": "모래시계 등반",
       "description": "거대한 모래시계 안에서 움직이는 유리 발판을 밟고 위층까지 오르세요. 좁아지는 허리와 세 번의 모래 쇄도가 기다립니다.",
@@ -2167,6 +2375,32 @@
       }
     },
     {
+      "id": "island-dye",
+      "title": "물드는 군도",
+      "description": "왼쪽 위 등대에서 시작해 문양이 같은 이웃 섬을 연결하세요. 흰 돛 한 곳에 닿으면 다른 돛까지 이어집니다.",
+      "genre": "영역 확장",
+      "clearCondition": "8수 안에 섬 36개 연결",
+      "failCondition": "8수를 모두 쓰고 섬이 남거나 시간 초과",
+      "controls": "아래 문양을 눌러 미리 보고 놓으면 연결",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 55,
+      "thumbnail": "./island-dye/thumbnail.png",
+      "path": "./island-dye/index.html",
+      "publishedAt": null,
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-flood-fill",
+        "input": "pointer-touch",
+        "eligibleFrom": "2027-01-01"
+      }
+    },
+    {
       "id": "javelin-plant",
       "title": "창던지기",
       "description": "도움닫기 속도를 블록 다리에 싣고 바람에 맞춰 창의 투척각을 조절하세요.",
@@ -2184,6 +2418,32 @@
       "path": "./javelin-plant/index.html",
       "publishedAt": "2026-09-12T11:37:45+09:00",
       "review": null
+    },
+    {
+      "id": "jelly-storm",
+      "title": "해파리 폭우",
+      "description": "네온빛 해구를 가로지르는 아기 해파리입니다. 분홍 가시의 예고선을 보고 틈으로 빠져나가세요.",
+      "genre": "탄막 생존",
+      "clearCondition": "18초 동안 분홍 가시 피하기",
+      "failCondition": "흰 핵이 가시에 닿으면 실패",
+      "controls": "끌어서 이동 · 민트색 화살표가 빈틈",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 18,
+      "thumbnail": "./jelly-storm/thumbnail.png",
+      "path": "./jelly-storm/index.html",
+      "publishedAt": null,
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-spike-dodge",
+        "input": "pointer-touch",
+        "eligibleFrom": "2027-01-01"
+      }
     },
     {
       "id": "keirin-draft",
@@ -2309,6 +2569,32 @@
         "practiceEligible": true,
         "mechanic": "3d-kiln-balance",
         "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "kite-knots",
+      "title": "얽힌 연줄",
+      "description": "바닷바람에 엉켜 버린 연을 옮겨 모든 줄을 풀어 주세요.",
+      "genre": "매듭 퍼즐",
+      "clearCondition": "두 묶음의 연줄 모두 풀기",
+      "failCondition": "시간 초과",
+      "controls": "연을 끌어서 빨간 줄을 모두 초록색으로",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 55,
+      "thumbnail": "./kite-knots/thumbnail.png",
+      "path": "./kite-knots/index.html",
+      "publishedAt": null,
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-line-untangling",
+        "input": "pointer-touch",
+        "eligibleFrom": "2027-01-01"
       }
     },
     {
@@ -2651,6 +2937,32 @@
       "review": null
     },
     {
+      "id": "melon-halves",
+      "title": "반반 수박",
+      "description": "씨를 피해 세 통을 공평하게 나누세요. 마지막 수박의 안팎 씨앗은 서로 반대 방향으로 돕니다.",
+      "genre": "정밀 슬래시",
+      "clearCondition": "씨를 피해 42~58%로 세 번 나누기",
+      "failCondition": "씨를 자르거나 비율 초과 또는 시간 초과",
+      "controls": "수박 밖에서 반대편까지 한 번에 긋기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 32,
+      "thumbnail": "./melon-halves/thumbnail.png",
+      "path": "./melon-halves/index.html",
+      "publishedAt": null,
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-fruit-bisection",
+        "input": "pointer-touch",
+        "eligibleFrom": "2027-01-01"
+      }
+    },
+    {
       "id": "meteor-anvil",
       "title": "운석 모루",
       "description": "낙하지점을 따라 움직이며 운석을 받아 금빛으로 식을 때 쳐내세요.",
@@ -2673,6 +2985,32 @@
         "practiceEligible": true,
         "mechanic": "3d-catch-and-forge",
         "input": "keyboard-touch"
+      }
+    },
+    {
+      "id": "midnight-pairs",
+      "title": "야옹 사진관",
+      "description": "사진이 뒤집히기 전에 고양이 위치를 기억하세요. 두 쌍을 연속으로 맞히면 남은 사진이 잠깐 보입니다.",
+      "genre": "위치 기억",
+      "clearCondition": "고양이 여섯 쌍 찾기",
+      "failCondition": "시간 초과",
+      "controls": "사진 두 장을 탭해 짝 맞추기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 36,
+      "thumbnail": "./midnight-pairs/thumbnail.png",
+      "path": "./midnight-pairs/index.html",
+      "publishedAt": null,
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-memory-pairs",
+        "input": "pointer-touch",
+        "eligibleFrom": "2027-01-01"
       }
     },
     {
@@ -3304,6 +3642,32 @@
       }
     },
     {
+      "id": "penguin-rollcall",
+      "title": "펭귄 출석부",
+      "description": "빙산 위 펭귄 한 마리만 어딘가 다릅니다. 목도리부터 표정까지 살펴보세요.",
+      "genre": "관찰력",
+      "clearCondition": "다섯 무리에서 다른 펭귄 찾기",
+      "failCondition": "같은 모습의 펭귄을 짚거나 시간 초과",
+      "controls": "혼자만 다른 펭귄을 탭",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 34,
+      "thumbnail": "./penguin-rollcall/thumbnail.png",
+      "path": "./penguin-rollcall/index.html",
+      "publishedAt": null,
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-odd-one-out",
+        "input": "pointer-touch",
+        "eligibleFrom": "2027-01-01"
+      }
+    },
+    {
       "id": "pigeon-loft",
       "title": "전서구",
       "description": "지붕 위로 전서구를 유인하고 매가 달려들기 전에 나무 문을 열어 주세요.",
@@ -3378,6 +3742,32 @@
       "path": "./ping-pong/index.html",
       "publishedAt": "2026-09-10T13:34:26+09:00",
       "review": null
+    },
+    {
+      "id": "planet-parasol",
+      "title": "행성 우산",
+      "description": "작은 행성을 향해 떨어지는 운석을 곡선 방패로 튕겨 내세요.",
+      "genre": "궤도 방어",
+      "clearCondition": "운석 12개 모두 막기",
+      "failCondition": "운석 충돌 또는 시간 초과",
+      "controls": "운석이 오는 쪽을 탭하거나 끌기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 24,
+      "thumbnail": "./planet-parasol/thumbnail.png",
+      "path": "./planet-parasol/index.html",
+      "publishedAt": null,
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-orbital-defense",
+        "input": "pointer-touch",
+        "eligibleFrom": "2027-01-01"
+      }
     },
     {
       "id": "polar-crane",
@@ -3644,6 +4034,32 @@
       "review": null
     },
     {
+      "id": "radish-watch",
+      "title": "무밭 파수꾼",
+      "description": "갈색 두더지를 쫓고 하얀 무를 지키세요. 노란 헬멧을 쓴 두더지는 두 번 두드려야 해요.",
+      "genre": "순간 반응",
+      "clearCondition": "두더지 12마리 모두 쫓기",
+      "failCondition": "무를 치거나 두더지를 놓친 경우 또는 시간 초과",
+      "controls": "두더지는 한 번 · 노란 헬멧은 두 번 탭",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 24,
+      "thumbnail": "./radish-watch/thumbnail.png",
+      "path": "./radish-watch/index.html",
+      "publishedAt": null,
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-mole-tapping",
+        "input": "pointer-touch",
+        "eligibleFrom": "2027-01-01"
+      }
+    },
+    {
       "id": "rain-cistern",
       "title": "빗물 수조",
       "description": "비구름 아래 지붕을 하나씩 기울여 물줄기를 깔때기로 보내세요. 모인 물을 흘려보내는 홈통의 속도에는 한계가 있습니다.",
@@ -3686,6 +4102,32 @@
       "path": "./rammed-earth/index.html",
       "publishedAt": "2026-09-12T11:37:45+09:00",
       "review": null
+    },
+    {
+      "id": "raven-gambit",
+      "title": "까마귀의 패",
+      "description": "앞으로 나올 패를 보고 내 카드를 아껴 쓰세요. 두 숫자의 차이가 정확히 1이면 이겨요.",
+      "genre": "카드 전략",
+      "clearCondition": "카드 일곱 장으로 여섯 번 승리",
+      "failCondition": "2패 또는 시간 초과",
+      "controls": "상대보다 1 크거나 1 작은 카드를 탭",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 38,
+      "thumbnail": "./raven-gambit/thumbnail.png",
+      "path": "./raven-gambit/index.html",
+      "publishedAt": null,
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-card-planning",
+        "input": "pointer-touch",
+        "eligibleFrom": "2027-01-01"
+      }
     },
     {
       "id": "raven-mail",
@@ -4292,6 +4734,32 @@
       "review": null
     },
     {
+      "id": "snack-mosaic",
+      "title": "소풍 도시락",
+      "description": "모양이 달라지는 반찬 네 묶음으로 도시락을 채우세요. 두 도시락을 여덟 번 만에 완성할 수 있을까요?",
+      "genre": "공간 퍼즐",
+      "clearCondition": "두 도시락의 빈칸 모두 채우기",
+      "failCondition": "시간 초과",
+      "controls": "끌어서 담기 · 아래로 빼면 제자리",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 55,
+      "thumbnail": "./snack-mosaic/thumbnail.png",
+      "path": "./snack-mosaic/index.html",
+      "publishedAt": null,
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-shape-packing",
+        "input": "pointer-touch",
+        "eligibleFrom": "2027-01-01"
+      }
+    },
+    {
       "id": "solar-tack",
       "title": "태양돛",
       "description": "빛의 압력으로 가속하고 태양풍 속에서는 돛을 세워 위성 잔해를 지나세요.",
@@ -4667,6 +5135,32 @@
       "path": "./suspension-sag/index.html",
       "publishedAt": "2026-09-12T11:37:45+09:00",
       "review": null
+    },
+    {
+      "id": "syrup-stack",
+      "title": "팬케이크 뒤집기",
+      "description": "위로 갈수록 작아지도록 팬케이크를 정리하세요. 누른 채 뒤집을 범위를 고르고 옆으로 빼면 취소할 수 있어요.",
+      "genre": "순서 퍼즐",
+      "clearCondition": "10번 안에 큰 것부터 아래로 쌓기",
+      "failCondition": "10번 안에 정렬하지 못하거나 시간 초과",
+      "controls": "누른 층과 그 위의 팬케이크를 함께 뒤집기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 50,
+      "thumbnail": "./syrup-stack/thumbnail.png",
+      "path": "./syrup-stack/index.html",
+      "publishedAt": null,
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-prefix-reversal",
+        "input": "pointer-touch",
+        "eligibleFrom": "2027-01-01"
+      }
     },
     {
       "id": "tailwind-guide",
@@ -5142,6 +5636,32 @@
       "review": null
     },
     {
+      "id": "velvet-heist",
+      "title": "자정의 미술관",
+      "description": "경비등을 피해 보석 세 개를 챙기고 오른쪽 위 문으로 탈출하세요. 칸을 누르고 있으면 다음 턴의 위험 구역도 보입니다.",
+      "genre": "턴제 잠입",
+      "clearCondition": "보석 3개를 모아 오른쪽 위 문으로 탈출",
+      "failCondition": "다음 경비등에 발각 또는 시간 초과",
+      "controls": "이웃 칸으로 이동 · 제자리 탭은 대기",
+      "creator": {
+        "name": "collin",
+        "avatar": null,
+        "github": "jungcollin"
+      },
+      "estimatedSeconds": 55,
+      "thumbnail": "./velvet-heist/thumbnail.png",
+      "path": "./velvet-heist/index.html",
+      "publishedAt": null,
+      "review": {
+        "status": "preliminary-eligible",
+        "officialEligible": true,
+        "practiceEligible": true,
+        "mechanic": "3d-turn-based-stealth",
+        "input": "pointer-touch",
+        "eligibleFrom": "2027-01-01"
+      }
+    },
+    {
       "id": "vine-switch",
       "title": "덩굴 전환",
       "description": "활강 도르래로 열대우림의 덩굴 사이를 달리세요. 갈림길마다 끊기기 전에 새 덩굴을 잡고 반대편까지 건넙니다.",
@@ -5374,5 +5894,5 @@
       "review": null
     }
   ],
-  "hash": "b12a95ac8ac581f6317d4864ae659127c24457a1411d4249d4a54c117ac762c9"
+  "hash": "e0a2eb79577b865cf167f9d4de07c794b0c55e8e892aef6f327cc7b8edb3f29e"
 }
