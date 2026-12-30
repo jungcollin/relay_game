@@ -11,7 +11,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png?v=20260908" />
     <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=20260908" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
-    <link rel="stylesheet" href="../styles.css?v=20261228b" />
+    <link rel="stylesheet" href="../styles.css?v=20261231" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
@@ -31,15 +31,15 @@
           <span class="sr-only">검색</span>
           <input id="gallery-search" type="search" placeholder="이름, 조건, 만든이…" autocomplete="off" />
         </label>
-        <label class="sort">
-          <span class="sr-only">정렬</span>
-          <select id="gallery-sort">
-            <option value="pick">추천순</option>
-            <option value="popular">인기순</option>
-            <option value="newest">최신순</option>
-            <option value="name">이름순</option>
-          </select>
-        </label>
+        <details class="sort" id="gallery-sort">
+          <summary><span class="sr-only">정렬 </span><span id="sort-label">추천순</span></summary>
+          <div role="group" aria-label="정렬 기준">
+            <button type="button" value="pick">추천순</button>
+            <button type="button" value="popular">인기순</button>
+            <button type="button" value="newest">최신순</button>
+            <button type="button" value="name">이름순</button>
+          </div>
+        </details>
       </div>
       <div id="gallery-groups" class="chips" role="group" aria-label="분류"></div>
       <p id="gallery-feedback" class="list-feedback" aria-live="polite"></p>
@@ -52,7 +52,7 @@
       <nav aria-label="사이트">
         <a href="../about.html">서비스 소개</a>
         <a href="../community-stages/creators.html">만든이</a>
-        <a href="https://jungcollin.github.io/collin-portfolio" target="_blank" rel="noopener noreferrer">포트폴리오</a>
+        <a href="https://collinworks.dev/" target="_blank" rel="noopener noreferrer">Collinworks</a>
         <a href="https://buymeacoffee.com/collinworks" target="_blank" rel="noopener noreferrer">후원</a>
         <a href="../privacy.html">개인정보처리방침</a>
         <a href="../terms.html">이용약관</a>
@@ -69,6 +69,6 @@
     <script src="../app/infrastructure/api-client.js?v=20261228"></script>
     <script src="./relay-api.js?v=20261228f"></script>
     <script src="./likes-client.js?v=20261228"></script>
-    <script src="./gallery.js?v=20261228"></script>
+    <script src="./gallery.js?v=20261231"></script>
   </body>
 </html>

@@ -12,6 +12,8 @@
   var emptyEl = $("gallery-empty");
   var searchEl = $("gallery-search");
   var sortEl = $("gallery-sort");
+  var sortToggle = sortEl.querySelector("summary");
+  var sortOptions = Array.from(sortEl.querySelectorAll("button"));
   var feedbackEl = $("gallery-feedback");
 
   var PAGE_SIZE = 60;
@@ -34,7 +36,7 @@
   var scores = {};
   var featuredIds = [];
 
-  if (!["pick", "popular", "newest", "name"].includes(state.sort)) state.sort = "pick";
+  if (!sortOptions.some(function (option) { return option.value === state.sort; })) state.sort = "pick";
 
   function guestIds() {
     return entries.filter(function (entry) { return ui.bylineHtml(entry, rules); }).map(function (entry) { return entry.id; });
@@ -119,16 +121,45 @@
   }
 
   searchEl.value = state.q;
-  sortEl.value = state.sort;
   searchEl.addEventListener("input", function () {
     state.q = searchEl.value;
     state.limit = PAGE_SIZE;
     update();
   });
-  sortEl.addEventListener("change", function () {
-    state.sort = sortEl.value;
-    localStorage.setItem(SORT_KEY, state.sort);
-    update();
+  function showSort() {
+    sortOptions.forEach(function (option) {
+      option.setAttribute("aria-pressed", String(option.value === state.sort));
+      if (option.value === state.sort) $("sort-label").textContent = option.textContent;
+    });
+  }
+  function closeSort() {
+    sortEl.open = false;
+    sortToggle.focus({ preventScroll: true });
+  }
+  showSort();
+  sortOptions.forEach(function (option) {
+    option.addEventListener("click", function () {
+      closeSort();
+      state.sort = option.value;
+      showSort();
+      localStorage.setItem(SORT_KEY, state.sort);
+      update();
+    });
+  });
+  sortEl.addEventListener("keydown", function (key) {
+    if (key.key === "Escape" && sortEl.open) return closeSort();
+    if (key.key !== "ArrowDown" && key.key !== "ArrowUp") return;
+    key.preventDefault();
+    sortEl.open = true;
+    var index = sortOptions.indexOf(key.target);
+    var step = key.key === "ArrowDown" ? 1 : -1;
+    if (index < 0) sortEl.querySelector('[aria-pressed="true"]').focus();
+    else sortOptions[(index + step + sortOptions.length) % sortOptions.length].focus();
+  });
+  ["pointerdown", "focusin"].forEach(function (type) {
+    document.addEventListener(type, function (event) {
+      if (sortEl.open && !sortEl.contains(event.target)) sortEl.open = false;
+    });
   });
   groupsEl.addEventListener("click", function (clicked) {
     var button = clicked.target.closest("[data-chip]");
