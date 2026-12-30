@@ -7,6 +7,7 @@
     "test": "node --test relay-tools/tests/*.test.js",
     "sync": "node relay-tools/scripts/sync_registry.js && node relay-tools/scripts/build_catalog.js",
     "build": "node relay-tools/scripts/build_pages_site.js --out _site",
+    "check:pr": "node relay-tools/scripts/check_preflight.js",
     "check:site": "node relay-tools/scripts/check_host_flow.js --base-url http://127.0.0.1:4173 --mobile"
   },
   "keywords": [

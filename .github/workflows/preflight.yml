@@ -1,0 +1,21 @@
+name: Relay preflight
+
+on:
+  push:
+    branches: ["preflight/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preflight-${{ github.ref }}
+  cancel-in-progress: true
+
+# PR 필수 검사와 이름이 겹치지 않도록 호출 작업 이름을 붙인다.
+jobs:
+  verify:
+    uses: ./.github/workflows/verify.yml
+  policy:
+    uses: ./.github/workflows/submission-policy.yml
+  review:
+    uses: ./.github/workflows/relay-pr-review.yml
