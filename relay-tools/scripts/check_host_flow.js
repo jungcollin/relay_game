@@ -191,16 +191,20 @@ async function waitForOutcome(page, outcome) {
   await page.waitForSelector(`#relay-overlay[data-outcome="${outcome}"]:not([hidden])`, { timeout: 8000 });
 }
 
-async function clearAndAdvance(page, frame) {
+async function finishWebGLStage(page, frame, passed) {
+  // CI의 SwiftShader에서는 결과를 그린 뒤 iframe이 사라지기까지 30초를 넘길 수 있다.
   await Promise.all([
-    page.waitForEvent("framedetached", { predicate: detached => detached === frame, timeout: 30000 }),
-    simulateResult(frame, true),
+    page.waitForEvent("framedetached", { predicate: detached => detached === frame, timeout: 120000 }),
+    simulateResult(frame, passed),
   ]);
 }
 
 async function checkWebGLRelay(browser, baseUrl) {
   const order = ["koi-gate", "ox-cart", "barrel-roll", "storm-anchor"];
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const page = await browser.newPage({
+    viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true,
+    deviceScaleFactor: process.env.CI === "true" ? 0.5 : 1,
+  });
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   await isolateApi(page);
@@ -232,11 +236,10 @@ async function checkWebGLRelay(browser, baseUrl) {
     if (!webgl) throw Error(id + "에서 WebGL이 활성화되지 않았습니다.");
     const ready = Date.now();
     console.log(id, "WebGL 준비", ready - start, "ms", score, "개 통과");
-    if (score < order.length - 1) {
-      await clearAndAdvance(page, frame);
-      console.log(id, "프레임 교체", Date.now() - ready, "ms");
-    } else {
-      await simulateResult(frame, false);
+    const passed = score < order.length - 1;
+    await finishWebGLStage(page, frame, passed);
+    console.log(id, "프레임 교체", Date.now() - ready, "ms");
+    if (!passed) {
       await waitForOutcome(page, "failed");
       if (await page.textContent("#relay-overlay-title") !== score + "개 연속 통과") {
         throw Error("마지막 게임에서 연속 통과 기록이 달라졌습니다.");
