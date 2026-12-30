@@ -1,6 +1,7 @@
 name: Relay submission policy
 # GitHub는 공개 저장소의 pull_request_target을 기본으로 막는다. 쓰기 권한과 비밀값이 없는 pull_request로 검사한다.
 on:
+  workflow_call:
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review]
@@ -15,14 +16,17 @@ jobs:
       # 검사 코드는 PR이 아니라 main의 것을 쓴다. PR의 파일은 읽기만 하고 실행하지 않는다.
       - uses: actions/checkout@v5
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          ref: ${{ github.event.pull_request.base.sha || 'main' }}
           persist-credentials: false
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check that the preflight branch includes main
+        if: github.event_name == 'push'
+        run: git merge-base --is-ancestor HEAD "$GITHUB_SHA"
       - name: Check external submissions against the base branch
-        if: github.event.pull_request.user.id != github.event.repository.owner.id || github.event.pull_request.head.repo.id != github.event.repository.id
+        if: github.event_name == 'pull_request' && (github.event.pull_request.user.id != github.event.repository.owner.id || github.event.pull_request.head.repo.id != github.event.repository.id)
         env:
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_HEAD: ${{ github.event.pull_request.head.sha }}

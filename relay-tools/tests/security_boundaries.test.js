@@ -48,6 +48,33 @@ test("PR and Pages workflows keep untrusted code read-only and main-only", () =>
   assert.doesNotMatch(pages, /secrets\.|DATABASE_URL|SESSION_SIGNING_SECRET/);
 });
 
+test("운영자 사전 검사는 PR과 같은 작업을 사용하고 현재 커밋의 성공만 인정한다", () => {
+  const { checkResult } = require("../scripts/check_preflight");
+  const workflow = read(".github/workflows/preflight.yml");
+  for (const file of ["verify", "submission-policy", "relay-pr-review"]) {
+    assert.ok(workflow.includes("uses: ./.github/workflows/" + file + ".yml"));
+    assert.match(read(".github/workflows/" + file + ".yml"), /^  workflow_call:/m);
+  }
+  assert.doesNotMatch(workflow, /secrets:|: write|deploy-pages/);
+  const run = {
+    event: "push", path: ".github/workflows/preflight.yml", head_branch: "preflight/example",
+    head_sha: "current", conclusion: "success",
+  };
+  const jobs = ["verify / tests", "verify / pages-artifact", "policy / relay-policy", "review / relay-pr-review"]
+    .map((name) => ({ name, head_sha: run.head_sha, conclusion: "success" }));
+  const check = (result, list) => checkResult(result, list, run.head_branch, run.head_sha);
+  check(run, jobs);
+  assert.throws(() => check({ ...run, head_sha: "old" }, jobs));
+  assert.throws(() => check({ ...run, head_branch: "preflight/other" }, jobs));
+  assert.throws(() => check({ ...run, conclusion: "cancelled" }, jobs));
+  for (const job of jobs) {
+    const rest = jobs.filter((item) => item !== job);
+    assert.throws(() => check(run, rest));
+    assert.throws(() => check(run, [...rest, { ...job, conclusion: "skipped" }]));
+    assert.throws(() => check(run, [...rest, { ...job, conclusion: "failure" }]));
+  }
+});
+
 test("stage browser checks block HTTP, WebSocket, and service worker egress", () => {
   const checker = read("relay-tools/scripts/check_stage.js");
   assert.match(checker, /context\.route\("\*\*\/\*"/);
