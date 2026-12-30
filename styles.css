@@ -227,7 +227,29 @@ main:focus { outline: 0; }
 .search input { flex: 1; min-width: 0; height: 44px; font-size: 1rem; background: none; border: 0; outline: 0; }
 .search:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
 .search input::placeholder { color: var(--placeholder); }
-.sort select { min-height: 48px; padding: 0 14px; font-size: 1rem; background: var(--field); border: 0; }
+.sort { position: relative; flex: none; }
+.sort summary, .sort button {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 0 16px; font-size: 1rem; cursor: pointer;
+}
+.sort summary { min-width: 112px; min-height: 48px; background: var(--field); list-style: none; }
+.sort summary::-webkit-details-marker { display: none; }
+.sort summary::after {
+  content: ""; width: 9px; height: 9px; border: solid currentColor; border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.sort[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.sort > div {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 5; min-width: 144px; padding: 4px;
+  background: var(--panel); border: 1px solid var(--line); box-shadow: 0 8px 24px var(--scrim);
+}
+.sort button { width: 100%; min-height: 44px; outline-offset: -3px; }
+.sort button[aria-pressed="true"] { background: var(--line); font-weight: 700; }
+.sort button[aria-pressed="true"]::after {
+  content: ""; width: 8px; height: 14px; border: solid var(--acc); border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+.sort summary:hover, .sort button:hover { background: var(--chip-hover); }
 .chips { display: flex; gap: 8px; padding: 4px var(--pad); overflow-x: auto; scrollbar-width: none; }
 .chips button { flex: none; min-height: 44px; padding: 0 16px; background: var(--field); font-weight: 700; font-size: 0.9375rem; }
 .chips button:hover { background: var(--chip-hover); }
@@ -411,8 +433,9 @@ main:focus { outline: 0; }
   .heart { top: 50%; bottom: auto; transform: translateY(-50%); }
   .result-actions .cta { flex: 1 1 100%; }
   .result-actions .ghost { flex: 1; padding: 0 10px; font-size: 0.9375rem; }
-  .list-head { padding-top: 24px; }
-  .sort { order: 2; }
+  .list-head { padding-top: 24px; column-gap: 12px; }
+  .list-head h1 { font-size: min(8.2vw, 2rem); }
+  .sort { order: 2; margin-left: auto; }
   .search { order: 3; flex: 1 1 100%; max-width: none; }
   .card-grid { grid-template-columns: 1fr 1fr; }
   .maker-head { grid-template-columns: auto 1fr; gap: 14px 16px; padding: 26px 16px 24px; }

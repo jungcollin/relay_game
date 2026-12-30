@@ -191,7 +191,7 @@ async function waitForOutcome(page, outcome) {
   await page.waitForSelector(`#relay-overlay[data-outcome="${outcome}"]:not([hidden])`, { timeout: 8000 });
 }
 
-async function finishWebGLStage(page, frame, passed) {
+async function finishStage(page, frame, passed) {
   // CI의 SwiftShader에서는 결과를 그린 뒤 iframe이 사라지기까지 30초를 넘길 수 있다.
   await Promise.all([
     page.waitForEvent("framedetached", { predicate: detached => detached === frame, timeout: 120000 }),
@@ -237,7 +237,7 @@ async function checkWebGLRelay(browser, baseUrl) {
     const ready = Date.now();
     console.log(id, "WebGL 준비", ready - start, "ms", score, "개 통과");
     const passed = score < order.length - 1;
-    await finishWebGLStage(page, frame, passed);
+    await finishStage(page, frame, passed);
     console.log(id, "프레임 교체", Date.now() - ready, "ms");
     if (!passed) {
       await waitForOutcome(page, "failed");
@@ -459,6 +459,23 @@ async function checkGuideCopy(page) {
 async function checkGallery(page) {
   const count = () => page.locator("#gallery-count").textContent().then((text) => Number(text.replace(/\D/g, "")));
   const total = await count();
+  const sort = page.locator("#gallery-sort");
+  await sort.locator("summary").click();
+  await sort.getByRole("button", { name: "이름순" }).click();
+  const titles = await page.locator("#gallery-grid .card-text b").allTextContents();
+  if (await sort.getAttribute("open") !== null || !page.url().includes("sort=name") ||
+      await sort.locator("#sort-label").textContent() !== "이름순" ||
+      titles.some((title, i) => i && titles[i - 1].localeCompare(title, "ko") > 0)) {
+    throw new Error("이름순을 선택한 뒤 정렬 표시나 게임 순서가 맞지 않습니다.");
+  }
+  await page.keyboard.press("ArrowDown");
+  if (!await sort.locator('[value="name"][aria-pressed="true"]').isVisible()) {
+    throw new Error("정렬 메뉴에서 현재 선택을 확인할 수 없습니다.");
+  }
+  await page.keyboard.press("Escape");
+  if (!await sort.locator("summary:focus").count() || await sort.getAttribute("open") !== null) {
+    throw new Error("Esc로 정렬 메뉴를 닫으면 정렬 버튼으로 돌아와야 합니다.");
+  }
   await page.getByRole("button", { name: "우주", exact: true }).click();
   const space = await count();
   if (!space || space >= total || !page.url().includes("group=")) throw new Error("Gallery groups do not filter.");
@@ -725,7 +742,7 @@ async function main() {
         await waitForOutcome(page, "failed");
         break;
       }
-      await clearAndAdvance(page, frame);
+      await finishStage(page, frame, true);
     }
 
     const streakCount = await page.locator("#run-clear-count").textContent();
