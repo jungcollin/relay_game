@@ -1,0 +1,15 @@
+{
+  "id": "raven-gambit",
+  "title": "까마귀의 패",
+  "description": "앞으로 나올 패를 보고 내 카드를 아껴 쓰세요. 두 숫자의 차이가 정확히 1이면 이겨요.",
+  "creator": {
+    "name": "collin",
+    "github": "jungcollin"
+  },
+  "genre": "카드 전략",
+  "controls": "상대보다 1 크거나 1 작은 카드를 탭",
+  "clearCondition": "카드 일곱 장으로 여섯 번 승리",
+  "failCondition": "2패 또는 시간 초과",
+  "supportsPortrait": true,
+  "estimatedSeconds": 38
+}

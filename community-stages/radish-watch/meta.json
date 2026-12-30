@@ -1,0 +1,15 @@
+{
+  "id": "radish-watch",
+  "title": "무밭 파수꾼",
+  "description": "갈색 두더지를 쫓고 하얀 무를 지키세요. 노란 헬멧을 쓴 두더지는 두 번 두드려야 해요.",
+  "creator": {
+    "name": "collin",
+    "github": "jungcollin"
+  },
+  "genre": "순간 반응",
+  "controls": "두더지는 한 번 · 노란 헬멧은 두 번 탭",
+  "clearCondition": "두더지 12마리 모두 쫓기",
+  "failCondition": "무를 치거나 두더지를 놓친 경우 또는 시간 초과",
+  "supportsPortrait": true,
+  "estimatedSeconds": 24
+}

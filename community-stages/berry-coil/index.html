@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>산딸기 뱀</title>
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: none;
+        background: linear-gradient(#153229 0%, #397642 68%, #153229);
+      }
+      canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        cursor: pointer;
+      }
+      #view {
+        pointer-events: none;
+        z-index: 0;
+        background: linear-gradient(#153229 0%, #397642 68%, #153229);
+      }
+      #hud {
+        z-index: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas
+      id="hud"
+      aria-label="산딸기 뱀. 자기 몸을 피해 산딸기 8개 먹기. 가려는 방향으로 쓸거나 해당 방향 탭"
+    ></canvas
+    ><canvas id="view" aria-hidden="true"></canvas>
+    <script src="../relay-runtime.js"></script>
+    <script src="../vendor/three/three.min.js"></script>
+    <script>
+      "use strict";
+      const id = "berry-coil",
+        canvas = document.getElementById("hud"),
+        c = canvas.getContext("2d");
+      const T = THREE,
+        TAU = Math.PI * 2,
+        ink = "#110f20",
+        paper = "#fff6dd",
+        gold = "#ffd166",
+        red = "#ff5350",
+        mint = "#77ffcf",
+        accent = "#ffe480",
+        brass = "@#ffb74c",
+        limit = 48;
+      let elapsed = 0,
+        clock = 0,
+        active = false,
+        ended = false,
+        pointer = null,
+        statusText = "",
+        hint = "가려는 방향으로 쓸거나 해당 방향 탭",
+        note = "",
+        until = 0,
+        bits = [];
+      const renderer = new T.WebGLRenderer({
+        canvas: document.getElementById("view"),
+        antialias: true,
+        alpha: true,
+      });
+      renderer.outputEncoding = T.sRGBEncoding;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = T.PCFSoftShadowMap;
+      const world = new T.Scene(),
+        camera = new T.OrthographicCamera(-200, 200, 350, -350, 1, 3500);
+      camera.position.set(200, -350, 1300);
+      const sun = new T.DirectionalLight(0xffe7cb, 1.45);
+      sun.position.set(-145, 200, 760);
+      sun.target.position.set(200, -350, 0);
+      sun.castShadow = true;
+      sun.shadow.mapSize.set(1024, 1024);
+      Object.assign(sun.shadow.camera, { left: -425, right: 425, top: 465, bottom: -465, near: 100, far: 1800 });
+      sun.shadow.bias = -0.00035;
+      sun.shadow.normalBias = 0.74;
+      const rim = new T.DirectionalLight(0xb7e5ff, 1.05);
+      rim.position.set(5, 2, -4);
+      world.add(sun, sun.target, rim, new T.HemisphereLight(0xfff7ee, 0xb197bd, 0.7));
+      function texture(radial) {
+        let surface = document.createElement("canvas");
+        surface.width = radial ? 96 : 256;
+        surface.height = radial ? 96 : 128;
+        let ctx = surface.getContext("2d");
+        if (radial) {
+          let g = ctx.createRadialGradient(48, 48, 0, 48, 48, 48);
+          g.addColorStop(0, "#fff");
+          g.addColorStop(0.44, "#ffffff77");
+          g.addColorStop(1, "#ffffff00");
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 96, 96);
+        } else {
+          let g = ctx.createLinearGradient(0, 0, 0, 128);
+          for (let [stop, color] of [
+            [0, "#fff"],
+            [0.44, "#b5c6dc"],
+            [0.49, "#212235"],
+            [0.65, "#836041"],
+            [1, "#382139"],
+          ])
+            g.addColorStop(stop, color);
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 256, 128);
+          ctx.fillStyle = "white";
+          for (let x of [10, 71, 97, 181]) ctx.fillRect(x, 17, 17, 54);
+        }
+        let t = new T.CanvasTexture(surface);
+        if (!radial) {
+          t.mapping = T.EquirectangularReflectionMapping;
+          t.encoding = T.sRGBEncoding;
+        }
+        return t;
+      }
+      world.environment = texture(false);
+      const soft = texture(true),
+        batches = new Map(),
+        shapes = new Map(),
+        pigments = new Map();
+      function geometry(type) {
+        if (shapes.has(type)) return shapes.get(type);
+        let geo;
+        switch (type) {
+          case "block":
+            geo = new T.BoxGeometry();
+            break;
+          case "pearl":
+            geo = new T.SphereGeometry(1, 10, 7);
+            break;
+          case "orb":
+            geo = new T.SphereGeometry(1, 20, 14);
+            break;
+          case "gem":
+            geo = new T.DodecahedronGeometry(1, 0);
+            break;
+          case "round":
+            geo = new T.CylinderGeometry(1, 1, 1, 40);
+            break;
+          case "pole":
+            geo = new T.CylinderGeometry(1, 1, 1, 9);
+            break;
+          case "cone":
+            geo = new T.CylinderGeometry(0.035, 1, 1, 16);
+            break;
+          case "bell":
+            geo = new T.CylinderGeometry(0.68, 1, 1, 48);
+            break;
+          case "ring":
+          case "wire":
+            geo = new T.TorusGeometry(1, type === "wire" ? 0.028 : 0.092, 8, 48);
+            break;
+          case "bevel": {
+            let p = new T.Shape();
+            p.moveTo(-0.39, -0.39);
+            p.lineTo(0.39, -0.39);
+            p.lineTo(0.39, 0.39);
+            p.lineTo(-0.39, 0.39);
+            p.closePath();
+            geo = new T.ExtrudeGeometry(p, {
+              depth: 0.78,
+              bevelThickness: 0.11,
+              bevelSize: 0.11,
+              bevelSegments: 4,
+            });
+            geo.center();
+            break;
+          }
+          default:
+            geo = new T.PlaneGeometry();
+        }
+        shapes.set(type, geo);
+        return geo;
+      }
+      const basisRoot = new T.Matrix4(),
+        obj = new T.Object3D(),
+        rot = new T.Quaternion(),
+        upAxis = new T.Vector3(0, 1, 0),
+        vector = new T.Vector3();
+      let basis = basisRoot;
+      function put(type, x, y, z, w, h, d, f, rx = 0, ry = 0, rz = 0, q = null) {
+        if (type === "orb" && Math.max(w, h, d) < 54 && Math.min(w, h, d) < 12) type = "pearl";
+        let finish = f[0],
+          key = type + finish,
+          mesh = batches.get(key);
+        if (!mesh) {
+          let decal = type === "smudge" || type === "light",
+            alloy = finish === "@";
+          let mat = decal
+            ? new T.MeshBasicMaterial({
+                map: soft,
+                transparent: true,
+                opacity: type === "light" ? 0.72 : 0.63,
+                depthWrite: false,
+                blending: type === "light" ? T.AdditiveBlending : T.NormalBlending,
+              })
+            : finish === "!"
+              ? new T.MeshBasicMaterial()
+              : new T.MeshStandardMaterial({
+                  metalness: alloy ? 0.8 : 0.055,
+                  roughness: alloy ? 0.23 : 0.46,
+                  envMapIntensity: alloy ? 1.24 : 0.4,
+                });
+          mesh = new T.InstancedMesh(geometry(type), mat, 1024);
+          mesh.count = 0;
+          mesh.castShadow = mesh.receiveShadow = !decal && finish !== "!";
+          mesh.frustumCulled = false;
+          mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+          batches.set(key, mesh);
+          world.add(mesh);
+        }
+        if (!pigments.has(f)) pigments.set(f, new T.Color(f.slice(-7)).convertSRGBToLinear());
+        obj.position.set(x, -y, z);
+        obj.scale.set(w, h, d);
+        if (q) obj.quaternion.copy(q);
+        else obj.rotation.set(rx, ry, rz, "ZYX");
+        obj.updateMatrix();
+        obj.matrix.premultiply(basis);
+        mesh.setMatrixAt(mesh.count, obj.matrix);
+        mesh.setColorAt(mesh.count++, pigments.get(f));
+      }
+      function clamp(v, l, h) {
+        return Math.max(l, Math.min(h, v));
+      }
+      function dist(x, y, u, v) {
+        return Math.hypot(x - u, y - v);
+      }
+      function roll(n) {
+        return Math.floor(Math.random() * n);
+      }
+
+      function near(i, j, n) {
+        return Math.abs((i % n) - (j % n)) + Math.abs(Math.floor(i / n) - Math.floor(j / n)) === 1;
+      }
+      function noise(i) {
+        let a = Math.sin(i * 27.32 + 17.3) * 6831;
+        return a - Math.floor(a);
+      }
+      function label(t, x, y, size = 18, f = paper, align = "center", width = 368) {
+        c.textAlign = align;
+        c.textBaseline = "middle";
+        c.font = "800 " + size + "px system-ui,sans-serif";
+        c.fillStyle = f;
+        c.fillText(t, x, y, width);
+      }
+
+      function paint(f, s, w) {
+        if (f) {
+          c.fillStyle = f;
+          c.fill();
+        }
+        if (s) {
+          c.strokeStyle = s;
+          c.lineWidth = w;
+          c.stroke();
+        }
+      }
+      function box(x, y, w, h, r, f, s, l = 3) {
+        c.beginPath();
+        c.roundRect(x, y, w, h, r);
+        paint(f, s, l);
+      }
+      function dot(x, y, r, f, s, l = 3) {
+        c.beginPath();
+        c.arc(x, y, r, 0, TAU);
+        paint(f, s, l);
+      }
+      function burst(x, y, color = gold) {
+        for (let i = 0; i < 15; i++) {
+          let a = i * 2.4,
+            v = 50 + Math.random() * 135;
+          bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 65, color, life: 0.55 });
+        }
+      }
+      function tell(t) {
+        note = t;
+        until = clock + 1.12;
+      }
+      function pose(x, y, z, rx, ry, rz, fn, s = 1) {
+        let old = basis;
+        basis = old
+          .clone()
+          .multiply(new T.Matrix4().makeRotationFromEuler(new T.Euler(rx, ry, rz, "ZYX")).setPosition(x, -y, z))
+          .multiply(new T.Matrix4().makeScale(s, s, s));
+        fn();
+        basis = old;
+      }
+      function ball(x, y, z, w, h, d, f, rx = 0, ry = 0, rz = 0) {
+        put("orb", x, y, z, w, h, d, f, rx, ry, rz);
+      }
+      function bead(x, y, z, r, f) {
+        ball(x, y, z, r, r, r, f);
+      }
+      function slab(x, y, z, w, h, d, f, rx = 0, ry = 0, rz = 0) {
+        put("bevel", x, y, z, w, h, d, f, rx, ry, rz);
+      }
+      function cube(x, y, z, w, h, d, f, rx = 0, ry = 0, rz = 0) {
+        put("block", x, y, z, w, h, d, f, rx, ry, rz);
+      }
+
+      function gem(x, y, z, w, h, d, f, rx = 0, ry = 0, rz = 0) {
+        put("gem", x, y, z, w, h, d, f, rx, ry, rz);
+      }
+      function drum(x, y, z, r, h, f, rx = 0, ry = 0, rz = 0) {
+        put("round", x, y, z, r, h, r, f, rx, ry, rz);
+      }
+      function hoop(x, y, z, r, f, rx = 0, ry = 0, rz = 0) {
+        put("ring", x, y, z, r, r, r, f, rx, ry, rz);
+      }
+
+      function rod(x, y, z, u, v, w, r, f) {
+        let a = vector.set(u - x, y - v, w - z),
+          len = a.length();
+        if (len > 0.01)
+          put(
+            "pole",
+            (x + u) / 2,
+            (y + v) / 2,
+            (z + w) / 2,
+            r,
+            len,
+            r,
+            f,
+            0,
+            0,
+            0,
+            rot.setFromUnitVectors(upAxis, a.normalize()),
+          );
+      }
+      function shade(x, y, z, w, h) {
+        put("smudge", x, y, z, w, h, 1, "#1e132c");
+      }
+      function glow(x, y, z, r, f) {
+        put("light", x, y, z, r, r, 1, f);
+      }
+      function eye(x, y, z, r) {
+        ball(x, y, z, r, r * 1.2, r * 0.75, ink);
+        bead(x - r * 0.24, y - r * 0.45, z + r * 0.63, r * 0.28, "!#ffffff");
+      }
+
+      function bolt(x, y, z, r) {
+        drum(x, y, z, r, r * 0.48, "@#cf9443", -Math.PI / 2);
+        cube(x, y, z + r * 0.25, r * 1.4, r * 0.2, 0.5, "#572e1a", 0, 0, 0.6);
+      }
+      function studs(x, y, z, w, h, r = 3) {
+        for (let i of [-1, 1]) for (let j of [-1, 1]) bolt(x + (i * w) / 2, y + (j * h) / 2, z, r);
+      }
+
+      function foliage(x, y, z, s) {
+        for (let j = 0; j < 9; j++) {
+          let a = j * 2.4,
+            r = s * (0.25 + noise(j) * 0.47);
+          ball(
+            x + Math.sin(a) * r,
+            y + Math.cos(a) * r,
+            z + j * 0.8,
+            s * 0.23,
+            s * 0.64,
+            s * 0.15,
+            ["#167766", "#258956", "#87ae49"][j % 3],
+            0.4,
+            0.4,
+            a,
+          );
+        }
+      }
+
+      let viewW, viewH, leftEdge, topEdge, res;
+      function resize() {
+        let scale = Math.min(innerWidth / 400, innerHeight / 656);
+        viewW = innerWidth / scale;
+        viewH = innerHeight / scale;
+        leftEdge = 200 - viewW / 2;
+        topEdge = 350 - viewH / 2;
+        let ratio = Math.min(2, Math.max(1.4, devicePixelRatio), 1600 / Math.max(innerWidth, innerHeight));
+        renderer.setPixelRatio(ratio);
+        renderer.setSize(innerWidth, innerHeight, false);
+        Object.assign(camera, { left: -viewW / 2, right: viewW / 2, top: viewH / 2, bottom: -viewH / 2 });
+        camera.updateProjectionMatrix();
+        res = ratio * scale;
+        canvas.width = Math.round(viewW * res);
+        canvas.height = Math.round(viewH * res);
+        c.setTransform(res, 0, 0, res, -leftEdge * res, -topEdge * res);
+        c.lineCap = c.lineJoin = "round";
+      }
+      function draw() {
+        for (let m of batches.values()) m.count = 0;
+        c.clearRect(leftEdge - 1, topEdge - 1, viewW + 2, viewH + 2);
+        scene();
+        for (let m of batches.values()) {
+          m.visible = m.count > 0;
+          if (m.visible) {
+            m.instanceMatrix.needsUpdate = true;
+            m.instanceColor.needsUpdate = true;
+          }
+        }
+        renderer.render(world, camera);
+      }
+      function panel(ok, reason) {
+        let t = topEdge,
+          b = t + viewH;
+        if (ok != null) {
+          c.clearRect(leftEdge, t, viewW, 91);
+          c.clearRect(leftEdge, b - 87, viewW, 87);
+        }
+        let veil = c.createLinearGradient(0, t, 0, b);
+        for (let [p, v] of [
+          [0, 0.88],
+          [0.16, 0.05],
+          [0.28, 0],
+          [0.71, 0],
+          [0.88, 0.08],
+          [1, 0.9],
+        ])
+          veil.addColorStop(p, "rgba(6,10,21," + v + ")");
+        c.fillStyle = veil;
+        c.fillRect(leftEdge, t, viewW, viewH);
+        c.save();
+        c.shadowColor = "#040511";
+        c.shadowBlur = 5 * res;
+        c.shadowOffsetY = res;
+        label("산딸기 뱀", 200, t + 31, 21, "#ffffff");
+        label(statusText, 200, t + 61, 17, accent);
+        label(
+          Math.ceil(Math.max(0, limit - elapsed)) + "초",
+          400 - leftEdge - 16,
+          t + 31,
+          18,
+          limit - elapsed <= 6 ? "#ff8f86" : paper,
+          "right",
+        );
+        c.restore();
+        let width = Math.min(viewW - 24, 452);
+        box(200 - width / 2, b - 81, width, 66, 15, "#09101deb", "#ffffff39", 1);
+        box(
+          212 - width / 2,
+          b - 82,
+          (width - 24) * Math.max(0.001, 1 - elapsed / limit),
+          3,
+          2,
+          limit - elapsed <= 6 ? red : accent,
+        );
+        label(
+          ok == null ? (clock < until ? note : hint) : ok ? "성공!" : "실패",
+          200,
+          b - 58,
+          18,
+          ok === false ? "#ff9086" : accent,
+        );
+        label(reason || "자기 몸을 피해 산딸기 8개 먹기", 200, b - 32, 15, "#ffffff");
+      }
+      function finish(ok, reason = "") {
+        if (ended) return;
+        ended = true;
+        panel(ok, reason);
+        const result = { stageId: id, durationSec: Math.max(0.01, elapsed) };
+        if (ok) RelayStageHost.onStageCleared(result);
+        else RelayStageHost.onStageFailed(result);
+      }
+      let golden = 0,
+        bonusSteps = 5;
+      function goldBudget(from, to) {
+        let dx = Math.abs((from % 9) - (to % 9)),
+          dy = Math.abs(Math.floor(from / 9) - Math.floor(to / 9));
+        return Math.min(dx, 9 - dx) + Math.min(dy, 9 - dy) + 2;
+      }
+      let snake = [40, 39, 38],
+        dir = 1,
+        queue = [],
+        berry = 43,
+        tick = 0,
+        previousBody = [];
+      function down(x, y) {
+        origin = [x, y];
+      }
+      let origin;
+      function up(x, y, cancel) {
+        if (cancel) return;
+        let dx = x - origin[0],
+          dy = y - origin[1];
+        if (Math.hypot(dx, dy) < 15) {
+          dx = x - (44 + (snake[0] % 9) * 39);
+          dy = y - (203 + Math.floor(snake[0] / 9) * 39);
+        }
+        let d = Math.abs(dx) > Math.abs(dy) ? Math.sign(dx) : Math.sign(dy) * 9;
+        let previous = queue.at(-1) ?? dir;
+        if (d && Math.abs(d) !== Math.abs(previous) && queue.length < 2) queue.push(d);
+      }
+      function step(dt) {
+        tick += dt;
+        if (tick < 0.39 - (snake.length - 3) * 0.016) return;
+        previousBody = snake.slice();
+        tick -= 0.39 - (snake.length - 3) * 0.016;
+        dir = queue.shift() ?? dir;
+        let i = snake[0],
+          j = Math.abs(dir) === 9 ? (i + dir + 81) % 81 : i - (i % 9) + (((i % 9) + dir + 9) % 9);
+        if (j !== berry) {
+          snake.pop();
+          bonusSteps = Math.max(0, bonusSteps - 1);
+        } else {
+          if (bonusSteps > 0) {
+            golden++;
+            tell("황금 열매  " + golden + "개!");
+          }
+          burst(44 + (j % 9) * 39, 203 + Math.floor(j / 9) * 39);
+          if (snake.length === 10) {
+            snake.unshift(j);
+            berry = -1;
+            previousBody = [];
+            draw();
+            return finish(true, "산딸기 8개 중 황금 열매 " + golden + "개");
+          }
+          do {
+            berry = roll(81);
+          } while (berry === j || snake.includes(berry));
+          bonusSteps = goldBudget(j, berry);
+        }
+        if (snake.includes(j)) {
+          dot(44 + (j % 9) * 39, 203 + Math.floor(j / 9) * 39, 20, null, red, 4);
+          return finish(false, "몸에 부딪혔어요");
+        }
+        snake.unshift(j);
+      }
+
+      function scene() {
+        statusText = "산딸기   " + (snake.length - 3) + " / 8    ·    황금 " + golden;
+        if (berry >= 0) {
+          box(95, 119, 210, 37, 16, "#10281cef");
+          label(
+            bonusSteps ? "황금 열매까지  " + bonusSteps + "칸 이내" : "빨간 열매도 1개예요",
+            200,
+            138,
+            16,
+            bonusSteps ? gold : paper,
+          );
+        }
+        cube(200, 350, -135, 1900, 1200, 10, "#1f4b39");
+        for (let i = 0; i < 42; i++) {
+          let a = i * 2.4,
+            x = 200 + Math.cos(a) * (288 + noise(i) * 160),
+            y = 354 + Math.sin(a) * (288 + noise(i + 2) * 26);
+          gem(x, y, -92, 67, 62, 45, "#35563b");
+          foliage(x, y, -26, 65);
+          if (i % 2)
+            for (let j = 0; j < 5; j++)
+              ball(
+                x + 10 * Math.sin(j * 1.26),
+                y + 10 * Math.cos(j * 1.26),
+                2,
+                6,
+                8,
+                6,
+                i % 3 ? paper : gold,
+                0,
+                0,
+                j * 1.26,
+              );
+        }
+        slab(200, 368, -32, 385, 393, 43, "#62351b", 0.09);
+        slab(200, 361, -7, 371, 373, 11, "#ac7435");
+        studs(200, 361, 3, 361, 361, 4);
+        for (let i = 0; i < 81; i++) {
+          let x = 44 + (i % 9) * 39,
+            y = 203 + Math.floor(i / 9) * 39;
+          slab(x, y, 0, 39, 39, 12, i % 2 ? "#478437" : "#366f32", 0.05);
+          if (i !== berry && !snake.includes(i) && noise(i * 2) > 0.62) {
+            for (let j = -1; j <= 1; j++)
+              ball(
+                x - 8 + 3 * j,
+                y + 7,
+                7,
+                1.5,
+                3.5 + noise(i) * 3,
+                1.8,
+                i % 2 ? "#62a43d" : "#528b36",
+                0,
+                0,
+                -j * 0.59,
+              );
+          }
+          if (i === berry)
+            pose(x, y, 28, 0.17, clock, 0.02, () => {
+              for (let j = 0; j < 17; j++) {
+                let r = 10 - j * 0.36;
+                bead(
+                  r * Math.cos(j * 2.4),
+                  j * 1.3 - 10,
+                  r * Math.sin(j * 2.4),
+                  6,
+                  bonusSteps ? "#ffad15" : "#f31836",
+                );
+              }
+              for (let j = 0; j < 4; j++)
+                ball(8 * Math.cos(j * 1.57), -14, 8 * Math.sin(j * 1.57), 7, 3, 6, "#97db2d");
+              glow(0, 0, -12, 57, "#ffa145");
+              if (bonusSteps) hoop(0, 0, 0, 19, "!#ffe771", -0.17, -clock);
+            });
+        }
+        let moving = clamp(tick / 0.19, 0, 1);
+        let segments = snake.map((i, k) => {
+          let j = previousBody[k] ?? i;
+          let x = 44 + (i % 9) * 39,
+            y = 203 + Math.floor(i / 9) * 39;
+          let dx = (j % 9) - (i % 9),
+            dy = Math.floor(j / 9) - Math.floor(i / 9);
+          if (Math.abs(dx) + Math.abs(dy) > 1) return [x, y, 0.6 + 0.4 * moving];
+          return [x + dx * 39 * (1 - moving), y + dy * 39 * (1 - moving), 1];
+        });
+        for (let k = snake.length - 1; k >= 0; k--) {
+          let [x, y, size] = segments[k];
+          let prev = segments[k - 1];
+          if (prev && dist(x, y, prev[0], prev[1]) < 45) rod(x, y, 21, prev[0], prev[1], 21, 12, "#4aa953");
+          shade(x, y + 7, 9, 47, 42);
+          let bulge = clamp(1 - Math.abs(tick * 9 - k), 0, 1);
+          pose(
+            x,
+            y,
+            27,
+            0.07,
+            0,
+            dir === 1 ? 0 : dir === -1 ? Math.PI : (-Math.sign(dir) * Math.PI) / 2,
+            () => {
+              if (k) {
+                bead(
+                  0,
+                  0,
+                  0,
+                  k === snake.length - 1 ? 14 : 18,
+                  k <= golden ? "#ffd14b" : k % 2 ? "#55cf75" : "#79ed75",
+                );
+                for (let s of [-1, 1]) ball(-4, s * 8, 14, 3, 4, 2, k <= golden ? "#b25c1a" : "#238553");
+                ball(4, 0, 16, 6, 5, 3, k <= golden ? "#fff5ad" : "#a3ec56");
+              } else {
+                ball(0, 0, 0, 19, 18, 18, "#ffaf16");
+                for (let s of [-1, 1]) {
+                  bead(6, s * 9, 14, 7, paper);
+                  eye(9, s * 9, 19, 3.1);
+                }
+                let tip = 25 + Math.sin(clock * 9) * 3;
+                rod(17, 0, 12, tip, 0, 12, 1.8, "#fc3353");
+                for (let s of [-1, 1]) rod(tip, 0, 12, tip + 4, s * 3, 12, 1.3, "#fc3353");
+              }
+            },
+            size * (1 + 0.08 * bulge),
+          );
+        }
+        box(44, 550, 312, 34, 11, "#081e16ce");
+        label(
+          queue.length
+            ? "다음 방향   " + queue.map((d) => (d === 1 ? "→" : d === -1 ? "←" : d === 9 ? "↓" : "↑")).join("   ")
+            : "가장자리는 반대쪽과 이어져요",
+          200,
+          567,
+          16,
+          paper,
+        );
+      }
+
+      function input(e) {
+        if (ended || !e.isPrimary || e.button > 0) return;
+        if (e.type === "pointerdown") {
+          pointer = e.pointerId;
+          canvas.setPointerCapture(pointer);
+          if (!active) last = performance.now();
+          active = true;
+        }
+        if (pointer !== e.pointerId) return;
+        const rect = canvas.getBoundingClientRect(),
+          x = leftEdge + ((e.clientX - rect.left) * viewW) / rect.width,
+          y = topEdge + ((e.clientY - rect.top) * viewH) / rect.height;
+        if (e.type === "pointerdown") down(x, y);
+        else if (e.type === "pointermove") {
+          if (typeof move === "function") move(x, y);
+        } else {
+          pointer = null;
+          if (typeof up === "function") up(x, y, e.type === "pointercancel");
+        }
+      }
+      for (const event of ["pointerdown", "pointermove", "pointerup", "pointercancel"])
+        canvas.addEventListener(event, input);
+      let last = performance.now();
+      function frame(now) {
+        if (ended) return;
+        const dt = Math.min(0.25, Math.max(0, (now - last) / 1000));
+        last = now;
+        clock += dt;
+        if (active) {
+          elapsed += dt;
+          if (elapsed >= limit) return finish(false, "시간이 다 됐어요");
+          if (typeof step === "function") {
+            let ticks = Math.ceil(dt * 60);
+            for (let i = 0; i < ticks && !ended; i++) step(dt / ticks);
+          }
+          if (ended) return;
+        }
+        draw();
+        for (let p of bits) {
+          p.life -= dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vy += 380 * dt;
+          if (p.life > 0) dot(p.x, p.y, 4 * p.life, p.color);
+        }
+        bits = bits.filter((p) => p.life > 0);
+        panel();
+        requestAnimationFrame(frame);
+      }
+      resize();
+      window.addEventListener("resize", () => {
+        if (!ended) resize();
+      });
+      frame(last);
+      RelayStageHost.onStageReady({ id });
+    </script>
+  </body>
+</html>

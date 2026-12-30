@@ -1,0 +1,15 @@
+{
+  "id": "planet-parasol",
+  "title": "행성 우산",
+  "description": "작은 행성을 향해 떨어지는 운석을 곡선 방패로 튕겨 내세요.",
+  "creator": {
+    "name": "collin",
+    "github": "jungcollin"
+  },
+  "genre": "궤도 방어",
+  "controls": "운석이 오는 쪽을 탭하거나 끌기",
+  "clearCondition": "운석 12개 모두 막기",
+  "failCondition": "운석 충돌 또는 시간 초과",
+  "supportsPortrait": true,
+  "estimatedSeconds": 24
+}

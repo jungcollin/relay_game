@@ -1,0 +1,15 @@
+{
+  "id": "velvet-heist",
+  "title": "자정의 미술관",
+  "description": "경비등을 피해 보석 세 개를 챙기고 오른쪽 위 문으로 탈출하세요. 칸을 누르고 있으면 다음 턴의 위험 구역도 보입니다.",
+  "creator": {
+    "name": "collin",
+    "github": "jungcollin"
+  },
+  "genre": "턴제 잠입",
+  "controls": "이웃 칸으로 이동 · 제자리 탭은 대기",
+  "clearCondition": "보석 3개를 모아 오른쪽 위 문으로 탈출",
+  "failCondition": "다음 경비등에 발각 또는 시간 초과",
+  "supportsPortrait": true,
+  "estimatedSeconds": 55
+}

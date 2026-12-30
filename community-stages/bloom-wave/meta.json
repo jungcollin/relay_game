@@ -1,0 +1,15 @@
+{
+  "id": "bloom-wave",
+  "title": "꽃의 파동",
+  "description": "줄기를 따라 세 칸 안에 모든 꽃을 피우세요. 두 번째 정원부터는 첫 한 칸만 미리 볼 수 있어요.",
+  "creator": {
+    "name": "collin",
+    "github": "jungcollin"
+  },
+  "genre": "연쇄 퍼즐",
+  "controls": "누른 채 옮겨 보기 · 떼면 개화",
+  "clearCondition": "세 정원의 꽃을 한 번씩에 모두 피우기",
+  "failCondition": "남은 봉오리가 있거나 시간 초과",
+  "supportsPortrait": true,
+  "estimatedSeconds": 38
+}

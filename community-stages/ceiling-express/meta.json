@@ -1,0 +1,15 @@
+{
+  "id": "ceiling-express",
+  "title": "거꾸로 특급",
+  "description": "천장과 바닥을 번갈아 달리는 배달 로봇입니다. 가시 구간보다 한발 앞서 중력을 바꾸세요.",
+  "creator": {
+    "name": "collin",
+    "github": "jungcollin"
+  },
+  "genre": "중력 러너",
+  "controls": "화면을 누를 때마다 위아래 뒤집기",
+  "clearCondition": "가시 구간 14개 돌파",
+  "failCondition": "가시에 닿거나 시간 초과",
+  "supportsPortrait": true,
+  "estimatedSeconds": 26
+}

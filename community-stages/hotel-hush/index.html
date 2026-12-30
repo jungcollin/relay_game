@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>별밤 소등</title>
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: none;
+        background: linear-gradient(#151634 0%, #4c3e6a 68%, #151634);
+      }
+      canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        cursor: pointer;
+      }
+      #view {
+        pointer-events: none;
+        z-index: 0;
+        background: linear-gradient(#151634 0%, #4c3e6a 68%, #151634);
+      }
+      #hud {
+        z-index: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="hud" aria-label="별밤 소등. 호텔 두 곳의 불을 모두 끄기. 창문 탭 · 자신과 상하좌우가 반전"></canvas
+    ><canvas id="view" aria-hidden="true"></canvas>
+    <script src="../relay-runtime.js"></script>
+    <script src="../vendor/three/three.min.js"></script>
+    <script>
+      "use strict";
+      const id = "hotel-hush",
+        canvas = document.getElementById("hud"),
+        c = canvas.getContext("2d");
+      const T = THREE,
+        TAU = Math.PI * 2,
+        ink = "#110f20",
+        paper = "#fff6dd",
+        gold = "#ffd166",
+        red = "#ff5350",
+        mint = "#77ffcf",
+        accent = "#ffec92",
+        brass = "@#ffb74c",
+        limit = 55;
+      let elapsed = 0,
+        clock = 0,
+        active = false,
+        ended = false,
+        pointer = null,
+        statusText = "",
+        hint = "창문 탭 · 자신과 상하좌우가 반전",
+        note = "",
+        until = 0,
+        bits = [];
+      const renderer = new T.WebGLRenderer({
+        canvas: document.getElementById("view"),
+        antialias: true,
+        alpha: true,
+      });
+      renderer.outputEncoding = T.sRGBEncoding;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = T.PCFSoftShadowMap;
+      const world = new T.Scene(),
+        camera = new T.OrthographicCamera(-200, 200, 350, -350, 1, 3500);
+      camera.position.set(200, -350, 1300);
+      const sun = new T.DirectionalLight(0xffe7cb, 1.45);
+      sun.position.set(-145, 200, 760);
+      sun.target.position.set(200, -350, 0);
+      sun.castShadow = true;
+      sun.shadow.mapSize.set(1024, 1024);
+      Object.assign(sun.shadow.camera, { left: -425, right: 425, top: 465, bottom: -465, near: 100, far: 1800 });
+      sun.shadow.bias = -0.00035;
+      sun.shadow.normalBias = 0.74;
+      const rim = new T.DirectionalLight(0xb7e5ff, 1.05);
+      rim.position.set(5, 2, -4);
+      world.add(sun, sun.target, rim, new T.HemisphereLight(0xfff7ee, 0xb197bd, 0.7));
+      function texture(radial) {
+        let surface = document.createElement("canvas");
+        surface.width = radial ? 96 : 256;
+        surface.height = radial ? 96 : 128;
+        let ctx = surface.getContext("2d");
+        if (radial) {
+          let g = ctx.createRadialGradient(48, 48, 0, 48, 48, 48);
+          g.addColorStop(0, "#fff");
+          g.addColorStop(0.44, "#ffffff77");
+          g.addColorStop(1, "#ffffff00");
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 96, 96);
+        } else {
+          let g = ctx.createLinearGradient(0, 0, 0, 128);
+          for (let [stop, color] of [
+            [0, "#fff"],
+            [0.44, "#b5c6dc"],
+            [0.49, "#212235"],
+            [0.65, "#836041"],
+            [1, "#382139"],
+          ])
+            g.addColorStop(stop, color);
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 256, 128);
+          ctx.fillStyle = "white";
+          for (let x of [10, 71, 97, 181]) ctx.fillRect(x, 17, 17, 54);
+        }
+        let t = new T.CanvasTexture(surface);
+        if (!radial) {
+          t.mapping = T.EquirectangularReflectionMapping;
+          t.encoding = T.sRGBEncoding;
+        }
+        return t;
+      }
+      world.environment = texture(false);
+      const soft = texture(true),
+        batches = new Map(),
+        shapes = new Map(),
+        pigments = new Map();
+      function geometry(type) {
+        if (shapes.has(type)) return shapes.get(type);
+        let geo;
+        switch (type) {
+          case "block":
+            geo = new T.BoxGeometry();
+            break;
+          case "pearl":
+            geo = new T.SphereGeometry(1, 10, 7);
+            break;
+          case "orb":
+            geo = new T.SphereGeometry(1, 20, 14);
+            break;
+          case "gem":
+            geo = new T.DodecahedronGeometry(1, 0);
+            break;
+          case "round":
+            geo = new T.CylinderGeometry(1, 1, 1, 40);
+            break;
+          case "pole":
+            geo = new T.CylinderGeometry(1, 1, 1, 9);
+            break;
+          case "cone":
+            geo = new T.CylinderGeometry(0.035, 1, 1, 16);
+            break;
+          case "bell":
+            geo = new T.CylinderGeometry(0.68, 1, 1, 48);
+            break;
+          case "ring":
+          case "wire":
+            geo = new T.TorusGeometry(1, type === "wire" ? 0.028 : 0.092, 8, 48);
+            break;
+          case "bevel": {
+            let p = new T.Shape();
+            p.moveTo(-0.39, -0.39);
+            p.lineTo(0.39, -0.39);
+            p.lineTo(0.39, 0.39);
+            p.lineTo(-0.39, 0.39);
+            p.closePath();
+            geo = new T.ExtrudeGeometry(p, {
+              depth: 0.78,
+              bevelThickness: 0.11,
+              bevelSize: 0.11,
+              bevelSegments: 4,
+            });
+            geo.center();
+            break;
+          }
+          default:
+            geo = new T.PlaneGeometry();
+        }
+        shapes.set(type, geo);
+        return geo;
+      }
+      const basisRoot = new T.Matrix4(),
+        obj = new T.Object3D(),
+        rot = new T.Quaternion(),
+        upAxis = new T.Vector3(0, 1, 0),
+        vector = new T.Vector3();
+      let basis = basisRoot;
+      function put(type, x, y, z, w, h, d, f, rx = 0, ry = 0, rz = 0, q = null) {
+        if (type === "orb" && Math.max(w, h, d) < 54 && Math.min(w, h, d) < 12) type = "pearl";
+        let finish = f[0],
+          key = type + finish,
+          mesh = batches.get(key);
+        if (!mesh) {
+          let decal = type === "smudge" || type === "light",
+            alloy = finish === "@";
+          let mat = decal
+            ? new T.MeshBasicMaterial({
+                map: soft,
+                transparent: true,
+                opacity: type === "light" ? 0.72 : 0.63,
+                depthWrite: false,
+                blending: type === "light" ? T.AdditiveBlending : T.NormalBlending,
+              })
+            : finish === "!"
+              ? new T.MeshBasicMaterial()
+              : new T.MeshStandardMaterial({
+                  metalness: alloy ? 0.8 : 0.055,
+                  roughness: alloy ? 0.23 : 0.46,
+                  envMapIntensity: alloy ? 1.24 : 0.4,
+                });
+          mesh = new T.InstancedMesh(geometry(type), mat, 1024);
+          mesh.count = 0;
+          mesh.castShadow = mesh.receiveShadow = !decal && finish !== "!";
+          mesh.frustumCulled = false;
+          mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+          batches.set(key, mesh);
+          world.add(mesh);
+        }
+        if (!pigments.has(f)) pigments.set(f, new T.Color(f.slice(-7)).convertSRGBToLinear());
+        obj.position.set(x, -y, z);
+        obj.scale.set(w, h, d);
+        if (q) obj.quaternion.copy(q);
+        else obj.rotation.set(rx, ry, rz, "ZYX");
+        obj.updateMatrix();
+        obj.matrix.premultiply(basis);
+        mesh.setMatrixAt(mesh.count, obj.matrix);
+        mesh.setColorAt(mesh.count++, pigments.get(f));
+      }
+      function clamp(v, l, h) {
+        return Math.max(l, Math.min(h, v));
+      }
+
+      function roll(n) {
+        return Math.floor(Math.random() * n);
+      }
+      function mix(a) {
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = roll(i + 1);
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+      function cell(x, y, n, left, top, d) {
+        const i = Math.floor((x - left) / d),
+          j = Math.floor((y - top) / d);
+        return i < 0 || j < 0 || i >= n || j >= n ? -1 : i + j * n;
+      }
+      function near(i, j, n) {
+        return Math.abs((i % n) - (j % n)) + Math.abs(Math.floor(i / n) - Math.floor(j / n)) === 1;
+      }
+      function noise(i) {
+        let a = Math.sin(i * 27.32 + 17.3) * 6831;
+        return a - Math.floor(a);
+      }
+      function label(t, x, y, size = 18, f = paper, align = "center", width = 368) {
+        c.textAlign = align;
+        c.textBaseline = "middle";
+        c.font = "800 " + size + "px system-ui,sans-serif";
+        c.fillStyle = f;
+        c.fillText(t, x, y, width);
+      }
+
+      function paint(f, s, w) {
+        if (f) {
+          c.fillStyle = f;
+          c.fill();
+        }
+        if (s) {
+          c.strokeStyle = s;
+          c.lineWidth = w;
+          c.stroke();
+        }
+      }
+      function box(x, y, w, h, r, f, s, l = 3) {
+        c.beginPath();
+        c.roundRect(x, y, w, h, r);
+        paint(f, s, l);
+      }
+      function dot(x, y, r, f, s, l = 3) {
+        c.beginPath();
+        c.arc(x, y, r, 0, TAU);
+        paint(f, s, l);
+      }
+      function burst(x, y, color = gold) {
+        for (let i = 0; i < 15; i++) {
+          let a = i * 2.4,
+            v = 50 + Math.random() * 135;
+          bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 65, color, life: 0.55 });
+        }
+      }
+      function tell(t) {
+        note = t;
+        until = clock + 1.12;
+      }
+      function pose(x, y, z, rx, ry, rz, fn, s = 1) {
+        let old = basis;
+        basis = old
+          .clone()
+          .multiply(new T.Matrix4().makeRotationFromEuler(new T.Euler(rx, ry, rz, "ZYX")).setPosition(x, -y, z))
+          .multiply(new T.Matrix4().makeScale(s, s, s));
+        fn();
+        basis = old;
+      }
+      function ball(x, y, z, w, h, d, f, rx = 0, ry = 0, rz = 0) {
+        put("orb", x, y, z, w, h, d, f, rx, ry, rz);
+      }
+      function bead(x, y, z, r, f) {
+        ball(x, y, z, r, r, r, f);
+      }
+      function slab(x, y, z, w, h, d, f, rx = 0, ry = 0, rz = 0) {
+        put("bevel", x, y, z, w, h, d, f, rx, ry, rz);
+      }
+      function cube(x, y, z, w, h, d, f, rx = 0, ry = 0, rz = 0) {
+        put("block", x, y, z, w, h, d, f, rx, ry, rz);
+      }
+      function cone(x, y, z, w, h, d, f, rx = 0, ry = 0, rz = 0) {
+        put("cone", x, y, z, w, h, d, f, rx, ry, rz);
+      }
+
+      function drum(x, y, z, r, h, f, rx = 0, ry = 0, rz = 0) {
+        put("round", x, y, z, r, h, r, f, rx, ry, rz);
+      }
+
+      function rod(x, y, z, u, v, w, r, f) {
+        let a = vector.set(u - x, y - v, w - z),
+          len = a.length();
+        if (len > 0.01)
+          put(
+            "pole",
+            (x + u) / 2,
+            (y + v) / 2,
+            (z + w) / 2,
+            r,
+            len,
+            r,
+            f,
+            0,
+            0,
+            0,
+            rot.setFromUnitVectors(upAxis, a.normalize()),
+          );
+      }
+
+      function glow(x, y, z, r, f) {
+        put("light", x, y, z, r, r, 1, f);
+      }
+
+      function stars(count) {
+        for (let i = 0; i < count; i++) {
+          let x = noise(i * 3) * viewW + leftEdge,
+            y = noise(i * 3 + 1) * viewH + topEdge;
+          bead(
+            x,
+            y,
+            -410,
+            noise(i * 3 + 2) * 1.15 + 0.65 + 0.25 * Math.cos(i + clock),
+            i % 3 ? "!#cbdeff" : "!#ffcc8b",
+          );
+        }
+      }
+
+      function skyline(y, depth, t, night) {
+        for (let j = -22; j <= 22; j++) {
+          let h = 80 + noise(j + 21) * 226,
+            x = 200 + j * 62 - (t % 62);
+          cube(x, y - h / 2, depth, 60, h, 52, j % 2 ? "#2a2c4c" : "#142843", 0, 0.17);
+          for (let k = 0; k < 4; k++) {
+            let a = y - h + 17 + k * 33;
+            if (a < y - 8)
+              cube(
+                x - 4,
+                a,
+                depth + 33,
+                40,
+                night ? 5 : 3,
+                3,
+                night ? (j % 3 ? "!#46ccd4" : "!#fa7b9e") : "#945665",
+              );
+          }
+          if (j % 3 === 0) rod(x, y - h, depth, x, y - h - 36, depth, 2, ink);
+        }
+      }
+
+      let viewW, viewH, leftEdge, topEdge, res;
+      function resize() {
+        let scale = Math.min(innerWidth / 400, innerHeight / 656);
+        viewW = innerWidth / scale;
+        viewH = innerHeight / scale;
+        leftEdge = 200 - viewW / 2;
+        topEdge = 350 - viewH / 2;
+        let ratio = Math.min(2, Math.max(1.4, devicePixelRatio), 1600 / Math.max(innerWidth, innerHeight));
+        renderer.setPixelRatio(ratio);
+        renderer.setSize(innerWidth, innerHeight, false);
+        Object.assign(camera, { left: -viewW / 2, right: viewW / 2, top: viewH / 2, bottom: -viewH / 2 });
+        camera.updateProjectionMatrix();
+        res = ratio * scale;
+        canvas.width = Math.round(viewW * res);
+        canvas.height = Math.round(viewH * res);
+        c.setTransform(res, 0, 0, res, -leftEdge * res, -topEdge * res);
+        c.lineCap = c.lineJoin = "round";
+      }
+      function draw() {
+        for (let m of batches.values()) m.count = 0;
+        c.clearRect(leftEdge - 1, topEdge - 1, viewW + 2, viewH + 2);
+        scene();
+        for (let m of batches.values()) {
+          m.visible = m.count > 0;
+          if (m.visible) {
+            m.instanceMatrix.needsUpdate = true;
+            m.instanceColor.needsUpdate = true;
+          }
+        }
+        renderer.render(world, camera);
+      }
+      function panel(ok, reason) {
+        let t = topEdge,
+          b = t + viewH;
+        if (ok != null) {
+          c.clearRect(leftEdge, t, viewW, 91);
+          c.clearRect(leftEdge, b - 87, viewW, 87);
+        }
+        let veil = c.createLinearGradient(0, t, 0, b);
+        for (let [p, v] of [
+          [0, 0.88],
+          [0.16, 0.05],
+          [0.28, 0],
+          [0.71, 0],
+          [0.88, 0.08],
+          [1, 0.9],
+        ])
+          veil.addColorStop(p, "rgba(6,10,21," + v + ")");
+        c.fillStyle = veil;
+        c.fillRect(leftEdge, t, viewW, viewH);
+        c.save();
+        c.shadowColor = "#040511";
+        c.shadowBlur = 5 * res;
+        c.shadowOffsetY = res;
+        label("별밤 소등", 200, t + 31, 21, "#ffffff");
+        label(statusText, 200, t + 61, 17, accent);
+        label(
+          Math.ceil(Math.max(0, limit - elapsed)) + "초",
+          400 - leftEdge - 16,
+          t + 31,
+          18,
+          limit - elapsed <= 6 ? "#ff8f86" : paper,
+          "right",
+        );
+        c.restore();
+        let width = Math.min(viewW - 24, 452);
+        box(200 - width / 2, b - 81, width, 66, 15, "#09101deb", "#ffffff39", 1);
+        box(
+          212 - width / 2,
+          b - 82,
+          (width - 24) * Math.max(0.001, 1 - elapsed / limit),
+          3,
+          2,
+          limit - elapsed <= 6 ? red : accent,
+        );
+        label(
+          ok == null ? (clock < until ? note : hint) : ok ? "성공!" : "실패",
+          200,
+          b - 58,
+          18,
+          ok === false ? "#ff9086" : accent,
+        );
+        label(reason || "호텔 두 곳의 불을 모두 끄기", 200, b - 32, 15, "#ffffff");
+      }
+      function finish(ok, reason = "") {
+        if (ended) return;
+        ended = true;
+        panel(ok, reason);
+        const result = { stageId: id, durationSec: Math.max(0.01, elapsed) };
+        if (ok) RelayStageHost.onStageCleared(result);
+        else RelayStageHost.onStageFailed(result);
+      }
+      let markedRooms = new Set(),
+        taps = 0;
+      let n = 3,
+        rooms,
+        round = 0,
+        hover = -1,
+        pressed = -1,
+        at = -1;
+      function flip(i) {
+        rooms = rooms.map((v, j) => (i === j || near(i, j, n) ? !v : v));
+      }
+      function makeHotel() {
+        rooms = Array(n * n).fill(false);
+        for (let i of mix(rooms.map((v, i) => i)).slice(0, 3 + round * 2)) flip(i);
+        if (!rooms.some(Boolean)) flip(0);
+      }
+      makeHotel();
+      function down(x, y) {
+        until = 0;
+        move(x, y);
+      }
+      function move(x, y) {
+        hover = cell(x, y, n, 44, 217, 312 / n);
+      }
+      function up(x, y, cancel) {
+        move(x, y);
+        let i = hover;
+        hover = -1;
+        if (i < 0 || cancel) return;
+        pressed = i;
+        at = clock;
+        flip(i);
+        burst(x, y);
+        taps++;
+        if (markedRooms.has(i)) markedRooms.delete(i);
+        else markedRooms.add(i);
+        if (!rooms.some(Boolean)) {
+          if (round === 1) {
+            draw();
+            return finish(true, "스위치 " + taps + "번으로 두 호텔 모두 소등!");
+          }
+          round++;
+          markedRooms.clear();
+          n++;
+          pressed = -1;
+          makeHotel();
+          tell("두 번째 호텔 · 창문 16개");
+        }
+      }
+
+      function scene() {
+        statusText = "호텔   " + (round + 1) + " / 2     ·     켜진 방 " + rooms.filter(Boolean).length + "개";
+        if (hover >= 0) {
+          let after = rooms.filter((on, j) => (j === hover || near(hover, j, n) ? !on : on)).length;
+          hint = "놓으면 " + after + "개 켜짐 · 바깥으로 빼면 취소";
+        } else hint = "창문을 누른 채 소등 결과 미리 보기";
+        stars(134);
+        drum(307, 125, -315, 43, 9, "!#fff5bf", 1.57);
+        glow(307, 125, -229, 156, "#ffe2a2");
+        skyline(570, -198, 0, true);
+        for (let j = -9; j < 10; j++) cube(j * 102, 653, -123, 101, 252, 34, "#1a2040");
+        slab(200, 391, -53, 359, 398, 91, "#742f3a");
+        for (let i = 0; i < 24; i++) cube(200, 208 + i * 15, -4, 338, 2, 3, "#4d212d");
+        for (let s of [-1, 1]) {
+          slab(200 + s * 169, 373, 3, 19, 366, 29, "#874d4d");
+          slab(200 + s * 169, 372, 17, 4, 349, 13, brass);
+        }
+        slab(200, 198, 1, 381, 22, 46, "@#444259");
+        slab(200, 203, 24, 377, 4, 6, brass);
+        slab(200, 157, -30, 164, 69, 20, brass);
+        slab(200, 157, -10, 159, 63, 22, "#36192f");
+        for (let i = -5; i <= 5; i++) for (let s of [-1, 1]) bead(200 + 14 * i, 157 + 22 * s, 7, 2.6, "!#ffc44f");
+        glow(200, 157, 23, 119, "#eb4639");
+        label("H O T E L", 200, 157, 21, "#ffe57c");
+        rooms.forEach((on, i) => {
+          let d = 312 / n,
+            x = 44 + ((i % n) + 0.5) * d,
+            y = 217 + (Math.floor(i / n) + 0.5) * d,
+            marked = hover >= 0 && (i === hover || near(i, hover, n));
+          let linked = pressed >= 0 && (pressed === i || near(i, pressed, n));
+          let pulse = linked
+            ? Math.sin(Math.PI * clamp((clock - at - (i === pressed ? 0 : 0.06)) / 0.29, 0, 1))
+            : 0;
+          pose(x, y - 4 * pulse, 5 + 9 * pulse, 0.035, 0, 0, () => {
+            slab(0, 0, 0, d - 10, d - 8, 13, marked ? "!#3bffc8" : pulse > 0.2 ? "!#ffd773" : "#302138");
+            slab(0, -2, 7, d - 19, d - 23, 9, on ? "!#ffc653" : "#162546");
+            for (let s of [-1, 1])
+              slab(s * (d * 0.5 - 16), -7, 14, 11, d - 32, 8, on ? "#cf5628" : "#392241", 0, 0, s * 0.09);
+            if (on) {
+              let s = i % 2 ? 1 : -1;
+              pose(
+                s * d * 0.165,
+                d * 0.105,
+                17,
+                0.06,
+                0,
+                0.06 * Math.sin(clock * 2 + i),
+                () => {
+                  let f = "#4d2833";
+                  ball(0, 12, 0, 12, 16, 6, f);
+                  ball(0, -1, 0, 13, 11, 9, f);
+                  for (let side of [-1, 1]) {
+                    if (i % 3 === 1) ball(8 * side, -10, 0, 5, 12, 5, f, 0, 0, side * 0.3);
+                    else if (i % 3 === 2) bead(10 * side, -9, 0, 6, f);
+                    else cone(8 * side, -10, 0, 5, 11, 6, f, 0, 0, -side * 0.24);
+                    ball(5 * side, -1, 9, 1.6, 2.3, 1, "!#ffee90");
+                  }
+                },
+                d / 108,
+              );
+            } else if (i % 2 === 0) {
+              let t = (clock * 0.54 + i * 0.3) % 1;
+              label("z", x + 12 + t * 7, y + 2 - 19 * t, 12 + t * 5, "#9fb6f7");
+            }
+            cube(0, -4, 15, 4, d - 22, 4, "#291633");
+            cube(0, -d * 0.24, 14, d - 20, 4, 4, "#291633");
+            slab(0, d * 0.5 - 8, 19, d - 4, 10, 30, "#cc8866", 0.24);
+            if (markedRooms.has(i)) {
+              slab(0, d * 0.5 - 8, 38, 25, 10, 5, "#371d24");
+              for (let j of [-1, 0, 1]) bead(j * 7, d * 0.5 - 8, 43, 2.6, "!#ffec66");
+            }
+            if (marked) {
+              bead(0, -d * 0.32, 45, 10, "#131635");
+              if (on) rod(-5, -d * 0.32, 56, 5, -d * 0.32, 56, 1.6, mint);
+              else {
+                rod(-5, -d * 0.32, 56, 5, -d * 0.32, 56, 1.6, gold);
+                rod(0, -d * 0.32 - 5, 56, 0, -d * 0.32 + 5, 56, 1.6, gold);
+              }
+            }
+            if (on) glow(0, 0, 21, d * 1.08, "#a84f17");
+            else for (let j of [-1, 1]) cube(j * 12, -2, 14, 4, d * 0.33, 2, "#34548d", 0, 0, -0.33);
+          });
+        });
+        box(50, 529, 300, 24, 10, "#211625e3");
+        label("점 세 개가 켜진 방은 다시 누르면 취소", 200, 541, 14, paper);
+        slab(200, 551, 11, 380, 20, 47, "#2c2536");
+        for (let i = -5; i <= 5; i++)
+          put("bell", 200 + i * 32, 571, 28, 20, 23, 26, i % 2 ? "#fff1be" : "#c73441", 0.45);
+      }
+
+      function input(e) {
+        if (ended || !e.isPrimary || e.button > 0) return;
+        if (e.type === "pointerdown") {
+          pointer = e.pointerId;
+          canvas.setPointerCapture(pointer);
+          if (!active) last = performance.now();
+          active = true;
+        }
+        if (pointer !== e.pointerId) return;
+        const rect = canvas.getBoundingClientRect(),
+          x = leftEdge + ((e.clientX - rect.left) * viewW) / rect.width,
+          y = topEdge + ((e.clientY - rect.top) * viewH) / rect.height;
+        if (e.type === "pointerdown") down(x, y);
+        else if (e.type === "pointermove") {
+          if (typeof move === "function") move(x, y);
+        } else {
+          pointer = null;
+          if (typeof up === "function") up(x, y, e.type === "pointercancel");
+        }
+      }
+      for (const event of ["pointerdown", "pointermove", "pointerup", "pointercancel"])
+        canvas.addEventListener(event, input);
+      let last = performance.now();
+      function frame(now) {
+        if (ended) return;
+        const dt = Math.min(0.25, Math.max(0, (now - last) / 1000));
+        last = now;
+        clock += dt;
+        if (active) {
+          elapsed += dt;
+          if (elapsed >= limit) return finish(false, "시간이 다 됐어요");
+          if (typeof step === "function") {
+            let ticks = Math.ceil(dt * 60);
+            for (let i = 0; i < ticks && !ended; i++) step(dt / ticks);
+          }
+          if (ended) return;
+        }
+        draw();
+        for (let p of bits) {
+          p.life -= dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vy += 380 * dt;
+          if (p.life > 0) dot(p.x, p.y, 4 * p.life, p.color);
+        }
+        bits = bits.filter((p) => p.life > 0);
+        panel();
+        requestAnimationFrame(frame);
+      }
+      resize();
+      window.addEventListener("resize", () => {
+        if (!ended) resize();
+      });
+      frame(last);
+      RelayStageHost.onStageReady({ id });
+    </script>
+  </body>
+</html>

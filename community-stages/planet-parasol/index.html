@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>행성 우산</title>
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: none;
+        background: linear-gradient(#050923 0%, #1e2963 68%, #050923);
+      }
+      canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        cursor: pointer;
+      }
+      #view {
+        pointer-events: none;
+        z-index: 0;
+        background: linear-gradient(#050923 0%, #1e2963 68%, #050923);
+      }
+      #hud {
+        z-index: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="hud" aria-label="행성 우산. 운석 12개 모두 막기. 운석이 오는 쪽을 탭하거나 끌기"></canvas
+    ><canvas id="view" aria-hidden="true"></canvas>
+    <script src="../relay-runtime.js"></script>
+    <script src="../vendor/three/three.min.js"></script>
+    <script>
+      "use strict";
+      const id = "planet-parasol",
+        canvas = document.getElementById("hud"),
+        c = canvas.getContext("2d");
+      const T = THREE,
+        TAU = Math.PI * 2,
+        ink = "#110f20",
+        paper = "#fff6dd",
+        gold = "#ffd166",
+        red = "#ff5350",
+        mint = "#77ffcf",
+        accent = "#6ff6ff",
+        brass = "@#ffb74c",
+        limit = 24;
+      let elapsed = 0,
+        clock = 0,
+        active = false,
+        ended = false,
+        pointer = null,
+        statusText = "",
+        hint = "운석이 오는 쪽을 탭하거나 끌기",
+        note = "",
+        until = 0,
+        bits = [];
+      const renderer = new T.WebGLRenderer({
+        canvas: document.getElementById("view"),
+        antialias: true,
+        alpha: true,
+      });
+      renderer.outputEncoding = T.sRGBEncoding;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = T.PCFSoftShadowMap;
+      const world = new T.Scene(),
+        camera = new T.OrthographicCamera(-200, 200, 350, -350, 1, 3500);
+      camera.position.set(200, -350, 1300);
+      const sun = new T.DirectionalLight(0xffe7cb, 1.45);
+      sun.position.set(-145, 200, 760);
+      sun.target.position.set(200, -350, 0);
+      sun.castShadow = true;
+      sun.shadow.mapSize.set(1024, 1024);
+      Object.assign(sun.shadow.camera, { left: -425, right: 425, top: 465, bottom: -465, near: 100, far: 1800 });
+      sun.shadow.bias = -0.00035;
+      sun.shadow.normalBias = 0.74;
+      const rim = new T.DirectionalLight(0xb7e5ff, 1.05);
+      rim.position.set(5, 2, -4);
+      world.add(sun, sun.target, rim, new T.HemisphereLight(0xfff7ee, 0xb197bd, 0.7));
+      function texture(radial) {
+        let surface = document.createElement("canvas");
+        surface.width = radial ? 96 : 256;
+        surface.height = radial ? 96 : 128;
+        let ctx = surface.getContext("2d");
+        if (radial) {
+          let g = ctx.createRadialGradient(48, 48, 0, 48, 48, 48);
+          g.addColorStop(0, "#fff");
+          g.addColorStop(0.44, "#ffffff77");
+          g.addColorStop(1, "#ffffff00");
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 96, 96);
+        } else {
+          let g = ctx.createLinearGradient(0, 0, 0, 128);
+          for (let [stop, color] of [
+            [0, "#fff"],
+            [0.44, "#b5c6dc"],
+            [0.49, "#212235"],
+            [0.65, "#836041"],
+            [1, "#382139"],
+          ])
+            g.addColorStop(stop, color);
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 256, 128);
+          ctx.fillStyle = "white";
+          for (let x of [10, 71, 97, 181]) ctx.fillRect(x, 17, 17, 54);
+        }
+        let t = new T.CanvasTexture(surface);
+        if (!radial) {
+          t.mapping = T.EquirectangularReflectionMapping;
+          t.encoding = T.sRGBEncoding;
+        }
+        return t;
+      }
+      world.environment = texture(false);
+      const soft = texture(true),
+        batches = new Map(),
+        shapes = new Map(),
+        pigments = new Map();
+      function geometry(type) {
+        if (shapes.has(type)) return shapes.get(type);
+        let geo;
+        switch (type) {
+          case "block":
+            geo = new T.BoxGeometry();
+            break;
+          case "pearl":
+            geo = new T.SphereGeometry(1, 10, 7);
+            break;
+          case "orb":
+            geo = new T.SphereGeometry(1, 20, 14);
+            break;
+          case "gem":
+            geo = new T.DodecahedronGeometry(1, 0);
+            break;
+          case "round":
+            geo = new T.CylinderGeometry(1, 1, 1, 40);
+            break;
+          case "pole":
+            geo = new T.CylinderGeometry(1, 1, 1, 9);
+            break;
+          case "cone":
+            geo = new T.CylinderGeometry(0.035, 1, 1, 16);
+            break;
+          case "bell":
+            geo = new T.CylinderGeometry(0.68, 1, 1, 48);
+            break;
+          case "ring":
+          case "wire":
+            geo = new T.TorusGeometry(1, type === "wire" ? 0.028 : 0.092, 8, 48);
+            break;
+          case "bevel": {
+            let p = new T.Shape();
+            p.moveTo(-0.39, -0.39);
+            p.lineTo(0.39, -0.39);
+            p.lineTo(0.39, 0.39);
+            p.lineTo(-0.39, 0.39);
+            p.closePath();
+            geo = new T.ExtrudeGeometry(p, {
+              depth: 0.78,
+              bevelThickness: 0.11,
+              bevelSize: 0.11,
+              bevelSegments: 4,
+            });
+            geo.center();
+            break;
+          }
+          default:
+            geo = new T.PlaneGeometry();
+        }
+        shapes.set(type, geo);
+        return geo;
+      }
+      const basisRoot = new T.Matrix4(),
+        obj = new T.Object3D(),
+        rot = new T.Quaternion(),
+        upAxis = new T.Vector3(0, 1, 0),
+        vector = new T.Vector3();
+      let basis = basisRoot;
+      function put(type, x, y, z, w, h, d, f, rx = 0, ry = 0, rz = 0, q = null) {
+        if (type === "orb" && Math.max(w, h, d) < 54 && Math.min(w, h, d) < 12) type = "pearl";
+        let finish = f[0],
+          key = type + finish,
+          mesh = batches.get(key);
+        if (!mesh) {
+          let decal = type === "smudge" || type === "light",
+            alloy = finish === "@";
+          let mat = decal
+            ? new T.MeshBasicMaterial({
+                map: soft,
+                transparent: true,
+                opacity: type === "light" ? 0.72 : 0.63,
+                depthWrite: false,
+                blending: type === "light" ? T.AdditiveBlending : T.NormalBlending,
+              })
+            : finish === "!"
+              ? new T.MeshBasicMaterial()
+              : new T.MeshStandardMaterial({
+                  metalness: alloy ? 0.8 : 0.055,
+                  roughness: alloy ? 0.23 : 0.46,
+                  envMapIntensity: alloy ? 1.24 : 0.4,
+                });
+          mesh = new T.InstancedMesh(geometry(type), mat, 1024);
+          mesh.count = 0;
+          mesh.castShadow = mesh.receiveShadow = !decal && finish !== "!";
+          mesh.frustumCulled = false;
+          mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+          batches.set(key, mesh);
+          world.add(mesh);
+        }
+        if (!pigments.has(f)) pigments.set(f, new T.Color(f.slice(-7)).convertSRGBToLinear());
+        obj.position.set(x, -y, z);
+        obj.scale.set(w, h, d);
+        if (q) obj.quaternion.copy(q);
+        else obj.rotation.set(rx, ry, rz, "ZYX");
+        obj.updateMatrix();
+        obj.matrix.premultiply(basis);
+        mesh.setMatrixAt(mesh.count, obj.matrix);
+        mesh.setColorAt(mesh.count++, pigments.get(f));
+      }
+
+      function dist(x, y, u, v) {
+        return Math.hypot(x - u, y - v);
+      }
+
+      function near(i, j, n) {
+        return Math.abs((i % n) - (j % n)) + Math.abs(Math.floor(i / n) - Math.floor(j / n)) === 1;
+      }
+      function noise(i) {
+        let a = Math.sin(i * 27.32 + 17.3) * 6831;
+        return a - Math.floor(a);
+      }
+      function label(t, x, y, size = 18, f = paper, align = "center", width = 368) {
+        c.textAlign = align;
+        c.textBaseline = "middle";
+        c.font = "800 " + size + "px system-ui,sans-serif";
+        c.fillStyle = f;
+        c.fillText(t, x, y, width);
+      }
+
+      function paint(f, s, w) {
+        if (f) {
+          c.fillStyle = f;
+          c.fill();
+        }
+        if (s) {
+          c.strokeStyle = s;
+          c.lineWidth = w;
+          c.stroke();
+        }
+      }
+      function box(x, y, w, h, r, f, s, l = 3) {
+        c.beginPath();
+        c.roundRect(x, y, w, h, r);
+        paint(f, s, l);
+      }
+      function dot(x, y, r, f, s, l = 3) {
+        c.beginPath();
+        c.arc(x, y, r, 0, TAU);
+        paint(f, s, l);
+      }
+      function burst(x, y, color = gold) {
+        for (let i = 0; i < 15; i++) {
+          let a = i * 2.4,
+            v = 50 + Math.random() * 135;
+          bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 65, color, life: 0.55 });
+        }
+      }
+
+      function pose(x, y, z, rx, ry, rz, fn, s = 1) {
+        let old = basis;
+        basis = old
+          .clone()
+          .multiply(new T.Matrix4().makeRotationFromEuler(new T.Euler(rx, ry, rz, "ZYX")).setPosition(x, -y, z))
+          .multiply(new T.Matrix4().makeScale(s, s, s));
+        fn();
+        basis = old;
+      }
+      function ball(x, y, z, w, h, d, f, rx = 0, ry = 0, rz = 0) {
+        put("orb", x, y, z, w, h, d, f, rx, ry, rz);
+      }
+      function bead(x, y, z, r, f) {
+        ball(x, y, z, r, r, r, f);
+      }
+      function slab(x, y, z, w, h, d, f, rx = 0, ry = 0, rz = 0) {
+        put("bevel", x, y, z, w, h, d, f, rx, ry, rz);
+      }
+      function cube(x, y, z, w, h, d, f, rx = 0, ry = 0, rz = 0) {
+        put("block", x, y, z, w, h, d, f, rx, ry, rz);
+      }
+      function cone(x, y, z, w, h, d, f, rx = 0, ry = 0, rz = 0) {
+        put("cone", x, y, z, w, h, d, f, rx, ry, rz);
+      }
+      function gem(x, y, z, w, h, d, f, rx = 0, ry = 0, rz = 0) {
+        put("gem", x, y, z, w, h, d, f, rx, ry, rz);
+      }
+
+      function trim(x, y, z, r, f, rx = 0, ry = 0, rz = 0) {
+        put("wire", x, y, z, r, r, r, f, rx, ry, rz);
+      }
+      function rod(x, y, z, u, v, w, r, f) {
+        let a = vector.set(u - x, y - v, w - z),
+          len = a.length();
+        if (len > 0.01)
+          put(
+            "pole",
+            (x + u) / 2,
+            (y + v) / 2,
+            (z + w) / 2,
+            r,
+            len,
+            r,
+            f,
+            0,
+            0,
+            0,
+            rot.setFromUnitVectors(upAxis, a.normalize()),
+          );
+      }
+
+      function glow(x, y, z, r, f) {
+        put("light", x, y, z, r, r, 1, f);
+      }
+
+      function stars(count) {
+        for (let i = 0; i < count; i++) {
+          let x = noise(i * 3) * viewW + leftEdge,
+            y = noise(i * 3 + 1) * viewH + topEdge;
+          bead(
+            x,
+            y,
+            -410,
+            noise(i * 3 + 2) * 1.15 + 0.65 + 0.25 * Math.cos(i + clock),
+            i % 3 ? "!#cbdeff" : "!#ffcc8b",
+          );
+        }
+      }
+
+      let viewW, viewH, leftEdge, topEdge, res;
+      function resize() {
+        let scale = Math.min(innerWidth / 400, innerHeight / 656);
+        viewW = innerWidth / scale;
+        viewH = innerHeight / scale;
+        leftEdge = 200 - viewW / 2;
+        topEdge = 350 - viewH / 2;
+        let ratio = Math.min(2, Math.max(1.4, devicePixelRatio), 1600 / Math.max(innerWidth, innerHeight));
+        renderer.setPixelRatio(ratio);
+        renderer.setSize(innerWidth, innerHeight, false);
+        Object.assign(camera, { left: -viewW / 2, right: viewW / 2, top: viewH / 2, bottom: -viewH / 2 });
+        camera.updateProjectionMatrix();
+        res = ratio * scale;
+        canvas.width = Math.round(viewW * res);
+        canvas.height = Math.round(viewH * res);
+        c.setTransform(res, 0, 0, res, -leftEdge * res, -topEdge * res);
+        c.lineCap = c.lineJoin = "round";
+      }
+      function draw() {
+        for (let m of batches.values()) m.count = 0;
+        c.clearRect(leftEdge - 1, topEdge - 1, viewW + 2, viewH + 2);
+        scene();
+        for (let m of batches.values()) {
+          m.visible = m.count > 0;
+          if (m.visible) {
+            m.instanceMatrix.needsUpdate = true;
+            m.instanceColor.needsUpdate = true;
+          }
+        }
+        renderer.render(world, camera);
+      }
+      function panel(ok, reason) {
+        let t = topEdge,
+          b = t + viewH;
+        if (ok != null) {
+          c.clearRect(leftEdge, t, viewW, 91);
+          c.clearRect(leftEdge, b - 87, viewW, 87);
+        }
+        let veil = c.createLinearGradient(0, t, 0, b);
+        for (let [p, v] of [
+          [0, 0.88],
+          [0.16, 0.05],
+          [0.28, 0],
+          [0.71, 0],
+          [0.88, 0.08],
+          [1, 0.9],
+        ])
+          veil.addColorStop(p, "rgba(6,10,21," + v + ")");
+        c.fillStyle = veil;
+        c.fillRect(leftEdge, t, viewW, viewH);
+        c.save();
+        c.shadowColor = "#040511";
+        c.shadowBlur = 5 * res;
+        c.shadowOffsetY = res;
+        label("행성 우산", 200, t + 31, 21, "#ffffff");
+        label(statusText, 200, t + 61, 17, accent);
+        label(
+          Math.ceil(Math.max(0, limit - elapsed)) + "초",
+          400 - leftEdge - 16,
+          t + 31,
+          18,
+          limit - elapsed <= 6 ? "#ff8f86" : paper,
+          "right",
+        );
+        c.restore();
+        let width = Math.min(viewW - 24, 452);
+        box(200 - width / 2, b - 81, width, 66, 15, "#09101deb", "#ffffff39", 1);
+        box(
+          212 - width / 2,
+          b - 82,
+          (width - 24) * Math.max(0.001, 1 - elapsed / limit),
+          3,
+          2,
+          limit - elapsed <= 6 ? red : accent,
+        );
+        label(
+          ok == null ? (clock < until ? note : hint) : ok ? "성공!" : "실패",
+          200,
+          b - 58,
+          18,
+          ok === false ? "#ff9086" : accent,
+        );
+        label(reason || "운석 12개 모두 막기", 200, b - 32, 15, "#ffffff");
+      }
+      function finish(ok, reason = "") {
+        if (ended) return;
+        ended = true;
+        panel(ok, reason);
+        const result = { stageId: id, durationSec: Math.max(0.01, elapsed) };
+        if (ok) RelayStageHost.onStageCleared(result);
+        else RelayStageHost.onStageFailed(result);
+      }
+      let angle = -Math.PI / 2,
+        rocks = [],
+        rebounds = [],
+        next = 0,
+        spawn = 0,
+        saved = 0,
+        perfect = 0,
+        flash = -1,
+        exact = false;
+      function down(x, y) {
+        if (dist(x, y, 200, 365) > 16) angle = Math.atan2(y - 365, x - 200);
+      }
+      function move(x, y) {
+        down(x, y);
+      }
+      function step(dt) {
+        rebounds = rebounds.filter((r) => (r.r += dt * 355) < 205);
+        next -= dt;
+        if (next <= 0 && spawn < 12) {
+          let curve = spawn < 4 ? 0 : (spawn % 2 ? 1 : -1) * (spawn < 8 ? 0.42 : 0.62);
+          rocks.push({ a: spawn === 0 ? 0 : spawn * 2.4 + Math.random() - 0.5, r: 187, curve });
+          next = 1.4 - spawn++ * 0.05;
+        }
+        for (let rock of rocks) {
+          rock.r -= dt * (87 + saved * 4);
+          rock.a += dt * rock.curve;
+          if (rock.r <= 87 && rock.r >= 62 && Math.cos(rock.a - angle) > 0.77) {
+            flash = clock;
+            exact = Math.cos(rock.a - angle) > 0.975;
+            if (exact) perfect++;
+            burst(200 + 78 * Math.cos(rock.a), 365 + 78 * Math.sin(rock.a));
+            rebounds.push({ a: rock.a, r: 88 });
+            rock.r = 999;
+            if (++saved === 12) {
+              rocks = [];
+              draw();
+              return finish(true, "정중앙 방어  " + perfect + " / 12");
+            }
+          }
+          if (rock.r < 53) {
+            draw();
+            return finish(false, "운석이 행성에 닿았어요");
+          }
+        }
+        rocks = rocks.filter((r) => r.r < 200);
+      }
+
+      function scene() {
+        statusText = "방어   " + saved + " / 12";
+        let age = clock - flash;
+        hint =
+          age < 0.52
+            ? exact
+              ? "정중앙!  " + perfect + "회"
+              : "방어 성공!"
+            : spawn >= 5
+              ? "점선을 보고 휘어지는 운석을 막으세요"
+              : "운석이 오는 쪽을 탭하거나 끌기";
+        stars(230);
+        pose(61, 135, -227, 0.23, -0.25, 0.25, () => {
+          bead(0, 0, 0, 64, "#8d4974");
+          for (let j = 0; j < 6; j++) trim(0, 0, 0, 88 + j * 4, j % 2 ? "#d58a6d" : "#7d405b", 1.29);
+        });
+        pose(330, 798, -256, 0, 0, 0.22, () => {
+          bead(0, 0, 0, 265, "#184282");
+          trim(0, 0, -5, 263, "!#71a8ef");
+          for (let i = 0; i < 18; i++)
+            ball(168 * Math.sin(i), -196 + noise(i) * 80, 122, 43, 10, 28, "#4783b2", 0.2, 0, i * 0.1);
+        });
+        for (let i = 0; i < 24; i++)
+          gem(
+            200 + Math.cos(i * 3.4) * (263 + noise(i) * 200),
+            346 + Math.sin(i * 3.4) * 288,
+            -154,
+            16,
+            12,
+            16,
+            "#6b6287",
+            i,
+            clock * 0.1 * i,
+          );
+        pose(200, 365, 0, 0, 0, 0, () => {
+          for (let i = 0; i < 60; i++)
+            pose(0, 0, -30, 0, 0, (i * TAU) / 60, () => cube(177, 0, 0, i % 5 ? 4 : 12, 1.7, 1, "!#5787c5"));
+          glow(0, 0, -63, 205, "#419cfa");
+          bead(0, 0, 0, 46, "#168cd6");
+          trim(0, 0, 0, 46, "!#63edff");
+          for (let s of [-1, 1]) {
+            ball(15 * s, -3, 45, 6, 8, 5, ink);
+            bead(15 * s - 2, -6, 50, 2.5, paper);
+            ball(25 * s, 6, 42, 6, 3, 3, "#ff8087");
+            rod(0, age < 0.34 ? 15 : 12, 49, 6 * s, 8, 48, 1.6, ink);
+          }
+          if (age < 0.36) trim(0, 0, 4, 60 + age * 157, exact ? "!#ffdc59" : "!#84f4ff");
+          for (let i = 0; i < 12; i++)
+            pose(0, 0, -14, 0, 0, (i * TAU) / 12, () =>
+              slab(108, 0, 0, 6, 20, 7, i < saved ? "!#ffe875" : "#234477"),
+            );
+
+          for (let j = 0; j < 29; j++) {
+            let a = j * 2.4 + clock * 0.28,
+              v = 1 - (2 * (j + 0.5)) / 29,
+              w = Math.sqrt(1 - v * v);
+            if (w * Math.sin(a) < 0.73)
+              gem(
+                43 * w * Math.cos(a),
+                43 * v,
+                43 * w * Math.sin(a),
+                12,
+                8,
+                10,
+                j % 4 ? "#62ce77" : "#edeccc",
+                0,
+                -a,
+                j,
+              );
+          }
+          for (let r of active ? [...rocks, ...rebounds] : [{ a: 0, r: 163 }]) {
+            if (r.curve)
+              for (let k = 8; k < r.r - 77; k += 9) {
+                let a = r.a + (r.curve * k) / (87 + saved * 4);
+                bead((r.r - k) * Math.cos(a), (r.r - k) * Math.sin(a), 12, 2.4, "!#ffc875");
+              }
+            pose(0, 0, 7, 0, 0, -r.a, () => {
+              let hot = !rebounds.includes(r);
+              for (let j of [-1, 1])
+                cone(
+                  r.r + (hot ? 13 : -13),
+                  j * 6,
+                  2,
+                  5,
+                  33 + 8 * Math.sin(clock * 19 + j),
+                  6,
+                  hot ? "!#ffd523" : "!#47f8e7",
+                  0,
+                  0,
+                  hot ? -1.57 : 1.57,
+                );
+              cone(
+                r.r + (hot ? 22 : -22),
+                0,
+                0,
+                11,
+                41,
+                12,
+                hot ? "!#ff7444" : "!#41ffee",
+                0,
+                0,
+                hot ? -1.57 : 1.57,
+              );
+              gem(r.r, 0, 0, 15, 16, 15, hot ? "#9a341e" : mint, clock * 2, clock * 3);
+              for (let j = 0; j < 3; j++)
+                gem(
+                  r.r + 7 * Math.cos(j * 2.1 + clock),
+                  7 * Math.sin(j * 2.1 + clock),
+                  12,
+                  4,
+                  5,
+                  3,
+                  hot ? "#783428" : "#c0ffff",
+                  0,
+                  j,
+                  clock,
+                );
+              glow(r.r, 0, 14, 62, hot ? "#ff581c" : mint);
+            });
+          }
+          for (let i = -6; i <= 6; i++)
+            pose(0, 0, 31, 0, 0, -angle + i * 0.106, () => {
+              slab(80, 0, 0, 15, 8, 18, "@#5078a6", 0, 0.15);
+              slab(82, 0, 10, 8, 8, 4, Math.abs(i) < 2 ? "!#ffec71" : "!#66fffc");
+              glow(81, 0, 14, 22, "#05bcd4");
+            });
+        });
+      }
+
+      function input(e) {
+        if (ended || !e.isPrimary || e.button > 0) return;
+        if (e.type === "pointerdown") {
+          pointer = e.pointerId;
+          canvas.setPointerCapture(pointer);
+          if (!active) last = performance.now();
+          active = true;
+        }
+        if (pointer !== e.pointerId) return;
+        const rect = canvas.getBoundingClientRect(),
+          x = leftEdge + ((e.clientX - rect.left) * viewW) / rect.width,
+          y = topEdge + ((e.clientY - rect.top) * viewH) / rect.height;
+        if (e.type === "pointerdown") down(x, y);
+        else if (e.type === "pointermove") {
+          if (typeof move === "function") move(x, y);
+        } else {
+          pointer = null;
+          if (typeof up === "function") up(x, y, e.type === "pointercancel");
+        }
+      }
+      for (const event of ["pointerdown", "pointermove", "pointerup", "pointercancel"])
+        canvas.addEventListener(event, input);
+      let last = performance.now();
+      function frame(now) {
+        if (ended) return;
+        const dt = Math.min(0.25, Math.max(0, (now - last) / 1000));
+        last = now;
+        clock += dt;
+        if (active) {
+          elapsed += dt;
+          if (elapsed >= limit) return finish(false, "시간이 다 됐어요");
+          if (typeof step === "function") {
+            let ticks = Math.ceil(dt * 60);
+            for (let i = 0; i < ticks && !ended; i++) step(dt / ticks);
+          }
+          if (ended) return;
+        }
+        draw();
+        for (let p of bits) {
+          p.life -= dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vy += 380 * dt;
+          if (p.life > 0) dot(p.x, p.y, 4 * p.life, p.color);
+        }
+        bits = bits.filter((p) => p.life > 0);
+        panel();
+        requestAnimationFrame(frame);
+      }
+      resize();
+      window.addEventListener("resize", () => {
+        if (!ended) resize();
+      });
+      frame(last);
+      RelayStageHost.onStageReady({ id });
+    </script>
+  </body>
+</html>

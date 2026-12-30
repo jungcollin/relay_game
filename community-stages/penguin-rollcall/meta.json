@@ -1,0 +1,15 @@
+{
+  "id": "penguin-rollcall",
+  "title": "펭귄 출석부",
+  "description": "빙산 위 펭귄 한 마리만 어딘가 다릅니다. 목도리부터 표정까지 살펴보세요.",
+  "creator": {
+    "name": "collin",
+    "github": "jungcollin"
+  },
+  "genre": "관찰력",
+  "controls": "혼자만 다른 펭귄을 탭",
+  "clearCondition": "다섯 무리에서 다른 펭귄 찾기",
+  "failCondition": "같은 모습의 펭귄을 짚거나 시간 초과",
+  "supportsPortrait": true,
+  "estimatedSeconds": 34
+}

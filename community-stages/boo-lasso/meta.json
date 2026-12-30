@@ -1,0 +1,15 @@
+{
+  "id": "boo-lasso",
+  "title": "유령 올가미",
+  "description": "촛불을 피해 회전하는 유령들을 한꺼번에 감싸세요. 올가미를 그리는 동안 움직임이 느려집니다.",
+  "creator": {
+    "name": "collin",
+    "github": "jungcollin"
+  },
+  "genre": "그리기 액션",
+  "controls": "촛불을 피해 유령끼리 감싼 뒤 놓기",
+  "clearCondition": "다섯 번 안에 유령 8마리 봉인",
+  "failCondition": "올가미 소진, 촛불을 가두거나 시간 초과",
+  "supportsPortrait": true,
+  "estimatedSeconds": 32
+}
