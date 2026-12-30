@@ -1,0 +1,15 @@
+{
+  "id": "chalk-rebound",
+  "title": "분필 농구",
+  "description": "분필로 튕김판을 그려 공을 넣으세요. 두 번째 슛부터 움직이는 골대의 도착 위치를 점선 타원으로 보여 줘요.",
+  "creator": {
+    "name": "collin",
+    "github": "jungcollin"
+  },
+  "genre": "반사 슛",
+  "controls": "예상 궤적을 골대에 맞추고 놓기",
+  "clearCondition": "세 골대에 한 번씩 골 넣기",
+  "failCondition": "골대를 놓치거나 시간 초과",
+  "supportsPortrait": true,
+  "estimatedSeconds": 43
+}

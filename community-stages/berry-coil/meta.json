@@ -1,0 +1,15 @@
+{
+  "id": "berry-coil",
+  "title": "산딸기 뱀",
+  "description": "가장자리를 넘어 지름길을 찾으세요. 표시된 칸 수 안에 열매를 먹으면 뱀이 금빛으로 물들어요.",
+  "creator": {
+    "name": "collin",
+    "github": "jungcollin"
+  },
+  "genre": "방향 전환",
+  "controls": "가려는 방향으로 쓸거나 해당 방향 탭",
+  "clearCondition": "자기 몸을 피해 산딸기 8개 먹기",
+  "failCondition": "몸에 부딪히거나 시간 초과",
+  "supportsPortrait": true,
+  "estimatedSeconds": 48
+}

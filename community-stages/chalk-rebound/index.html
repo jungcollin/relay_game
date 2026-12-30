@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>분필 농구</title>
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: none;
+        background: linear-gradient(#321358 0%, #ff915b 68%, #321358);
+      }
+      canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        cursor: pointer;
+      }
+      #view {
+        pointer-events: none;
+        z-index: 0;
+        background: linear-gradient(#321358 0%, #ff915b 68%, #321358);
+      }
+      #hud {
+        z-index: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="hud" aria-label="분필 농구. 세 골대에 한 번씩 골 넣기. 예상 궤적을 골대에 맞추고 놓기"></canvas
+    ><canvas id="view" aria-hidden="true"></canvas>
+    <script src="../relay-runtime.js"></script>
+    <script src="../vendor/three/three.min.js"></script>
+    <script>
+      "use strict";
+      const id = "chalk-rebound",
+        canvas = document.getElementById("hud"),
+        c = canvas.getContext("2d");
+      const T = THREE,
+        TAU = Math.PI * 2,
+        ink = "#110f20",
+        paper = "#fff6dd",
+        gold = "#ffd166",
+        red = "#ff5350",
+        mint = "#77ffcf",
+        accent = "#ffdf73",
+        brass = "@#ffb74c",
+        limit = 43;
+      let elapsed = 0,
+        clock = 0,
+        active = false,
+        ended = false,
+        pointer = null,
+        statusText = "",
+        hint = "예상 궤적을 골대에 맞추고 놓기",
+        note = "",
+        until = 0,
+        bits = [];
+      const renderer = new T.WebGLRenderer({
+        canvas: document.getElementById("view"),
+        antialias: true,
+        alpha: true,
+      });
+      renderer.outputEncoding = T.sRGBEncoding;
+      // 소프트웨어 렌더링에서는 첫 입력까지 한 장만 그리고 HUD 해상도는 유지한다.
+      const gl = renderer.getContext();
+      const info = gl.getExtension("WEBGL_debug_renderer_info");
+      const software = info && /SwiftShader|llvmpipe|softpipe|Software Rasterizer/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL));
+      renderer.shadowMap.enabled = !software;
+      renderer.shadowMap.type = T.PCFSoftShadowMap;
+      const world = new T.Scene(),
+        camera = new T.OrthographicCamera(-200, 200, 350, -350, 1, 3500);
+      camera.position.set(200, -350, 1300);
+      const sun = new T.DirectionalLight(0xffe7cb, 1.45);
+      sun.position.set(-145, 200, 760);
+      sun.target.position.set(200, -350, 0);
+      sun.castShadow = true;
+      sun.shadow.mapSize.set(1024, 1024);
+      Object.assign(sun.shadow.camera, { left: -425, right: 425, top: 465, bottom: -465, near: 100, far: 1800 });
+      sun.shadow.bias = -0.00035;
+      sun.shadow.normalBias = 0.74;
+      const rim = new T.DirectionalLight(0xb7e5ff, 1.05);
+      rim.position.set(5, 2, -4);
+      world.add(sun, sun.target, rim, new T.HemisphereLight(0xfff7ee, 0xb197bd, 0.7));
+      function texture(radial) {
+        let surface = document.createElement("canvas");
+        surface.width = radial ? 96 : 256;
+        surface.height = radial ? 96 : 128;
+        let ctx = surface.getContext("2d");
+        if (radial) {
+          let g = ctx.createRadialGradient(48, 48, 0, 48, 48, 48);
+          g.addColorStop(0, "#fff");
+          g.addColorStop(0.44, "#ffffff77");
+          g.addColorStop(1, "#ffffff00");
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 96, 96);
+        } else {
+          let g = ctx.createLinearGradient(0, 0, 0, 128);
+          for (let [stop, color] of [
+            [0, "#fff"],
+            [0.44, "#b5c6dc"],
+            [0.49, "#212235"],
+            [0.65, "#836041"],
+            [1, "#382139"],
+          ])
+            g.addColorStop(stop, color);
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 256, 128);
+          ctx.fillStyle = "white";
+          for (let x of [10, 71, 97, 181]) ctx.fillRect(x, 17, 17, 54);
+        }
+        let t = new T.CanvasTexture(surface);
+        if (!radial) {
+          t.mapping = T.EquirectangularReflectionMapping;
+          t.encoding = T.sRGBEncoding;
+        }
+        return t;
+      }
+      if (!software) world.environment = texture(false);
+      const soft = texture(true),
+        batches = new Map(),
+        shapes = new Map(),
+        pigments = new Map();
+      function geometry(type) {
+        if (shapes.has(type)) return shapes.get(type);
+        let geo;
+        switch (type) {
+          case "block":
+            geo = new T.BoxGeometry();
+            break;
+          case "pearl":
+            geo = new T.SphereGeometry(1, 10, 7);
+            break;
+          case "orb":
+            geo = new T.SphereGeometry(1, 20, 14);
+            break;
+          case "gem":
+            geo = new T.DodecahedronGeometry(1, 0);
+            break;
+          case "round":
+            geo = new T.CylinderGeometry(1, 1, 1, 40);
+            break;
+          case "pole":
+            geo = new T.CylinderGeometry(1, 1, 1, 9);
+            break;
+          case "cone":
+            geo = new T.CylinderGeometry(0.035, 1, 1, 16);
+            break;
+          case "bell":
+            geo = new T.CylinderGeometry(0.68, 1, 1, 48);
+            break;
+          case "ring":
+          case "wire":
+            geo = new T.TorusGeometry(1, type === "wire" ? 0.028 : 0.092, 8, 48);
+            break;
+          case "bevel": {
+            let p = new T.Shape();
+            p.moveTo(-0.39, -0.39);
+            p.lineTo(0.39, -0.39);
+            p.lineTo(0.39, 0.39);
+            p.lineTo(-0.39, 0.39);
+            p.closePath();
+            geo = new T.ExtrudeGeometry(p, {
+              depth: 0.78,
+              bevelThickness: 0.11,
+              bevelSize: 0.11,
+              bevelSegments: 4,
+            });
+            geo.center();
+            break;
+          }
+          default:
+            geo = new T.PlaneGeometry();
+        }
+        shapes.set(type, geo);
+        return geo;
+      }
+      const basisRoot = new T.Matrix4(),
+        obj = new T.Object3D(),
+        rot = new T.Quaternion(),
+        upAxis = new T.Vector3(0, 1, 0),
+        vector = new T.Vector3();
+      let basis = basisRoot;
+      function put(type, x, y, z, w, h, d, f, rx = 0, ry = 0, rz = 0, q = null) {
+        if (type === "orb" && Math.max(w, h, d) < 54 && Math.min(w, h, d) < 12) type = "pearl";
+        let finish = f[0],
+          key = type + finish,
+          mesh = batches.get(key);
+        if (!mesh) {
+          let decal = type === "smudge" || type === "light",
+            alloy = finish === "@";
+          let mat = decal
+            ? new T.MeshBasicMaterial({
+                map: soft,
+                transparent: true,
+                opacity: type === "light" ? 0.72 : 0.63,
+                depthWrite: false,
+                blending: type === "light" ? T.AdditiveBlending : T.NormalBlending,
+              })
+            : finish === "!"
+              ? new T.MeshBasicMaterial()
+              : new T.MeshStandardMaterial({
+                  metalness: alloy ? 0.8 : 0.055,
+                  roughness: alloy ? 0.23 : 0.46,
+                  envMapIntensity: alloy ? 1.24 : 0.4,
+                });
+          mesh = new T.InstancedMesh(geometry(type), mat, 1024);
+          mesh.count = 0;
+          mesh.castShadow = mesh.receiveShadow = !decal && finish !== "!";
+          mesh.frustumCulled = false;
+          mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+          batches.set(key, mesh);
+          world.add(mesh);
+        }
+        if (!pigments.has(f)) pigments.set(f, new T.Color(f.slice(-7)).convertSRGBToLinear());
+        obj.position.set(x, -y, z);
+        obj.scale.set(w, h, d);
+        if (q) obj.quaternion.copy(q);
+        else obj.rotation.set(rx, ry, rz, "ZYX");
+        obj.updateMatrix();
+        obj.matrix.premultiply(basis);
+        mesh.setMatrixAt(mesh.count, obj.matrix);
+        mesh.setColorAt(mesh.count++, pigments.get(f));
+      }
+      function clamp(v, l, h) {
+        return Math.max(l, Math.min(h, v));
+      }
+
+      function near(i, j, n) {
+        return Math.abs((i % n) - (j % n)) + Math.abs(Math.floor(i / n) - Math.floor(j / n)) === 1;
+      }
+      function noise(i) {
+        let a = Math.sin(i * 27.32 + 17.3) * 6831;
+        return a - Math.floor(a);
+      }
+      function label(t, x, y, size = 18, f = paper, align = "center", width = 368) {
+        c.textAlign = align;
+        c.textBaseline = "middle";
+        c.font = "800 " + size + "px system-ui,sans-serif";
+        c.fillStyle = f;
+        c.fillText(t, x, y, width);
+      }
+
+      function paint(f, s, w) {
+        if (f) {
+          c.fillStyle = f;
+          c.fill();
+        }
+        if (s) {
+          c.strokeStyle = s;
+          c.lineWidth = w;
+          c.stroke();
+        }
+      }
+      function box(x, y, w, h, r, f, s, l = 3) {
+        c.beginPath();
+        c.roundRect(x, y, w, h, r);
+        paint(f, s, l);
+      }
+      function dot(x, y, r, f, s, l = 3) {
+        c.beginPath();
+        c.arc(x, y, r, 0, TAU);
+        paint(f, s, l);
+      }
+      function burst(x, y, color = gold) {
+        for (let i = 0; i < 15; i++) {
+          let a = i * 2.4,
+            v = 50 + Math.random() * 135;
+          bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 65, color, life: 0.55 });
+        }
+      }
+      function tell(t) {
+        note = t;
+        until = clock + 1.12;
+      }
+      function pose(x, y, z, rx, ry, rz, fn, s = 1) {
+        let old = basis;
+        basis = old
+          .clone()
+          .multiply(new T.Matrix4().makeRotationFromEuler(new T.Euler(rx, ry, rz, "ZYX")).setPosition(x, -y, z))
+          .multiply(new T.Matrix4().makeScale(s, s, s));
+        fn();
+        basis = old;
+      }
+      function ball(x, y, z, w, h, d, f, rx = 0, ry = 0, rz = 0) {
+        put("orb", x, y, z, w, h, d, f, rx, ry, rz);
+      }
+      function bead(x, y, z, r, f) {
+        ball(x, y, z, r, r, r, f);
+      }
+      function slab(x, y, z, w, h, d, f, rx = 0, ry = 0, rz = 0) {
+        put("bevel", x, y, z, w, h, d, f, rx, ry, rz);
+      }
+      function cube(x, y, z, w, h, d, f, rx = 0, ry = 0, rz = 0) {
+        put("block", x, y, z, w, h, d, f, rx, ry, rz);
+      }
+
+      function drum(x, y, z, r, h, f, rx = 0, ry = 0, rz = 0) {
+        put("round", x, y, z, r, h, r, f, rx, ry, rz);
+      }
+      function hoop(x, y, z, r, f, rx = 0, ry = 0, rz = 0) {
+        put("ring", x, y, z, r, r, r, f, rx, ry, rz);
+      }
+      function trim(x, y, z, r, f, rx = 0, ry = 0, rz = 0) {
+        put("wire", x, y, z, r, r, r, f, rx, ry, rz);
+      }
+      function rod(x, y, z, u, v, w, r, f) {
+        let a = vector.set(u - x, y - v, w - z),
+          len = a.length();
+        if (len > 0.01)
+          put(
+            "pole",
+            (x + u) / 2,
+            (y + v) / 2,
+            (z + w) / 2,
+            r,
+            len,
+            r,
+            f,
+            0,
+            0,
+            0,
+            rot.setFromUnitVectors(upAxis, a.normalize()),
+          );
+      }
+
+      function glow(x, y, z, r, f) {
+        put("light", x, y, z, r, r, 1, f);
+      }
+
+      function skyline(y, depth, t, night) {
+        for (let j = -22; j <= 22; j++) {
+          let h = 80 + noise(j + 21) * 226,
+            x = 200 + j * 62 - (t % 62);
+          cube(x, y - h / 2, depth, 60, h, 52, j % 2 ? "#2a2c4c" : "#142843", 0, 0.17);
+          for (let k = 0; k < 4; k++) {
+            let a = y - h + 17 + k * 33;
+            if (a < y - 8)
+              cube(
+                x - 4,
+                a,
+                depth + 33,
+                40,
+                night ? 5 : 3,
+                3,
+                night ? (j % 3 ? "!#46ccd4" : "!#fa7b9e") : "#945665",
+              );
+          }
+          if (j % 3 === 0) rod(x, y - h, depth, x, y - h - 36, depth, 2, ink);
+        }
+      }
+
+      let viewW, viewH, leftEdge, topEdge, res;
+      function resize() {
+        let scale = Math.min(innerWidth / 400, innerHeight / 656);
+        viewW = innerWidth / scale;
+        viewH = innerHeight / scale;
+        leftEdge = 200 - viewW / 2;
+        topEdge = 350 - viewH / 2;
+        let ratio = Math.min(2, Math.max(1.4, devicePixelRatio), 1600 / Math.max(innerWidth, innerHeight));
+        renderer.setPixelRatio(software ? Math.min(1, 800 / Math.max(innerWidth, innerHeight)) : ratio);
+        renderer.setSize(innerWidth, innerHeight, false);
+        Object.assign(camera, { left: -viewW / 2, right: viewW / 2, top: viewH / 2, bottom: -viewH / 2 });
+        camera.updateProjectionMatrix();
+        res = ratio * scale;
+        canvas.width = Math.round(viewW * res);
+        canvas.height = Math.round(viewH * res);
+        c.setTransform(res, 0, 0, res, -leftEdge * res, -topEdge * res);
+        c.lineCap = c.lineJoin = "round";
+      }
+      function draw() {
+        for (let m of batches.values()) m.count = 0;
+        c.clearRect(leftEdge - 1, topEdge - 1, viewW + 2, viewH + 2);
+        scene();
+        for (let m of batches.values()) {
+          m.visible = m.count > 0;
+          if (m.visible) {
+            m.instanceMatrix.needsUpdate = true;
+            m.instanceColor.needsUpdate = true;
+          }
+        }
+        renderer.render(world, camera);
+      }
+      function panel(ok, reason) {
+        let t = topEdge,
+          b = t + viewH;
+        if (ok != null) {
+          c.clearRect(leftEdge, t, viewW, 91);
+          c.clearRect(leftEdge, b - 87, viewW, 87);
+        }
+        let veil = c.createLinearGradient(0, t, 0, b);
+        for (let [p, v] of [
+          [0, 0.88],
+          [0.16, 0.05],
+          [0.28, 0],
+          [0.71, 0],
+          [0.88, 0.08],
+          [1, 0.9],
+        ])
+          veil.addColorStop(p, "rgba(6,10,21," + v + ")");
+        c.fillStyle = veil;
+        c.fillRect(leftEdge, t, viewW, viewH);
+        c.save();
+        c.shadowColor = "#040511";
+        c.shadowBlur = 5 * res;
+        c.shadowOffsetY = res;
+        label("분필 농구", 200, t + 31, 21, "#ffffff");
+        label(statusText, 200, t + 61, 17, accent);
+        label(
+          Math.ceil(Math.max(0, limit - elapsed)) + "초",
+          400 - leftEdge - 16,
+          t + 31,
+          18,
+          limit - elapsed <= 6 ? "#ff8f86" : paper,
+          "right",
+        );
+        c.restore();
+        let width = Math.min(viewW - 24, 452);
+        box(200 - width / 2, b - 81, width, 66, 15, "#09101deb", "#ffffff39", 1);
+        box(
+          212 - width / 2,
+          b - 82,
+          (width - 24) * Math.max(0.001, 1 - elapsed / limit),
+          3,
+          2,
+          limit - elapsed <= 6 ? red : accent,
+        );
+        label(
+          ok == null ? (clock < until ? note : hint) : ok ? "성공!" : "실패",
+          200,
+          b - 58,
+          18,
+          ok === false ? "#ff9086" : accent,
+        );
+        label(reason || "세 골대에 한 번씩 골 넣기", 200, b - 32, 15, "#ffffff");
+      }
+      function finish(ok, reason = "") {
+        if (ended) return;
+        ended = true;
+        panel(ok, reason);
+        const result = { stageId: id, durationSec: Math.max(0.01, elapsed) };
+        if (ok) RelayStageHost.onStageCleared(result);
+        else RelayStageHost.onStageFailed(result);
+      }
+      const courts = [
+        [93, 305, 335],
+        [310, 93, 288],
+        [80, 295, 245],
+      ];
+      let score = 0,
+        board = null,
+        flight = null,
+        a,
+        b,
+        swishes = 0;
+      function rimX(t) {
+        return courts[score][1] + [0, 24, 39][score] * Math.sin(t * (0.66 + 0.38 * score));
+      }
+      function crossing(h, gy) {
+        return Math.sqrt((h - 205) / 380) + Math.sqrt((gy - 190) / 380);
+      }
+      function arrival(h, gy) {
+        return (Math.sqrt((h - 228) / 380) + crossing(h, gy)) / 1.48;
+      }
+      function down(x, y) {
+        if (!flight) {
+          until = 0;
+          a = [x, clamp(y, 160, 580)];
+          b = null;
+        }
+      }
+      function move(x, y) {
+        if (!a || flight) return;
+        b = [x, clamp(y, 160, 580)];
+      }
+      function up(x, y, cancel) {
+        if (!a || flight) return;
+        let [u, v] = a;
+        a = null;
+        y = clamp(y, 160, 580);
+        let [sx] = courts[score],
+          m = (y - v) / (x - u),
+          h = v + (sx - u) * m;
+        if (
+          cancel ||
+          Math.abs(x - u) < 65 ||
+          Math.abs(m) > 0.8 ||
+          h < 388 ||
+          h > 535 ||
+          sx < Math.min(u, x) ||
+          sx > Math.max(u, x)
+        )
+          return tell("점선을 가로질러 완만하게 그어 주세요");
+        board = [u, v, x, y];
+        flight = { x: sx, y: 213, h, m, t: 0, release: clock, trail: [] };
+      }
+      function arc(sx, h, m, t) {
+        return [sx + 570 * m * t, 190 + 380 * (t - Math.sqrt((h - 205) / 380)) ** 2];
+      }
+      function landing(sx, h, m, gy) {
+        let t = crossing(h, gy);
+        return arc(sx, h, m, t)[0];
+      }
+      function step(dt) {
+        if (!flight) return;
+        let p = flight,
+          [sx, , gy] = courts[score],
+          gx = rimX(clock);
+        p.trail.unshift([p.x, p.y]);
+        if (p.trail.length > 8) p.trail.pop();
+        if (p.inNet) {
+          p.y += dt * 290;
+          p.x += (gx - p.x) * Math.min(1, dt * 12);
+          if (p.y >= gy + 49) {
+            if (score === 2) {
+              draw();
+              return finish(true, "세 골 성공!  ·  정중앙 " + swishes + "회");
+            }
+            score++;
+            flight = null;
+            tell(p.clean ? "정중앙! 다음 골대는 움직여요" : "득점!  ·  다음 골대는 움직여요");
+          }
+          return;
+        }
+        p.t = (clock - p.release) * 1.48;
+        if (board) {
+          p.y = 213 + 380 * p.t * p.t;
+          if (p.y + 15 < p.h) return;
+          burst(p.x, p.h);
+          board = null;
+        }
+        p.t -= Math.sqrt((p.h - 228) / 380);
+        [p.x, p.y] = arc(sx, p.h, p.m, p.t);
+        if (p.t >= crossing(p.h, gy)) {
+          let delta = landing(sx, p.h, p.m, gy) - rimX(p.release + arrival(p.h, gy));
+          if (Math.abs(delta) > 34) {
+            draw();
+            return finish(false, delta < 0 ? "골대 왼쪽으로 빗나갔어요" : "골대 오른쪽으로 빗나갔어요");
+          }
+          p.clean = Math.abs(delta) <= 11;
+          if (p.clean) swishes++;
+          p.x = gx + delta;
+          p.y = gy;
+
+          burst(gx, gy, mint);
+          p.inNet = true;
+        } else if (p.x < 0 || p.x > 400) {
+          draw();
+          return finish(false, "코트 밖으로 나갔어요");
+        }
+      }
+
+      function scene() {
+        let [sx, , gy] = courts[score],
+          gx = rimX(clock);
+        let pull = flight?.inNet ? clamp((flight.y - gy) / 49, 0, 1) : 0;
+        let stretch = Math.sin(pull * Math.PI);
+        let netX = gx + (flight?.inNet ? (flight.x - gx) * 0.6 : 0);
+        statusText = "슈팅   " + (score + 1) + " / 3";
+        hint = flight
+          ? "공이 그물을 통과하면 득점!"
+          : score
+            ? "움직이는 골대 · 점선이 민트색일 때 놓기"
+            : "노란 구역에 비스듬히 선을 그으세요";
+        drum(166, 242, -438, 70, 8, "!#ffd78b", 1.57);
+        glow(166, 242, -426, 340, "#ff5e29");
+        skyline(481, -277, 0, false);
+        for (let i = -18; i < 19; i++) {
+          let x = 200 + i * 42;
+          cube(x, 410, -161, 3, 198, 3, "#2b2438");
+          for (let s of [-1, 1]) rod(x, 318, -158, x + 42 * s, 491, -158, 1, "#412e42");
+        }
+        cube(200, 315, -156, 1760, 8, 9, "@#684e4d");
+        for (let j = 0; j < 19; j++)
+          slab(200, 454 + j * 21, -110, 1730, 21, 33, j % 2 ? "#9f4828" : "#a85336", 0.12);
+        for (let s of [-1, 1]) cube(200 + s * 172, 547, -86, 5, 230, 3, paper, 0, 0, s * 0.26);
+        cube(200, 492, -85, 1700, 4, 2, paper);
+        glow(sx, 462, -63, 192, "#ffab18");
+        for (let k of [-1, 1])
+          for (let s of [-1, 1]) {
+            cube(sx + 56 * k, 462 + 71 * s, -54, 19, 4, 3, "!#ffce4b");
+            cube(sx + 64 * k, 462 + 63 * s, -54, 4, 19, 3, "!#ffce4b");
+          }
+        for (let k = -3; k <= 3; k++)
+          for (let s of [-1, 1]) cube(sx + k * 13, 462 + s * 71, -53, 6, 2, 2, "!#ffe686");
+        for (let j = 0; j < 19; j++) cube(sx, 247 + j * 15, -35, 3, 8, 2, "!#ffe890");
+        if (score) {
+          rod(courts[score][1] - 52, 466, -88, courts[score][1] + 52, 466, -88, 5, "@#404369");
+          slab(gx, 463, -68, 42, 15, 18, "#e65522");
+        }
+        rod(gx, 470, -74, gx, gy - 52, -74, 9, "@#333443");
+        slab(gx, gy - 40, -54, 128, 91, 13, "@#242945");
+        slab(gx, gy - 40, -46, 119, 82, 6, "#fff3cf");
+        slab(gx, gy - 30, -38, 70, 49, 5, "#ca2b1a");
+        slab(gx, gy - 30, -35, 62, 42, 4, "#ffedce");
+        for (let s of [-1, 1]) {
+          slab(gx + s * 53, gy - 41, -37, 4, 70, 4, "#20567a");
+          for (let k = 0; k < 3; k++) slab(gx + s * 46, gy - 65 + 7 * k, -36, 6, 3, 3, "#d74723");
+        }
+        for (let j = 0; j < 12; j++) {
+          let a = (TAU * j) / 12;
+          for (let s of [-1, 1])
+            rod(
+              gx + 43 * Math.cos(a),
+              gy + 12 * Math.sin(a),
+              43 * Math.sin(a),
+              netX + 25 * Math.cos(a + s * 0.82),
+              gy + 49 + 16 * stretch,
+              25 * Math.sin(a + s * 0.82),
+              1.2,
+              paper,
+            );
+        }
+        hoop(gx, gy, 0, 44, "#f03417", 1.28);
+        trim(netX, gy + 49 + 16 * stretch, 0, 25, paper, 1.52);
+        if (flight?.inNet) {
+          glow(gx, gy, 54, 125, flight.clean ? "#ffc140" : "#31e49a");
+          trim(gx, gy, 54, 45 + 23 * pull, "!#fff98b", 1.17);
+        }
+        let line = board || (a && b ? [...a, ...b] : null);
+        if (line) {
+          let [u, v, x, y] = line,
+            m = (y - v) / (x - u),
+            h = v + (sx - u) * m;
+          rod(u, v, 31, x, y, 31, 5, "!#fff7dd");
+          for (let p of [
+            [u, v],
+            [x, y],
+          ])
+            bead(...p, 31, 7, "#ff9137");
+          if (
+            !board &&
+            Math.abs(x - u) >= 65 &&
+            Math.abs(m) <= 0.8 &&
+            h >= 388 &&
+            h <= 535 &&
+            (sx - u) * (sx - x) <= 0
+          ) {
+            let target = landing(sx, h, m, gy);
+            let future = rimX(clock + arrival(h, gy));
+            let diff = Math.abs(target - future);
+            let tint = diff <= 34 ? "!#55ffd0" : "!#ff9170";
+            hint =
+              diff <= 11
+                ? "정중앙! 지금 놓으세요"
+                : diff <= 34
+                  ? "좋아요! 지금 놓으세요"
+                  : "선을 기울여 점선을 민트색으로";
+            if (score) {
+              for (let j = 0; j < 20; j++) {
+                let r = (j * TAU) / 20;
+                bead(future + 36 * Math.cos(r), gy + 13 * Math.sin(r), 65, 2.3, tint);
+              }
+              for (let k of [-1, 1]) rod(future + k * 34, gy - 9, 68, future + k * 34, gy + 10, 68, 2, tint);
+            }
+            for (let t = 0.02; t < crossing(h, gy); t += 0.069) {
+              let [wx, wy] = arc(sx, h, m, t);
+              if (wy > 150 && wy < 550) bead(wx, wy, 61, 3.6, tint);
+            }
+            if (target > 0 && target < 400) hoop(target, gy, 73, 11, tint);
+          } else if (!board) hint = "선을 더 길고 완만하게 그어 보세요";
+        }
+        if (flight && !flight.inNet) {
+          flight.trail.forEach(([x, y], i) => glow(x, y, 45, 32 - i * 3, "#ff9437"));
+        }
+        pose(
+          flight?.x ?? sx,
+          flight?.y ?? 213,
+          flight?.inNet ? 2 : 78,
+          0.22,
+          0.23,
+          flight ? flight.x * 0.04 : clock * 0.3,
+          () => {
+            bead(0, 0, 0, 19, "#fb6a1d");
+            for (let a of [0, 0.9, -0.9]) trim(0, 0, 0, 19.3, ink, 0, a + Math.PI / 2);
+            trim(0, 0, 0, 19.3, ink, 1.57);
+          },
+        );
+        box(58, 550, 284, 30, 11, "#130e22bd");
+        label(
+          flight?.inNet
+            ? flight.clean
+              ? "정중앙!"
+              : "득점!"
+            : "정중앙   " + swishes + "회    ·    " + (score ? "타원은 도착 시 골대 위치" : "고정 골대"),
+          200,
+          565,
+          15,
+        );
+      }
+
+      function input(e) {
+        if (ended || !e.isPrimary || e.button > 0) return;
+        if (e.type === "pointerdown") {
+          pointer = e.pointerId;
+          canvas.setPointerCapture(pointer);
+          if (!active) {
+            last = performance.now();
+            if (software) requestAnimationFrame(frame);
+          }
+          active = true;
+        }
+        if (pointer !== e.pointerId) return;
+        const rect = canvas.getBoundingClientRect(),
+          x = leftEdge + ((e.clientX - rect.left) * viewW) / rect.width,
+          y = topEdge + ((e.clientY - rect.top) * viewH) / rect.height;
+        if (e.type === "pointerdown") down(x, y);
+        else if (e.type === "pointermove") {
+          if (typeof move === "function") move(x, y);
+        } else {
+          pointer = null;
+          if (typeof up === "function") up(x, y, e.type === "pointercancel");
+        }
+      }
+      for (const event of ["pointerdown", "pointermove", "pointerup", "pointercancel"])
+        canvas.addEventListener(event, input);
+      let last = performance.now();
+      function frame(now) {
+        if (ended) return;
+        const dt = Math.min(0.25, Math.max(0, (now - last) / 1000));
+        last = now;
+        clock += dt;
+        if (active) {
+          elapsed += dt;
+          if (elapsed >= limit) return finish(false, "시간이 다 됐어요");
+          if (typeof step === "function") {
+            let ticks = Math.ceil(dt * 60);
+            for (let i = 0; i < ticks && !ended; i++) step(dt / ticks);
+          }
+          if (ended) return;
+        }
+        draw();
+        for (let p of bits) {
+          p.life -= dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vy += 380 * dt;
+          if (p.life > 0) dot(p.x, p.y, 4 * p.life, p.color);
+        }
+        bits = bits.filter((p) => p.life > 0);
+        panel();
+        if (active || !software) requestAnimationFrame(frame);
+      }
+      resize();
+      window.addEventListener("resize", () => {
+        if (ended) return;
+        resize();
+        if (software && !active) frame(last);
+      });
+      frame(last);
+      RelayStageHost.onStageReady({ id });
+    </script>
+  </body>
+</html>

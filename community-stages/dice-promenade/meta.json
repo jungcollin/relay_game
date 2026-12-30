@@ -1,0 +1,15 @@
+{
+  "id": "dice-promenade",
+  "title": "주사위 산책",
+  "description": "수정 사이로 주사위를 굴려 윗면을 깃발 숫자에 맞추세요. 첫 깃발에 도착하면 돌아가는 길이 바뀌어요.",
+  "creator": {
+    "name": "collin",
+    "github": "jungcollin"
+  },
+  "genre": "입체 추론",
+  "controls": "이웃 칸 탭 · 작은 숫자는 굴린 뒤의 눈",
+  "clearCondition": "윗면을 맞춰 깃발 두 곳에 도착",
+  "failCondition": "이동 횟수 소진 또는 시간 초과",
+  "supportsPortrait": true,
+  "estimatedSeconds": 60
+}

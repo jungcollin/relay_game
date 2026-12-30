@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>꽃의 파동</title>
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: none;
+        background: linear-gradient(#031d21 0%, #106163 68%, #031d21);
+      }
+      canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        cursor: pointer;
+      }
+      #view {
+        pointer-events: none;
+        z-index: 0;
+        background: linear-gradient(#031d21 0%, #106163 68%, #031d21);
+      }
+      #hud {
+        z-index: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas
+      id="hud"
+      aria-label="꽃의 파동. 세 정원의 꽃을 한 번씩에 모두 피우기. 누른 채 옮겨 보기 · 떼면 개화"
+    ></canvas
+    ><canvas id="view" aria-hidden="true"></canvas>
+    <script src="../relay-runtime.js"></script>
+    <script src="../vendor/three/three.min.js"></script>
+    <script>
+      "use strict";
+      const id = "bloom-wave",
+        canvas = document.getElementById("hud"),
+        c = canvas.getContext("2d");
+      const T = THREE,
+        TAU = Math.PI * 2,
+        ink = "#110f20",
+        paper = "#fff6dd",
+        gold = "#ffd166",
+        red = "#ff5350",
+        mint = "#77ffcf",
+        accent = "#fde984",
+        brass = "@#ffb74c",
+        limit = 38;
+      let elapsed = 0,
+        clock = 0,
+        active = false,
+        ended = false,
+        pointer = null,
+        statusText = "",
+        hint = "누른 채 옮겨 보기 · 떼면 개화",
+        note = "",
+        until = 0,
+        bits = [];
+      const renderer = new T.WebGLRenderer({
+        canvas: document.getElementById("view"),
+        antialias: true,
+        alpha: true,
+      });
+      renderer.outputEncoding = T.sRGBEncoding;
+      // 소프트웨어 렌더링에서는 첫 입력까지 한 장만 그리고 HUD 해상도는 유지한다.
+      const gl = renderer.getContext();
+      const info = gl.getExtension("WEBGL_debug_renderer_info");
+      const software = info && /SwiftShader|llvmpipe|softpipe|Software Rasterizer/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL));
+      renderer.shadowMap.enabled = !software;
+      renderer.shadowMap.type = T.PCFSoftShadowMap;
+      const world = new T.Scene(),
+        camera = new T.OrthographicCamera(-200, 200, 350, -350, 1, 3500);
+      camera.position.set(200, -350, 1300);
+      const sun = new T.DirectionalLight(0xffe7cb, 1.45);
+      sun.position.set(-145, 200, 760);
+      sun.target.position.set(200, -350, 0);
+      sun.castShadow = true;
+      sun.shadow.mapSize.set(1024, 1024);
+      Object.assign(sun.shadow.camera, { left: -425, right: 425, top: 465, bottom: -465, near: 100, far: 1800 });
+      sun.shadow.bias = -0.00035;
+      sun.shadow.normalBias = 0.74;
+      const rim = new T.DirectionalLight(0xb7e5ff, 1.05);
+      rim.position.set(5, 2, -4);
+      world.add(sun, sun.target, rim, new T.HemisphereLight(0xfff7ee, 0xb197bd, 0.7));
+      function texture(radial) {
+        let surface = document.createElement("canvas");
+        surface.width = radial ? 96 : 256;
+        surface.height = radial ? 96 : 128;
+        let ctx = surface.getContext("2d");
+        if (radial) {
+          let g = ctx.createRadialGradient(48, 48, 0, 48, 48, 48);
+          g.addColorStop(0, "#fff");
+          g.addColorStop(0.44, "#ffffff77");
+          g.addColorStop(1, "#ffffff00");
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 96, 96);
+        } else {
+          let g = ctx.createLinearGradient(0, 0, 0, 128);
+          for (let [stop, color] of [
+            [0, "#fff"],
+            [0.44, "#b5c6dc"],
+            [0.49, "#212235"],
+            [0.65, "#836041"],
+            [1, "#382139"],
+          ])
+            g.addColorStop(stop, color);
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 256, 128);
+          ctx.fillStyle = "white";
+          for (let x of [10, 71, 97, 181]) ctx.fillRect(x, 17, 17, 54);
+        }
+        let t = new T.CanvasTexture(surface);
+        if (!radial) {
+          t.mapping = T.EquirectangularReflectionMapping;
+          t.encoding = T.sRGBEncoding;
+        }
+        return t;
+      }
+      if (!software) world.environment = texture(false);
+      const soft = texture(true),
+        batches = new Map(),
+        shapes = new Map(),
+        pigments = new Map();
+      function geometry(type) {
+        if (shapes.has(type)) return shapes.get(type);
+        let geo;
+        switch (type) {
+          case "block":
+            geo = new T.BoxGeometry();
+            break;
+          case "pearl":
+            geo = new T.SphereGeometry(1, 10, 7);
+            break;
+          case "orb":
+            geo = new T.SphereGeometry(1, 20, 14);
+            break;
+          case "gem":
+            geo = new T.DodecahedronGeometry(1, 0);
+            break;
+          case "round":
+            geo = new T.CylinderGeometry(1, 1, 1, 40);
+            break;
+          case "pole":
+            geo = new T.CylinderGeometry(1, 1, 1, 9);
+            break;
+          case "cone":
+            geo = new T.CylinderGeometry(0.035, 1, 1, 16);
+            break;
+          case "bell":
+            geo = new T.CylinderGeometry(0.68, 1, 1, 48);
+            break;
+          case "ring":
+          case "wire":
+            geo = new T.TorusGeometry(1, type === "wire" ? 0.028 : 0.092, 8, 48);
+            break;
+          case "bevel": {
+            let p = new T.Shape();
+            p.moveTo(-0.39, -0.39);
+            p.lineTo(0.39, -0.39);
+            p.lineTo(0.39, 0.39);
+            p.lineTo(-0.39, 0.39);
+            p.closePath();
+            geo = new T.ExtrudeGeometry(p, {
+              depth: 0.78,
+              bevelThickness: 0.11,
+              bevelSize: 0.11,
+              bevelSegments: 4,
+            });
+            geo.center();
+            break;
+          }
+          default:
+            geo = new T.PlaneGeometry();
+        }
+        shapes.set(type, geo);
+        return geo;
+      }
+      const basisRoot = new T.Matrix4(),
+        obj = new T.Object3D(),
+        rot = new T.Quaternion(),
+        upAxis = new T.Vector3(0, 1, 0),
+        vector = new T.Vector3();
+      let basis = basisRoot;
+      function put(type, x, y, z, w, h, d, f, rx = 0, ry = 0, rz = 0, q = null) {
+        if (type === "orb" && Math.max(w, h, d) < 54 && Math.min(w, h, d) < 12) type = "pearl";
+        let finish = f[0],
+          key = type + finish,
+          mesh = batches.get(key);
+        if (!mesh) {
+          let decal = type === "smudge" || type === "light",
+            alloy = finish === "@";
+          let mat = decal
+            ? new T.MeshBasicMaterial({
+                map: soft,
+                transparent: true,
+                opacity: type === "light" ? 0.72 : 0.63,
+                depthWrite: false,
+                blending: type === "light" ? T.AdditiveBlending : T.NormalBlending,
+              })
+            : finish === "!"
+              ? new T.MeshBasicMaterial()
+              : new T.MeshStandardMaterial({
+                  metalness: alloy ? 0.8 : 0.055,
+                  roughness: alloy ? 0.23 : 0.46,
+                  envMapIntensity: alloy ? 1.24 : 0.4,
+                });
+          mesh = new T.InstancedMesh(geometry(type), mat, 1024);
+          mesh.count = 0;
+          mesh.castShadow = mesh.receiveShadow = !decal && finish !== "!";
+          mesh.frustumCulled = false;
+          mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+          batches.set(key, mesh);
+          world.add(mesh);
+        }
+        if (!pigments.has(f)) pigments.set(f, new T.Color(f.slice(-7)).convertSRGBToLinear());
+        obj.position.set(x, -y, z);
+        obj.scale.set(w, h, d);
+        if (q) obj.quaternion.copy(q);
+        else obj.rotation.set(rx, ry, rz, "ZYX");
+        obj.updateMatrix();
+        obj.matrix.premultiply(basis);
+        mesh.setMatrixAt(mesh.count, obj.matrix);
+        mesh.setColorAt(mesh.count++, pigments.get(f));
+      }
+      function clamp(v, l, h) {
+        return Math.max(l, Math.min(h, v));
+      }
+
+      function roll(n) {
+        return Math.floor(Math.random() * n);
+      }
+
+      function cell(x, y, n, left, top, d) {
+        const i = Math.floor((x - left) / d),
+          j = Math.floor((y - top) / d);
+        return i < 0 || j < 0 || i >= n || j >= n ? -1 : i + j * n;
+      }
+      function near(i, j, n) {
+        return Math.abs((i % n) - (j % n)) + Math.abs(Math.floor(i / n) - Math.floor(j / n)) === 1;
+      }
+      function noise(i) {
+        let a = Math.sin(i * 27.32 + 17.3) * 6831;
+        return a - Math.floor(a);
+      }
+      function label(t, x, y, size = 18, f = paper, align = "center", width = 368) {
+        c.textAlign = align;
+        c.textBaseline = "middle";
+        c.font = "800 " + size + "px system-ui,sans-serif";
+        c.fillStyle = f;
+        c.fillText(t, x, y, width);
+      }
+
+      function paint(f, s, w) {
+        if (f) {
+          c.fillStyle = f;
+          c.fill();
+        }
+        if (s) {
+          c.strokeStyle = s;
+          c.lineWidth = w;
+          c.stroke();
+        }
+      }
+      function box(x, y, w, h, r, f, s, l = 3) {
+        c.beginPath();
+        c.roundRect(x, y, w, h, r);
+        paint(f, s, l);
+      }
+      function dot(x, y, r, f, s, l = 3) {
+        c.beginPath();
+        c.arc(x, y, r, 0, TAU);
+        paint(f, s, l);
+      }
+      function burst(x, y, color = gold) {
+        for (let i = 0; i < 15; i++) {
+          let a = i * 2.4,
+            v = 50 + Math.random() * 135;
+          bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 65, color, life: 0.55 });
+        }
+      }
+
+      function pose(x, y, z, rx, ry, rz, fn, s = 1) {
+        let old = basis;
+        basis = old
+          .clone()
+          .multiply(new T.Matrix4().makeRotationFromEuler(new T.Euler(rx, ry, rz, "ZYX")).setPosition(x, -y, z))
+          .multiply(new T.Matrix4().makeScale(s, s, s));
+        fn();
+        basis = old;
+      }
+      function ball(x, y, z, w, h, d, f, rx = 0, ry = 0, rz = 0) {
+        put("orb", x, y, z, w, h, d, f, rx, ry, rz);
+      }
+
+      function cone(x, y, z, w, h, d, f, rx = 0, ry = 0, rz = 0) {
+        put("cone", x, y, z, w, h, d, f, rx, ry, rz);
+      }
+      function gem(x, y, z, w, h, d, f, rx = 0, ry = 0, rz = 0) {
+        put("gem", x, y, z, w, h, d, f, rx, ry, rz);
+      }
+      function drum(x, y, z, r, h, f, rx = 0, ry = 0, rz = 0) {
+        put("round", x, y, z, r, h, r, f, rx, ry, rz);
+      }
+
+      function trim(x, y, z, r, f, rx = 0, ry = 0, rz = 0) {
+        put("wire", x, y, z, r, r, r, f, rx, ry, rz);
+      }
+      function rod(x, y, z, u, v, w, r, f) {
+        let a = vector.set(u - x, y - v, w - z),
+          len = a.length();
+        if (len > 0.01)
+          put(
+            "pole",
+            (x + u) / 2,
+            (y + v) / 2,
+            (z + w) / 2,
+            r,
+            len,
+            r,
+            f,
+            0,
+            0,
+            0,
+            rot.setFromUnitVectors(upAxis, a.normalize()),
+          );
+      }
+      function shade(x, y, z, w, h) {
+        put("smudge", x, y, z, w, h, 1, "#1e132c");
+      }
+      function glow(x, y, z, r, f) {
+        put("light", x, y, z, r, r, 1, f);
+      }
+
+      function foliage(x, y, z, s) {
+        for (let j = 0; j < 9; j++) {
+          let a = j * 2.4,
+            r = s * (0.25 + noise(j) * 0.47);
+          ball(
+            x + Math.sin(a) * r,
+            y + Math.cos(a) * r,
+            z + j * 0.8,
+            s * 0.23,
+            s * 0.64,
+            s * 0.15,
+            ["#167766", "#258956", "#87ae49"][j % 3],
+            0.4,
+            0.4,
+            a,
+          );
+        }
+      }
+
+      let viewW, viewH, leftEdge, topEdge, res;
+      function resize() {
+        let scale = Math.min(innerWidth / 400, innerHeight / 656);
+        viewW = innerWidth / scale;
+        viewH = innerHeight / scale;
+        leftEdge = 200 - viewW / 2;
+        topEdge = 350 - viewH / 2;
+        let ratio = Math.min(2, Math.max(1.4, devicePixelRatio), 1600 / Math.max(innerWidth, innerHeight));
+        renderer.setPixelRatio(software ? Math.min(1, 800 / Math.max(innerWidth, innerHeight)) : ratio);
+        renderer.setSize(innerWidth, innerHeight, false);
+        Object.assign(camera, { left: -viewW / 2, right: viewW / 2, top: viewH / 2, bottom: -viewH / 2 });
+        camera.updateProjectionMatrix();
+        res = ratio * scale;
+        canvas.width = Math.round(viewW * res);
+        canvas.height = Math.round(viewH * res);
+        c.setTransform(res, 0, 0, res, -leftEdge * res, -topEdge * res);
+        c.lineCap = c.lineJoin = "round";
+      }
+      function draw() {
+        for (let m of batches.values()) m.count = 0;
+        c.clearRect(leftEdge - 1, topEdge - 1, viewW + 2, viewH + 2);
+        scene();
+        for (let m of batches.values()) {
+          m.visible = m.count > 0;
+          if (m.visible) {
+            m.instanceMatrix.needsUpdate = true;
+            m.instanceColor.needsUpdate = true;
+          }
+        }
+        renderer.render(world, camera);
+      }
+      function panel(ok, reason) {
+        let t = topEdge,
+          b = t + viewH;
+        if (ok != null) {
+          c.clearRect(leftEdge, t, viewW, 91);
+          c.clearRect(leftEdge, b - 87, viewW, 87);
+        }
+        let veil = c.createLinearGradient(0, t, 0, b);
+        for (let [p, v] of [
+          [0, 0.88],
+          [0.16, 0.05],
+          [0.28, 0],
+          [0.71, 0],
+          [0.88, 0.08],
+          [1, 0.9],
+        ])
+          veil.addColorStop(p, "rgba(6,10,21," + v + ")");
+        c.fillStyle = veil;
+        c.fillRect(leftEdge, t, viewW, viewH);
+        c.save();
+        c.shadowColor = "#040511";
+        c.shadowBlur = 5 * res;
+        c.shadowOffsetY = res;
+        label("꽃의 파동", 200, t + 31, 21, "#ffffff");
+        label(statusText, 200, t + 61, 17, accent);
+        label(
+          Math.ceil(Math.max(0, limit - elapsed)) + "초",
+          400 - leftEdge - 16,
+          t + 31,
+          18,
+          limit - elapsed <= 6 ? "#ff8f86" : paper,
+          "right",
+        );
+        c.restore();
+        let width = Math.min(viewW - 24, 452);
+        box(200 - width / 2, b - 81, width, 66, 15, "#09101deb", "#ffffff39", 1);
+        box(
+          212 - width / 2,
+          b - 82,
+          (width - 24) * Math.max(0.001, 1 - elapsed / limit),
+          3,
+          2,
+          limit - elapsed <= 6 ? red : accent,
+        );
+        label(
+          ok == null ? (clock < until ? note : hint) : ok ? "성공!" : "실패",
+          200,
+          b - 58,
+          18,
+          ok === false ? "#ff9086" : accent,
+        );
+        label(reason || "세 정원의 꽃을 한 번씩에 모두 피우기", 200, b - 32, 15, "#ffffff");
+      }
+      function finish(ok, reason = "") {
+        if (ended) return;
+        ended = true;
+        panel(ok, reason);
+        const result = { stageId: id, durationSec: Math.max(0.01, elapsed) };
+        if (ok) RelayStageHost.onStageCleared(result);
+        else RelayStageHost.onStageFailed(result);
+      }
+      const gardens = [[0, 1, 2, 7, 8, 9, 12, 17]];
+      function spread(plot, i) {
+        let hops = [];
+        if (!plot.includes(i)) return hops;
+        hops[i] = 0;
+        for (let k = 0; k < 3; k++)
+          for (let a of plot)
+            if (hops[a] === k) for (let b of plot) if (near(a, b, 5) && hops[b] == null) hops[b] = k + 1;
+        return hops;
+      }
+      // 시작점에서 세 칸 안에 닿는 자리만 하나씩 추가한다.
+      function garden(size, center) {
+        let plot = [center];
+        while (plot.length < size) {
+          let hops = spread(plot, center);
+          let options = [];
+          for (let i = 0; i < 25; i++)
+            if (!plot.includes(i) && plot.some((j) => hops[j] < 3 && near(i, j, 5))) options.push(i);
+          plot.push(options[roll(options.length)]);
+        }
+        return plot;
+      }
+      gardens.push(garden(11, roll(2) ? 6 : 7), garden(15, [6, 7, 12][roll(3)]));
+      // 회전과 반전은 줄기의 연결과 거리를 그대로 보존한다.
+      for (let plot of gardens) {
+        let turns = roll(4),
+          mirror = roll(2);
+        for (let j = 0; j < plot.length; j++) {
+          let x = plot[j] % 5,
+            y = Math.floor(plot[j] / 5);
+          if (mirror) x = 4 - x;
+          for (let t = 0; t < turns; t++) [x, y] = [4 - y, x];
+          plot[j] = x + 5 * y;
+        }
+      }
+      let round = 0,
+        wave = [],
+        firing = false,
+        age = 0;
+      function pick(x, y) {
+        let plot = gardens[round],
+          i = cell(x, y, 5, 20, 183, 72);
+        wave = spread(plot, i);
+      }
+      function down(x, y) {
+        if (!firing) pick(x, y);
+      }
+      function move(x, y) {
+        if (!firing) pick(x, y);
+      }
+      function up(x, y, cancel) {
+        if (firing) return;
+        pick(x, y);
+        if (cancel) {
+          wave = [];
+          return;
+        }
+        if (wave.length) {
+          age = 0;
+          firing = true;
+        }
+      }
+      function step(dt) {
+        if (!firing) return;
+        let previous = Math.floor(age * 3);
+        age += dt;
+        if (previous < Math.floor(age * 3))
+          for (let i of gardens[round])
+            if (wave[i] === previous + 1) burst(56 + (i % 5) * 72, 219 + Math.floor(i / 5) * 72);
+        if (age < 1.55) return;
+        if (gardens[round].some((i) => wave[i] == null)) return finish(false, "세 번째 파동이 닿지 않았어요");
+        if (++round === 3) return finish(true);
+        wave = [];
+        firing = false;
+        burst(200, 350);
+      }
+
+      function scene() {
+        hint = round ? "꾹 눌러 첫 파동 확인 · 떼면 세 칸까지 개화" : "꾹 눌러 도달 거리 확인 · 떼면 개화";
+        statusText = "정원   " + Math.min(3, round + 1) + " / 3     ·     세 번 퍼져요";
+        for (let i = 0; i < 39; i++) {
+          let a = i * 2.4,
+            x = 200 + (212 + noise(i) * 200) * Math.sin(a),
+            y = 367 + (215 + noise(i) * 137) * Math.cos(a);
+          gem(x, y, -82, 49, 43, 26, i % 2 ? "#375a54" : "#203a45", i, 0.9);
+          if (i % 2) foliage(x, y, -54, 61);
+        }
+        for (let i = 0; i < 3; i++)
+          pose(
+            200 + 141 * Math.sin(clock * 0.35 + i * 2),
+            340 + 130 * Math.cos(clock * 0.3 + i * 2),
+            -59,
+            0,
+            0,
+            clock * 0.3 + 2 * i,
+            () => {
+              ball(0, 0, 0, 10, 28, 9, "#dc633b");
+              ball(0, -8, 4, 9, 9, 8, "#ffe6b9");
+              cone(5 * Math.sin(clock * 4), 32, 0, 11, 23, 4, "#ffa957", 0, 0, 3.14);
+            },
+          );
+        for (let i of gardens[round]) {
+          let x = 56 + (i % 5) * 72,
+            y = 219 + Math.floor(i / 5) * 72;
+          for (let j of gardens[round])
+            if (j > i && near(i, j, 5)) {
+              let u = 56 + (j % 5) * 72,
+                v = 219 + Math.floor(j / 5) * 72;
+              let lit = firing && age * 3 >= Math.max(wave[i], wave[j]);
+              rod(x, y, 1, u, v, 2, 7, "#175036");
+              if (lit) glow((x + u) / 2, (y + v) / 2, 18, 51, "#ffd469");
+              rod(x, y, 6, u, v, 7, 4, lit ? "!#fff4a9" : "#90cb62");
+            }
+        }
+        for (let i of gardens[round]) {
+          let x = 56 + (i % 5) * 72,
+            y = 219 + Math.floor(i / 5) * 72,
+            a = wave[i];
+          if (round && !firing && a > 1) a = undefined;
+          let open = firing && a <= age * 3,
+            bloom = open ? clamp((age * 3 - a) * 1.7, 0, 1) : 0;
+          if (open && bloom < 1) trim(x, y, 10, 23 + bloom * 25, "!#ffcc62");
+          shade(x, y + 7, -12, 83, 77);
+          pose(x, y, 16, 0.21, 0.07 * Math.sin(clock + i), i + clock * 0.1, () => {
+            drum(0, 0, 0, 26, 6, "#2c854d", 1.57);
+            for (let j = 0; j < 9; j++)
+              pose(0, 0, 0, 0, 0, (TAU * j) / 9, () => {
+                ball(
+                  0,
+                  14 + 4 * bloom,
+                  10,
+                  8,
+                  14 + 3 * bloom,
+                  6,
+                  open ? "#ffbd26" : a != null ? "#59f7bb" : "#ff8fbe",
+                  -0.83 + 0.63 * bloom,
+                );
+                ball(0, 9, 15, 6, 9, 5, open ? "#fff5c0" : a != null ? "#cbffde" : "#ffe2de", -0.6);
+              });
+            ball(0, 0, 24, 13, 13, 10, "#fdaf1e");
+            if (open) glow(0, 0, 39, 79, "#ff9914");
+          });
+          if (a != null) label(a || "★", x, y - 4, 17, ink);
+          else if (firing && age > 1.02) {
+            dot(x, y, 29, null, "#ff7462", 3);
+            label("×", x, y - 3, 20, ink);
+          }
+        }
+        let reached = gardens[round].filter((i) => wave[i] != null).length;
+        box(62, 548, 276, 33, 14, "#031f26da");
+        label(
+          round && !firing
+            ? "줄기를 따라 세 칸까지 번져요"
+            : !wave.length
+              ? "줄기를 따라 한 칸씩 번져요"
+              : reached === gardens[round].length
+                ? "모두 연결됐어요!"
+                : "닿지 않는 꽃  " + (gardens[round].length - reached) + "송이",
+          200,
+          565,
+          16,
+        );
+      }
+
+      function input(e) {
+        if (ended || !e.isPrimary || e.button > 0) return;
+        if (e.type === "pointerdown") {
+          pointer = e.pointerId;
+          canvas.setPointerCapture(pointer);
+          if (!active) {
+            last = performance.now();
+            if (software) requestAnimationFrame(frame);
+          }
+          active = true;
+        }
+        if (pointer !== e.pointerId) return;
+        const rect = canvas.getBoundingClientRect(),
+          x = leftEdge + ((e.clientX - rect.left) * viewW) / rect.width,
+          y = topEdge + ((e.clientY - rect.top) * viewH) / rect.height;
+        if (e.type === "pointerdown") down(x, y);
+        else if (e.type === "pointermove") {
+          if (typeof move === "function") move(x, y);
+        } else {
+          pointer = null;
+          if (typeof up === "function") up(x, y, e.type === "pointercancel");
+        }
+      }
+      for (const event of ["pointerdown", "pointermove", "pointerup", "pointercancel"])
+        canvas.addEventListener(event, input);
+      let last = performance.now();
+      function frame(now) {
+        if (ended) return;
+        const dt = Math.min(0.25, Math.max(0, (now - last) / 1000));
+        last = now;
+        clock += dt;
+        if (active) {
+          elapsed += dt;
+          if (elapsed >= limit) return finish(false, "시간이 다 됐어요");
+          if (typeof step === "function") {
+            let ticks = Math.ceil(dt * 60);
+            for (let i = 0; i < ticks && !ended; i++) step(dt / ticks);
+          }
+          if (ended) return;
+        }
+        draw();
+        for (let p of bits) {
+          p.life -= dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vy += 380 * dt;
+          if (p.life > 0) dot(p.x, p.y, 4 * p.life, p.color);
+        }
+        bits = bits.filter((p) => p.life > 0);
+        panel();
+        if (active || !software) requestAnimationFrame(frame);
+      }
+      resize();
+      window.addEventListener("resize", () => {
+        if (ended) return;
+        resize();
+        if (software && !active) frame(last);
+      });
+      frame(last);
+      RelayStageHost.onStageReady({ id });
+    </script>
+  </body>
+</html>

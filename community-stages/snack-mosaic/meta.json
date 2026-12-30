@@ -1,0 +1,15 @@
+{
+  "id": "snack-mosaic",
+  "title": "소풍 도시락",
+  "description": "모양이 달라지는 반찬 네 묶음으로 도시락을 채우세요. 두 도시락을 여덟 번 만에 완성할 수 있을까요?",
+  "creator": {
+    "name": "collin",
+    "github": "jungcollin"
+  },
+  "genre": "공간 퍼즐",
+  "controls": "끌어서 담기 · 아래로 빼면 제자리",
+  "clearCondition": "두 도시락의 빈칸 모두 채우기",
+  "failCondition": "시간 초과",
+  "supportsPortrait": true,
+  "estimatedSeconds": 55
+}

@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>물드는 군도</title>
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: none;
+        background: linear-gradient(#12273d 0%, #147879 68%, #12273d);
+      }
+      canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        cursor: pointer;
+      }
+      #view {
+        pointer-events: none;
+        z-index: 0;
+        background: linear-gradient(#12273d 0%, #147879 68%, #12273d);
+      }
+      #hud {
+        z-index: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas
+      id="hud"
+      aria-label="물드는 군도. 8수 안에 섬 36개 연결. 아래 문양을 눌러 미리 보고 놓으면 연결"
+    ></canvas
+    ><canvas id="view" aria-hidden="true"></canvas>
+    <script src="../relay-runtime.js"></script>
+    <script src="../vendor/three/three.min.js"></script>
+    <script>
+      "use strict";
+      const id = "island-dye",
+        canvas = document.getElementById("hud"),
+        c = canvas.getContext("2d");
+      const T = THREE,
+        TAU = Math.PI * 2,
+        ink = "#110f20",
+        paper = "#fff6dd",
+        gold = "#ffd166",
+        red = "#ff5350",
+        mint = "#77ffcf",
+        accent = "#ffe780",
+        brass = "@#ffb74c",
+        limit = 55;
+      let elapsed = 0,
+        clock = 0,
+        active = false,
+        ended = false,
+        pointer = null,
+        statusText = "",
+        hint = "아래 문양을 눌러 미리 보고 놓으면 연결",
+        note = "",
+        until = 0,
+        bits = [];
+      const renderer = new T.WebGLRenderer({
+        canvas: document.getElementById("view"),
+        antialias: true,
+        alpha: true,
+      });
+      renderer.outputEncoding = T.sRGBEncoding;
+      // 소프트웨어 렌더링에서는 첫 입력까지 한 장만 그리고 HUD 해상도는 유지한다.
+      const gl = renderer.getContext();
+      const info = gl.getExtension("WEBGL_debug_renderer_info");
+      const software = info && /SwiftShader|llvmpipe|softpipe|Software Rasterizer/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL));
+      renderer.shadowMap.enabled = !software;
+      renderer.shadowMap.type = T.PCFSoftShadowMap;
+      const world = new T.Scene(),
+        camera = new T.OrthographicCamera(-200, 200, 350, -350, 1, 3500);
+      camera.position.set(200, -350, 1300);
+      const sun = new T.DirectionalLight(0xffe7cb, 1.45);
+      sun.position.set(-145, 200, 760);
+      sun.target.position.set(200, -350, 0);
+      sun.castShadow = true;
+      sun.shadow.mapSize.set(1024, 1024);
+      Object.assign(sun.shadow.camera, { left: -425, right: 425, top: 465, bottom: -465, near: 100, far: 1800 });
+      sun.shadow.bias = -0.00035;
+      sun.shadow.normalBias = 0.74;
+      const rim = new T.DirectionalLight(0xb7e5ff, 1.05);
+      rim.position.set(5, 2, -4);
+      world.add(sun, sun.target, rim, new T.HemisphereLight(0xfff7ee, 0xb197bd, 0.7));
+      function texture(radial) {
+        let surface = document.createElement("canvas");
+        surface.width = radial ? 96 : 256;
+        surface.height = radial ? 96 : 128;
+        let ctx = surface.getContext("2d");
+        if (radial) {
+          let g = ctx.createRadialGradient(48, 48, 0, 48, 48, 48);
+          g.addColorStop(0, "#fff");
+          g.addColorStop(0.44, "#ffffff77");
+          g.addColorStop(1, "#ffffff00");
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 96, 96);
+        } else {
+          let g = ctx.createLinearGradient(0, 0, 0, 128);
+          for (let [stop, color] of [
+            [0, "#fff"],
+            [0.44, "#b5c6dc"],
+            [0.49, "#212235"],
+            [0.65, "#836041"],
+            [1, "#382139"],
+          ])
+            g.addColorStop(stop, color);
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 256, 128);
+          ctx.fillStyle = "white";
+          for (let x of [10, 71, 97, 181]) ctx.fillRect(x, 17, 17, 54);
+        }
+        let t = new T.CanvasTexture(surface);
+        if (!radial) {
+          t.mapping = T.EquirectangularReflectionMapping;
+          t.encoding = T.sRGBEncoding;
+        }
+        return t;
+      }
+      if (!software) world.environment = texture(false);
+      const soft = texture(true),
+        batches = new Map(),
+        shapes = new Map(),
+        pigments = new Map();
+      function geometry(type) {
+        if (shapes.has(type)) return shapes.get(type);
+        let geo;
+        switch (type) {
+          case "block":
+            geo = new T.BoxGeometry();
+            break;
+          case "pearl":
+            geo = new T.SphereGeometry(1, 10, 7);
+            break;
+          case "orb":
+            geo = new T.SphereGeometry(1, 20, 14);
+            break;
+          case "gem":
+            geo = new T.DodecahedronGeometry(1, 0);
+            break;
+          case "round":
+            geo = new T.CylinderGeometry(1, 1, 1, 40);
+            break;
+          case "pole":
+            geo = new T.CylinderGeometry(1, 1, 1, 9);
+            break;
+          case "cone":
+            geo = new T.CylinderGeometry(0.035, 1, 1, 16);
+            break;
+          case "bell":
+            geo = new T.CylinderGeometry(0.68, 1, 1, 48);
+            break;
+          case "ring":
+          case "wire":
+            geo = new T.TorusGeometry(1, type === "wire" ? 0.028 : 0.092, 8, 48);
+            break;
+          case "bevel": {
+            let p = new T.Shape();
+            p.moveTo(-0.39, -0.39);
+            p.lineTo(0.39, -0.39);
+            p.lineTo(0.39, 0.39);
+            p.lineTo(-0.39, 0.39);
+            p.closePath();
+            geo = new T.ExtrudeGeometry(p, {
+              depth: 0.78,
+              bevelThickness: 0.11,
+              bevelSize: 0.11,
+              bevelSegments: 4,
+            });
+            geo.center();
+            break;
+          }
+          default:
+            geo = new T.PlaneGeometry();
+        }
+        shapes.set(type, geo);
+        return geo;
+      }
+      const basisRoot = new T.Matrix4(),
+        obj = new T.Object3D(),
+        rot = new T.Quaternion(),
+        upAxis = new T.Vector3(0, 1, 0),
+        vector = new T.Vector3();
+      let basis = basisRoot;
+      function put(type, x, y, z, w, h, d, f, rx = 0, ry = 0, rz = 0, q = null) {
+        if (type === "orb" && Math.max(w, h, d) < 54 && Math.min(w, h, d) < 12) type = "pearl";
+        let finish = f[0],
+          key = type + finish,
+          mesh = batches.get(key);
+        if (!mesh) {
+          let decal = type === "smudge" || type === "light",
+            alloy = finish === "@";
+          let mat = decal
+            ? new T.MeshBasicMaterial({
+                map: soft,
+                transparent: true,
+                opacity: type === "light" ? 0.72 : 0.63,
+                depthWrite: false,
+                blending: type === "light" ? T.AdditiveBlending : T.NormalBlending,
+              })
+            : finish === "!"
+              ? new T.MeshBasicMaterial()
+              : new T.MeshStandardMaterial({
+                  metalness: alloy ? 0.8 : 0.055,
+                  roughness: alloy ? 0.23 : 0.46,
+                  envMapIntensity: alloy ? 1.24 : 0.4,
+                });
+          mesh = new T.InstancedMesh(geometry(type), mat, 1024);
+          mesh.count = 0;
+          mesh.castShadow = mesh.receiveShadow = !decal && finish !== "!";
+          mesh.frustumCulled = false;
+          mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+          batches.set(key, mesh);
+          world.add(mesh);
+        }
+        if (!pigments.has(f)) pigments.set(f, new T.Color(f.slice(-7)).convertSRGBToLinear());
+        obj.position.set(x, -y, z);
+        obj.scale.set(w, h, d);
+        if (q) obj.quaternion.copy(q);
+        else obj.rotation.set(rx, ry, rz, "ZYX");
+        obj.updateMatrix();
+        obj.matrix.premultiply(basis);
+        mesh.setMatrixAt(mesh.count, obj.matrix);
+        mesh.setColorAt(mesh.count++, pigments.get(f));
+      }
+      function clamp(v, l, h) {
+        return Math.max(l, Math.min(h, v));
+      }
+
+      function roll(n) {
+        return Math.floor(Math.random() * n);
+      }
+
+      function near(i, j, n) {
+        return Math.abs((i % n) - (j % n)) + Math.abs(Math.floor(i / n) - Math.floor(j / n)) === 1;
+      }
+      function noise(i) {
+        let a = Math.sin(i * 27.32 + 17.3) * 6831;
+        return a - Math.floor(a);
+      }
+      function label(t, x, y, size = 18, f = paper, align = "center", width = 368) {
+        c.textAlign = align;
+        c.textBaseline = "middle";
+        c.font = "800 " + size + "px system-ui,sans-serif";
+        c.fillStyle = f;
+        c.fillText(t, x, y, width);
+      }
+
+      function paint(f, s, w) {
+        if (f) {
+          c.fillStyle = f;
+          c.fill();
+        }
+        if (s) {
+          c.strokeStyle = s;
+          c.lineWidth = w;
+          c.stroke();
+        }
+      }
+      function box(x, y, w, h, r, f, s, l = 3) {
+        c.beginPath();
+        c.roundRect(x, y, w, h, r);
+        paint(f, s, l);
+      }
+      function dot(x, y, r, f, s, l = 3) {
+        c.beginPath();
+        c.arc(x, y, r, 0, TAU);
+        paint(f, s, l);
+      }
+      function burst(x, y, color = gold) {
+        for (let i = 0; i < 15; i++) {
+          let a = i * 2.4,
+            v = 50 + Math.random() * 135;
+          bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 65, color, life: 0.55 });
+        }
+      }
+      function tell(t) {
+        note = t;
+        until = clock + 1.12;
+      }
+      function pose(x, y, z, rx, ry, rz, fn, s = 1) {
+        let old = basis;
+        basis = old
+          .clone()
+          .multiply(new T.Matrix4().makeRotationFromEuler(new T.Euler(rx, ry, rz, "ZYX")).setPosition(x, -y, z))
+          .multiply(new T.Matrix4().makeScale(s, s, s));
+        fn();
+        basis = old;
+      }
+      function ball(x, y, z, w, h, d, f, rx = 0, ry = 0, rz = 0) {
+        put("orb", x, y, z, w, h, d, f, rx, ry, rz);
+      }
+
+      function slab(x, y, z, w, h, d, f, rx = 0, ry = 0, rz = 0) {
+        put("bevel", x, y, z, w, h, d, f, rx, ry, rz);
+      }
+
+      function cone(x, y, z, w, h, d, f, rx = 0, ry = 0, rz = 0) {
+        put("cone", x, y, z, w, h, d, f, rx, ry, rz);
+      }
+      function gem(x, y, z, w, h, d, f, rx = 0, ry = 0, rz = 0) {
+        put("gem", x, y, z, w, h, d, f, rx, ry, rz);
+      }
+      function drum(x, y, z, r, h, f, rx = 0, ry = 0, rz = 0) {
+        put("round", x, y, z, r, h, r, f, rx, ry, rz);
+      }
+      function hoop(x, y, z, r, f, rx = 0, ry = 0, rz = 0) {
+        put("ring", x, y, z, r, r, r, f, rx, ry, rz);
+      }
+      function trim(x, y, z, r, f, rx = 0, ry = 0, rz = 0) {
+        put("wire", x, y, z, r, r, r, f, rx, ry, rz);
+      }
+      function rod(x, y, z, u, v, w, r, f) {
+        let a = vector.set(u - x, y - v, w - z),
+          len = a.length();
+        if (len > 0.01)
+          put(
+            "pole",
+            (x + u) / 2,
+            (y + v) / 2,
+            (z + w) / 2,
+            r,
+            len,
+            r,
+            f,
+            0,
+            0,
+            0,
+            rot.setFromUnitVectors(upAxis, a.normalize()),
+          );
+      }
+
+      function glow(x, y, z, r, f) {
+        put("light", x, y, z, r, r, 1, f);
+      }
+
+      function foliage(x, y, z, s) {
+        for (let j = 0; j < 9; j++) {
+          let a = j * 2.4,
+            r = s * (0.25 + noise(j) * 0.47);
+          ball(
+            x + Math.sin(a) * r,
+            y + Math.cos(a) * r,
+            z + j * 0.8,
+            s * 0.23,
+            s * 0.64,
+            s * 0.15,
+            ["#167766", "#258956", "#87ae49"][j % 3],
+            0.4,
+            0.4,
+            a,
+          );
+        }
+      }
+
+      let viewW, viewH, leftEdge, topEdge, res;
+      function resize() {
+        let scale = Math.min(innerWidth / 400, innerHeight / 656);
+        viewW = innerWidth / scale;
+        viewH = innerHeight / scale;
+        leftEdge = 200 - viewW / 2;
+        topEdge = 350 - viewH / 2;
+        let ratio = Math.min(2, Math.max(1.4, devicePixelRatio), 1600 / Math.max(innerWidth, innerHeight));
+        renderer.setPixelRatio(software ? Math.min(1, 800 / Math.max(innerWidth, innerHeight)) : ratio);
+        renderer.setSize(innerWidth, innerHeight, false);
+        Object.assign(camera, { left: -viewW / 2, right: viewW / 2, top: viewH / 2, bottom: -viewH / 2 });
+        camera.updateProjectionMatrix();
+        res = ratio * scale;
+        canvas.width = Math.round(viewW * res);
+        canvas.height = Math.round(viewH * res);
+        c.setTransform(res, 0, 0, res, -leftEdge * res, -topEdge * res);
+        c.lineCap = c.lineJoin = "round";
+      }
+      function draw() {
+        for (let m of batches.values()) m.count = 0;
+        c.clearRect(leftEdge - 1, topEdge - 1, viewW + 2, viewH + 2);
+        scene();
+        for (let m of batches.values()) {
+          m.visible = m.count > 0;
+          if (m.visible) {
+            m.instanceMatrix.needsUpdate = true;
+            m.instanceColor.needsUpdate = true;
+          }
+        }
+        renderer.render(world, camera);
+      }
+      function panel(ok, reason) {
+        let t = topEdge,
+          b = t + viewH;
+        if (ok != null) {
+          c.clearRect(leftEdge, t, viewW, 91);
+          c.clearRect(leftEdge, b - 87, viewW, 87);
+        }
+        let veil = c.createLinearGradient(0, t, 0, b);
+        for (let [p, v] of [
+          [0, 0.88],
+          [0.16, 0.05],
+          [0.28, 0],
+          [0.71, 0],
+          [0.88, 0.08],
+          [1, 0.9],
+        ])
+          veil.addColorStop(p, "rgba(6,10,21," + v + ")");
+        c.fillStyle = veil;
+        c.fillRect(leftEdge, t, viewW, viewH);
+        c.save();
+        c.shadowColor = "#040511";
+        c.shadowBlur = 5 * res;
+        c.shadowOffsetY = res;
+        label("물드는 군도", 200, t + 31, 21, "#ffffff");
+        label(statusText, 200, t + 61, 17, accent);
+        label(
+          Math.ceil(Math.max(0, limit - elapsed)) + "초",
+          400 - leftEdge - 16,
+          t + 31,
+          18,
+          limit - elapsed <= 6 ? "#ff8f86" : paper,
+          "right",
+        );
+        c.restore();
+        let width = Math.min(viewW - 24, 452);
+        box(200 - width / 2, b - 81, width, 66, 15, "#09101deb", "#ffffff39", 1);
+        box(
+          212 - width / 2,
+          b - 82,
+          (width - 24) * Math.max(0.001, 1 - elapsed / limit),
+          3,
+          2,
+          limit - elapsed <= 6 ? red : accent,
+        );
+        label(
+          ok == null ? (clock < until ? note : hint) : ok ? "성공!" : "실패",
+          200,
+          b - 58,
+          18,
+          ok === false ? "#ff9086" : accent,
+        );
+        label(reason || "8수 안에 섬 36개 연결", 200, b - 32, 15, "#ffffff");
+      }
+      function finish(ok, reason = "") {
+        if (ended) return;
+        ended = true;
+        panel(ok, reason);
+        const result = { stageId: id, durationSec: Math.max(0.01, elapsed) };
+        if (ok) RelayStageHost.onStageCleared(result);
+        else RelayStageHost.onStageFailed(result);
+      }
+      const colors = [gold, mint, red, "#b59aff"];
+      let land,
+        owned,
+        moves = 8,
+        joined = new Set(),
+        taken = -1;
+      const docks = [
+        [3, 32],
+        [13, 23],
+        [18, 16],
+        [8, 28],
+      ][roll(4)];
+      const adjacent = Array.from({ length: 36 }, (_, i) =>
+        Array.from({ length: 36 }, (_, j) => j).filter((j) => near(i, j, 6)),
+      );
+      adjacent[docks[0]].push(docks[1]);
+      adjacent[docks[1]].push(docks[0]);
+      function expand(region, k) {
+        let result = new Set(region);
+        for (let i of result) for (let j of adjacent[i]) if (land[j] === k) result.add(j);
+        return result;
+      }
+      // 한 수씩 골라도 일찍 끝나는 지도는 거르고, 두 수씩 내다봐서 풀리는지 확인한다.
+      function playable() {
+        let trial = owned;
+        for (let n = 0; n < 7; n++) {
+          trial = colors.map((_, k) => expand(trial, k)).reduce((a, b) => (a.size >= b.size ? a : b));
+          if (trial.size === 36) return false;
+        }
+        trial = owned;
+        for (let n = 0; n < moves && trial.size < 36; n += 2) {
+          let best = trial;
+          for (let k = 0; k < 4; k++) {
+            let first = expand(trial, k);
+            if (first.size === trial.size) continue;
+            if (first.size > best.size) best = first;
+            if (n + 1 < moves)
+              for (let j = 0; j < 4; j++) {
+                let second = expand(first, j);
+                if (second.size > best.size) best = second;
+              }
+          }
+          trial = best;
+        }
+        return trial.size === 36;
+      }
+      do {
+        land = Array.from({ length: 36 }, () => roll(4));
+        land[docks[1]] = land[docks[0]];
+        owned = expand([0], land[0]);
+      } while (owned.size > 5 || owned.has(docks[0]) || !playable());
+      let pick = -1,
+        preview = new Set();
+      function down(x, y) {
+        until = 0;
+        move(x, y);
+      }
+      function move(x, y) {
+        let k = Math.floor((x - 20) / 90);
+        if (k < 0 || k > 3 || y < 500 || y > 592 || k === land[0]) k = -1;
+        if (k === pick) return;
+        pick = k;
+        preview = k < 0 ? new Set() : expand(owned, k);
+      }
+      function up(x, y, cancel) {
+        move(x, y);
+        let k = pick;
+        pick = -1;
+        preview = new Set();
+        if (k < 0 || cancel) return;
+        let prior = owned;
+        owned = expand(owned, k);
+        joined = new Set([...owned].filter((i) => !prior.has(i)));
+        if (!joined.size) return tell("맞닿은 섬이 없어요 · 다른 문양을 고르세요");
+        taken = clock;
+        tell(joined.has(docks[0]) ? "항로 개통!  섬 " + joined.size + "개 연결" : "섬 " + joined.size + "개 연결!");
+        for (let i of owned) land[i] = k;
+        moves--;
+        burst(65 + 90 * k, 540, colors[k]);
+        if (owned.size === 36) {
+          draw();
+          finish(true);
+        } else if (!moves) {
+          draw();
+          finish(false, "남은 섬이 있어요");
+        }
+      }
+
+      function emblem(x, y, z, k, s) {
+        pose(
+          x,
+          y,
+          z,
+          0.06,
+          0,
+          0,
+          () => {
+            let f = "@#261637";
+            if (k === 0) {
+              gem(0, 0, 0, 6, 15, 6, f);
+              gem(0, 0, 0, 15, 6, 6, f);
+            }
+            if (k === 1) {
+              hoop(0, 0, 0, 11, f);
+              hoop(0, 0, 0, 9, f);
+            }
+            if (k === 2) {
+              rod(-10, 8, 0, 10, 8, 0, 2.6, f);
+              for (let i of [-1, 1]) rod(10 * i, 8, 0, 0, -11, 0, 2.6, f);
+            }
+            if (k === 3) {
+              slab(0, 0, 0, 20, 20, 6, f);
+              slab(0, 0, 4, 9, 9, 4, "#b59aff");
+            }
+          },
+          s,
+        );
+      }
+      function scene() {
+        statusText = "섬  " + owned.size + " / 36      ·      남은 수  " + moves;
+        for (let i = 0; i < 130; i++)
+          ball(
+            200 + noise(i) * 1460 - 730,
+            ((i * 51 + clock * 8) % 880) - 70,
+            -109,
+            noise(i + 3) * 56 + 12,
+            3,
+            5,
+            "#2f929b",
+          );
+        for (let s of [-1, 1])
+          for (let k = 0; k < 7; k++) {
+            let x = 200 + s * (235 + 63 * k),
+              y = 200 + noise(k * s) * 350;
+            gem(x, y, -70, 68, 55, 28, "#c69a62");
+            foliage(x, y, -30, 56);
+          }
+        for (let i = 0; i < 9; i++) {
+          let x = 200 + (i % 2 ? -1 : 1) * (175 + noise(i) * 33),
+            y = 97 + noise(i + 1) * 37;
+          gem(x, y, -93, 40, 15, 31, "#cda366");
+          ball(x, y - 5, -71, 27, 9, 15, "#74a442");
+          if (i % 3) foliage(x, y - 14, -56, 19);
+        }
+        hint =
+          pick >= 0
+            ? preview.size === owned.size
+              ? "맞닿은 섬이 없어요"
+              : "놓으면 " + (preview.size - owned.size) + "개 연결 · 위로 빼면 취소"
+            : owned.has(docks[0])
+              ? "문양을 누른 채 연결될 섬 확인"
+              : "흰 돛 두 곳은 같은 항로 · 한쪽만 닿아도 연결";
+        let paint = ["#f4b532", "#39cba9", "#e4453a", "#a577d9"];
+        slab(200, 328, -34, 368, 372, 58, "#563325", 0.1);
+        slab(200, 321, -11, 359, 363, 17, brass, 0.06);
+        slab(200, 320, -1, 349, 351, 10, "#087890");
+        for (let i = 0; i < 36; i++) {
+          let x = 60 + (i % 6) * 56,
+            y = 179 + Math.floor(i / 6) * 56,
+            k = land[i],
+            mine = owned.has(i);
+          let ghost = !mine && preview.has(i);
+          if (joined.has(i)) {
+            let t = clamp((clock - taken) / 0.38, 0, 1);
+            y -= Math.sin(t * Math.PI) * 6;
+            if (t < 1) trim(x, y, 48, 16 + 11 * t, "!#fff7c4");
+          }
+          if (ghost) {
+            y -= 5;
+            glow(x, y, 12, 80, "#80ffff");
+          }
+          let h = mine ? 11 : 0;
+          pose(x, y, 10 + h, 0.25, 0, 0, () => {
+            drum(0, 2, 0, 26, 10, ghost ? "!#ffffff" : mine ? "#ffe7a8" : "#a97547", 1.57);
+            drum(0, -2, 7, 23, 9, paint[k], 1.57);
+            if (ghost) trim(0, -2, 16, 22, "!#ffffff");
+            if (!mine) emblem(0, -2, 16, k, 0.94);
+            else if (i === 0) {
+              drum(0, -4, 20, 10, 26, paper, 0.28);
+              drum(0, -4, 21, 11, 7, "#ed5140", 0.28);
+              cone(0, -21, 16, 14, 12, 14, "#e74530", 0.28);
+              glow(0, -14, 38, 35, "#ffdd54");
+            } else if (noise(i) > 0.65) {
+              slab(0, -1, 19, 23, 17, 15, paper, 0.2);
+              slab(0, 2, 29, 6, 10, 4, ink);
+              for (let side of [-1, 1]) slab(side * 7, -13, 23, 19, 7, 23, "#bf4135", 0.28, 0, -side * 0.5);
+            } else {
+              for (let side of [-1, 1]) {
+                drum(side * 8, 1, 22, 2.5, 13, "#714020");
+                gem(side * 8, side * 4 - 7, 24, 10, 14, 11, side < 0 ? "#19745b" : "#69ac36", 0.17, side);
+              }
+            }
+            if (docks.includes(i)) {
+              rod(12, 11, 30, 12, -21, 30, 1.6, ink);
+              cone(17, -9, 30, 8, 19, 4, "!#ffffff", 0, 0, 0.38);
+              slab(13, 6, 31, 20, 6, 6, "#522d20");
+            }
+          });
+          if (mine)
+            for (let j of [i + 1, i + 6])
+              if (owned.has(j) && near(i, j, 6))
+                slab(x + (j === i + 1 ? 28 : 0), y + (j === i + 6 ? 28 : 0), 26, 15, 14, 6, "#ffde99");
+        }
+        if (!owned.has(docks[0])) {
+          for (let i of docks)
+            trim(60 + (i % 6) * 56, 179 + Math.floor(i / 6) * 56, 43, 24 + 1.8 * Math.sin(clock * 5), "!#ffffd3");
+        }
+        colors.forEach((f, i) => {
+          let x = 65 + 90 * i;
+          if (i === pick) glow(x, 545, 36, 120, "#bcffff");
+          if (i === land[0]) {
+            trim(x, 545, 38, 36, "!#ffffff");
+            glow(x, 545, 5, 95, "#fff05b");
+          }
+          drum(x, 546, 19, 34, 16, brass, 1.32);
+          drum(x, 541, 29, 30, 9, paint[i], 1.38);
+          emblem(x, 540, 38, i, 1.32);
+        });
+      }
+
+      function input(e) {
+        if (ended || !e.isPrimary || e.button > 0) return;
+        if (e.type === "pointerdown") {
+          pointer = e.pointerId;
+          canvas.setPointerCapture(pointer);
+          if (!active) {
+            last = performance.now();
+            if (software) requestAnimationFrame(frame);
+          }
+          active = true;
+        }
+        if (pointer !== e.pointerId) return;
+        const rect = canvas.getBoundingClientRect(),
+          x = leftEdge + ((e.clientX - rect.left) * viewW) / rect.width,
+          y = topEdge + ((e.clientY - rect.top) * viewH) / rect.height;
+        if (e.type === "pointerdown") down(x, y);
+        else if (e.type === "pointermove") {
+          if (typeof move === "function") move(x, y);
+        } else {
+          pointer = null;
+          if (typeof up === "function") up(x, y, e.type === "pointercancel");
+        }
+      }
+      for (const event of ["pointerdown", "pointermove", "pointerup", "pointercancel"])
+        canvas.addEventListener(event, input);
+      let last = performance.now();
+      function frame(now) {
+        if (ended) return;
+        const dt = Math.min(0.25, Math.max(0, (now - last) / 1000));
+        last = now;
+        clock += dt;
+        if (active) {
+          elapsed += dt;
+          if (elapsed >= limit) return finish(false, "시간이 다 됐어요");
+          if (typeof step === "function") {
+            let ticks = Math.ceil(dt * 60);
+            for (let i = 0; i < ticks && !ended; i++) step(dt / ticks);
+          }
+          if (ended) return;
+        }
+        draw();
+        for (let p of bits) {
+          p.life -= dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vy += 380 * dt;
+          if (p.life > 0) dot(p.x, p.y, 4 * p.life, p.color);
+        }
+        bits = bits.filter((p) => p.life > 0);
+        panel();
+        if (active || !software) requestAnimationFrame(frame);
+      }
+      resize();
+      window.addEventListener("resize", () => {
+        if (ended) return;
+        resize();
+        if (software && !active) frame(last);
+      });
+      frame(last);
+      RelayStageHost.onStageReady({ id });
+    </script>
+  </body>
+</html>

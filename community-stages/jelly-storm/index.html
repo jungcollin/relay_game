@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>해파리 폭우</title>
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: none;
+        background: linear-gradient(#042845 0%, #086d87 68%, #042845);
+      }
+      canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        cursor: pointer;
+      }
+      #view {
+        pointer-events: none;
+        z-index: 0;
+        background: linear-gradient(#042845 0%, #086d87 68%, #042845);
+      }
+      #hud {
+        z-index: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas
+      id="hud"
+      aria-label="해파리 폭우. 18초 동안 분홍 가시 피하기. 끌어서 이동 · 민트색 화살표가 빈틈"
+    ></canvas
+    ><canvas id="view" aria-hidden="true"></canvas>
+    <script src="../relay-runtime.js"></script>
+    <script src="../vendor/three/three.min.js"></script>
+    <script>
+      "use strict";
+      const id = "jelly-storm",
+        canvas = document.getElementById("hud"),
+        c = canvas.getContext("2d");
+      const T = THREE,
+        TAU = Math.PI * 2,
+        ink = "#110f20",
+        paper = "#fff6dd",
+        gold = "#ffd166",
+        red = "#ff5350",
+        mint = "#77ffcf",
+        accent = "#6affe4",
+        brass = "@#ffb74c",
+        limit = 18;
+      let elapsed = 0,
+        clock = 0,
+        active = false,
+        ended = false,
+        pointer = null,
+        statusText = "",
+        hint = "끌어서 이동 · 민트색 화살표가 빈틈",
+        note = "",
+        until = 0,
+        bits = [];
+      const renderer = new T.WebGLRenderer({
+        canvas: document.getElementById("view"),
+        antialias: true,
+        alpha: true,
+      });
+      renderer.outputEncoding = T.sRGBEncoding;
+      // 소프트웨어 렌더링에서는 첫 입력까지 한 장만 그리고 HUD 해상도는 유지한다.
+      const gl = renderer.getContext();
+      const info = gl.getExtension("WEBGL_debug_renderer_info");
+      const software = info && /SwiftShader|llvmpipe|softpipe|Software Rasterizer/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL));
+      renderer.shadowMap.enabled = !software;
+      renderer.shadowMap.type = T.PCFSoftShadowMap;
+      const world = new T.Scene(),
+        camera = new T.OrthographicCamera(-200, 200, 350, -350, 1, 3500);
+      camera.position.set(200, -350, 1300);
+      const sun = new T.DirectionalLight(0xffe7cb, 1.45);
+      sun.position.set(-145, 200, 760);
+      sun.target.position.set(200, -350, 0);
+      sun.castShadow = true;
+      sun.shadow.mapSize.set(1024, 1024);
+      Object.assign(sun.shadow.camera, { left: -425, right: 425, top: 465, bottom: -465, near: 100, far: 1800 });
+      sun.shadow.bias = -0.00035;
+      sun.shadow.normalBias = 0.74;
+      const rim = new T.DirectionalLight(0xb7e5ff, 1.05);
+      rim.position.set(5, 2, -4);
+      world.add(sun, sun.target, rim, new T.HemisphereLight(0xfff7ee, 0xb197bd, 0.7));
+      function texture(radial) {
+        let surface = document.createElement("canvas");
+        surface.width = radial ? 96 : 256;
+        surface.height = radial ? 96 : 128;
+        let ctx = surface.getContext("2d");
+        if (radial) {
+          let g = ctx.createRadialGradient(48, 48, 0, 48, 48, 48);
+          g.addColorStop(0, "#fff");
+          g.addColorStop(0.44, "#ffffff77");
+          g.addColorStop(1, "#ffffff00");
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 96, 96);
+        } else {
+          let g = ctx.createLinearGradient(0, 0, 0, 128);
+          for (let [stop, color] of [
+            [0, "#fff"],
+            [0.44, "#b5c6dc"],
+            [0.49, "#212235"],
+            [0.65, "#836041"],
+            [1, "#382139"],
+          ])
+            g.addColorStop(stop, color);
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 256, 128);
+          ctx.fillStyle = "white";
+          for (let x of [10, 71, 97, 181]) ctx.fillRect(x, 17, 17, 54);
+        }
+        let t = new T.CanvasTexture(surface);
+        if (!radial) {
+          t.mapping = T.EquirectangularReflectionMapping;
+          t.encoding = T.sRGBEncoding;
+        }
+        return t;
+      }
+      if (!software) world.environment = texture(false);
+      const soft = texture(true),
+        batches = new Map(),
+        shapes = new Map(),
+        pigments = new Map();
+      function geometry(type) {
+        if (shapes.has(type)) return shapes.get(type);
+        let geo;
+        switch (type) {
+          case "block":
+            geo = new T.BoxGeometry();
+            break;
+          case "pearl":
+            geo = new T.SphereGeometry(1, 10, 7);
+            break;
+          case "orb":
+            geo = new T.SphereGeometry(1, 20, 14);
+            break;
+          case "gem":
+            geo = new T.DodecahedronGeometry(1, 0);
+            break;
+          case "round":
+            geo = new T.CylinderGeometry(1, 1, 1, 40);
+            break;
+          case "pole":
+            geo = new T.CylinderGeometry(1, 1, 1, 9);
+            break;
+          case "cone":
+            geo = new T.CylinderGeometry(0.035, 1, 1, 16);
+            break;
+          case "bell":
+            geo = new T.CylinderGeometry(0.68, 1, 1, 48);
+            break;
+          case "ring":
+          case "wire":
+            geo = new T.TorusGeometry(1, type === "wire" ? 0.028 : 0.092, 8, 48);
+            break;
+          case "bevel": {
+            let p = new T.Shape();
+            p.moveTo(-0.39, -0.39);
+            p.lineTo(0.39, -0.39);
+            p.lineTo(0.39, 0.39);
+            p.lineTo(-0.39, 0.39);
+            p.closePath();
+            geo = new T.ExtrudeGeometry(p, {
+              depth: 0.78,
+              bevelThickness: 0.11,
+              bevelSize: 0.11,
+              bevelSegments: 4,
+            });
+            geo.center();
+            break;
+          }
+          default:
+            geo = new T.PlaneGeometry();
+        }
+        shapes.set(type, geo);
+        return geo;
+      }
+      const basisRoot = new T.Matrix4(),
+        obj = new T.Object3D(),
+        rot = new T.Quaternion(),
+        upAxis = new T.Vector3(0, 1, 0),
+        vector = new T.Vector3();
+      let basis = basisRoot;
+      function put(type, x, y, z, w, h, d, f, rx = 0, ry = 0, rz = 0, q = null) {
+        if (type === "orb" && Math.max(w, h, d) < 54 && Math.min(w, h, d) < 12) type = "pearl";
+        let finish = f[0],
+          key = type + finish,
+          mesh = batches.get(key);
+        if (!mesh) {
+          let decal = type === "smudge" || type === "light",
+            alloy = finish === "@";
+          let mat = decal
+            ? new T.MeshBasicMaterial({
+                map: soft,
+                transparent: true,
+                opacity: type === "light" ? 0.72 : 0.63,
+                depthWrite: false,
+                blending: type === "light" ? T.AdditiveBlending : T.NormalBlending,
+              })
+            : finish === "!"
+              ? new T.MeshBasicMaterial()
+              : new T.MeshStandardMaterial({
+                  metalness: alloy ? 0.8 : 0.055,
+                  roughness: alloy ? 0.23 : 0.46,
+                  envMapIntensity: alloy ? 1.24 : 0.4,
+                });
+          mesh = new T.InstancedMesh(geometry(type), mat, 1024);
+          mesh.count = 0;
+          mesh.castShadow = mesh.receiveShadow = !decal && finish !== "!";
+          mesh.frustumCulled = false;
+          mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+          batches.set(key, mesh);
+          world.add(mesh);
+        }
+        if (!pigments.has(f)) pigments.set(f, new T.Color(f.slice(-7)).convertSRGBToLinear());
+        obj.position.set(x, -y, z);
+        obj.scale.set(w, h, d);
+        if (q) obj.quaternion.copy(q);
+        else obj.rotation.set(rx, ry, rz, "ZYX");
+        obj.updateMatrix();
+        obj.matrix.premultiply(basis);
+        mesh.setMatrixAt(mesh.count, obj.matrix);
+        mesh.setColorAt(mesh.count++, pigments.get(f));
+      }
+      function clamp(v, l, h) {
+        return Math.max(l, Math.min(h, v));
+      }
+      function dist(x, y, u, v) {
+        return Math.hypot(x - u, y - v);
+      }
+      function roll(n) {
+        return Math.floor(Math.random() * n);
+      }
+
+      function near(i, j, n) {
+        return Math.abs((i % n) - (j % n)) + Math.abs(Math.floor(i / n) - Math.floor(j / n)) === 1;
+      }
+      function noise(i) {
+        let a = Math.sin(i * 27.32 + 17.3) * 6831;
+        return a - Math.floor(a);
+      }
+      function label(t, x, y, size = 18, f = paper, align = "center", width = 368) {
+        c.textAlign = align;
+        c.textBaseline = "middle";
+        c.font = "800 " + size + "px system-ui,sans-serif";
+        c.fillStyle = f;
+        c.fillText(t, x, y, width);
+      }
+      function path(p, f, s, l = 3) {
+        c.beginPath();
+        for (let i = 0; i < p.length; i += 2) c.lineTo(p[i], p[i + 1]);
+        if (f) c.closePath();
+        paint(f, s, l);
+      }
+      function paint(f, s, w) {
+        if (f) {
+          c.fillStyle = f;
+          c.fill();
+        }
+        if (s) {
+          c.strokeStyle = s;
+          c.lineWidth = w;
+          c.stroke();
+        }
+      }
+      function box(x, y, w, h, r, f, s, l = 3) {
+        c.beginPath();
+        c.roundRect(x, y, w, h, r);
+        paint(f, s, l);
+      }
+      function dot(x, y, r, f, s, l = 3) {
+        c.beginPath();
+        c.arc(x, y, r, 0, TAU);
+        paint(f, s, l);
+      }
+
+      function pose(x, y, z, rx, ry, rz, fn, s = 1) {
+        let old = basis;
+        basis = old
+          .clone()
+          .multiply(new T.Matrix4().makeRotationFromEuler(new T.Euler(rx, ry, rz, "ZYX")).setPosition(x, -y, z))
+          .multiply(new T.Matrix4().makeScale(s, s, s));
+        fn();
+        basis = old;
+      }
+      function ball(x, y, z, w, h, d, f, rx = 0, ry = 0, rz = 0) {
+        put("orb", x, y, z, w, h, d, f, rx, ry, rz);
+      }
+      function bead(x, y, z, r, f) {
+        ball(x, y, z, r, r, r, f);
+      }
+
+      function cone(x, y, z, w, h, d, f, rx = 0, ry = 0, rz = 0) {
+        put("cone", x, y, z, w, h, d, f, rx, ry, rz);
+      }
+      function gem(x, y, z, w, h, d, f, rx = 0, ry = 0, rz = 0) {
+        put("gem", x, y, z, w, h, d, f, rx, ry, rz);
+      }
+
+      function hoop(x, y, z, r, f, rx = 0, ry = 0, rz = 0) {
+        put("ring", x, y, z, r, r, r, f, rx, ry, rz);
+      }
+      function trim(x, y, z, r, f, rx = 0, ry = 0, rz = 0) {
+        put("wire", x, y, z, r, r, r, f, rx, ry, rz);
+      }
+      function rod(x, y, z, u, v, w, r, f) {
+        let a = vector.set(u - x, y - v, w - z),
+          len = a.length();
+        if (len > 0.01)
+          put(
+            "pole",
+            (x + u) / 2,
+            (y + v) / 2,
+            (z + w) / 2,
+            r,
+            len,
+            r,
+            f,
+            0,
+            0,
+            0,
+            rot.setFromUnitVectors(upAxis, a.normalize()),
+          );
+      }
+
+      function glow(x, y, z, r, f) {
+        put("light", x, y, z, r, r, 1, f);
+      }
+      function eye(x, y, z, r) {
+        ball(x, y, z, r, r * 1.2, r * 0.75, ink);
+        bead(x - r * 0.24, y - r * 0.45, z + r * 0.63, r * 0.28, "!#ffffff");
+      }
+
+      let viewW, viewH, leftEdge, topEdge, res;
+      function resize() {
+        let scale = Math.min(innerWidth / 400, innerHeight / 656);
+        viewW = innerWidth / scale;
+        viewH = innerHeight / scale;
+        leftEdge = 200 - viewW / 2;
+        topEdge = 350 - viewH / 2;
+        let ratio = Math.min(2, Math.max(1.4, devicePixelRatio), 1600 / Math.max(innerWidth, innerHeight));
+        renderer.setPixelRatio(software ? Math.min(1, 800 / Math.max(innerWidth, innerHeight)) : ratio);
+        renderer.setSize(innerWidth, innerHeight, false);
+        Object.assign(camera, { left: -viewW / 2, right: viewW / 2, top: viewH / 2, bottom: -viewH / 2 });
+        camera.updateProjectionMatrix();
+        res = ratio * scale;
+        canvas.width = Math.round(viewW * res);
+        canvas.height = Math.round(viewH * res);
+        c.setTransform(res, 0, 0, res, -leftEdge * res, -topEdge * res);
+        c.lineCap = c.lineJoin = "round";
+      }
+      function draw() {
+        for (let m of batches.values()) m.count = 0;
+        c.clearRect(leftEdge - 1, topEdge - 1, viewW + 2, viewH + 2);
+        scene();
+        for (let m of batches.values()) {
+          m.visible = m.count > 0;
+          if (m.visible) {
+            m.instanceMatrix.needsUpdate = true;
+            m.instanceColor.needsUpdate = true;
+          }
+        }
+        renderer.render(world, camera);
+      }
+      function panel(ok, reason) {
+        let t = topEdge,
+          b = t + viewH;
+        if (ok != null) {
+          c.clearRect(leftEdge, t, viewW, 91);
+          c.clearRect(leftEdge, b - 87, viewW, 87);
+        }
+        let veil = c.createLinearGradient(0, t, 0, b);
+        for (let [p, v] of [
+          [0, 0.88],
+          [0.16, 0.05],
+          [0.28, 0],
+          [0.71, 0],
+          [0.88, 0.08],
+          [1, 0.9],
+        ])
+          veil.addColorStop(p, "rgba(6,10,21," + v + ")");
+        c.fillStyle = veil;
+        c.fillRect(leftEdge, t, viewW, viewH);
+        c.save();
+        c.shadowColor = "#040511";
+        c.shadowBlur = 5 * res;
+        c.shadowOffsetY = res;
+        label("해파리 폭우", 200, t + 31, 21, "#ffffff");
+        label(statusText, 200, t + 61, 17, accent);
+        label(
+          Math.ceil(Math.max(0, limit - elapsed)) + "초",
+          400 - leftEdge - 16,
+          t + 31,
+          18,
+          limit - elapsed <= 6 ? "#ff8f86" : paper,
+          "right",
+        );
+        c.restore();
+        let width = Math.min(viewW - 24, 452);
+        box(200 - width / 2, b - 81, width, 66, 15, "#09101deb", "#ffffff39", 1);
+        box(
+          212 - width / 2,
+          b - 82,
+          (width - 24) * Math.max(0.001, 1 - elapsed / limit),
+          3,
+          2,
+          limit - elapsed <= 6 ? red : accent,
+        );
+        label(
+          ok == null ? (clock < until ? note : hint) : ok ? "성공!" : "실패",
+          200,
+          b - 58,
+          18,
+          ok === false ? "#ff9086" : accent,
+        );
+        label(reason || "18초 동안 분홍 가시 피하기", 200, b - 32, 15, "#ffffff");
+      }
+      function finish(ok, reason = "") {
+        if (ended) return;
+        ended = true;
+        panel(ok, reason);
+        const result = { stageId: id, durationSec: Math.max(0.01, elapsed) };
+        if (ok) RelayStageHost.onStageCleared(result);
+        else RelayStageHost.onStageFailed(result);
+      }
+      let x = 200,
+        y = 375,
+        px,
+        py,
+        waves = [],
+        next = 0,
+        index = 0;
+      function down(u, v) {
+        px = u;
+        py = v;
+      }
+      function move(u, v) {
+        x = clamp(x + u - px, 15, 385);
+        y = clamp(y + v - py, 177, 556);
+        px = u;
+        py = v;
+      }
+      function step(dt) {
+        if (elapsed >= next) {
+          let side = index++ % 3 === 2;
+          waves.push({ side, gap: 65 + roll(270), age: -0.95, speed: 128 + elapsed * 4 });
+          next += 1.96 - elapsed * 0.028;
+        }
+        for (let w of waves) {
+          w.age += dt;
+          if (w.age < 0) continue;
+          for (let [u, v] of spikes(w))
+            if (dist(x, y, u, v) < 18) {
+              draw();
+              dot(x, y, 20, null, "#fff486", 3);
+              return finish(false, "흰 핵에 가시가 닿았어요");
+            }
+        }
+        waves = waves.filter((w) => w.age * w.speed < 433);
+      }
+      function spikes(w) {
+        let pts = [];
+        for (let j = 0; j <= 400; j += 32)
+          if (Math.abs(w.gap - j) > 59) pts.push(w.side ? [w.speed * w.age, 164 + j] : [j, 164 + w.speed * w.age]);
+        return pts;
+      }
+
+      function scene() {
+        statusText = "생존   " + Math.min(18, elapsed).toFixed(1) + " / 18초";
+        for (let j = -11; j <= 11; j++) {
+          let x = 200 + j * 49;
+          put("light", x - 74, 134, -366, 48 + noise(j) * 66, 815, 1, j % 3 ? "#0a4059" : "#175575", 0, 0, 0.33);
+          if (Math.abs(j) >= 4) {
+            for (let i = 0; i < 5; i++) {
+              let tilt = 0.45 * Math.sin(i * 4 + clock * 0.7 + j);
+              ball(
+                x + 12 * i - 25,
+                599 + noise(j - i) * 65,
+                -157,
+                9,
+                58 + noise(i + j) * 60,
+                7,
+                i % 2 ? "#0c6169" : "#148081",
+                0.27,
+                0.17,
+                tilt,
+              );
+            }
+          }
+          let h = 70 + noise(j) * 158;
+          gem(x, 696, -219, 89, h, 59, "#103551", 0.2, j);
+          for (let s = -1; s < 2; s++) {
+            let k = 558 + noise(j + s) * 70;
+            rod(x, 687, -123, x + 22 * s, k, -123, 6, j % 2 ? "#b44f65" : "#196b6e");
+            bead(x + 22 * s, k, -123, 8, j % 2 ? "#f57a67" : "#51c49e");
+          }
+        }
+        for (let i = 0; i < 43; i++)
+          trim(200 + noise(i) * 875 - 435, 670 - ((i * 71 + clock * 23) % 742), -80, noise(i) * 8 + 2, "#5acdce");
+        box(4, 162, 392, 410, 20, "#01233738", "#8dfaff80", 1.6);
+        for (let w of active
+          ? waves
+          : [
+              { side: false, gap: 200, age: 1, speed: 105 },
+              { side: true, gap: 190, age: 1, speed: 80 },
+            ]) {
+          if (w.age < 0) {
+            let travel = clamp(1 + w.age / 0.95, 0, 1);
+            for (let s of [-1, 1]) {
+              let edge = w.gap + s * 40;
+              if (w.side) path([6, 164 + edge, 8 + 384 * travel, 164 + edge], null, "#63fee697", 2);
+              else path([edge, 165, edge, 166 + 406 * travel], null, "#63fee697", 2);
+            }
+            if (w.side) path([12, 146 + w.gap, 12, 182 + w.gap, 29, 164 + w.gap], mint, ink);
+            else path([w.gap - 17, 173, w.gap + 17, 173, w.gap, 191], mint, ink);
+            for (let j = 0; j <= 400; j += 32)
+              if (Math.abs(w.gap - j) > 59)
+                path(w.side ? [0, 164 + j, 400, 164 + j] : [j, 164, j, 574], null, "#ff629060", 5);
+            continue;
+          }
+          for (let [u, v] of spikes(w)) {
+            if (u < 0 || v < 164 || v > 575 || u > 400) continue;
+            pose(u, v, 19, 0.28, 0.32 * Math.sin(clock * 3), clock * 2, () => {
+              bead(0, 0, 0, 10, "#e52065");
+              for (let k = 0; k < 6; k++)
+                pose(0, 0, 0, 0, 0, (k * Math.PI) / 3, () => cone(0, -11, 0, 3.7, 9, 4, "#ff7c95"));
+              bead(0, 0, 10, 4, "!#ffb175");
+              glow(0, 0, 12, 36, "#ff3753");
+            });
+          }
+        }
+        pose(x, y, 56, 0, 0, 0, () => {
+          for (let j = -2; j <= 2; j++) {
+            for (let k = 0; k < 5; k++) {
+              let a = clock * 5 + j + k * 0.82;
+              rod(
+                j * 8 + 4 * Math.sin(a),
+                6 + k * 6,
+                0,
+                j * 8 + 4 * Math.sin(a + 0.82),
+                12 + k * 6,
+                0,
+                2.4,
+                k % 2 ? "#4cdbdc" : "#2ab0ca",
+              );
+              if (k === 4) bead(j * 8 + 4 * Math.sin(a + 0.82), 12 + k * 6, 0, 3, "!#9dffe7");
+            }
+          }
+          glow(0, 0, -24, 103, "#3bfbea");
+          ball(0, -4, 1, 25, 20 + 2 * Math.sin(clock * 6), 17, "#49e5da");
+          hoop(0, 5, 1, 22, "!#acfff8", 1.17);
+          for (let s of [-1, 1]) {
+            eye(s * 12, -6, 16, 3.3);
+            ball(s * 17, 0, 13, 4, 2, 2, "#ff869f");
+          }
+          bead(0, 0, 19, 7, "!#ffffff");
+          glow(0, 0, 27, 26, "#9efaff");
+          for (let k = 0; k < 4; k++) bead(8 * k - 12, -15 + 3 * Math.sin(k * 2), 13, 2.5, "!#b3fff1");
+        });
+      }
+
+      function input(e) {
+        if (ended || !e.isPrimary || e.button > 0) return;
+        if (e.type === "pointerdown") {
+          pointer = e.pointerId;
+          canvas.setPointerCapture(pointer);
+          if (!active) {
+            last = performance.now();
+            if (software) requestAnimationFrame(frame);
+          }
+          active = true;
+        }
+        if (pointer !== e.pointerId) return;
+        const rect = canvas.getBoundingClientRect(),
+          x = leftEdge + ((e.clientX - rect.left) * viewW) / rect.width,
+          y = topEdge + ((e.clientY - rect.top) * viewH) / rect.height;
+        if (e.type === "pointerdown") down(x, y);
+        else if (e.type === "pointermove") {
+          if (typeof move === "function") move(x, y);
+        } else {
+          pointer = null;
+          if (typeof up === "function") up(x, y, e.type === "pointercancel");
+        }
+      }
+      for (const event of ["pointerdown", "pointermove", "pointerup", "pointercancel"])
+        canvas.addEventListener(event, input);
+      let last = performance.now();
+      function frame(now) {
+        if (ended) return;
+        const dt = Math.min(0.25, Math.max(0, (now - last) / 1000));
+        last = now;
+        clock += dt;
+        if (active) {
+          elapsed += dt;
+          if (elapsed >= limit) return finish(true);
+          if (typeof step === "function") {
+            let ticks = Math.ceil(dt * 60);
+            for (let i = 0; i < ticks && !ended; i++) step(dt / ticks);
+          }
+          if (ended) return;
+        }
+        draw();
+        for (let p of bits) {
+          p.life -= dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vy += 380 * dt;
+          if (p.life > 0) dot(p.x, p.y, 4 * p.life, p.color);
+        }
+        bits = bits.filter((p) => p.life > 0);
+        panel();
+        if (active || !software) requestAnimationFrame(frame);
+      }
+      resize();
+      window.addEventListener("resize", () => {
+        if (ended) return;
+        resize();
+        if (software && !active) frame(last);
+      });
+      frame(last);
+      RelayStageHost.onStageReady({ id });
+    </script>
+  </body>
+</html>

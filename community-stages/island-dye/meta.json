@@ -1,0 +1,15 @@
+{
+  "id": "island-dye",
+  "title": "물드는 군도",
+  "description": "왼쪽 위 등대에서 시작해 문양이 같은 이웃 섬을 연결하세요. 흰 돛 한 곳에 닿으면 다른 돛까지 이어집니다.",
+  "creator": {
+    "name": "collin",
+    "github": "jungcollin"
+  },
+  "genre": "영역 확장",
+  "controls": "아래 문양을 눌러 미리 보고 놓으면 연결",
+  "clearCondition": "8수 안에 섬 36개 연결",
+  "failCondition": "8수를 모두 쓰고 섬이 남거나 시간 초과",
+  "supportsPortrait": true,
+  "estimatedSeconds": 55
+}

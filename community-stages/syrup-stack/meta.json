@@ -1,0 +1,15 @@
+{
+  "id": "syrup-stack",
+  "title": "팬케이크 뒤집기",
+  "description": "위로 갈수록 작아지도록 팬케이크를 정리하세요. 누른 채 뒤집을 범위를 고르고 옆으로 빼면 취소할 수 있어요.",
+  "creator": {
+    "name": "collin",
+    "github": "jungcollin"
+  },
+  "genre": "순서 퍼즐",
+  "controls": "누른 층과 그 위의 팬케이크를 함께 뒤집기",
+  "clearCondition": "10번 안에 큰 것부터 아래로 쌓기",
+  "failCondition": "10번 안에 정렬하지 못하거나 시간 초과",
+  "supportsPortrait": true,
+  "estimatedSeconds": 50
+}
