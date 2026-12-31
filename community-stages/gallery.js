@@ -158,6 +158,8 @@
   });
   ["pointerdown", "focusin"].forEach(function (type) {
     document.addEventListener(type, function (event) {
+      // iOS Safari는 버튼 탭 도중 클릭보다 먼저 본문으로 초점을 옮긴다.
+      if (type === "focusin" && event.target.tabIndex < 0) return;
       if (sortEl.open && !sortEl.contains(event.target)) sortEl.open = false;
     });
   });
