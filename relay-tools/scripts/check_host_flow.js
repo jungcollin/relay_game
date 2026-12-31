@@ -461,6 +461,11 @@ async function checkGallery(page) {
   const total = await count();
   const sort = page.locator("#gallery-sort");
   await sort.locator("summary").click();
+  // iPhone Safari에서 정렬 항목을 탭하면 클릭 직전에 본문이 초점을 받는다.
+  await page.locator("#main-content").focus();
+  if (await sort.getAttribute("open") === null) {
+    throw new Error("정렬 항목을 선택하기 전에 메뉴가 닫혔습니다.");
+  }
   await sort.getByRole("button", { name: "이름순" }).click();
   const titles = await page.locator("#gallery-grid .card-text b").allTextContents();
   if (await sort.getAttribute("open") !== null || !page.url().includes("sort=name") ||
